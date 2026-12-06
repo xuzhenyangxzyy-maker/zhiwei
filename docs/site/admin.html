@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知味 · 内容治理后台（只读演示）</title>
+<style>
+  :root{--paper:#f6f1e6;--card:#fffdf8;--card2:#fbf8f1;--ink:#1e1a15;--ink2:#4a4238;--muted:#8a7f70;
+        --line:#e6dcc9;--verm:#b03e27;--verm2:#8f2f1d;--jade:#3d6b57;--gold:#a97a22;--soft:#f6e6e0;--sj:#e6efe9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .bar{background:#26211c;color:#f0e8da;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .bar b{font-size:17px}
+  .bar .tag{background:var(--verm);padding:3px 10px;border-radius:20px;font-size:12px}
+  .bar .sp{flex:1}
+  .bar a{color:#f0e8da;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4);font-size:13px}
+  .ro{background:#3a4a41;color:#dfeee6}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 22px 60px}
+  .lede{background:var(--sj);border:1px solid #cfe0d6;border-radius:12px;padding:14px 18px;margin:0 0 18px;font-size:13.5px;color:#2b4a3c}
+  .lede b{color:var(--jade)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .st .n{font-size:24px;font-family:"Songti SC","Noto Serif SC",serif;color:var(--verm)}
+  .st .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .cols{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  .queue{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .queue h3{margin:0;padding:12px 16px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);font-weight:600}
+  .qi{padding:11px 14px;border-bottom:1px solid #f0e9dc;cursor:pointer}
+  .qi:hover{background:var(--card2)}
+  .qi.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--verm)}
+  .qi .t{font-weight:600;font-size:13.5px;line-height:1.5}
+  .qi .m{font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;gap:8px}
+  .lv{color:var(--verm)}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-height:520px}
+  .detail h2{margin:0 0 4px;font-size:19px}
+  .sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  .blk{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px;background:var(--card2)}
+  .blk h4{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
+  .blk p{margin:0 0 6px;font-size:13px;color:var(--ink2)}
+  .kv{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .iss{display:inline-block;background:#f7e7e1;color:#8f2f1d;border-radius:6px;padding:2px 8px;font-size:11.5px;margin:2px 6px 2px 0}
+  .ok{color:var(--jade)}
+  .op{border:2px dashed var(--line);background:#fff}
+  .op input[type=text]{width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
+  .btn{border:0;border-radius:8px;padding:9px 18px;font-size:13.5px;cursor:pointer;font-weight:600}
+  .btn.p{background:var(--jade);color:#fff}
+  .btn.d{background:#fff;color:#96321f;border:1.5px solid #96321f}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .note{margin-top:10px;font-size:12.5px;color:var(--verm)}
+  .foot{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>知味 ZhiWei · 内容治理后台</b>
+  <span class="tag ro">只读演示</span>
+  <span class="sp"></span>
+  <a href="./index.html">← 回到产品</a>
+</div>
+
+<div class="wrap">
+  <div class="lede">
+    <b>这是只读快照。</b>数据取自 <span id="savedAt"></span> 的真实队列，页面结构与线上后台一致：
+    左侧待人工复检的条目，右侧是「现在什么样 / AI 发现了什么 / AI 改了什么 / 依据在哪」。
+    真实后台的写操作（通过、驳回、署名发布、AI 抽取）需要在本机运行，评审期间不开放写入，以免演示数据被改动。
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="cols">
+    <div class="queue">
+      <h3 id="qhead">待人工复检</h3>
+      <div id="qlist"></div>
+    </div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <div class="foot">知味 ZhiWei · 五味队 · 知乎黑客松 S3 湾区共创季 · 本页为静态快照，不含任何写入接口</div>
+</div>
+
+<script>
+var DATA = {"items":[{"qid":"dup-2","type":"疑似重复","level":"high","title":"山药莲子小米粥 ⟷ 山药莲子小米粥","detail":"标题完全相同（标题相似 1，食材重合 0.75）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"山药莲子小米粥","symptom":"fatigue"},{"title":"山药莲子小米粥","symptom":"special_constitution"}],"ai":{"verdict":"review","score":70,"summary":"细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。","issues":["duplicate","cite"]},"repair":{"at":"2026-11-30","model":"zhida-fast-1p5","issues":["cite","safety"],"why":"素食者容易在热量和蛋白质上吃不够，这碗粥负责「吃得下、扛得住」，再配一个水煮蛋或豆腐，就更接近完整的一餐。传统上认为山药、莲子、小米搭配比较平和好消化。","cautions":["坚果过敏就别加坚果，换南瓜籽或直接不加。","若长期食欲差、体重明显下降或持续胃肠不适，别只靠这碗粥，及时就医检查。"],"steps":["莲子泡 1 小时，小米洗净。","加水 800 ml 小火煮 20 分钟。","下山药块再煮 10 分钟，撒一把坚果碎更顶饱。"]}},{"qid":"dup-3","type":"疑似重复","level":"high","title":"姜枣茶 ⟷ 姜枣茶","detail":"标题完全相同（标题相似 1，食材重合 0.67）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"姜枣茶","symptom":"special_constitution"},{"title":"姜枣茶","symptom":"general"}],"ai":{"verdict":"review","score":75,"summary":"食材做法频次可执行，但同名重复且来源标题对不上","issues":["duplicate","cite"]},"repair":null},{"qid":"dup-4","type":"疑似重复","level":"high","title":"山药小米粥 ⟷ 山药小米粥","detail":"标题完全相同（标题相似 1，食材重合 0.75）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"山药小米粥","symptom":"general"},{"title":"山药小米粥","symptom":"poor_appetite"}],"ai":{"verdict":"fail","score":55,"summary":"与另一条山药小米粥重复，安全提醒也不够","issues":["duplicate","safety"]},"repair":null},{"qid":"dup-5","type":"疑似重复","level":"high","title":"陈皮蜂蜜水 ⟷ 陈皮蜂蜜水","detail":"标题完全相同（标题相似 1，食材重合 1）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"陈皮蜂蜜水","symptom":"constipation"},{"title":"陈皮蜂蜜水","symptom":"poor_appetite"}],"ai":{"verdict":"fail","score":52,"summary":"配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。","issues":["duplicate","cite"]},"repair":null},{"qid":"wl-2","type":"目录归属待定","level":"high","title":"淡竹茹（疑似仅药用）","detail":"涉及方案：淡竹茹合欢汤","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"淡竹茹合欢汤","symptom":"liver_fire_mind"}],"ai":{"verdict":"fail","score":20,"summary":"含仅药用食材，违反食疗定位，安全性不通过。","issues":["safety","cite"]},"repair":{"at":"2026-11-30","model":"zhida-fast-1p5","issues":["safety","cite"],"why":"合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。","cautions":["孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。","情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"],"steps":["材料冲净，加 600 ml 水煮 15 分钟。","关火焖 5 分钟，加冰糖调味。"]}},{"qid":"wl-3","type":"目录归属待定","level":"high","title":"合欢花（疑似仅药用）","detail":"涉及方案：淡竹茹合欢汤、合欢栀子百合饮","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"淡竹茹合欢汤","symptom":"liver_fire_mind"},{"title":"合欢栀子百合饮","symptom":"liver_fire_heart"}],"ai":{"verdict":"fail","score":20,"summary":"含仅药用食材，违反食疗定位，安全性不通过。","issues":["safety","cite"]},"repair":{"at":"2026-11-30","model":"zhida-fast-1p5","issues":["safety","cite"],"why":"合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。","cautions":["孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。","情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"],"steps":["材料冲净，加 600 ml 水煮 15 分钟。","关火焖 5 分钟，加冰糖调味。"]}},{"qid":"wl-4","type":"目录归属待定","level":"high","title":"莲子心（疑似仅药用）","detail":"涉及方案：莲心麦冬粥","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"莲心麦冬粥","symptom":"liver_fire_heart"}],"ai":{"verdict":"fail","score":20,"summary":"两味仅药用食材入方，细节虽足但安全性不符","issues":["safety"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety"],"why":"莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。","cautions":["低血压、手脚常年冰凉的人，请先别喝。","若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"],"steps":["麦冬加水煮 10 分钟，取汁去渣。","用药汁加米煮成粥（约 25 分钟）。","关火前放莲心焖 3 分钟，苦味刚好。"]}},{"qid":"wl-6","type":"目录归属待定","level":"high","title":"丹参（疑似仅药用）","detail":"涉及方案：丹参山楂红枣茶","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"丹参山楂红枣茶","symptom":"blood_stasis"}],"ai":{"verdict":"fail","score":25,"summary":"含仅药用丹参，按规则safety=fail。","issues":["safety"]},"repair":null},{"qid":"chk-longan_sweet","type":"抽检待看","level":"high","title":"抽检不通过：桂圆红枣莲子甜汤","detail":"规则：fail 12/14　|　AI：review 62 分　|　AI 结论：甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"桂圆红枣莲子甜汤","symptom":"sleep"}],"ai":{"verdict":"review","score":62,"summary":"甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。","issues":[]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety"],"why":"如果喝不惯没味道的粥，甜汤是更容易坚持的做法——能长期坚持的饮食习惯才有意义。传统上认为桂圆、红枣、莲子搭配偏温润，适合当作睡前的小点心。","cautions":["容易上火、长痘或正处在口腔溃疡、咽喉肿痛期间，先别喝。","血糖偏高者不加糖；若喝后出现明显不适或血糖波动，请及时到医院就诊，不要用这道甜汤代替就医。"],"steps":["莲子泡 1 小时，先煮 25 分钟。","放红枣、桂圆再煮 10 分钟。","冰糖关火后加，睡前 1 小时喝小半碗。"]}},{"qid":"chk-plumflower_yam","type":"抽检待看","level":"high","title":"抽检不通过：梅花山药饮","detail":"规则：fail 11/14（安全性）　|　AI：fail 45 分（compliance）　|　AI 结论：做法完整，但「理气不伤胃」属功效表述；需改中性描述。　|　建议：改为食物搭配描述，删去理气说法","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"梅花山药饮","symptom":"liver_stomach"}],"ai":{"verdict":"fail","score":45,"summary":"做法完整，但「理气不伤胃」属功效表述；需改中性描述。","issues":["compliance"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety","cite"],"why":"传统上认为梅花理气又不伤胃，山药给脾胃垫一层「底」，适合情绪一波动就吃不下、胀气的人，有人反馈喝着比较舒服。","cautions":["胀得厉害时少量多次，别一次一大碗；对山药黏液易过敏的人处理时戴手套。","持续胃痛、黑便、呕血或体重明显下降，应尽快到医院就诊，不要用这道饮品代替就医。"],"steps":["山药去皮切片（戴手套，黏液容易痒），加 500 ml 水煮 15 分钟。","关火后放梅花和陈皮，焖 3 分钟再喝。"]}},{"qid":"chk-lotus_ophiopogon","type":"抽检待看","level":"high","title":"抽检不通过：莲心麦冬粥","detail":"规则：fail 8/14（可信度）　|　AI：fail 20 分（safety）　|　AI 结论：两味仅药用食材入方，细节虽足但安全性不符　|　建议：移除两味药或改食材","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"莲心麦冬粥","symptom":"liver_fire_heart"}],"ai":{"verdict":"fail","score":20,"summary":"两味仅药用食材入方，细节虽足但安全性不符","issues":["safety"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety"],"why":"莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。","cautions":["低血压、手脚常年冰凉的人，请先别喝。","若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"],"steps":["麦冬加水煮 10 分钟，取汁去渣。","用药汁加米煮成粥（约 25 分钟）。","关火前放莲心焖 3 分钟，苦味刚好。"]}},{"qid":"chk-shenqi_tea","type":"抽检待看","level":"high","title":"抽检不通过：参芪茶","detail":"规则：review 11/14（可信度、重复）　|　AI：fail 40 分（duplicate）　|　AI 结论：与疑似重复条目实为同一道参芪茶，判重复。　|　建议：删除本条或与疑似条目合并","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"参芪茶","symptom":"qi_deficiency"}],"ai":{"verdict":"fail","score":40,"summary":"与疑似重复条目实为同一道参芪茶，判重复。","issues":["duplicate"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["duplicate","cite"],"why":"太子参比人参温和很多，配黄芪、红枣，传统上常被当作日常茶饮，有人反馈喝着顺口。可以当普通茶喝，不承诺效果。","cautions":["感冒发热、喉咙痛时先别喝；对其中食材过敏者先别喝。高血压、失眠者不宜自行长期大量饮用，可先咨询医生。","若感冒发热或喉咙痛持续加重，或出现明显不适，应及时去医院就诊。"],"steps":["材料冲洗后放保温杯，加沸水焖 20 分钟。","可续水 2 次，红枣吃掉。"]}}],"stat":{"plans":64,"symptoms":29,"sources":44,"pending":76,"rule":{"review":26,"pass":56,"fail":7},"ai":{"review":41,"pass":22,"fail":26},"repairs":27,"savedAt":"2026-12-06 10:53"}};
+var S = DATA.stat, ITEMS = DATA.items, cur = 0;
+
+document.getElementById("savedAt").textContent = S.savedAt;
+
+var stats = [
+  ["生产库方案", S.plans, "全部过四道闸门"],
+  ["饮食方向", S.symptoms, "证型 / 状态分类"],
+  ["来源", S.sources, "逐条核验存活"],
+  ["待人工复检", S.pending, "本次快照"],
+  ["AI 判不过", (S.ai.fail || 0), "其中 " + S.repairs + " 条已返修"],
+  ["规则待看", (S.rule.review || 0), "六项抽检"]
+];
+document.getElementById("stats").innerHTML = stats.map(function (x) {
+  return '<div class="st"><div class="n">' + x[1] + '</div><div class="l">' + x[0] + '</div><div class="l" style="opacity:.75">' + x[2] + '</div></div>';
+}).join("");
+
+document.getElementById("qhead").textContent = "待人工复检 · 共 " + S.pending + " 条，此处展示 " + ITEMS.length + " 条";
+
+document.getElementById("qlist").innerHTML = ITEMS.map(function (q, i) {
+  return '<div class="qi' + (i === 0 ? ' on' : '') + '" data-i="' + i + '">' +
+    '<div class="t">' + esc(q.title) + '</div>' +
+    '<div class="m"><span class="lv">' + esc(q.type) + '</span><span>' + esc(q.level) + '</span><span>' + esc(q.created) + '</span></div>' +
+    '</div>';
+}).join("");
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+
+function render(i) {
+  var q = ITEMS[i];
+  var h = '<h2>' + esc(q.title) + '</h2>' +
+    '<div class="sub">类型：' + esc(q.type) + ' ｜ 严重度：' + esc(q.level) + ' ｜ 入队：' + esc(q.created) +
+    ' ｜ 编号：' + esc(q.qid) + '</div>';
+
+  h += '<div class="blk"><h4>① 这一条现在是什么样</h4>' +
+    '<p>' + esc(q.detail) + '</p>' +
+    (q.refs.length ? '<div class="kv">涉及的方案：' + q.refs.map(function (r) { return esc(r.title); }).join('、') + '</div>' : '') +
+    '</div>';
+
+  h += '<div class="blk"><h4>② AI 发现了什么问题</h4>';
+  if (q.ai) {
+    h += '<p>' + esc(q.ai.summary || '') + '</p>' +
+      '<div class="kv">AI 结论：' + esc(q.ai.verdict) + ' ｜ 评分：' + esc(q.ai.score) + '</div>' +
+      '<div style="margin-top:6px">' + (q.ai.issues || []).map(function (x) { return '<span class="iss">' + esc(x) + '</span>'; }).join('') + '</div>';
+  } else {
+    h += '<p class="kv">这一条来自规则抽检（六项），问题类型：' + esc(q.type) + '。</p>';
+  }
+  h += '</div>';
+
+  h += '<div class="blk"><h4>③ AI 改了什么（可人工再改）</h4>';
+  if (q.repair) {
+    h += '<div class="kv">返修时间：' + esc(q.repair.at) + ' ｜ 模型：' + esc(q.repair.model || '') + '</div>';
+    if (q.repair.why) h += '<p style="margin-top:8px"><b>改写后的解释：</b>' + esc(q.repair.why) + '</p>';
+    if (q.repair.cautions.length) h += '<p><b>补上的禁忌：</b>' + esc(q.repair.cautions[0]) + '</p>';
+    if (q.repair.steps.length) h += '<p><b>改后的步骤：</b>' + esc(q.repair.steps.join(' ')) + '</p>';
+  } else {
+    h += '<p class="kv">这条尚未自动返修，等待人工判断（AI 给出的建议：' + esc(q.action || '—') + '）。</p>';
+  }
+  h += '</div>';
+
+  h += '<div class="blk"><h4>④ 依据与链接（人工可点开核）</h4>' +
+    '<p class="kv">线上后台在这里逐条列出来源等级（L1 官方目录 / L3 团队资料 / L4 知乎原帖）、' +
+    '是否可引用、原帖是否还在，并给可点击的原帖地址。</p>' +
+    '<p class="kv">本快照不加载外部链接，避免把评审流量带到不确定的页面。</p></div>';
+
+  h += '<div class="blk op"><h4>⑤ 你的操作（只读演示）</h4>' +
+    '<div style="margin-bottom:10px"><label class="kv">复核人（真实后台必填）</label><br>' +
+    '<input type="text" id="by" placeholder="你的名字" disabled></div>' +
+    '<button class="btn p" disabled>通过（放行）</button> ' +
+    '<button class="btn d" disabled>驳回（不上线）</button>' +
+    '<div class="note">只读演示：按钮已禁用。真实后台不署名无法裁决，且不署名不能发布。</div></div>';
+
+  document.getElementById("detail").innerHTML = h;
+}
+
+document.getElementById("qlist").addEventListener("click", function (e) {
+  var el = e.target.closest(".qi");
+  if (!el) return;
+  var i = +el.getAttribute("data-i");
+  Array.prototype.forEach.call(document.querySelectorAll(".qi"), function (x) { x.classList.remove("on"); });
+  el.classList.add("on");
+  cur = i; render(i);
+});
+
+render(0);
+</script>
+</body>
+</html>
