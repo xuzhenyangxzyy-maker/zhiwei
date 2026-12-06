@@ -1,0 +1,35 @@
+{
+  "plan_id": "wintermelon_soup",
+  "title": "冬瓜薏米排骨汤",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "冬瓜几乎全是水，薏米负责「利」，排骨给一点油润，否则整锅太寡。传统上认为适合夏天没胃口的时候当主菜，也有人反馈清淡好入口。",
+    "why_en": "Winter melon is almost all water, coix seed is traditionally regarded as 'draining,' and pork ribs add a little richness so the pot isn't too bland. Traditionally it is thought to suit summer days when appetite is low, and some people report it is light and easy to eat.",
+    "cautions_zh": [
+      "清真饮食换成牛肋条或鸡腿，同样做法。",
+      "汤别放太咸，水肿的人尤其注意。",
+      "如果出现持续水肿加重、尿量明显减少、腹痛腹泻或发热等情况，应停止食用并去医院就诊。"
+    ],
+    "cautions_en": [
+      "For halal diets, swap in beef ribs or chicken legs using the same method.",
+      "Don't make the soup too salty — especially important for people with swelling.",
+      "If swelling keeps worsening, urine output drops markedly, or you have abdominal pain, diarrhea, or fever, stop eating and go to a hospital."
+    ],
+    "steps_zh": [
+      "排骨焯水冲净；薏米炒过并泡 1 小时。",
+      "排骨 + 姜 + 1.2 L 水小火 40 分钟。",
+      "下冬瓜和薏米再 20 分钟，盐最后放。"
+    ],
+    "steps_en": [
+      "Blanch the pork ribs and rinse; dry-fry the coix seed and soak it for 1 hour.",
+      "Simmer the ribs with ginger and 1.2 L water over low heat for 40 minutes.",
+      "Add the winter melon and coix seed and cook another 20 minutes; add salt last."
+    ],
+    "note": "在「为什么」中补充「传统上认为／有人反馈」，不承诺效果；在「注意」中补充什么情况该去医院，其余未改。"
+  },
+  "hash": "72|1"
+}

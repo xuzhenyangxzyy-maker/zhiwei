@@ -1,0 +1,228 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-12-01T03:47:08.918Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "口腔溃疡",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "口腔溃疡吃哪些食物比较好? - 知乎",
+      "url": "https://www.zhihu.com/question/2091131001741362256/answer/2091144423472158557?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "余生随心",
+      "upvotes": 70
+    },
+    {
+      "title": "可用来批判“中医黑”的图书678:《不吃药治百病:常见病食疗秘方大全书》(健康大讲堂编委会) - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2000617675391526015?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "武汉奇人李战云",
+      "upvotes": 7
+    },
+    {
+      "title": "化疗口腔溃疡✨4道软食 不疼还升白 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2075766342423263171?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "暗夜看花",
+      "upvotes": 0
+    },
+    {
+      "title": "口腔溃疡反复犯? - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2051454322848839159?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "杨过",
+      "upvotes": 1
+    },
+    {
+      "title": "民间食疗偏方20剂,不收藏,错过可不好找! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/462304041?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "知乎用户whh0ZU",
+      "upvotes": 92
+    }
+  ],
+  "thread": {
+    "state": "ok",
+    "note": "官方 API 仍能取到该回答（3 条）",
+    "url": "https://www.zhihu.com/question/2091131001741362256/answer/2091144423472158557?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "overlap": {
+    "id": "heat",
+    "zh": "熬夜上火、口干口苦",
+    "score": 2,
+    "hits": 2,
+    "sameName": false
+  },
+  "payload": {
+    "conditions": [
+      {
+        "id": "mouth_ulcers",
+        "zh": "口腔溃疡",
+        "en": "Mouth Ulcers",
+        "pattern_zh": "偏饮食清淡、温凉软食、少刺激",
+        "pattern_en": "Tending toward mild, warm-cool, soft foods with fewer irritants",
+        "read_zh": "口腔溃疡是口腔黏膜破损，进食时对温度、酸度和摩擦较敏感，饮食上以温凉、软烂、少刺激为原则。以下条目只作日常饮食参考，不针对病因，也不替代就医。",
+        "read_en": "Mouth ulcers are breaks in the oral lining that make eating sensitive to temperature, acidity and friction, so warm-cool, soft, low-irritation foods are preferred. The entries below are everyday dietary references only; they do not address causes and do not replace medical care.",
+        "keywords": [
+          "口腔溃疡",
+          "口疮",
+          "mouth ulcer"
+        ],
+        "directions": [
+          {
+            "title_zh": "排骨冬瓜汤",
+            "title_en": "Pork Rib and Winter Melon Soup",
+            "mood_zh": "清淡软烂的汤菜",
+            "mood_en": "Light, soft soup dish",
+            "why_zh": "冬瓜水分多、质地软，排骨炖软后汤体温和，适合口腔不适时少量多次进食；素材中也有口腔溃疡期间喝冬瓜汤、排骨冬瓜汤的说法。",
+            "why_en": "Winter melon is watery and soft, and ribs become tender after stewing, giving a mild broth suited to small, frequent eating when the mouth is sore; the source material also mentions winter melon soup and rib-winter melon soup during mouth ulcers.",
+            "items": [
+              {
+                "id": "porkrib",
+                "q": "200 g",
+                "q_zh": "200 g"
+              },
+              {
+                "id": "wintermelon",
+                "q": "300 g",
+                "q_zh": "300 g"
+              }
+            ],
+            "steps_zh": [
+              "排骨焯水后与冬瓜薄片同入砂锅，加水大火烧开后转小火炖20—30分钟",
+              "出锅前少放盐调味，不放姜、辣椒、胡椒粉等刺激性调料"
+            ],
+            "steps_en": [
+              "Blanch the ribs, put them with thin winter melon slices into a clay pot, bring to a boil and simmer 20–30 minutes",
+              "season lightly with salt at the end, without ginger, chili or pepper"
+            ],
+            "freq_zh": "每周2—3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "溃疡面明显疼痛、遇热加重时先别吃太烫的版本，放温凉再吃",
+              "溃疡超过两周不愈、反复发作或伴发热、明显消瘦时该去医院"
+            ],
+            "cautions_en": [
+              "Skip the hot version and eat it warm-cool if the ulcer hurts and worsens with heat",
+              "see a doctor if an ulcer lasts over two weeks, recurs often, or comes with fever or marked weight loss"
+            ],
+            "sources": [
+              "ai-mx45oet0"
+            ],
+            "id": "mouth_ulcers_d1"
+          },
+          {
+            "title_zh": "鸡蛋小米粥",
+            "title_en": "Egg and Millet Porridge",
+            "mood_zh": "温凉软糯的主食",
+            "mood_en": "Warm-cool, soft staple",
+            "why_zh": "小米煮烂后口感细软、摩擦小，鸡蛋提供优质蛋白，适合口腔破损、咀嚼不便时作为一餐主食；素材中鸡蛋白面汤也被列为口腔不适时的选择。",
+            "why_en": "Well-cooked millet is fine and soft with little friction, and egg adds quality protein, making it a suitable staple when chewing is uncomfortable; the source material also lists egg and wheat-flour soup for mouth discomfort.",
+            "items": [
+              {
+                "id": "millet",
+                "q": "50 g",
+                "q_zh": "50 g"
+              },
+              {
+                "id": "egg",
+                "q": "1 个",
+                "q_zh": "1 个"
+              }
+            ],
+            "steps_zh": [
+              "小米洗净加水煮成软烂粥",
+              "粥将好时打入鸡蛋搅散，再煮2—3分钟，放温凉食用"
+            ],
+            "steps_en": [
+              "Rinse the millet and cook it into a soft porridge in water",
+              "beat in the egg when nearly done, simmer 2–3 minutes more, and eat warm-cool"
+            ],
+            "freq_zh": "每周3—4次",
+            "freq_en": "3–4 times per week",
+            "cautions_zh": [
+              "对鸡蛋过敏者先别吃",
+              "溃疡长期不愈、疼痛影响进食或反复发作时该去医院"
+            ],
+            "cautions_en": [
+              "Skip it if allergic to eggs",
+              "see a doctor if ulcers persist, pain interferes with eating, or they keep recurring"
+            ],
+            "sources": [
+              "ai-mx45oet0"
+            ],
+            "id": "mouth_ulcers_d2"
+          },
+          {
+            "title_zh": "银耳莲子羹",
+            "title_en": "Snow Fungus and Lotus Seed Sweet Soup",
+            "mood_zh": "温凉软滑的甜品饮",
+            "mood_en": "Warm-cool, soft dessert soup",
+            "why_zh": "银耳炖至软糯、莲子煮烂后口感顺滑、摩擦小，放温凉食用适合口腔不适时补充水分与能量；素材中银耳莲子羹被列为口腔溃疡期间可选的食疗方。",
+            "why_en": "Stewed snow fungus and soft lotus seeds give a smooth texture with little friction, and eaten warm-cool it helps with fluids and energy when the mouth is sore; the source material lists snow fungus and lotus seed sweet soup among options during mouth ulcers.",
+            "items": [
+              {
+                "id": "fungus",
+                "q": "15 g",
+                "q_zh": "15 g"
+              },
+              {
+                "id": "lotus",
+                "q": "30 g",
+                "q_zh": "30 g"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "10 g",
+                "q_zh": "10 g"
+              }
+            ],
+            "steps_zh": [
+              "银耳提前泡发撕小朵，莲子洗净，加水同煮至银耳软糯、莲子开花",
+              "放入冰糖搅至化开，放温凉后食用"
+            ],
+            "steps_en": [
+              "Soak the snow fungus and tear it into small pieces, rinse the lotus seeds, and simmer both in water until the fungus is soft and the seeds split",
+              "stir in rock sugar until dissolved and eat warm-cool"
+            ],
+            "freq_zh": "每周2—3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "血糖偏高或需控糖者先别加冰糖，可省略糖",
+              "银耳羹放置过久、出现异味时不要吃",
+              "溃疡超过两周不愈、反复发作或伴发热时该去医院"
+            ],
+            "cautions_en": [
+              "Skip the rock sugar if blood sugar is high or needs controlling, or omit it entirely",
+              "do not eat the soup if it has been kept too long or smells off",
+              "see a doctor if an ulcer lasts over two weeks, recurs, or comes with fever"
+            ],
+            "sources": [
+              "ai-mx45oet0"
+            ],
+            "id": "mouth_ulcers_d3"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx45oet0": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "余生随心 / 武汉奇人李战云 / 暗夜看花",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "口腔溃疡吃哪些食物比较好? - 知乎；可用来批判“中医黑”的图书678:《不吃药治百病:常见病食疗秘方大全书》(健康大讲堂编委会) - 知乎；化疗口腔溃疡✨4道软食 不疼还升白 - 知乎",
+        "excerpt_en": "口腔溃疡吃哪些食物比较好? - 知乎; 可用来批判“中医黑”的图书678:《不吃药治百病:常见病食疗秘方大全书》(健康大讲堂编委会) - 知乎; 化疗口腔溃疡✨4道软食 不疼还升白 - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://www.zhihu.com/question/2091131001741362256/answer/2091144423472158557?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  }
+}

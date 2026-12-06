@@ -1,0 +1,37 @@
+{
+  "plan_id": "jujube_porridge",
+  "title": "酸枣仁百合莲子粥",
+  "patched_at": "2026-11-30T15:36:15.107Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "cite",
+    "compliance",
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "酸枣仁在传统食养里是最常被用来「安神」的食材之一，百合莲子给绵密口感。实操上它更像一个信号：这碗粥吃完，就该关灯了，不少人把它当作睡前的小仪式。",
+    "why_en": "In traditional food therapy, sour jujube seed is one of the most commonly used ingredients associated with \"calming the spirit,\" and lily bulb and lotus seeds give a smooth, creamy texture. In practice it works more like a signal: once this bowl of porridge is finished, it's time to turn off the lights, and many people treat it as a small bedtime ritual.",
+    "cautions_zh": [
+      "买不到酸枣仁就只用百合莲子，思路一样。",
+      "对酸枣仁、百合或莲子过敏，或肠胃正不适时，先别喝。",
+      "长期失眠、白天功能受影响，请及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "If you can't find sour jujube seed, just use lily bulb and lotus seeds — the idea is the same.",
+      "Skip it if you are allergic to sour jujube seed, lily bulb, or lotus seeds, or if your stomach is currently upset.",
+      "If insomnia persists or your daytime functioning is affected, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "酸枣仁捣碎装进纱布袋，煮完直接捞出来。",
+      "莲子提前泡 1 小时，和小米一起煮 30 分钟。",
+      "最后 10 分钟放百合，温热吃，别加糖。"
+    ],
+    "steps_en": [
+      "Crush the sour jujube seed, put it in a cheesecloth bag, and fish it out after cooking.",
+      "Soak the lotus seeds for 1 hour in advance, then cook them with millet for 30 minutes.",
+      "Add the lily bulb in the last 10 minutes; eat warm, without adding sugar."
+    ],
+    "note": "为什么去掉效果暗示，改为传统认为/有人反馈；注意补上过敏先别喝，并把就医时机写明确。"
+  },
+  "hash": "80|3"
+}

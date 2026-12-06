@@ -1,0 +1,33 @@
+{
+  "plan_id": "lily_polygonatum_soup",
+  "title": "百合玉竹银耳羹",
+  "patched_at": "2026-12-01T04:32:44.494Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "百合、玉竹、银耳都偏「润」，煮出来黏稠清甜。传统上认为这类搭配适合干燥季节食用，有人反馈喝起来嗓子舒服。",
+    "why_en": "Lily bulb, polygonatum and snow fungus all have a moistening character, and the soup comes out thick and mildly sweet. Traditionally this combination is considered a good choice in dry seasons, and some people report it feels soothing on the throat.",
+    "cautions_zh": [
+      "容易腹泻、怕冷的人先别吃，或从极少量试起。",
+      "有糖尿病或需要控糖的人不加糖，若血糖控制不佳先咨询医生。",
+      "吃后出现明显腹泻、腹痛、皮疹等不适，或口干、乏力等症状持续不缓解，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "People prone to diarrhea or who feel cold easily should not eat it for now, or start with a very small amount.",
+      "Those with diabetes or who need to control sugar should not add sugar; if blood sugar is poorly controlled, consult a doctor first.",
+      "If diarrhea, abdominal pain or rash occurs after eating, or symptoms such as dry mouth and fatigue persist, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "银耳泡 1 小时撕小朵，先煮 30 分钟出胶。",
+      "加玉竹、百合再 10 分钟，最后放雪梨。"
+    ],
+    "steps_en": [
+      "Soak the snow fungus for 1 hour, tear into small pieces, and simmer for 30 minutes until it releases its gel.",
+      "Add polygonatum and lily bulb and cook 10 more minutes, then add the snow pear at the end."
+    ],
+    "note": "为什么改为不承诺效果的表述（有人反馈/传统上认为）；注意补充「什么情况先别吃」和「何时去医院」，并保留控糖提醒。"
+  },
+  "hash": "86|1"
+}

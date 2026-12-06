@@ -1,0 +1,16 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "brown_sugar_ginger",
+  "score": 78,
+  "verdict": "pass",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [],
+  "summary": "经期受凉场景与来源痛经缓解帖对得上，经量大减姜与就医提示齐全"
+}

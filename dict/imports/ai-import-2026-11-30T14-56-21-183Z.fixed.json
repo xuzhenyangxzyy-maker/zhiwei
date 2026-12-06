@@ -1,0 +1,304 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-11-30T14:56:21.183Z",
+  "imported_by": "AI 导入台（zhida-fast-1p5）",
+  "topic": "咳嗽有痰",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "十种化痰最快最有效的方法 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/700670331?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "e术说",
+      "upvotes": 86
+    },
+    {
+      "title": "它是“化痰王”,人人吃得起,却没人懂吃,一周吃2次,摆脱困扰 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1931041084391292977?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "甜多多",
+      "upvotes": 53
+    },
+    {
+      "title": "咳嗽吃什么可以好的快? - 知乎",
+      "url": "https://www.zhihu.com/question/25036062/answer/1978780384297767895?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "慕容",
+      "upvotes": 212
+    },
+    {
+      "title": "咳嗽最怕的8种食物,连着喝3天,排出黄痰很轻松,润肺止咳很舒服 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/695616050?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "多思味",
+      "upvotes": 55
+    },
+    {
+      "title": "润肺止咳化痰的食疗方法 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/592800418?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "木小易",
+      "upvotes": 21
+    }
+  ],
+  "payload": {
+    "conditions": [
+      {
+        "id": "cough_with_phlegm",
+        "zh": "咳嗽有痰",
+        "en": "Cough with Phlegm",
+        "pattern_zh": "偏饮食调护",
+        "pattern_en": "Dietary Care Support",
+        "read_zh": "咳嗽有痰时饮食宜清淡温和，少油炸油腻，多选新鲜蔬果与易消化主食。饮食调护只做日常搭配参考，不替代就医。",
+        "read_en": "When coughing with phlegm, keep meals light and mild, limit fried and greasy food, and favor fresh vegetables, fruits and easy-to-digest staples. Dietary care is only a daily reference and does not replace medical care.",
+        "keywords": [
+          "咳嗽有痰",
+          "痰多咳不清",
+          "cough with phlegm"
+        ],
+        "directions": [
+          {
+            "title_zh": "陈皮粳米粥",
+            "title_en": "Tangerine Peel and Short-Grain Rice Porridge",
+            "mood_zh": "清淡易消化的日常粥品",
+            "mood_en": "Light and Easy-to-Digest Porridge",
+            "why_zh": "陈皮气味清香，搭配粳米煮粥口感软和、清淡易入口，适合咳嗽痰多时作为日常主食调换口味。",
+            "why_en": "Tangerine peel adds a light aroma, and short-grain rice makes a soft, mild porridge that is easy to eat when there is cough with phlegm.",
+            "items": [
+              {
+                "id": "peel",
+                "q": "3 g",
+                "q_zh": "3 g"
+              },
+              {
+                "id": "rice",
+                "q": "50 g",
+                "q_zh": "50 g"
+              }
+            ],
+            "steps_zh": [
+              "陈皮用温水略泡后洗净，粳米淘洗干净",
+              "两者一同下锅加水煮成软烂的粥，温热食用"
+            ],
+            "steps_en": [
+              "Rinse the tangerine peel after a brief soak in warm water and wash the short-grain rice",
+              "cook both together in water into a soft porridge and serve warm"
+            ],
+            "freq_zh": "每周2至3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "痰多且痰色偏黄、口干明显或怕热时先别加陈皮，只喝白米粥",
+              "咳嗽持续不见缓解、伴发热、气促、痰中带血或症状加重时应及时就医"
+            ],
+            "cautions_en": [
+              "Skip the tangerine peel and use plain rice porridge if phlegm is yellow, the mouth is very dry, or the person feels hot",
+              "see a doctor promptly if the cough persists, or is accompanied by fever, shortness of breath, blood-tinged phlegm, or worsening symptoms"
+            ],
+            "sources": [
+              "ai-mx3e55tr"
+            ],
+            "id": "cough_with_phlegm_d1"
+          },
+          {
+            "title_zh": "蜂蜜蒸雪梨",
+            "title_en": "Steamed Pear with Honey",
+            "mood_zh": "温润清甜的蒸制果品",
+            "mood_en": "Warm, Mild Steamed Fruit",
+            "why_zh": "雪梨水分充足、口感清甜，蒸软后配少量蜂蜜更易入口，适合喉咙不适、咳嗽有痰时作为加餐。",
+            "why_en": "Pear is juicy and mildly sweet; steamed until soft and paired with a little honey, it is easy to eat as a snack when the throat feels uncomfortable with cough and phlegm.",
+            "items": [
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "honey",
+                "q": "10 g",
+                "q_zh": "10 g"
+              }
+            ],
+            "steps_zh": [
+              "雪梨洗净，挖去果核，将蜂蜜填入梨心",
+              "放入蒸锅蒸至梨肉软熟，放温后食用"
+            ],
+            "steps_en": [
+              "Wash the pear, remove the core, and fill the center with honey",
+              "steam until the flesh is soft, then let it cool slightly before eating"
+            ],
+            "freq_zh": "每周2至3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "1岁以下婴儿不宜食用蜂蜜",
+              "痰多清稀、畏寒明显或食后不适时先别吃",
+              "咳嗽反复超过两周、伴喘息、持续发热或痰中带血时应就医"
+            ],
+            "cautions_en": [
+              "Honey should not be given to infants under 1 year old",
+              "avoid it if phlegm is thin and profuse with obvious cold intolerance or discomfort after eating",
+              "see a doctor if the cough lasts more than two weeks, or is accompanied by wheezing, persistent fever, or blood-tinged phlegm"
+            ],
+            "sources": [
+              "ai-mx3e55tr"
+            ],
+            "id": "cough_with_phlegm_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3e55tr": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "e术说 / 甜多多 / 慕容",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "十种化痰最快最有效的方法 - 知乎；它是“化痰王”,人人吃得起,却没人懂吃,一周吃2次,摆脱困扰 - 知乎；咳嗽吃什么可以好的快? - 知乎",
+        "excerpt_en": "十种化痰最快最有效的方法 - 知乎; 它是“化痰王”,人人吃得起,却没人懂吃,一周吃2次,摆脱困扰 - 知乎; 咳嗽吃什么可以好的快? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/700670331?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "_autofixed_at": "2026-12-01T04:32:20.078Z",
+  "_autofix_rule_version": "v1",
+  "_raw_payload": {
+    "conditions": [
+      {
+        "id": "cough_with_phlegm",
+        "zh": "咳嗽有痰",
+        "en": "Cough with Phlegm",
+        "pattern_zh": "偏饮食调护",
+        "pattern_en": "Dietary Care Support",
+        "read_zh": "咳嗽有痰时饮食宜清淡温和，少油炸油腻，多选新鲜蔬果与易消化主食。饮食调护只做日常搭配参考，不替代就医。",
+        "read_en": "When coughing with phlegm, keep meals light and mild, limit fried and greasy food, and favor fresh vegetables, fruits and easy-to-digest staples. Dietary care is only a daily reference and does not replace medical care.",
+        "keywords": [
+          "咳嗽有痰",
+          "痰多咳不清",
+          "cough with phlegm"
+        ],
+        "directions": [
+          {
+            "title_zh": "陈皮粳米粥",
+            "title_en": "Tangerine Peel and Short-Grain Rice Porridge",
+            "mood_zh": "清淡易消化的日常粥品",
+            "mood_en": "Light and Easy-to-Digest Porridge",
+            "why_zh": "陈皮气味清香，搭配粳米煮粥口感软和、清淡易入口，适合咳嗽痰多时作为日常主食调换口味。",
+            "why_en": "Tangerine peel adds a light aroma, and short-grain rice makes a soft, mild porridge that is easy to eat when there is cough with phlegm.",
+            "items": [
+              {
+                "id": "peel",
+                "q": "3 g",
+                "q_zh": "3 g"
+              },
+              {
+                "id": "rice",
+                "q": "50 g",
+                "q_zh": "50 g"
+              }
+            ],
+            "steps_zh": [
+              "陈皮用温水略泡后洗净，粳米淘洗干净",
+              "两者一同下锅加水煮成软烂的粥，温热食用"
+            ],
+            "steps_en": [
+              "Rinse the tangerine peel after a brief soak in warm water and wash the short-grain rice",
+              "cook both together in water into a soft porridge and serve warm"
+            ],
+            "freq_zh": "每周2至3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "痰多且痰色偏黄、口干明显或怕热时先别加陈皮，只喝白米粥",
+              "咳嗽持续不见缓解、伴发热、气促、痰中带血或症状加重时应及时就医"
+            ],
+            "cautions_en": [
+              "Skip the tangerine peel and use plain rice porridge if phlegm is yellow, the mouth is very dry, or the person feels hot",
+              "see a doctor promptly if the cough persists, or is accompanied by fever, shortness of breath, blood-tinged phlegm, or worsening symptoms"
+            ],
+            "sources": [
+              "ai-mx3e55tr"
+            ],
+            "id": "cough_with_phlegm_d1"
+          },
+          {
+            "title_zh": "蜂蜜蒸雪梨",
+            "title_en": "Steamed Pear with Honey",
+            "mood_zh": "温润清甜的蒸制果品",
+            "mood_en": "Warm, Mild Steamed Fruit",
+            "why_zh": "雪梨水分充足、口感清甜，蒸软后配少量蜂蜜更易入口，适合喉咙不适、咳嗽有痰时作为加餐。",
+            "why_en": "Pear is juicy and mildly sweet; steamed until soft and paired with a little honey, it is easy to eat as a snack when the throat feels uncomfortable with cough and phlegm.",
+            "items": [
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "honey",
+                "q": "10 g",
+                "q_zh": "10 g"
+              }
+            ],
+            "steps_zh": [
+              "雪梨洗净，挖去果核，将蜂蜜填入梨心",
+              "放入蒸锅蒸至梨肉软熟，放温后食用"
+            ],
+            "steps_en": [
+              "Wash the pear, remove the core, and fill the center with honey",
+              "steam until the flesh is soft, then let it cool slightly before eating"
+            ],
+            "freq_zh": "每周2至3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "1岁以下婴儿不宜食用蜂蜜",
+              "痰多清稀、畏寒明显或食后不适时先别吃",
+              "咳嗽反复超过两周、伴喘息、持续发热或痰中带血时应就医"
+            ],
+            "cautions_en": [
+              "Honey should not be given to infants under 1 year old",
+              "avoid it if phlegm is thin and profuse with obvious cold intolerance or discomfort after eating",
+              "see a doctor if the cough lasts more than two weeks, or is accompanied by wheezing, persistent fever, or blood-tinged phlegm"
+            ],
+            "sources": [
+              "ai-mx3e55tr"
+            ],
+            "id": "cough_with_phlegm_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3e55tr": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "e术说 / 甜多多 / 慕容",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "十种化痰最快最有效的方法 - 知乎；它是“化痰王”,人人吃得起,却没人懂吃,一周吃2次,摆脱困扰 - 知乎；咳嗽吃什么可以好的快? - 知乎",
+        "excerpt_en": "十种化痰最快最有效的方法 - 知乎; 它是“化痰王”,人人吃得起,却没人懂吃,一周吃2次,摆脱困扰 - 知乎; 咳嗽吃什么可以好的快? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/700670331?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "autofix": {
+    "count": 0,
+    "diff": [],
+    "notes": []
+  }
+}

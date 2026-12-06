@@ -1,0 +1,34 @@
+{
+  "plan_id": "dongquai_egg",
+  "title": "当归红枣煮鸡蛋",
+  "patched_at": "2026-11-30T15:37:23.373Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety",
+    "compliance"
+  ],
+  "patch": {
+    "why_zh": "这是传统上「经期后补一补」的思路，不是经期中喝的。当归配红枣、鸡蛋，甜咸之间的味道很多海外华人家里都做过，有人反馈经期结束后喝一碗觉得暖。",
+    "why_en": "This follows the traditional idea of \"nourishing after the period\", not drinking it during the period. Angelica with red dates and eggs is a combination many overseas Chinese families have made, sweet and savory at once; some people report it feels warming after their period ends.",
+    "cautions_zh": [
+      "经期中、孕期不喝；经量过多者不建议用当归。",
+      "如果经量明显增多、经期延长超过平时，或出现头晕、乏力等明显不适，应尽快去医院检查。"
+    ],
+    "cautions_en": [
+      "Do not drink during your period or during pregnancy; those with heavy menstrual flow are advised against using angelica.",
+      "If bleeding clearly increases, periods last longer than usual, or you feel dizzy or unusually weak, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "鸡蛋先煮熟剥壳，用牙签扎几个孔更入味。",
+      "当归、红枣加水 600 ml 煮 15 分钟。",
+      "放鸡蛋再煮 10 分钟，关火加红糖，连汤吃。"
+    ],
+    "steps_en": [
+      "Hard-boil the eggs, peel them, and prick a few holes with a toothpick so they absorb more flavor.",
+      "Simmer angelica and red dates in 600 ml water for 15 minutes.",
+      "Add the eggs and simmer 10 more minutes; turn off the heat, add brown sugar, and eat with the broth."
+    ],
+    "note": "为什么改为传统说法并去掉效果承诺；注意补充经量异常等就医提示。"
+  },
+  "hash": "58|2"
+}

@@ -1,0 +1,16 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "sesame_mulberry_porridge",
+  "score": 87,
+  "verdict": "pass",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [],
+  "summary": "含用量做法频次，过敏与腹泻禁忌及就医提示齐备，来源与阴虚主题相符。"
+}

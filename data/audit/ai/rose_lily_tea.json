@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "rose_lily_tea",
+  "score": 68,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "焦虑饮食帖未涉及玫瑰百合饮",
+      "fix": "补一条直接相关来源"
+    }
+  ],
+  "summary": "做法和孕期提示到位，但来源标题与配方对不上"
+}

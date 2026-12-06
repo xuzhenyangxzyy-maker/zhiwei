@@ -1,0 +1,170 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-11-30T15:45:11.612Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "便秘",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "维他",
+      "upvotes": 40
+    },
+    {
+      "title": "经常便秘日常吃什么? - 知乎",
+      "url": "https://www.zhihu.com/question/28501228/answer/1941636029078565117?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "像不像三分样",
+      "upvotes": 47
+    },
+    {
+      "title": "便秘应该吃什么? - 知乎",
+      "url": "https://www.zhihu.com/question/346534630/answer/13908262090?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "注册营养师刘又姣",
+      "upvotes": 26
+    },
+    {
+      "title": "便秘吃香蕉?首份《便秘饮食指南》发布:这种水果才是通便NO.1! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/78363791915?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "食栗派的红烧肉",
+      "upvotes": 2
+    },
+    {
+      "title": "喝什么能通便啊 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1956992393812345608?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "腾讯医典",
+      "upvotes": 0
+    }
+  ],
+  "payload": {
+    "conditions": [
+      {
+        "id": "constipation",
+        "zh": "便秘",
+        "en": "Constipation",
+        "pattern_zh": "偏膳食纤维与水分的日常饮食管理",
+        "pattern_en": "Dietary fiber and fluid intake management",
+        "read_zh": "便秘的日常饮食管理重点在于增加水溶性膳食纤维和全谷物，同时保证充足饮水。饮食调整属于长期习惯，不替代就医。",
+        "read_en": "Daily dietary management of constipation focuses on increasing soluble fiber and whole grains while ensuring adequate fluid intake. Dietary adjustment is a long-term habit and does not replace medical care.",
+        "keywords": [
+          "大便干硬",
+          "排便费力",
+          "增加膳食纤维",
+          "多喝水",
+          "constipation",
+          "dietary fiber"
+        ],
+        "directions": [
+          {
+            "title_zh": "燕麦粥",
+            "title_en": "Oatmeal Porridge",
+            "mood_zh": "全谷物主食",
+            "mood_en": "Whole-grain staple",
+            "why_zh": "素材提到有研究显示用燕麦替代白米对改善便秘有帮助，且全谷物替代精制碳水在长期研究中被认为更有益。",
+            "why_en": "One study cited in the material found that replacing white rice with oats helped improve constipation, and whole grains replacing refined carbohydrates are considered more beneficial in long-term research.",
+            "items": [
+              {
+                "id": "oats",
+                "q": "40克",
+                "q_zh": "40克"
+              },
+              {
+                "id": "rice",
+                "q": "20克",
+                "q_zh": "20克"
+              }
+            ],
+            "steps_zh": [
+              "燕麦与粳米淘洗后加足量清水浸泡10分钟",
+              "大火煮开后转小火煮至黏稠，其间搅拌防粘底"
+            ],
+            "steps_en": [
+              "Rinse oats and short-grain rice, then soak in plenty of water for 10 minutes",
+              "bring to a boil over high heat, then simmer over low heat until thick and sticky, stirring to prevent sticking"
+            ],
+            "freq_zh": "每周3至5次",
+            "freq_en": "3 to 5 times per week",
+            "cautions_zh": [
+              "腹胀明显或对燕麦不耐受时先别吃",
+              "出现持续腹痛、便血、体重明显下降或排便习惯突然改变时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid if you have obvious bloating or intolerance to oats",
+              "see a doctor if there is persistent abdominal pain, blood in stool, marked weight loss, or a sudden change in bowel habits"
+            ],
+            "sources": [
+              "ai-mx3fvyyk"
+            ],
+            "id": "constipation_d1"
+          },
+          {
+            "title_zh": "陈皮蜂蜜水",
+            "title_en": "Tangerine Peel Honey Water",
+            "mood_zh": "温饮补水",
+            "mood_en": "Warm hydrating drink",
+            "why_zh": "素材提到蜂蜜水可增加胃肠蠕动，温水冲泡可避免破坏蜂蜜成分，配合陈皮增添风味、便于日常坚持饮水。",
+            "why_en": "The material notes that honey water can support gut movement and that warm water avoids damaging honey's components; tangerine peel adds flavor and makes daily hydration easier to maintain.",
+            "items": [
+              {
+                "id": "peel",
+                "q": "3克",
+                "q_zh": "3克"
+              },
+              {
+                "id": "honey",
+                "q": "10克",
+                "q_zh": "10克"
+              }
+            ],
+            "steps_zh": [
+              "陈皮用温水冲洗后放入杯中，冲入约60摄氏度温水",
+              "放至温热不烫口时加入蜂蜜搅匀"
+            ],
+            "steps_en": [
+              "Rinse the tangerine peel with warm water, place it in a cup, and pour in water at about 60 degrees Celsius",
+              "let it cool to a comfortably warm temperature, then stir in the honey"
+            ],
+            "freq_zh": "每日1次，早晚空腹饮用更佳",
+            "freq_en": "Once daily, preferably on an empty stomach in the morning and evening",
+            "cautions_zh": [
+              "一岁以内婴儿及对蜂蜜过敏者先别吃",
+              "血糖控制不佳者不宜多饮，出现明显腹胀、排便困难加重或便血时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid for infants under one year and anyone allergic to honey",
+              "those with poor blood sugar control should not drink much, and see a doctor if bloating worsens, difficulty passing stool increases, or there is blood in stool"
+            ],
+            "sources": [
+              "ai-mx3fvyyk"
+            ],
+            "id": "constipation_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3fvyyk": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎；经常便秘日常吃什么? - 知乎；便秘应该吃什么? - 知乎",
+        "excerpt_en": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎; 经常便秘日常吃什么? - 知乎; 便秘应该吃什么? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  }
+}

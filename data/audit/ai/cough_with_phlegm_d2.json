@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "cough_with_phlegm_d2",
+  "score": 55,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "warn",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "名称与疑似重复条目完全相同",
+      "fix": "核对是否为同一道菜，重复则合并"
+    }
+  ],
+  "summary": "做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。"
+}

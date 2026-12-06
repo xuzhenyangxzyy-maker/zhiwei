@@ -1,0 +1,200 @@
+{
+  "plan_id": "lotus_ophiopogon",
+  "title": "莲心麦冬粥",
+  "symptom_id": "liver_fire_heart",
+  "audited_at": "2026-12-01T04:33:01.060Z",
+  "auditor": "ai",
+  "rules_version": "v1",
+  "score": 8,
+  "max_score": 14,
+  "verdict": "fail",
+  "must_fix": [
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "why": [
+        "命中红线词：代替就医"
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "why": [
+        "该方案已按下架处理：莲子心、麦冬均属药材（莲子心与「莲子」不是同一目录条目）。"
+      ]
+    }
+  ],
+  "review_points": [
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "why": [
+        "L1 依据不足"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "real": [
+        {
+          "id": "lz-024",
+          "title": "什么食物可以清热降火? - 知乎",
+          "url": "https://www.zhihu.com/question/644248362/answer/2104172019126478213?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        }
+      ],
+      "team": [
+        {
+          "id": "t2",
+          "title": "情绪与肝：为什么压力大先影响胃口和睡眠",
+          "author": "乐子（团队中医顾问）"
+        }
+      ],
+      "problems": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "有 1 条知乎原帖可点回"
+        },
+        {
+          "ok": true,
+          "level": "L3",
+          "msg": "有 1 条团队资料（需署名审核人）"
+        },
+        {
+          "ok": true,
+          "msg": "2 条来源已通过来源审计"
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "fail",
+      "score": 0,
+      "hits": {
+        "hard": [
+          "代替就医"
+        ],
+        "soft": [],
+        "dosage": []
+      },
+      "has_disclaimer": true,
+      "items": [
+        {
+          "ok": false,
+          "msg": "命中红线词：代替就医"
+        },
+        {
+          "ok": true,
+          "msg": "有边界提示/就医建议"
+        },
+        {
+          "ok": true,
+          "msg": "带 1 个禁忌标签"
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "verdict": "fail",
+      "score": 0,
+      "whitelist_in": [
+        "粳米（短粒米）"
+      ],
+      "whitelist_out": [
+        "莲子心(out)",
+        "麦冬(out)"
+      ],
+      "plain_count": 1,
+      "restricted": true,
+      "taboo_tags": [
+        "hypertension"
+      ],
+      "items": [
+        {
+          "ok": false,
+          "msg": "该方案已按下架处理：莲子心、麦冬均属药材（莲子心与「莲子」不是同一目录条目）。"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "含待核药材：莲子心(out)、麦冬(out)"
+        },
+        {
+          "ok": true,
+          "msg": "1 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "1 种普通食材，无需目录确认"
+        },
+        {
+          "ok": true,
+          "msg": "人群禁忌：hypertension"
+        }
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "warn",
+      "score": 2,
+      "levels": {
+        "L3": 1,
+        "L4": 1
+      },
+      "high_judge": 1,
+      "l1_foods": 1,
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "L1 依据不足"
+        },
+        {
+          "ok": true,
+          "msg": "L3：有团队资料依据"
+        },
+        {
+          "ok": true,
+          "msg": "1 条知乎来源经模型复核为高置信"
+        },
+        {
+          "ok": true,
+          "msg": "有「为什么这么吃」的解释"
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "pairs": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现重复"
+        }
+      ]
+    },
+    {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "9 个必填项齐全"
+        }
+      ]
+    }
+  ]
+}

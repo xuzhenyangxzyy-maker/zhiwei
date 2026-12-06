@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "daikon_water",
+  "score": 45,
+  "verdict": "fail",
+  "items": {
+    "cite": "fail",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源lz-034已判定不可引用，其余仅泛论体质",
+      "fix": "补充可引用且对得上的来源"
+    }
+  ],
+  "summary": "来源不可引用；胃溃疡等仅写少量未给就医提示。"
+}

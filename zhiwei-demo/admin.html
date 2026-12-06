@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知味 ZhiWei · 内容后台</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { padding-bottom: 40px; }
+  .admin-wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 40px; position: relative; z-index: 2; }
+  .admin-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 0 18px; flex-wrap: wrap;
+  }
+  .admin-top .who { display: flex; align-items: center; gap: 10px; }
+  .admin-top .who .seal { width: 36px; height: 36px; font-size: 19px; }
+  .admin-top h1 { font-family: var(--serif); font-size: 20px; margin: 0; letter-spacing: .06em; }
+  .admin-top .sub { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+  .admin-top .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 18px;
+  }
+  .panel h2 { font-family: var(--serif); font-size: 17px; margin: 0 0 4px; letter-spacing: .02em; }
+  .panel .p-sub { font-size: 12px; color: var(--muted); margin: 0 0 16px; line-height: 1.65; }
+  .box {
+    width: 100%; min-height: 300px; resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.65; color: var(--ink);
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 15px; outline: none;
+  }
+  .box:focus { border-color: #d8bfae; background: #fff; box-shadow: 0 0 0 4px rgba(176,62,39,.08); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .btn { border-radius: 11px; padding: 11px 18px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: var(--sans); }
+  .btn.primary { background: var(--vermilion); color: #fff9f0; }
+  .btn.primary:hover { background: #8f2f1d; }
+  .btn.ghost { background: var(--card); border-color: var(--line); color: var(--ink-2); font-weight: 500; }
+  .btn.ghost:hover { border-color: #d3bfa9; }
+  .btn.danger { background: transparent; border-color: #e0b9ae; color: var(--vermilion-2); }
+  .btn.danger:hover { background: #fdf1ec; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .hint { font-size: 11.5px; color: var(--muted); }
+  .msg { margin-top: 14px; font-size: 12.5px; line-height: 1.65; border-radius: 10px; }
+  .msg.ok { background: var(--jade-soft); border: 1px solid #c8dccf; color: #2f5445; padding: 10px 13px; }
+  .msg.bad { background: #fdf1ec; border: 1px solid #f0d3c7; color: #8f2f1d; padding: 10px 13px; }
+  .msg ul { margin: 6px 0 0; padding-left: 18px; }
+  .msg li { margin: 2px 0; }
+  .status { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .pill { font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2); }
+  .pill b { color: var(--vermilion-2); }
+  .pill.off { background: #fdf1ec; border-color: #f0d3c7; color: #8f2f1d; }
+  .list { display: grid; gap: 8px; }
+  .item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--paper-2);
+  }
+  .item .t { font-size: 13.5px; font-weight: 600; }
+  .item .id { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); }
+  .item button { margin-left: auto; }
+  .empty { font-size: 12.5px; color: var(--muted); padding: 6px 2px; }
+  details { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); }
+  summary { cursor: pointer; color: var(--vermilion-2); }
+  details pre { background: var(--paper-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px; overflow: auto; font-size: 11.5px; line-height: 1.55; }
+  .admin-note { font-size: 11.5px; color: var(--muted); line-height: 1.75; margin: 0; }
+  .banner {
+    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: #fdf1ec; border: 1px solid #f0d3c7; color: #8f2f1d; font-size: 12.5px; line-height: 1.6;
+  }
+  .banner code { background: #fff6f1; padding: 1px 5px; border-radius: 4px; }
+
+  /* ── tab ── */
+  .tabs { display: flex; gap: 8px; margin: 4px 0 18px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab {
+    font-family: var(--sans); font-size: 13.5px; padding: 8px 16px; border-radius: 10px 10px 0 0;
+    border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600;
+  }
+  .tab:hover { color: var(--ink-2); }
+  .tab.on { background: var(--card); border-color: var(--line); border-bottom-color: var(--card); color: var(--vermilion-2); }
+  .tab-badge {
+    display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px;
+    background: var(--verm-fl-soft, #f6e6e0); color: var(--vermilion-2); font-size: 11px; line-height: 17px; text-align: center;
+  }
+
+  /* ── 抽检队列 ── */
+  .rv-list { display: grid; gap: 8px; }
+  .rv-item {
+    border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 13px; background: var(--paper-2); cursor: pointer;
+  }
+  .rv-item:hover { border-color: #d8bfae; }
+  .rv-item.on { border-color: var(--vermilion); background: #fdf7f3; box-shadow: 0 0 0 3px rgba(176,62,39,.06); }
+  .rv-item .t { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+  .rv-item .m { margin-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+  .rv-badge { font-size: 10.5px; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
+  .rv-badge.high { background: #fdf1ec; border-color: #f0d3c7; color: #8f2f1d; }
+  .rv-badge.mid { background: var(--gold-soft); border-color: #e5cfa2; color: #7a5715; }
+
+  .rv-suggest {
+    margin: 14px 0 10px; padding: 10px 12px; border-radius: 10px;
+    background: var(--jade-soft); border: 1px solid #c8dccf; color: #2f5445; font-size: 12.5px; line-height: 1.65;
+  }
+  .rv-suggest b { display: block; font-family: var(--serif); font-size: 12px; margin-bottom: 3px; letter-spacing: .06em; }
+  .rv-refs { font-size: 12px; color: var(--ink-2); line-height: 1.7; margin-bottom: 12px; }
+  .rv-refs ul { margin: 4px 0 0; padding-left: 18px; }
+  .rv-refs li { font-size: 11.5px; color: var(--ink-2); }
+
+  .rv-form { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .rv-form label { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: var(--muted); flex: 1; min-width: 180px; }
+  .rv-form input {
+    font-family: var(--sans); font-size: 13px; padding: 9px 11px; border: 1px solid var(--line);
+    border-radius: 9px; background: #fff; color: var(--ink); outline: none;
+  }
+  .rv-form input:focus { border-color: #d8bfae; box-shadow: 0 0 0 3px rgba(176,62,39,.07); }
+
+  .rv-audit { font-size: 11.5px; color: var(--muted); line-height: 1.75; }
+  .rv-audit div { border-bottom: 1px dotted var(--line-2); padding: 3px 0; }
+  .rv-audit b { color: var(--ink-2); font-weight: 600; }
+
+  /* ── 抽检明细 ── */
+  .legend { display: grid; gap: 5px; margin-bottom: 12px; }
+  .legend .lg-row { display: flex; gap: 8px; font-size: 11.5px; line-height: 1.65; color: var(--ink-2); }
+  .legend .lg-k { flex: 0 0 100px; color: var(--vermilion-2); font-weight: 600; }
+  .legend .lg-t { color: var(--muted); }
+  .au-list { display: grid; gap: 10px; }
+  .au-card { border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); overflow: hidden; }
+  .au-card.pub { border-color: #c8dccf; background: #fbfdfb; }
+  .au-h { display: flex; align-items: baseline; gap: 8px; padding: 11px 13px; cursor: pointer; flex-wrap: wrap; }
+  .au-h:hover { background: #fffefb; }
+  .au-h .t { font-size: 13.5px; font-weight: 600; }
+  .au-h .sym { font-size: 11px; color: var(--muted); }
+  .au-h .sp { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
+  .vb { font-size: 10.5px; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
+  .vb.pass { background: var(--jade-soft); border-color: #c8dccf; color: var(--jade); }
+  .vb.warn, .vb.review { background: var(--gold-soft); border-color: #e5cfa2; color: #7a5715; }
+  .vb.fail { background: #fdf1ec; border-color: #f0d3c7; color: #8f2f1d; }
+  .vb.pub { background: #e6efe9; border-color: #c8dccf; color: var(--jade); }
+  .au-b { padding: 0 13px 12px; border-top: 1px dashed var(--line-2); }
+  .au-sec { margin-top: 10px; }
+  .au-sec h4 { font-family: var(--serif); font-size: 12px; margin: 0 0 5px; letter-spacing: .06em; color: var(--ink-2); }
+  .au-checks { display: grid; gap: 3px; }
+  .au-check { display: flex; gap: 7px; font-size: 11.5px; line-height: 1.6; }
+  .au-check .k { flex: 0 0 74px; color: var(--ink-2); }
+  .au-check .w { color: var(--muted); }
+  .au-issue { font-size: 11.5px; line-height: 1.65; color: #8f2f1d; margin-bottom: 3px; }
+  .au-issue .fx { color: var(--jade); }
+  .au-src { display: grid; gap: 4px; }
+  .au-src .s { display: flex; gap: 6px; align-items: baseline; font-size: 11.5px; line-height: 1.55; flex-wrap: wrap; }
+  .au-src a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dashed var(--line); }
+  .au-src a:hover { color: var(--vermilion); }
+  .au-meta { font-size: 11.5px; color: var(--muted); line-height: 1.75; margin-top: 8px; }
+  .au-meta b { color: var(--ink-2); font-weight: 600; }
+/* ── 人工检查：条目内联展开 ── */
+.rv-item { cursor: pointer; }
+.rv-inline {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+  cursor: default;
+}
+.rv-detail { font-size: 12px; line-height: 1.7; color: var(--ink-2); margin-bottom: 10px; }
+.rv-inline .rv-suggest { margin: 0 0 10px; }
+.rv-inline .rv-refs { margin-bottom: 10px; }
+.rv-inline .rv-form { margin-bottom: 10px; }
+.rv-inline .msg { margin-top: 8px; }
+.rv-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(16px);
+  opacity: 0; transition: .22s; pointer-events: none; z-index: 99;
+  background: #2c2620; color: #fff8ee; padding: 9px 18px; border-radius: 10px;
+  font-size: 12.5px; max-width: 560px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5);
+}
+.rv-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* ── 复核展开：四个区块 ── */
+.blk { border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #fffefa; }
+.blk h5 { font-family: var(--serif); font-size: 12.5px; margin: 0 0 7px; letter-spacing: .04em; color: var(--ink-2); }
+.blk.op { background: #fbf8f1; border-color: var(--line); }
+.kv { display: flex; gap: 8px; font-size: 12px; line-height: 1.7; margin-bottom: 3px; }
+.kv b { flex: 0 0 64px; color: var(--muted); font-weight: 500; }
+.kv span { color: var(--ink-2); flex: 1; }
+.kv.warn span { color: #8f2f1d; }
+.iss { margin: 6px 0 0; padding-left: 18px; }
+.iss li { font-size: 12px; line-height: 1.7; color: var(--ink-2); margin-bottom: 3px; }
+.iss li b { color: #8f2f1d; font-weight: 600; }
+.iss .fx { color: var(--jade); }
+.srcline { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-size: 11.5px; line-height: 1.7; margin-bottom: 3px; }
+.srcline a { color: var(--vermilion-2); text-decoration: none; border-bottom: 1px dashed #e0c9bd; }
+.srcline a:hover { color: var(--vermilion); }
+/* 人工修改编辑区 */
+.edit-grid { display: grid; gap: 8px; margin: 10px 0; }
+.edit-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+.edit-grid textarea, .edit-grid input {
+  font-family: var(--sans); font-size: 12.5px; line-height: 1.6; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); outline: none; resize: vertical;
+}
+.edit-grid textarea:focus, .edit-grid input:focus { border-color: #d8bfae; box-shadow: 0 0 0 3px rgba(176,62,39,.07); }
+.blk details summary { cursor: pointer; color: var(--vermilion-2); font-size: 12px; padding: 2px 0; }
+/* 来源编辑 */
+.src-edit { margin: 10px 0; padding: 10px 11px; border: 1px dashed var(--line); border-radius: 9px; background: #fbf8f1; }
+.src-edit h6 { margin: 0 0 7px; font-family: var(--serif); font-size: 12px; color: var(--ink-2); letter-spacing: .04em; }
+.src-keep { display: flex; gap: 6px; align-items: baseline; font-size: 11.5px; line-height: 1.7; margin-bottom: 3px; cursor: pointer; }
+.src-keep input { margin-top: 2px; }
+.src-keep a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dashed var(--line); }
+.src-keep a:hover { color: var(--vermilion); }
+.src-add { display: flex; gap: 6px; margin: 8px 0 5px; flex-wrap: wrap; }
+.src-add input {
+  font-family: var(--sans); font-size: 12px; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; color: var(--ink); outline: none; flex: 1; min-width: 160px;
+}
+.src-add input:focus { border-color: #d8bfae; box-shadow: 0 0 0 3px rgba(176,62,39,.07); }
+/* 互动回流 */
+.eng-list { display: grid; gap: 7px; }
+.eng-row {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--paper-2);
+}
+.eng-t { flex: 1; min-width: 160px; font-size: 13px; font-weight: 600; }
+.eng-t .eng-sym { margin-left: 8px; font-weight: 400; font-size: 11px; color: var(--muted); }
+.eng-n { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.eng-b { display: flex; gap: 5px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="admin-wrap">
+  <div class="admin-top">
+    <div class="who">
+      <span class="seal">味</span>
+      <div>
+        <h1>内容后台</h1>
+        <div class="sub">保存一次 → 前台立即生效</div>
+      </div>
+    </div>
+    <div class="links">
+      <a class="btn ghost" href="index.html" target="_blank" rel="noopener">前台预览 ↗</a>
+    </div>
+  </div>
+
+  <div id="banner"></div>
+
+  <!-- 三个 tab：AI 抽取（主路径） / 人工检查（AI 抽查后的人签） / 抽检明细 -->
+  <div class="tabs">
+    <button class="tab on" data-tab="import">AI 抽取</button>
+    <button class="tab" data-tab="review">人工检查 <span class="tab-badge" id="pendingBadge">0</span></button>
+    <button class="tab" data-tab="audit">抽检明细</button>
+  </div>
+
+  <div id="paneImport">
+
+  <!-- ============ AI 抽取（主路径） ============ -->
+  <section class="panel">
+    <h2>AI 抽取</h2>
+    <p class="p-sub">
+      填一个主题 → 系统去知乎检索素材 → 用直答抽成结构化候选 → **自动修正一遍** → 存进候选区。<br>
+      抽出来的内容<b>不会直接上线</b>：要跑 <code>node tools/pipeline.js --by "你的名字"</code> 过六项抽检并签字，才会进生产库。
+    </p>
+
+    <div class="row" style="margin-top:0">
+      <label style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)">
+        主题（必填）
+        <input type="text" id="aiTopic" placeholder="例如：便秘 / 咳嗽有痰 / 胃口差">
+      </label>
+      <label style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)">
+        检索词（可空，默认「主题 + 食疗」）
+        <input type="text" id="aiQuery" placeholder="例如：便秘 食疗">
+      </label>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="btnAi">开始抽取（约 20 秒）</button>
+      <span class="hint">消耗：1 次搜索 + 1–2 次直答（额度 5000 / 100 每天）</span>
+    </div>
+
+    <div id="aiMsg" class="msg"></div>
+    <div id="aiResult"></div>
+  </section>
+
+  <!-- ============ 候选草稿（AI + 手动） ============ -->
+  <section class="panel">
+    <h2>候选草稿（未上刊）</h2>
+    <p class="p-sub">这里的内容<b>还没进生产库</b>，前台看不到。要上刊必须跑
+      <code>node tools/pipeline.js --by "你的名字"</code>：先抽检六项，再由你签字发布。</p>
+    <div class="status" id="status"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- ============ 手动录入（例外情况） ============ -->
+  <section class="panel">
+    <details>
+      <summary style="cursor:pointer;color:var(--muted);font-size:12.5px">高级：手动录入（AI 抽不出来时用，非主路径）</summary>
+      <p class="p-sub" style="margin-top:10px">一行一个「标签: 内容」。<code>#</code> 开一个病症，<code>##</code> 开一个食疗方向。
+        保存后同样只是候选草稿，不会直接上线。</p>
+
+    <textarea id="box" class="box" spellcheck="false" placeholder='# 病症名
+英文名: ...
+判定: 偏气虚
+关键词: 词1, 词2, english word
+解读: 两句话说明方向
+
+## 食疗方向名
+英文名: ...
+定位: 办公室 · 保温杯
+为什么: 为什么这么吃
+食材: 生姜 15 g; 红枣 3 颗
+做法: 第一步; 第二步; 第三步
+频次: 每周 2 次
+注意: 什么情况别吃; 什么情况就医
+来源: 团队资料'></textarea>
+
+    <div class="row">
+      <button class="btn ghost" id="btnSave">存为候选草稿</button>
+      <button class="btn ghost" id="btnSample">填入示例</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+      <details style="margin-top:14px">
+        <summary>格式说明（字段清单）</summary>
+        <pre id="schema">加载中…</pre>
+      </details>
+    </details>
+  </section>
+
+  </div><!-- /paneImport -->
+
+  <!-- ================= 人工检查 ================= -->
+  <div id="paneReview" hidden>
+
+    <section class="panel">
+      <h2>待审队列</h2>
+      <p class="p-sub">AI 做的是<b>抽查</b>（按规则+模型先筛一遍），这里是<b>人工复检</b>：只处理它筛出来要人看、或必须人签的部分。<b>不署名不能裁决。</b></p>
+      <div class="status" id="rvStatus"><span class="pill">加载中…</span></div>
+      <div class="rv-list" id="rvList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>最近裁决</h2>
+      <p class="p-sub">只读。所有裁决都写进 <code>data/audit.jsonl</code>，不可删改。</p>
+      <div class="rv-audit" id="rvAudit"><span class="empty">—</span></div>
+    </section>
+
+  </div><!-- /paneReview -->
+
+  <!-- ================= 抽检明细 ================= -->
+  <div id="paneAudit" hidden>
+
+    <section class="panel">
+      <h2>互动回流（有人用过 → 优先复核）</h2>
+      <p class="p-sub">
+        前台被点赞 / 分享 / 评论过的方案排在这里。<b>热度 = 点赞 + 分享×2 + 评论×3</b>；
+        热度 ≥ 3 且「还没上刊 / AI 判没过 / 规则不通过」的，可一键排进人工队列。
+      </p>
+      <div class="status" id="engStatus"><span class="pill">加载中…</span></div>
+      <div class="row" id="engActions" style="margin:0 0 10px"></div>
+      <div class="eng-list" id="engList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>抽检查了什么</h2>
+      <p class="p-sub">三层判据。<b>原帖是否存在由知乎官方接口判、食材归属由白名单判</b>——这两项事实不交给模型猜。</p>
+      <div class="legend" id="legendRules"></div>
+      <div class="legend" id="legendAi"></div>
+      <div class="legend" id="legendSrc"></div>
+    </section>
+
+    <section class="panel">
+      <h2>逐条明细</h2>
+      <p class="p-sub">每条列出：规则六项 / AI 五项 / 返修记录 / <b>来源逐条事实（可引用 · 存活）</b>。</p>
+      <div class="status" id="auStatus"><span class="pill">加载中…</span></div>
+      <div class="row" id="auFilters" style="margin:0 0 12px"></div>
+      <div class="au-list" id="auList"></div>
+    </section>
+
+  </div><!-- /paneAudit -->
+
+  <p class="admin-note">
+    这个页面必须通过后台服务打开：双击包里的 <code>启动后台.bat</code>，或在本目录运行 <code>node server.js</code>。
+    <br>保存写入的是 <code>assets/data-admin.js</code>，前台刷新即可看到；不会影响内置的 21 类（除非你点「清空所有病症」）。
+    <br>人工检查的数据在仓库根目录 <code>data/</code>，与 <code>node tools/review.js</code> 命令行共用同一份队列。
+  </p>
+</div>
+
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ZW = window.ZW;
+  var ONLINE = location.protocol === "http:" || location.protocol === "https:";
+  var $ = function (s) { return document.querySelector(s); };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function showMsg(kind, lines) {
+    var el = $("#msg");
+    if (!lines) { el.className = "msg"; el.innerHTML = ""; return; }
+    el.className = "msg " + kind;
+    el.innerHTML = kind === "ok"
+      ? lines.map(esc).join("<br>")
+      : "<b>有 " + lines.length + " 个问题：</b><ul>" + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function post(url, body) {
+    return fetch(adminApiUrl(url), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); });
+  }
+
+  /* ---------------- 候选草稿状态 ---------------- */
+  function loadState() {
+    if (!ONLINE) return Promise.resolve(null);
+    return fetch(adminApiUrl("/api/imports")).then(function (r) { return r.json(); }).catch(function () { return null; });
+  }
+
+  function render(state) {
+    if (!state || !state.ok) {
+      $("#status").innerHTML = '<span class="pill off">无法连接后台服务</span>';
+      $("#list").innerHTML = '<div class="empty">请用 <code>启动后台.bat</code> 打开本页。</div>';
+      return;
+    }
+    var list = state.items || [];
+
+    $("#status").innerHTML =
+      '<span class="pill">候选草稿：<b>' + (state.count || 0) + "</b> 批</span>" +
+      '<span class="pill off">均未上刊</span>';
+
+    if (!list.length) {
+      $("#list").innerHTML = '<div class="empty">还没有候选草稿。上面写好内容点「存为候选草稿」。</div>';
+      return;
+    }
+    $("#list").innerHTML = list.map(function (x) {
+      var src = x.source === "ai-extract" ? "AI 抽取" : "手动录入";
+      var fx = (x.autofix === null || x.autofix === undefined) ? "" : " · 自动修正 " + x.autofix + " 处";
+      var nh = (x.needs_human === null || x.needs_human === undefined) ? "" : " · 待人工 " + x.needs_human + " 项";
+      return '<div class="item"><span class="t">' + esc(x.topic || String(x.at || "").slice(0, 10)) + "</span>" +
+        '<span class="id">' + esc(src) + " · " + (x.conditions || 0) + " 个病症" + fx + nh + " · 未上刊</span></div>";
+    }).join("");
+  }
+
+  function refresh() {
+    return loadState().then(render);
+  }
+
+  function afterAction(res) {
+    if (!res) return;
+    if (res.ok) {
+      showMsg("ok", [res.message || "已保存"]);
+      refresh();
+    } else {
+      showMsg("bad", res.errors || ["未知错误"]);
+    }
+  }
+
+  /* ---------------- 动作 ---------------- */
+  function save() {
+    var text = $("#box").value.trim();
+    if (!text) return showMsg("bad", ["框里还没有内容，点「填入示例」看看格式。"]);
+    post("/api/save", { text: text }).then(afterAction);
+  }
+
+  function clearAll() {
+    if (!confirm("确定清空所有病症？\n\n前台会一个病症都没有（包括内置 21 类）。\n之后可以用「恢复内置内容」还原。")) return;
+    post("/api/clear").then(afterAction);
+  }
+
+  function reset() {
+    if (!confirm("恢复内置内容？\n\n会删除后台固化的全部内容（内置 21 类不受影响）。")) return;
+    post("/api/reset").then(afterAction);
+  }
+
+  var SAMPLE = [
+    "# 下午三四点就困",
+    "英文名: Afternoon slump",
+    "判定: 偏气虚",
+    "判定英文: Leaning qi deficiency",
+    "关键词: 下午犯困, 午后犯困, 下午没精神, afternoon slump",
+    "解读: 午后犯困、喝咖啡也没用，传统上多从「气虚」或「午饭太重」两个方向看。先别急着补，把午饭和午休调一调。",
+    "解读英文: An afternoon slump that coffee doesn't fix is read as either qi deficiency or a heavy lunch. Adjust the meal and try a short nap first.",
+    "",
+    "## 参芪红枣茶",
+    "英文名: Pseudostellaria & Date Tea",
+    "定位: 办公室 · 保温杯",
+    "定位英文: Desk · thermos",
+    "为什么: 太子参比人参温和，配黄芪、红枣，适合「一到下午就断电」的人当日常茶饮。",
+    "为什么英文: Pseudostellaria is gentler than ginseng; with astragalus and dates it suits people who run out of steam every afternoon.",
+    "食材: 太子参 6 g; 黄芪 6 g; 红枣 2 颗",
+    "做法: 材料冲洗后放保温杯; 加沸水焖 20 分钟; 喝完可续水两次",
+    "做法英文: Rinse everything into a thermos; Cover with boiling water and steep 20 min; Re-steep twice",
+    "频次: 每周 4–5 天，午饭后喝",
+    "频次英文: 4–5 days a week, after lunch",
+    "注意: 感冒发热、喉咙痛时停; 高血压、失眠者减量",
+    "注意英文: Stop during a fever or sore throat; Reduce if you have high blood pressure or insomnia",
+    "知乎链接: https://www.zhihu.com/question/… （或直接写来源: https://…）",
+    "来源标题: 下午犯困的几种解释      ← 可选",
+    "来源作者: 知乎用户              ← 可选"
+  ].join("\n");
+
+  var SCHEMA = [
+    "【文字格式】",
+    "",
+    "# 病症中文名            ← 一个 # 开一个病症",
+    "  英文名: ...",
+    "  判定: 偏气虚           ← 证型判断，不写诊断结论",
+    "  判定英文: ...",
+    "  关键词: 词1, 词2, english word    ← 决定什么时候推荐",
+    "  解读: 两句话",
+    "  解读英文: ...",
+    "  id: demo_slump        ← 可选；不填会自动生成",
+    "",
+    "## 食疗方向名           ← 一个 ## 开一个方，一个病症可以写多个",
+    "  英文名: ...",
+    "  定位: 一句短标签（办公室 · 保温杯）",
+    "  定位英文: ...",
+    "  为什么: 为什么这么吃",
+    "  为什么英文: ...",
+    "  食材: 生姜 15 g; 红枣 3 颗      ← 名称 + 空格 + 数量，多个用分号",
+    "  做法: 第一步; 第二步; 第三步     ← 分号分步，至少 2 步",
+    "  做法英文: step one; step two",
+    "  频次: 每周 2 次",
+    "  频次英文: ...",
+    "  注意: 什么情况别吃; 什么情况就医  ← 必填，至少 1 条",
+    "  注意英文: ...",
+    "  来源: 团队资料                  ← 或 s1–s10 / t1 / t2；不填按团队资料",
+    "  知乎链接: https://www.zhihu.com/…  ← 想让结果页跳到真实原帖就填这个（优先于「来源」）",
+    "  来源标题: ...                   ← 可选，来源卡片的标题",
+    "  来源作者: ...                   ← 可选",
+    "",
+    "【规则】",
+    "· 食材名必须是现有食材（生姜/红枣/山药/枸杞/陈皮…）；新食材请走 CSV 流程",
+    "· 关键词中英都写，每个至少 2 个字",
+    "· 不能出现：治疗 / 治愈 / 疗效 / 处方 / 剂量 等词",
+    "· 一个文本里可以写多个 #，一次全部保存",
+    "",
+    "【JSON】也仍然支持：以 { 或 [ 开头的会被当成 JSON 解析。"
+  ].join("\n");
+
+  /* ---------------- 启动 ---------------- */
+  $("#schema").textContent = SCHEMA;
+  $("#btnSave").addEventListener("click", save);
+  $("#btnSample").addEventListener("click", function () {
+    $("#box").value = SAMPLE;
+    showMsg(null);
+  });
+
+  if (!ONLINE) {
+    $("#banner").innerHTML =
+      '<div class="banner"><b>需要通过后台服务打开</b><br>' +
+      '当前是 <code>file://</code> 打开，网页不能写文件。<br>' +
+      '请双击包里的 <code>启动后台.bat</code>，或运行 <code>node server.js</code>，' +
+      '然后访问 <code>http://localhost:5174/admin.html</code>。</div>';
+    ["#btnSave"].forEach(function (s) { $(s).disabled = true; });
+  }
+
+  refresh();
+
+  /* ================= 人工检查（AI 抽查之后，人工复检） ================= */
+  var RV = { items: [], sel: null };
+
+  function tabSwitch(name) {
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-tab") === name);
+    });
+    $("#paneImport").hidden = name !== "import";
+    $("#paneReview").hidden = name !== "review";
+    $("#paneAudit").hidden = name !== "audit";
+    if (name === "review") { loadQueue(); loadAudit(); }
+    if (name === "audit") { loadAuditDetail(); loadEngage(); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { tabSwitch(b.getAttribute("data-tab")); });
+  });
+
+
+  /* 口令：后台页面同样要求 ?k=，所有接口调用带上去 */
+  var ADMIN_KEY = (function () {
+    var k = "";
+    try { k = new URLSearchParams(location.search).get("k") || ""; } catch (e) { }
+    if (!k) { try { k = localStorage.getItem("zw-key") || ""; } catch (e) { } }
+    if (k) { try { localStorage.setItem("zw-key", k); } catch (e) { } }
+    return k;
+  })();
+  function adminApiUrl(p) {
+    if (!ADMIN_KEY) return p;
+    return p + (p.indexOf("?") >= 0 ? "&" : "?") + "k=" + encodeURIComponent(ADMIN_KEY);
+  }
+
+  function rvGet(url) {
+    if (!ONLINE) return Promise.resolve(null);
+    return fetch(adminApiUrl(url)).then(function (r) { return r.json(); }).catch(function () { return null; });
+  }
+
+  function loadQueue() {
+    rvGet("/api/review/queue").then(function (r) {
+      if (!r || !r.ok) {
+        $("#rvStatus").innerHTML = '<span class="pill off">' + ((r && r.error) || "无法连接后台服务") + "</span>";
+        $("#rvList").innerHTML = '<div class="empty">请用 <code>启动后台.bat</code> 打开本页。</div>';
+        return;
+      }
+      var seenQ = {};
+      RV.items = (r.items || []).filter(function (x) { if (seenQ[x.qid]) return false; seenQ[x.qid] = true; return true; }).sort(function (a, b) {
+        var rank = { high: 0, mid: 1, low: 2 };
+        var d = (rank[a.level] === undefined ? 9 : rank[a.level]) - (rank[b.level] === undefined ? 9 : rank[b.level]);
+        if (d !== 0) return d;
+        return String(a.qid).localeCompare(String(b.qid));
+      });
+      var c = r.counts || {};
+      var bits = [];
+      bits.push('<span class="pill">待审：<b>' + (c.pending || 0) + "</b> / 共 " + (c.total || 0) + "</span>");
+      Object.keys(c.by_type || {}).forEach(function (k) {
+        bits.push('<span class="pill">' + k + "：<b>" + c.by_type[k] + "</b></span>");
+      });
+      if (r.production) bits.push('<span class="pill">生产库：<b>' + r.production.plans + "</b> 个方案</span>");
+      if (r.heartbeat) bits.push('<span class="pill">上次巡检：<b>' + String(r.heartbeat.last_run || "").slice(0, 10) + "</b></span>");
+      $("#rvStatus").innerHTML = bits.join("");
+      $("#pendingBadge").textContent = c.pending || 0;
+
+      if (!RV.items.length) {
+        $("#rvList").innerHTML = '<div class="empty">队列已清空 🎉</div>';
+        return;
+      }
+      var TYPE = { source: "溯源", duplicate: "重复", whitelist: "药食同源", root_cause: "根因", check: "逐条复检", ai_review: "AI 抽查" };
+
+      var shownInline = {};   /* 同一个 qid 只允许展开一次（防数据里 qid 重复时两条一起展开） */
+      $("#rvList").innerHTML = RV.items.map(function (q) {
+        var on = RV.sel === q.qid && !shownInline[q.qid];
+        if (on) shownInline[q.qid] = true;
+        var head = '<div class="rv-item' + (on ? " on" : "") + '" data-qid="' + esc(q.qid) + '">' +
+          '<div class="t">' + esc(q.title) + "</div>" +
+          '<div class="m">' +
+          '<span class="rv-badge ' + esc(q.level || "") + '">' + ({ high: "高风险", mid: "中风险", low: "低风险" }[q.level] || "—") + "</span>" +
+          '<span class="rv-badge">' + (TYPE[q.type] || q.type) + "</span>" +
+          ((q.refs || []).length ? '<span class="rv-badge">涉及 ' + q.refs.length + " 项</span>" : "") +
+          (on ? '<span class="rv-badge">▲ 展开中</span>' : '<span class="rv-badge">点击展开</span>') +
+          "</div>";
+
+        if (!on) return head + "</div>";
+
+        /* 展开：四个区块，用大白话讲清「现状 / 问题 / 已改 / 依据」 */
+        var p = q.plan || null;
+        var blocks = [];
+
+        /* ① 这一条现在是什么 */
+        if (p) {
+          blocks.push('<div class="blk"><h5>① 这一条现在是什么</h5>' +
+            '<div class="kv"><b>证型</b><span>' + esc(p.symptom) + "</span></div>" +
+            '<div class="kv"><b>食材</b><span>' + esc((p.foods || []).join("；") || "—") + "</span></div>" +
+            (p.why ? '<div class="kv"><b>为什么吃</b><span>' + esc(p.why) + "</span></div>" : "") +
+            (p.cautions.length ? '<div class="kv"><b>注意</b><span>' + esc(p.cautions.join("；")) + "</span></div>" : '<div class="kv warn"><b>注意</b><span>没写注意事项</span></div>') +
+            "</div>");
+        } else {
+          blocks.push('<div class="blk"><h5>① 这一条现在是什么</h5><div class="kv"><span>' + esc(q.detail || "—") + "</span></div></div>");
+        }
+
+        /* ② AI 抽查发现的问题 + 建议 */
+        if (p && p.ai) {
+          var iss = (p.ai.issues || []).map(function (it) {
+            var label = { compliance: "可能越界", duplicate: "和别的条目重复", safety: "禁忌写得不全", credibility: "内容太空泛", cite: "来源对不上" }[it.type] || it.type;
+            return '<li><b>' + esc(label) + "</b>：" + esc(it.detail || "") +
+              (it.fix ? '<span class="fx"> → 建议：' + esc(it.fix) + "</span>" : "") + "</li>";
+          }).join("");
+          blocks.push('<div class="blk"><h5>② AI 抽查发现的问题</h5>' +
+            '<div class="kv"><b>总体</b><span>AI 给 ' + (p.ai.score || 0) + " 分" +
+            (p.rule ? "，规则抽检 " + p.rule.score + "/14（" + (p.rule.verdict === "pass" ? "全过" : (p.rule.verdict === "review" ? "有需注意项" : "不通过")) + "）" : "") +
+            "</span></div>" +
+            (iss ? '<ul class="iss">' + iss + "</ul>" : '<div class="kv"><span>AI 没提具体问题</span></div>') +
+            "</div>");
+        }
+
+        /* ③ AI 已经改了什么 */
+        if (p && p.repair) {
+          blocks.push('<div class="blk"><h5>③ AI 已经改了什么</h5>' +
+            '<div class="kv"><b>改动说明</b><span>' + esc(p.repair.note || "已改文本") + "</span></div>" +
+            ((p.repair.cautions || []).length ? '<div class="kv"><b>改后注意</b><span>' + esc(p.repair.cautions.join("；")) + "</span></div>" : "") +
+            "</div>");
+        } else {
+          blocks.push('<div class="blk"><h5>③ AI 已经改了什么</h5><div class="kv"><span>这条没有返修记录（AI 没改过它）</span></div></div>');
+        }
+
+        /* ④ 人工修改：不同意 AI 的改法就自己改 */
+        blocks.push('<div class="blk"><h5>④ 不同意 AI 的改法？自己改</h5>' +
+          '<details><summary>展开编辑（保存后同步到生产库）</summary>' +
+          '<div class="edit-grid">' +
+            '<label>为什么吃<textarea id="edWhy-' + esc(q.qid) + '" rows="3">' + esc((p && p.whyFull) || "") + "</textarea></label>" +
+            '<label>注意事项（每行一条）<textarea id="edCaut-' + esc(q.qid) + '" rows="3">' + esc(((p && p.cautions) || []).join("\n")) + "</textarea></label>" +
+            '<label>做法步骤（每行一步）<textarea id="edSteps-' + esc(q.qid) + '" rows="3">' + esc(((p && p.steps) || []).join("\n")) + "</textarea></label>" +
+            '<label>频次<input type="text" id="edFreq-' + esc(q.qid) + '" value="' + esc((p && p.freq) || "") + '"></label>' +
+            '<label>谁改的（必填）<input type="text" id="edBy-' + esc(q.qid) + '" placeholder="你的名字"></label>' +
+          "</div>" +
+          '<div class="src-edit"><h6>来源（可勾掉不认的，也可补一条新的）</h6>' +
+            (((p && p.sources) || []).length
+              ? ((p.sources || []).map(function (s) {
+                  return '<label class="src-keep"><input type="checkbox" data-keep="' + esc(q.qid) + '" value="' + esc(s.id) + '" checked>' +
+                    '<span class="vb">' + esc(s.level) + "</span>" +
+                    '<span class="vb ' + (s.citable === "no" ? "fail" : "pass") + '">' +
+                    (s.citable === "yes" ? "可引用" : (s.citable === "no" ? "不可引用" : "未审")) + "</span>" +
+                    (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(String(s.title).slice(0, 26)) + " ↗</a>"
+                      : "<span>" + esc(String(s.title).slice(0, 26)) + "</span>") +
+                    "</label>";
+                }).join(""))
+              : '<div class="hint" style="margin-bottom:6px">这条没有来源</div>') +
+            '<div class="src-add">' +
+              '<input type="text" id="addUrl-' + esc(q.qid) + '" placeholder="粘贴知乎原帖链接（含 /answer/数字 或 /p/数字）">' +
+              '<input type="text" id="addTitle-' + esc(q.qid) + '" placeholder="标题（可空）">' +
+            "</div>" +
+            '<div class="hint">只收知乎原帖/专栏链接；勾掉的会被移除，新加的记作 L4 社区经验。</div>' +
+          "</div>" +
+          '<div class="row"><button class="btn ghost" data-edit="' + esc(q.qid) + '">保存人工修改</button>' +
+          '<button class="btn ghost" data-rebuild="1">重编前台</button></div>' +
+          '<div class="msg" id="edMsg-' + esc(q.qid) + '"></div>' +
+          "</details></div>");
+
+        /* ⑤ 依据链接：点开自己判断 */
+        var srcs = (p && p.sources || []).map(function (s) {
+          var cite = s.citable === "yes" ? "可引用" : (s.citable === "no" ? "不可引用" : "未审");
+          var live = s.live === "ok" ? "原帖还在" : (s.live === "dead" ? "原帖已删" : (s.live === "unverifiable" ? "专栏查不了存活" : "未复核"));
+          return '<div class="srcline"><span class="vb">' + esc(s.level) + "</span>" +
+            '<span class="vb">' + esc(s.kind) + "</span>" +
+            '<span class="vb ' + (s.citable === "no" ? "fail" : "pass") + '">' + esc(cite) + "</span>" +
+            '<span class="vb">' + esc(live) + "</span>" +
+            (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(String(s.title).slice(0, 30)) + " ↗ 点开核对</a>"
+              : "<span>" + esc(String(s.title).slice(0, 30)) + "</span>") + "</div>";
+        }).join("");
+        blocks.push('<div class="blk"><h5>④ 依据链接（点开自己判断）</h5>' +
+          (srcs || '<div class="kv"><span>这条没有挂来源</span></div>') + "</div>");
+
+        /* ⑥ 你的操作 */
+        blocks.push('<div class="blk op"><h5>⑥ 你的操作</h5>' +
+          '<div class="hint" style="margin-bottom:8px">' + esc(q.action_suggest || "") + "</div>" +
+          '<div class="rv-form">' +
+            '<label>复核人（必填）<input type="text" id="rvBy-' + esc(q.qid) + '" placeholder="你的名字"></label>' +
+            '<label>理由（可空）<input type="text" id="rvNote-' + esc(q.qid) + '" placeholder="例如：已点开原帖核对，可放行"></label>' +
+          "</div>" +
+          '<div class="row">' +
+            '<button class="btn primary" data-do="approve" data-qid="' + esc(q.qid) + '">通过（放行）</button>' +
+            '<button class="btn danger" data-do="reject" data-qid="' + esc(q.qid) + '">驳回（不上线）</button>' +
+            '<button class="btn ghost" data-do="defer" data-qid="' + esc(q.qid) + '">延后</button>' +
+          "</div>" +
+          '<div class="msg" id="rvMsg-' + esc(q.qid) + '"></div>' +
+        "</div>");
+
+        return head + '<div class="rv-inline" data-inline="1">' + blocks.join("") + "</div></div>";
+      }).join("");
+
+      /* 点条目 → 展开/收起：用事件委托，只绑一次（重渲染不会叠加监听） */
+      bindQueueDelegation();
+      Array.prototype.forEach.call(document.querySelectorAll("[data-do]"), function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          decide(btn.getAttribute("data-do"), btn.getAttribute("data-qid"));
+        });
+      });
+      if (RV.sel && RV.focusPending) {
+        var fin = document.getElementById("rvBy-" + RV.sel);
+        if (fin) fin.focus();
+        RV.focusPending = false;
+      }
+    });
+  }
+
+  /* 事件委托：绑在容器上，只绑一次 */
+  function bindQueueDelegation() {
+    var list = $("#rvList");
+    if (!list || list._bound) return;
+    list._bound = true;
+    list.addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-inline]")) return;   /* 展开区内部点击不切换 */
+      if (ev.target.closest("[data-do]")) return;
+      if (ev.target.closest("[data-edit]")) return;
+      var el = ev.target.closest(".rv-item");
+      if (!el) return;
+      var id = el.getAttribute("data-qid");
+      RV.sel = (RV.sel === id) ? null : id;             /* 单选：同一时间只展开一条 */
+      RV.focusPending = !!RV.sel;
+      loadQueue();
+    });
+  }
+
+  function renderQueueOnly() { loadQueue(); }
+
+  function decide(decision, qid) {
+    var id = qid || RV.sel;
+    var byEl = document.getElementById("rvBy-" + id);
+    var noteEl = document.getElementById("rvNote-" + id);
+    var msgEl = document.getElementById("rvMsg-" + id);
+    var by = byEl ? byEl.value.trim() : "";
+    var note = noteEl ? noteEl.value.trim() : "";
+
+    if (!by) {
+      if (msgEl) {
+        msgEl.className = "msg bad";
+        msgEl.innerHTML = "先填审核人。记录要能追到人，这是人工复检的全部意义。";
+      }
+      if (byEl) byEl.focus();
+      return;
+    }
+    fetch(adminApiUrl("/api/review/decide"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ qid: id, decision: decision, by: by, note: note })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok) {
+        if (msgEl) { msgEl.className = "msg bad"; msgEl.innerHTML = (r && r.error) || "操作失败"; }
+        return;
+      }
+      RV.sel = null;
+      loadQueue();
+      loadAudit();
+      toastMsg("已" + ({ approve: "通过", reject: "驳回", defer: "延后" }[decision] || decision) +
+        "　剩余待审 " + r.pending + " 条（已写入审计日志）");
+    });
+  }
+
+  function toastMsg(text) {
+    var el = $("#rvToast");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "rv-toast on";
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = "rv-toast"; }, 2600);
+  }
+
+  function loadAudit() {
+    rvGet("/api/review/audit").then(function (r) {
+      var items = (r && r.items) || [];
+      if (!items.length) { $("#rvAudit").innerHTML = '<span class="empty">还没有裁决记录</span>'; return; }
+      $("#rvAudit").innerHTML = items.map(function (a) {
+        if (a.job === "review") {
+          return "<div><b>" + esc(a.qid) + "</b> → " + esc(a.decision || "") +
+            " · " + esc(a.by || "?") + (a.note ? "（" + esc(a.note) + "）" : "") +
+            " · " + esc(String(a.at || "").slice(5, 16).replace("T", " ")) + "</div>";
+        }
+        if (a.job === "promote") {
+          return "<div>发布 " + esc(a.plans || "") + " 个方案 · " + esc(a.by || "?") + "</div>";
+        }
+        if (a.job === "merge") {
+          return "<div>合并 · " + esc((a.primary && a.primary.title) || "") + " ← " + esc((a.merged && a.merged.title) || "") + "</div>";
+        }
+        return "";
+      }).join("") || '<span class="empty">还没有裁决记录</span>';
+    });
+  }
+
+  /* ================= AI 抽取 ================= */
+  function aiMsg(kind, text) {
+    var el = $("#aiMsg");
+    el.className = "msg " + kind;
+    el.innerHTML = String(text).split("\n").map(esc).join("<br>");
+  }
+
+  function renderAi(r) {
+    var out = [];
+
+    /* 两项复查 */
+    var TH = {
+      ok: ["✓ 原帖仍在", "ok"], dead: ["✗ 原帖已失效", "bad"],
+      unverified: ["? 无法核验", ""], unverifiable: ["? 专栏文章无法用接口核验", ""], error: ["× 复核失败", ""]
+    };
+    var th = r.thread ? (TH[r.thread.state] || ["? " + r.thread.state, ""]) : null;
+    if (th) {
+      out.push('<div class="status" style="margin-bottom:10px">' +
+        '<span class="pill' + (th[1] === "bad" ? " off" : "") + '">原帖复查：<b>' + esc(th[0]) + "</b></span>" +
+        (r.thread.note ? '<span class="pill">' + esc(r.thread.note.slice(0, 34)) + "</span>" : "") + "</div>");
+    }
+    if (r.overlap) {
+      out.push('<div class="banner" style="margin-bottom:10px"><b>库里已有「' + esc(r.overlap.zh) + "」</b><br>" +
+        "入库时会作为<b>方向追加</b>到已有证型，不会新建平行类。</div>");
+    } else {
+      out.push('<div class="rv-suggest" style="margin-bottom:10px"><b>库里没有同类</b><span>将新建一个证型。</span></div>');
+    }
+
+    /* 抽到什么 + 每项检查 + 依据 */
+    var pcByTitle = {};
+    (r.precheck || []).forEach(function (x) { pcByTitle[x.title] = x; });
+
+    out.push('<div class="rv-suggest" style="margin-bottom:10px"><b>抽出来的病证与方向（含入库前预检）</b>' +
+      '<span>以下是纯本地预检，不消耗额度；正式六项 + AI 复核会在 pipeline 里再跑一遍。</span></div>');
+
+    (r.conditions || []).forEach(function (c) {
+      out.push('<div class="det" style="margin-bottom:10px">' +
+        '<div class="k">抽到的病证</div>' +
+        '<div style="font-size:13.5px;font-weight:600;margin:3px 0 8px">' + esc(c.zh) +
+        '　<span style="font-weight:400;color:var(--muted);font-size:11.5px">' + esc(c.pattern || "") + "</span></div>");
+
+      (c.directions || []).forEach(function (d) {
+        var pc = pcByTitle[d.title];
+        var bad = pc ? pc.verdict : "unknown";
+        out.push('<div style="border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fffefa">' +
+          '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px">' +
+            '<b style="font-family:var(--serif);font-size:13.5px">' + esc(d.title) + "</b>" +
+            '<span class="vb ' + esc(bad) + '">预检 ' + esc(bad) + "</span>" +
+            '<span style="font-size:11px;color:var(--muted)">食材 ' + d.items + " 种</span>" +
+          "</div>");
+
+        if (pc) {
+          out.push('<div class="au-checks" style="margin-bottom:8px">' +
+            pc.checks.map(function (cc) {
+              return '<div class="au-check"><span class="k">' + esc(cc.name) + '</span>' +
+                '<span class="vb ' + esc(cc.verdict) + '">' + esc(cc.verdict) + "</span>" +
+                '<span class="w">' + esc(cc.why) + "</span></div>";
+            }).join("") + "</div>");
+          out.push('<div class="au-meta" style="margin-top:0;color:' +
+            (pc.verdict === "fail" ? "#8f2f1d" : (pc.verdict === "review" ? "#7a5715" : "var(--jade)")) + '">' +
+            esc(pc.note) + "</div>");
+        }
+
+        if (d.why) out.push('<div class="au-meta"><b>为什么</b>：' + esc(d.why) + "</div>");
+        if ((d.steps || []).length) out.push('<div class="au-meta"><b>做法</b>：' + esc(d.steps.join("；")) + "</div>");
+        if ((d.cautions || []).length) out.push('<div class="au-meta"><b>注意</b>：' + esc(d.cautions.join("；")) + "</div>");
+        if (d.freq) out.push('<div class="au-meta"><b>频次</b>：' + esc(d.freq) + "</div>");
+        out.push("</div>");
+      });
+      out.push("</div>");
+    });
+
+    var fx = r.autofix;
+    if (fx && fx.ok) {
+      if (fx.count) {
+        out.push('<div class="det" style="margin-top:10px"><div class="k">自动修正了 ' + fx.count + " 处</div><ul>" +
+          (fx.diff || []).slice(0, 8).map(function (d) {
+            return "<li>[" + esc(d.rule) + "] " + esc(d.where) + "." + esc(d.field) +
+              "：" + esc(String(d.before).slice(0, 30)) + " → " + esc(String(d.after).slice(0, 30)) + "</li>";
+          }).join("") + "</ul></div>");
+      } else {
+        out.push('<div class="det" style="margin-top:10px">自动检查过一遍，<b>没有需要修正的地方</b>。</div>');
+      }
+      if ((fx.notes || []).length) {
+        out.push('<div class="banner" style="margin-top:10px"><b>需人工处理 ' + fx.notes.length + " 项：</b><ul>" +
+          fx.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>");
+      }
+    }
+
+    out.push('<div class="hint" style="margin-top:10px">下一步（必须做，否则不会进前台）：在项目根目录运行 ' +
+      "<code>" + esc(r.next || "node tools/pipeline.js") + "</code></div>");
+    $("#aiResult").innerHTML = out.join("");
+  }
+
+  $("#btnAi").addEventListener("click", function () {
+    var topic = ($("#aiTopic").value || "").trim();
+    var query = ($("#aiQuery").value || "").trim();
+    if (!topic) { aiMsg("bad", "先填主题，例如「便秘」"); $("#aiTopic").focus(); return; }
+    var btn = this, old = btn.textContent;
+    btn.disabled = true; btn.textContent = "抽取中…（约 20 秒）";
+    $("#aiResult").innerHTML = "";
+    aiMsg("ok", "正在知乎检索素材并抽取，请稍等…");
+
+    fetch(adminApiUrl("/api/ai-extract"), {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: topic, query: query })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      btn.disabled = false; btn.textContent = old;
+      if (!r || !r.ok) {
+        aiMsg("bad", (r && r.error) || "抽取失败" +
+          ((r && r.errors && r.errors.length) ? "\n" + r.errors.join("\n") : ""));
+        return;
+      }
+      aiMsg("ok", "抽取完成（第 " + r.attempts + " 次通过校验）· 素材 " + r.material + " 条（真原帖 " +
+        r.originals + " 条）· 已存为 " + r.file);
+      renderAi(r);
+      refresh();
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = old;
+      aiMsg("bad", "请求失败：" + e);
+    });
+  });
+
+  /* ================= 互动回流 ================= */
+  var ENG = { data: null };
+
+  function loadEngage() {
+    rvGet("/api/social/stats").then(function (r) {
+      if (!r || !r.ok) {
+        $("#engStatus").innerHTML = '<span class="pill off">读不到互动数据</span>';
+        $("#engList").innerHTML = '<div class="empty">需要后台服务。请用「启动后台.bat」打开本页。</div>';
+        return;
+      }
+      ENG.data = r;
+      var t = r.totals || {};
+      $("#engStatus").innerHTML =
+        '<span class="pill">总点赞 <b>' + (t.likes || 0) + "</b></span>" +
+        '<span class="pill">总分享 <b>' + (t.shares || 0) + "</b></span>" +
+        '<span class="pill">总评论 <b>' + (t.comments || 0) + "</b></span>" +
+        '<span class="pill">有互动的方案 <b>' + (r.items || []).length + "</b></span>" +
+        '<span class="pill">其中该复核 <b>' + (r.need_queue || 0) + "</b></span>";
+
+      $("#engActions").innerHTML = r.need_queue
+        ? '<button class="btn primary" id="engPush">把这 ' + r.need_queue + " 条排进人工队列</button>"
+        : '<span class="hint">目前没有「有人用过但没复核」的条目。</span>';
+      var btn = $("#engPush");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          btn.disabled = true; btn.textContent = "排队中…";
+          rvPost("/api/social/to-queue", {}).then(function (x) {
+            btn.disabled = false;
+            if (x && x.ok) {
+              toastMsg("已排入 " + x.added + " 条，去「人工检查」看");
+              loadEngage();
+              loadQueue();
+            } else {
+              toastMsg("失败：" + ((x && x.error) || "未知"));
+            }
+          });
+        });
+      }
+
+      var items = (r.items || []);
+      if (!items.length) {
+        $("#engList").innerHTML = '<div class="empty">还没有人点赞或评论。前台点几下再回来看。</div>';
+        return;
+      }
+      $("#engList").innerHTML = items.map(function (x) {
+        var heat = '<span class="vb ' + (x.heat >= 8 ? "fail" : (x.heat >= 3 ? "warn" : "")) + '">热度 ' + x.heat + "</span>";
+        var pub = x.published ? '<span class="vb pub">已上刊</span>' : '<span class="vb">未上刊</span>';
+        var ai = x.ai ? '<span class="vb ' + esc(x.ai) + '">AI ' + esc(x.ai) + "</span>" : '<span class="vb">AI 未判</span>';
+        var rule = x.rule ? '<span class="vb ' + esc(x.rule) + '">规则 ' + esc(x.rule) + "</span>" : "";
+        var need = x.needReview ? '<span class="vb fail">该复核</span>' : "";
+        return '<div class="eng-row">' +
+          '<div class="eng-t">' + esc(x.title) + '<span class="eng-sym">' + esc(x.symptom) + "</span></div>" +
+          '<div class="eng-n">♡ ' + x.likes + "　↗ " + x.shares + "　💬 " + x.comments + "</div>" +
+          '<div class="eng-b">' + heat + pub + ai + rule + need + "</div>" +
+          "</div>";
+      }).join("");
+    });
+  }
+  /* ================= 抽检明细 ================= */
+  var AU = { data: null, filter: "all" };
+
+  function legendHtml(list) {
+    return list.map(function (x) {
+      return '<div class="lg-row"><span class="lg-k">' + esc(x[0]) + '</span><span class="lg-t">' + esc(x[1]) + "</span></div>";
+    }).join("");
+  }
+
+  function loadAuditDetail() {
+    rvGet("/api/audit/detail").then(function (r) {
+      if (!r || !r.ok) {
+        $("#auStatus").innerHTML = '<span class="pill off">无法连接后台服务</span>';
+        $("#auList").innerHTML = '<div class="empty">请用 <code>启动后台.bat</code> 打开本页。</div>';
+        return;
+      }
+      AU.data = r;
+      $("#legendRules").innerHTML = '<div class="lg-row"><span class="lg-k">规则六项</span><span class="lg-t">脚本判 · 可复现</span></div>' + legendHtml(r.legend.rules);
+      $("#legendAi").innerHTML = '<div class="lg-row"><span class="lg-k">AI 五项</span><span class="lg-t">模型判 · 语义</span></div>' + legendHtml(r.legend.ai);
+      $("#legendSrc").innerHTML = '<div class="lg-row"><span class="lg-k">来源七项</span><span class="lg-t">脚本 + 知乎官方接口</span></div>' + legendHtml(r.legend.sources);
+
+      var c = r.counts || {};
+      var ru = c.rule || {}, ai = c.ai || {};
+      $("#auStatus").innerHTML =
+        '<span class="pill">方案：<b>' + c.total + "</b></span>" +
+        '<span class="pill">已发布：<b>' + c.published + "</b></span>" +
+        '<span class="pill">规则：<b>' + (ru.pass || 0) + "</b> 通过 / " + (ru.review || 0) + " 待看 / " + (ru.fail || 0) + " 不通过</span>" +
+        '<span class="pill">AI：<b>' + (ai.pass || 0) + "</b> 通过 / " + (ai.review || 0) + " 待看 / " + (ai.fail || 0) + " 不通过</span>" +
+        '<span class="pill">AI 返修：<b>' + c.repaired + "</b></span>" +
+        '<span class="pill">来源：<b>' + ((c.sources || {}).citable || 0) + "</b> 可引用 / " + ((c.sources || {}).blocked || 0) + " 不可引用</span>";
+
+      var f = [
+        ["all", "全部"], ["pub", "已发布"], ["unpub", "未发布"],
+        ["rulefail", "规则不通过"], ["aifail", "AI 不通过"], ["repaired", "经 AI 返修"]
+      ];
+      $("#auFilters").innerHTML = f.map(function (x) {
+        return '<button class="chip' + (AU.filter === x[0] ? " on" : "") + '" data-auf="' + x[0] + '">' + x[1] + "</button>";
+      }).join("");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-auf]"), function (b) {
+        b.addEventListener("click", function () {
+          AU.filter = b.getAttribute("data-auf");
+          loadAuditDetail();
+        });
+      });
+
+      renderAuditList();
+    });
+  }
+
+  function auPass(x) {
+    if (AU.filter === "pub") return x.published;
+    if (AU.filter === "unpub") return !x.published;
+    if (AU.filter === "rulefail") return x.rule && x.rule.verdict === "fail";
+    if (AU.filter === "aifail") return x.ai && x.ai.verdict === "fail";
+    if (AU.filter === "repaired") return !!x.repair;
+    return true;
+  }
+
+  function liveLabel(s) {
+    if (s === "ok") return '<span class="vb pass">存活 ✓</span>';
+    if (s === "dead") return '<span class="vb fail">已失效 ✗</span>';
+    if (s === "unverifiable") return '<span class="vb">无法核验</span>';
+    if (s === "unverified") return '<span class="vb">未复核</span>';
+    return "";
+  }
+
+  function renderAuditList() {
+    var list = (AU.data.items || []).filter(auPass);
+    if (!list.length) { $("#auList").innerHTML = '<div class="empty">没有符合条件的条目</div>'; return; }
+
+    $("#auList").innerHTML = list.map(function (x, i) {
+      var ruleBadge = x.rule ? '<span class="vb ' + esc(x.rule.verdict) + '">规则 ' + esc(x.rule.verdict) + " " + x.rule.score + "/14</span>" : '<span class="vb">规则 无</span>';
+      var aiBadge = x.ai ? '<span class="vb ' + esc(x.ai.verdict) + '">AI ' + esc(x.ai.verdict) + " " + x.ai.score + "分</span>" : '<span class="vb">AI 无</span>';
+      var pubBadge = x.published ? '<span class="vb pub">已发布</span>' : '<span class="vb">未发布</span>';
+      var repBadge = x.repair ? '<span class="vb warn">已返修</span>' : "";
+
+      var checks = x.rule ? x.rule.checks.map(function (c) {
+        var why = (c.why || []).join("；");
+        return '<div class="au-check"><span class="k">' + esc(c.name) + '</span>' +
+          '<span class="vb ' + esc(c.verdict) + '">' + esc(c.verdict) + "</span>" +
+          (why ? '<span class="w">' + esc(why) + "</span>" : "") + "</div>";
+      }).join("") : '<div class="au-meta">无规则抽检记录</div>';
+
+      var issues = x.ai && (x.ai.issues || []).length ? x.ai.issues.map(function (it) {
+        return '<div class="au-issue">[' + esc(it.type) + "] " + esc(it.detail) +
+          (it.fix ? ' <span class="fx">→ ' + esc(it.fix) + "</span>" : "") + "</div>";
+      }).join("") : (x.ai ? '<div class="au-meta">AI 未提问题</div>' : "");
+
+      var repairBlk = x.repair ? '<div class="au-sec"><h4>AI 返修</h4>' +
+        '<div class="au-meta"><b>' + esc(x.repair.note || "已改文本") + "</b></div>" +
+        ((x.repair.cautions || []).length ? '<div class="au-meta">改后注意：' + esc(x.repair.cautions.join(" / ")) + "</div>" : "") +
+        "</div>" : "";
+
+      var srcs = (x.sources || []).map(function (s) {
+        var citeBadge = s.citable === "yes" ? '<span class="vb pass">可引用</span>'
+          : (s.citable === "no" ? '<span class="vb fail">不可引用</span>' : '<span class="vb">未审</span>');
+        return '<div class="s">' +
+          '<span class="vb">' + esc(s.level) + "</span>" +
+          '<span class="vb">' + esc(s.kind) + "</span>" + citeBadge + liveLabel(s.live) +
+          (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(String(s.title).slice(0, 40)) + " ↗</a>"
+            : "<span>" + esc(String(s.title).slice(0, 40)) + "</span>") +
+          "</div>";
+      }).join("") || '<div class="au-meta">没有挂来源</div>';
+
+      return '<div class="au-card' + (x.published ? " pub" : "") + '">' +
+        '<div class="au-h" data-au="' + i + '">' +
+          '<span class="t">' + esc(x.title) + "</span>" +
+          '<span class="sym">' + esc(x.symptom) + "</span>" +
+          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge + "</span>" +
+        "</div>" +
+        '<div class="au-b" id="au-b-' + i + '" hidden>' +
+          '<div class="au-sec"><h4>规则六项（脚本判）</h4><div class="au-checks">' + checks + "</div></div>" +
+          (x.ai ? '<div class="au-sec"><h4>AI 五项（模型判）' + (x.ai.summary ? "：" + esc(x.ai.summary) : "") + "</h4>" + issues + "</div>" : "") +
+          repairBlk +
+          '<div class="au-sec"><h4>复查依据 · 来源逐条</h4><div class="au-src">' + srcs + "</div></div>" +
+          '<div class="au-meta"><b>食材</b>：' + esc((x.foods || []).join("；")) + "</div>" +
+          '<div class="au-meta"><b>为什么</b>：' + esc(x.why) + "</div>" +
+          '<div class="au-meta"><b>注意</b>：' + esc((x.cautions || []).join("；")) + "</div>" +
+        "</div></div>";
+    }).join("");
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-au]"), function (h) {
+      h.addEventListener("click", function () {
+        var b = $("#au-b-" + h.getAttribute("data-au"));
+        if (b) b.hidden = !b.hidden;
+      });
+    });
+  }
+
+  /* 人工修改：保存 */
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-edit]");
+    if (!btn) return;
+    ev.stopPropagation();
+    var qid = btn.getAttribute("data-edit");
+    var planId = qid.replace(/^(?:chk|ai|plan)-/, "");
+    function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+    function lines(id) {
+      return val(id).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    var by = val("edBy-" + qid).trim();
+    var msg = document.getElementById("edMsg-" + qid);
+    if (!by) {
+      if (msg) { msg.className = "msg bad"; msg.innerHTML = "先填「谁改的」，人工修改也要能追到人。"; }
+      var byEl = document.getElementById("edBy-" + qid);
+      if (byEl) byEl.focus();
+      return;
+    }
+    /* 来源：勾选的保留 + 新填的一条 */
+    var keeps = [];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-keep="' + qid + '"]'), function (cb) {
+      if (cb.checked) keeps.push(cb.value);
+    });
+    var addUrl = val("addUrl-" + qid).trim();
+    var addTitle = val("addTitle-" + qid).trim();
+    var addSources = addUrl ? [{ url: addUrl, title: addTitle }] : [];
+
+    var payload = {
+      planId: planId, by: by,
+      why_zh: val("edWhy-" + qid),
+      cautions_zh: lines("edCaut-" + qid),
+      steps_zh: lines("edSteps-" + qid),
+      freq_zh: val("edFreq-" + qid),
+      source_ids: keeps,
+      add_sources: addSources,
+      note: "人工修改"
+    };
+    if (msg) { msg.className = "msg"; msg.innerHTML = "保存中…"; }
+    fetch(adminApiUrl("/api/review/edit"), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok) {
+        if (msg) { msg.className = "msg bad"; msg.innerHTML = (r && r.error) || "保存失败"; }
+        return;
+      }
+      if (msg) {
+        msg.className = "msg ok";
+        msg.innerHTML = "已保存（改了 " + r.fields.map(function(f){return f==="source_ids"?"来源":f;}).join("、") + "）" +
+          ((r.added_sources && r.added_sources.length) ? "，新增来源 " + r.added_sources.length + " 条" : "") + "。" + (r.hint || "") +
+          "<br><b>下一步：点「重编前台」让改动进入产品。</b>";
+      }
+      loadAudit();
+    });
+  });
+
+  /* 重编前台 */
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-rebuild]");
+    if (!btn) return;
+    ev.stopPropagation();
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = "重编中…";
+    fetch(adminApiUrl("/api/rebuild-web"), { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        btn.disabled = false;
+        btn.textContent = old;
+        if (r && r.ok) toastMsg("前台已重编（" + r.kb + " KB，刷新前台页面即可看到）");
+        else toastMsg("重编失败：" + ((r && r.error) || "未知"));
+      });
+  });
+
+  /* 首屏顺便把待审数拉一次，显示在 tab 上 */
+  rvGet("/api/review/queue").then(function (r) {
+    if (r && r.ok && r.counts) $("#pendingBadge").textContent = r.counts.pending || 0;
+  });
+})();
+</script>
+</body>
+</html>

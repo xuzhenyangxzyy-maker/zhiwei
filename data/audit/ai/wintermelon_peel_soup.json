@@ -1,0 +1,16 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "wintermelon_peel_soup",
+  "score": 90,
+  "verdict": "pass",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [],
+  "summary": "冬瓜配陈皮生姜，细节完整，虚寒禁忌与急症就医提示到位"
+}

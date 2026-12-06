@@ -1,0 +1,16 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "mung_soup",
+  "score": 85,
+  "verdict": "pass",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [],
+  "summary": "食材用量做法频次完整，来源为清热降火帖对得上，禁忌与就医提示齐全"
+}

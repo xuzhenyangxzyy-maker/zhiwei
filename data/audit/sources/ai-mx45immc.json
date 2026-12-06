@@ -1,0 +1,218 @@
+{
+  "source_id": "ai-mx45immc",
+  "title": "知乎检索素材（AI 抽取依据）",
+  "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+  "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176",
+  "kind": "zhihu",
+  "level": "L4",
+  "audited_at": "2026-12-01T04:32:23.174Z",
+  "rules_version": "v1",
+  "score": 9,
+  "max_score": 13,
+  "verdict": "warn",
+  "citable": true,
+  "must_fix": [],
+  "checks": {
+    "provenance": {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "url_kind": "article",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "items": [
+        {
+          "ok": true,
+          "msg": "原帖链接（article），可点开"
+        }
+      ],
+      "live_check": {
+        "state": "unverifiable",
+        "note": "专栏文章无法用 question_answers 复核，需人工抽检"
+      }
+    },
+    "compliance": {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现越界表述"
+        }
+      ]
+    },
+    "commerce": {
+      "key": "commerce",
+      "name": "商业推广",
+      "verdict": "pass",
+      "score": 2,
+      "hits": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无加微信/扫码/代购/下单"
+        }
+      ]
+    },
+    "credibility": {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "warn",
+      "score": 1,
+      "judge": null,
+      "upvotes": 0,
+      "items": [
+        {
+          "ok": true,
+          "msg": "专业来源：维他 / 像不像三分样 / 注册营养师刘又姣"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "有真原帖，但未做模型复核（按社区经验计）"
+        }
+      ]
+    },
+    "duplicate": {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "warn",
+      "score": 1,
+      "dup_of": [
+        {
+          "id": "ai-mx3e4ff7",
+          "why": "同链接"
+        },
+        {
+          "id": "ai-mx3e55tr",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx3e5hl9",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx3emvii",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx3eu3q3",
+          "why": "同链接"
+        },
+        {
+          "id": "ai-mx3ezubq",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx3fvyyk",
+          "why": "同链接"
+        },
+        {
+          "id": "ai-mx3i23x3",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx45iyj6",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx45oet0",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx45qbsf",
+          "why": "标题高度相似"
+        },
+        {
+          "id": "ai-mx4657te",
+          "why": "标题高度相似"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3e4ff7 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3e55tr 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3e5hl9 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3emvii 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3eu3q3 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3ezubq 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3fvyyk 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx3i23x3 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx45iyj6 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx45oet0 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx45qbsf 标题高度相似"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 ai-mx4657te 标题高度相似"
+        }
+      ]
+    },
+    "completeness": {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "warn",
+      "score": 1,
+      "missing": [
+        "摘要/资料说明"
+      ],
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "缺：摘要/资料说明"
+        }
+      ]
+    }
+  }
+}

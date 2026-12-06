@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "mung_lotus_soup",
+  "score": 74,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源仅泛讲清火与体质，未支撑绿豆莲子汤配比",
+      "fix": "补充可直接对应绿豆莲子汤的做法来源"
+    }
+  ],
+  "summary": "做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群"
+}

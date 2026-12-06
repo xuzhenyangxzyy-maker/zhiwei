@@ -1,0 +1,32 @@
+{
+  "plan_id": "goji_pear_soup",
+  "title": "枸杞雪梨汤",
+  "patched_at": "2026-12-01T04:24:17.243Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "duplicate",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "雪梨清润、枸杞回甘，少量银耳增加口感。传统上认为适合干燥季节和空调房饮用，有人反馈喝着舒服，可当作日常甜汤，不作为功效承诺。",
+    "why_en": "Pear is light and moist, goji adds a mild sweetness, and a little white fungus improves texture. Traditionally it is considered a pleasant drink for dry seasons and air-conditioned rooms; some people say they enjoy it. It is a daily sweet soup, not a promise of any effect.",
+    "cautions_zh": [
+      "血糖偏高者先别加糖饮用；控糖就不加糖。对银耳、枸杞、雪梨过敏的人先别喝。",
+      "若出现持续咳嗽、咽痛加重、皮疹或其他过敏样不适，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "Those with high blood sugar should skip adding sugar; if watching sugar intake, do not add sugar. People allergic to white fungus, goji or pear should not drink it for now.",
+      "If persistent cough, worsening sore throat, rash or other allergy-like discomfort appears, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "银耳提前泡 30 分钟，撕小朵。",
+      "加水 800 ml 煮 20 分钟，最后放雪梨块与枸杞。"
+    ],
+    "steps_en": [
+      "Soak the white fungus for 30 minutes in advance and tear it into small pieces.",
+      "Add 800 ml water and simmer for 20 minutes, then add the pear pieces and goji at the end."
+    ],
+    "note": "为什么补上「不作为功效承诺」；注意补充过敏先别吃，并明确去医院的情形。"
+  },
+  "hash": "40|2"
+}

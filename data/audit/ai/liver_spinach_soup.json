@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "liver_spinach_soup",
+  "score": 66,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为干眼症饮食，未支撑猪肝菠菜汤",
+      "fix": "换用猪肝补铁或菠菜汤的直接来源"
+    }
+  ],
+  "summary": "做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。"
+}

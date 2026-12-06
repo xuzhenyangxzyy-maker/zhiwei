@@ -1,0 +1,140 @@
+{
+  "plan_id": "mouth_ulcers_d1",
+  "title": "排骨冬瓜汤",
+  "symptom_id": "mouth_ulcers",
+  "audited_at": "2026-12-01T04:33:01.060Z",
+  "auditor": "ai",
+  "rules_version": "v1",
+  "score": 12,
+  "max_score": 14,
+  "verdict": "pass",
+  "must_fix": [],
+  "review_points": [
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "why": []
+    }
+  ],
+  "checks": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "real": [
+        {
+          "id": "ai-mx45oet0",
+          "title": "知乎检索素材（AI 抽取依据）",
+          "url": "https://www.zhihu.com/question/2091131001741362256/answer/2091144423472158557?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        }
+      ],
+      "team": [],
+      "problems": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "有 1 条知乎原帖可点回"
+        },
+        {
+          "ok": true,
+          "msg": "1 条来源已通过来源审计"
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": [],
+        "dosage": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "带 1 个禁忌标签"
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "verdict": "pass",
+      "score": 2,
+      "whitelist_in": [
+        "冬瓜"
+      ],
+      "whitelist_out": [],
+      "plain_count": 1,
+      "restricted": false,
+      "taboo_tags": [
+        "fever"
+      ],
+      "items": [
+        {
+          "ok": true,
+          "msg": "1 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "1 种普通食材，无需目录确认"
+        },
+        {
+          "ok": true,
+          "msg": "人群禁忌：fever"
+        }
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "warn",
+      "score": 2,
+      "levels": {
+        "L4": 1
+      },
+      "high_judge": 0,
+      "l1_foods": 1,
+      "items": [
+        {
+          "ok": true,
+          "msg": "L1：全部 2 种为普通食材，无待核药材"
+        },
+        {
+          "ok": true,
+          "msg": "有「为什么这么吃」的解释"
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "pairs": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现重复"
+        }
+      ]
+    },
+    {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "9 个必填项齐全"
+        }
+      ]
+    }
+  ]
+}

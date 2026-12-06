@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "bergamot_peel_tea",
+  "score": 82,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "compliance",
+      "detail": "「比消食片温和」隐含对比疗效",
+      "fix": "删去与药物的比较表述"
+    }
+  ],
+  "summary": "细节与禁忌就医提示齐全，仅有一处药物对比措辞"
+}

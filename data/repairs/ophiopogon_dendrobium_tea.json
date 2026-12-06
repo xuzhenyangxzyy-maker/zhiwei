@@ -1,0 +1,33 @@
+{
+  "plan_id": "ophiopogon_dendrobium_tea",
+  "title": "麦冬石斛茶",
+  "patched_at": "2026-12-01T04:32:44.494Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "麦冬和石斛是传统上常用的「生津」搭配。有人反馈说话多、口干的人喝起来比较舒服，可作为日常饮品。",
+    "why_en": "Ophiopogon and dendrobium are a traditionally common pairing for a moistening effect. Some people report it feels comfortable for those who talk a lot or have a dry mouth, and it can be enjoyed as an everyday drink.",
+    "cautions_zh": [
+      "脾胃虚寒、容易腹泻的人先别喝，或从少量试起。",
+      "孕期、哺乳期或正在服药的人，喝之前先咨询医生。",
+      "口干长期不缓解、明显消瘦、多饮多尿，或饮后出现腹痛腹泻等不适，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "People with a cold, weak spleen-stomach or who easily get diarrhea should not drink it for now, or try a small amount first.",
+      "Those who are pregnant, breastfeeding or taking medication should consult a doctor before drinking.",
+      "If dry mouth persists, or there is marked weight loss, excessive thirst and urination, or abdominal pain and diarrhea after drinking, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "材料冲洗后放保温杯，沸水焖 20 分钟。",
+      "温后加蜂蜜，可续水两次。"
+    ],
+    "steps_en": [
+      "Rinse the ingredients, put them in a thermos, and steep in boiling water for 20 minutes.",
+      "Add honey once warm; the ingredients can be re-steeped twice."
+    ],
+    "note": "为什么改为「有人反馈/传统上认为」的中性表述；注意补充先别喝的情形和就医提示。"
+  },
+  "hash": "35|1"
+}

@@ -1,0 +1,95 @@
+{
+  "_type": "import-candidate",
+  "imported_at": "2026-11-30T14:39:19.695Z",
+  "imported_by": "admin 后台",
+  "status": "pending_audit",
+  "note": "候选草稿，未进生产库。需跑 tools/pipeline.js 抽检 + promote 签字后才对外。",
+  "payload": {
+    "conditions": [
+      {
+        "id": "afternoon_slump",
+        "zh": "下午三四点就困",
+        "en": "Afternoon slump",
+        "pattern_zh": "偏气虚",
+        "pattern_en": "Leaning qi deficiency",
+        "read_zh": "午后犯困、喝咖啡也没用，传统上多从「气虚」或「午饭太重」两个方向看。",
+        "read_en": "An afternoon slump that coffee doesn't fix is read as qi deficiency or a heavy lunch.",
+        "keywords": [
+          "下午犯困",
+          "午后犯困",
+          "afternoon slump"
+        ],
+        "directions": [
+          {
+            "title_zh": "参芪红枣茶",
+            "title_en": "Pseudostellaria & Date Tea",
+            "mood_zh": "办公室 · 保温杯",
+            "mood_en": "Desk · thermos",
+            "why_zh": "太子参比人参温和，配黄芪、红枣，适合一到下午就断电的人当日常茶饮。",
+            "why_en": "Pseudostellaria is gentler than ginseng; with astragalus and dates it suits people who run out of steam every afternoon.",
+            "items": [
+              {
+                "id": "taizishen",
+                "q": "6 g",
+                "q_zh": "6 g"
+              },
+              {
+                "id": "astragalus",
+                "q": "6 g",
+                "q_zh": "6 g"
+              },
+              {
+                "id": "dates",
+                "q": "2 颗",
+                "q_zh": "2 颗"
+              }
+            ],
+            "steps_zh": [
+              "材料冲洗后放保温杯",
+              "加沸水焖 20 分钟"
+            ],
+            "steps_en": [
+              "Rinse into a thermos",
+              "Cover with boiling water and steep 20 min"
+            ],
+            "freq_zh": "每周 4–5 天，午饭后喝",
+            "freq_en": "4-5 days a week after lunch",
+            "cautions_zh": [
+              "感冒发热、喉咙痛时停",
+              "高血压、失眠者减量"
+            ],
+            "cautions_en": [
+              "Stop during fever or sore throat",
+              "reduce if hypertensive or insomniac"
+            ],
+            "sources": [
+              "t_admin"
+            ],
+            "id": "afternoon_slump_d1"
+          }
+        ]
+      }
+    ],
+    "sources": {
+      "t_admin": {
+        "kind": "team",
+        "title_zh": "内容后台补录",
+        "title_en": "Added from the admin page",
+        "author": "内容团队",
+        "meta_zh": "团队资料 · 后台导入",
+        "meta_en": "Team material · added in admin",
+        "url": "",
+        "excerpt_zh": "本条目由后台手工补录，未溯源到知乎原帖，仅作饮食文化参考。",
+        "excerpt_en": "Added by hand in the admin page; not traced to a Zhihu thread.",
+        "tags_zh": [
+          "团队资料",
+          "后台补录"
+        ],
+        "tags_en": [
+          "team",
+          "admin"
+        ]
+      }
+    }
+  }
+}

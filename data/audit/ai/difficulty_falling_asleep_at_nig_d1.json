@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "difficulty_falling_asleep_at_nig_d1",
+  "score": 58,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "warn",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "名称与疑似重复条目完全一致",
+      "fix": "确认是否同一道菜并去重"
+    }
+  ],
+  "summary": "细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。"
+}

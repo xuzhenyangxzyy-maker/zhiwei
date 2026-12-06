@@ -1,0 +1,1438 @@
+{
+  "_type": "import-candidate",
+  "_source": "region-data",
+  "imported_at": "2026-12-01T04:32:17.645Z",
+  "imported_by": "团队手工补地区数据",
+  "topic": "补 15 个食材的地区替代",
+  "status": "pending_audit",
+  "note": "只补食材的地区替代与购买点，不含方案。北美/欧洲/亚太写具体店名，日本/中东写通用说法，没把握的不编。",
+  "payload": {
+    "conditions": [],
+    "ingredients": {
+      "rose": {
+        "zh": "干玫瑰花",
+        "en": "Dried rose buds",
+        "alt_zh": "花草茶店或亚洲超市花茶区，茶包也行；没有就用陈皮 + 一点红茶",
+        "alt_en": "Tea shops or Asian grocers (tea bags are fine); if missing, dried tangerine peel with black tea",
+        "store_zh": "花草茶店 / 亚洲超市",
+        "store_en": "Tea shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市花草茶区、或中东超市的 edible rose buds",
+            "alt_en": "Asian tea aisle or edible rose buds at Middle Eastern grocers",
+            "store_zh": "H Mart / 中东超市",
+            "store_en": "H Mart / Middle Eastern grocer"
+          },
+          "eu": {
+            "alt_zh": "土耳其或中东超市的 edible rose buds（伊朗产常见）",
+            "alt_en": "Edible rose buds at Turkish or Middle Eastern grocers",
+            "store_zh": "Turkish grocer",
+            "store_en": "Turkish/Middle Eastern grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市花茶区；港式药材铺也有",
+            "alt_en": "Asian tea aisle; Chinese herb shops too",
+            "store_zh": "亚洲超市/药材铺",
+            "store_en": "Asian grocer / herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の乾燥バラ",
+            "alt_en": "Dried rose buds at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "中东超市香料区最常见",
+            "alt_en": "Common in Middle Eastern spice aisles",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "generic": {
+            "alt_zh": "花草茶店或网购；买不到可省略",
+            "alt_en": "Tea shops or online; omit if unavailable",
+            "store_zh": "花草茶店",
+            "store_en": "Tea shop"
+          }
+        },
+        "universal": false
+      },
+      "bergamot": {
+        "zh": "佛手（干品）",
+        "en": "Dried finger citron",
+        "alt_zh": "中药铺或花草茶店；买不到用陈皮 + 少量柠檬皮代替",
+        "alt_en": "TCM shop or herbal tea store; substitute dried tangerine peel with a little lemon zest",
+        "store_zh": "中药铺 / 花草茶店",
+        "store_en": "TCM shop / herbal tea store",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺或亚洲超市的干佛手片；没有就用新鲜柠檬皮 1 小片代替",
+            "alt_en": "Dried bergamot at herb shops; use a small strip of fresh lemon peel instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用柠檬皮",
+            "alt_en": "Herb shops; substitute lemon peel",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行/凉茶铺常见",
+            "alt_en": "Common at Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；なければレモンの皮で代用",
+            "alt_en": "Chinese grocer; otherwise lemon peel",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，直接用柠檬皮代替",
+            "alt_en": "Rarely stocked; use lemon peel",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "买不到用柠檬皮少量代替",
+            "alt_en": "Use a little lemon peel instead",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "malt": {
+        "zh": "炒麦芽",
+        "en": "Toasted malt",
+        "alt_zh": "中药铺；买不到就用陈皮 + 山楂片，思路一样（帮消化、顺气）",
+        "alt_en": "TCM shop; if missing use tangerine peel plus dried hawthorn — same idea",
+        "store_zh": "中药铺",
+        "store_en": "TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺或亚洲超市的炒麦芽；替代用麦茶包",
+            "alt_en": "Roasted malt at herb shops; barley tea bags work",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用大麦茶",
+            "alt_en": "Herb shops; barley tea as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行或杂货店",
+            "alt_en": "Chinese herb shops or grocers",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替は麦茶",
+            "alt_en": "Chinese grocer; barley tea instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Hard to find; can omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "买不到就省略",
+            "alt_en": "Omit if unavailable",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "poria": {
+        "zh": "茯苓",
+        "en": "Poria",
+        "alt_zh": "中药铺或亚洲超市汤料区；买不到用薏米 + 芡实",
+        "alt_en": "TCM shop or Asian grocer soup aisle; substitute Job's tears with foxnut",
+        "store_zh": "中药铺 / 亚洲超市",
+        "store_en": "TCM shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的茯苓片；替代用山药 + 薏米",
+            "alt_en": "Poria slices at herb shops; yam plus job's tears as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用薏米",
+            "alt_en": "Herb shops; job's tears as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行常见",
+            "alt_en": "Common at Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替はハトムギ",
+            "alt_en": "Chinese grocer; job's tears instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，省略即可",
+            "alt_en": "Rarely stocked; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用薏米代替",
+            "alt_en": "Omit and use job's tears",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "mulberry": {
+        "zh": "干桑椹",
+        "en": "Dried mulberries",
+        "alt_zh": "中东超市或亚洲超市的果干区；买不到用葡萄干 + 少量黑芝麻",
+        "alt_en": "Middle-Eastern or Asian grocers' dried-fruit aisle; raisins plus black sesame work",
+        "store_zh": "中东超市 / 亚洲超市",
+        "store_en": "Middle-Eastern / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中东超市或健康食品店的 dried mulberry",
+            "alt_en": "Dried mulberry at Middle Eastern grocers or health-food stores",
+            "store_zh": "中东超市/健康食品店",
+            "store_en": "Middle Eastern grocer"
+          },
+          "eu": {
+            "alt_zh": "土耳其超市的 dried mulberry（dut）",
+            "alt_en": "Dried mulberry (dut) at Turkish grocers",
+            "store_zh": "Turkish grocer",
+            "store_en": "Turkish grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市干货区",
+            "alt_en": "Asian dried-goods aisle",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の乾燥桑の実",
+            "alt_en": "Dried mulberry at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "中东超市很常见",
+            "alt_en": "Very common in Middle Eastern shops",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "generic": {
+            "alt_zh": "替代用葡萄干（偏甜，量减半）",
+            "alt_en": "Use raisins instead, half the amount",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "porkliver": {
+        "zh": "猪肝",
+        "en": "Pork liver",
+        "alt_zh": "超市或肉铺（清真饮食请换鸡肝）；不吃内脏就不放，改用菠菜 + 红豆补铁思路",
+        "alt_en": "Butcher or supermarket (Halal: use chicken liver); if you skip offal, lean on spinach plus adzuki",
+        "store_zh": "超市 / 肉铺",
+        "store_en": "Supermarket / butcher",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市或拉美超市的 pork liver",
+            "alt_en": "Pork liver at Asian or Latin grocers",
+            "store_zh": "亚洲/拉美超市",
+            "store_en": "Asian or Latin grocer"
+          },
+          "eu": {
+            "alt_zh": "肉铺 butcher 直接要 pig's liver（肝）",
+            "alt_en": "Ask the butcher for pig's liver",
+            "store_zh": "肉铺",
+            "store_en": "Butcher"
+          },
+          "apac": {
+            "alt_zh": "菜市场或超市肉柜",
+            "alt_en": "Wet market or supermarket counter",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーのレバーで可",
+            "alt_en": "Supermarket liver is fine",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "不易买；换鸡肝",
+            "alt_en": "Hard to find; use chicken liver",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "换鸡肝，做法一样",
+            "alt_en": "Use chicken liver the same way",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "codonopsis": {
+        "zh": "党参",
+        "en": "Codonopsis root",
+        "alt_zh": "中药铺或亚洲超市汤料区；买不到用黄芪 + 红枣代替",
+        "alt_en": "TCM shop or Asian grocer soup aisle; substitute astragalus plus dates",
+        "store_zh": "中药铺 / 亚洲超市",
+        "store_en": "TCM shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的党参；买不到用山药 + 红枣补甘味",
+            "alt_en": "Codonopsis at herb shops; yam plus dates as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用山药",
+            "alt_en": "Herb shops; yam as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行/汤料档常见",
+            "alt_en": "Common at Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替は山芋とナツメ",
+            "alt_en": "Chinese grocer; yam and dates instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Rarely stocked; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用山药红枣代替",
+            "alt_en": "Omit; use yam and dates",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "polygonatum": {
+        "zh": "玉竹",
+        "en": "Solomon's seal",
+        "alt_zh": "中药铺或亚洲超市汤料区；买不到用麦冬 + 百合",
+        "alt_en": "TCM shop or Asian grocer soup aisle; substitute ophiopogon plus lily bulb",
+        "store_zh": "中药铺 / 亚洲超市",
+        "store_en": "TCM shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的玉竹片；替代用百合 + 雪梨",
+            "alt_en": "Polygonatum at herb shops; lily bulb plus pear instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用百合",
+            "alt_en": "Herb shops; lily bulb as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行/汤料档",
+            "alt_en": "Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替はユリ根",
+            "alt_en": "Chinese grocer; lily bulb instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Rarely stocked; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用百合代替",
+            "alt_en": "Omit; use lily bulb",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "purslane": {
+        "zh": "干马齿苋",
+        "en": "Dried purslane",
+        "alt_zh": "亚洲超市干货区或中药铺；买不到用绿豆 + 薏米",
+        "alt_en": "Asian grocer dried-goods or TCM shop; substitute mung bean plus Job's tears",
+        "store_zh": "亚洲超市 / 中药铺",
+        "store_en": "Asian grocer / TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中东超市的 dried purslane（与 mouloukhieh 同类）",
+            "alt_en": "Dried purslane at Middle Eastern grocers",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "eu": {
+            "alt_zh": "土耳其/中东超市的 dried purslane",
+            "alt_en": "Dried purslane at Turkish or Middle Eastern grocers",
+            "store_zh": "土耳其超市",
+            "store_en": "Turkish grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市干货区的马齿苋干",
+            "alt_en": "Dried purslane in Asian dried-goods aisles",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の干しスベリヒユ",
+            "alt_en": "Dried purslane at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "中东超市常见",
+            "alt_en": "Common in Middle Eastern shops",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "generic": {
+            "alt_zh": "买不到可省略",
+            "alt_en": "Omit if unavailable",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "luffa": {
+        "zh": "丝瓜",
+        "en": "Luffa (sponge gourd)",
+        "alt_zh": "亚洲超市常见；买不到用西葫芦或冬瓜代替",
+        "alt_en": "Common at Asian grocers; courgette or winter melon work",
+        "store_zh": "亚洲超市",
+        "store_en": "Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市的 luffa / 丝瓜；替代用西葫芦",
+            "alt_en": "Luffa at Asian grocers; courgette as substitute",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "亚洲超市的 luffa；替代用 courgette",
+            "alt_en": "Luffa at Asian grocers; courgette instead",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "apac": {
+            "alt_zh": "菜市场很常见",
+            "alt_en": "Common in wet markets",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーのヘチマ（沖縄系）；代替はズッキーニ",
+            "alt_en": "Okinawan loofah; courgette instead",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "替代用西葫芦，口感接近",
+            "alt_en": "Use courgette; texture is close",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "用西葫芦代替",
+            "alt_en": "Use courgette",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "couchgrass": {
+        "zh": "白茅根",
+        "en": "Couch grass root",
+        "alt_zh": "中药铺或亚洲超市鲜品区；买不到就用芦根或冬瓜皮煮水",
+        "alt_en": "TCM shop or fresh-herb section; substitute reed root or winter-melon skin",
+        "store_zh": "中药铺",
+        "store_en": "TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的白茅根；替代用玉米须 + 薏米",
+            "alt_en": "Couch grass root at herb shops; corn silk plus job's tears instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用薏米",
+            "alt_en": "Herb shops; job's tears instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行或凉茶铺常见",
+            "alt_en": "Chinese herb shops or herbal tea shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替はハトムギ",
+            "alt_en": "Chinese grocer; job's tears instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Hard to find; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用薏米代替",
+            "alt_en": "Omit; use job's tears",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "woodear": {
+        "zh": "黑木耳",
+        "en": "Wood ear mushroom",
+        "alt_zh": "亚洲超市干货区；买不到用香菇或银耳",
+        "alt_en": "Asian grocer dried-goods; substitute shiitake or snow fungus",
+        "store_zh": "亚洲超市",
+        "store_en": "Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市干货区的 wood ear / black fungus",
+            "alt_en": "Wood ear in the Asian dried-goods aisle",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "亚洲超市或中东超市干货区",
+            "alt_en": "Asian or Middle Eastern grocers",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市或杂货店常见",
+            "alt_en": "Asian grocers or general stores",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店のきくらげ",
+            "alt_en": "Dried wood ear at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "亚洲超市干货区",
+            "alt_en": "Asian dried-goods aisle",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "generic": {
+            "alt_zh": "亚洲超市干货区，或网购",
+            "alt_en": "Asian grocers or online",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          }
+        },
+        "universal": false
+      },
+      "kumquat": {
+        "zh": "金橘",
+        "en": "Kumquat",
+        "alt_zh": "亚洲超市或主流超市柑桔区；买不到用橘子连皮煮",
+        "alt_en": "Asian or mainstream citrus aisle; simmer mandarin peel instead",
+        "store_zh": "亚洲超市 / 超市",
+        "store_en": "Asian grocer / supermarket",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲或拉美超市的 kumquat（冬季常见）",
+            "alt_en": "Kumquats at Asian or Latin grocers in season",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "大型超市冬季有；替代用橙皮",
+            "alt_en": "Large supermarkets in season; orange zest instead",
+            "store_zh": "大型超市",
+            "store_en": "Supermarket"
+          },
+          "apac": {
+            "alt_zh": "菜市场很常见",
+            "alt_en": "Common in wet markets",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーのキンカン（冬）",
+            "alt_en": "Kumquats in winter",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "较少见，用橙皮少量代替",
+            "alt_en": "Rare; use a little orange zest",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "用橙皮少量代替",
+            "alt_en": "Use a little orange zest",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "garland": {
+        "zh": "茼蒿",
+        "en": "Garland chrysanthemum",
+        "alt_zh": "亚洲超市或火锅菜区；买不到用菠菜或小白菜",
+        "alt_en": "Asian grocers or hot-pot greens; spinach or bok choy work",
+        "store_zh": "亚洲超市",
+        "store_en": "Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市的 tong ho（茼蒿）",
+            "alt_en": "Tong ho at Asian grocers",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "亚洲超市的 garland chrysanthemum",
+            "alt_en": "Garland chrysanthemum at Asian grocers",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "apac": {
+            "alt_zh": "菜市场很常见",
+            "alt_en": "Common in wet markets",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーの春菊でそのまま代用可",
+            "alt_en": "Spring chrysanthemum works directly",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "较少见，用菠菜代替",
+            "alt_en": "Rare; use spinach",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "用菠菜代替",
+            "alt_en": "Use spinach",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "hawthorn": {
+        "zh": "山楂片",
+        "en": "Dried hawthorn slices",
+        "alt_zh": "亚洲超市零食区或中药铺；买不到用苹果干",
+        "alt_en": "Asian grocer snack aisle or TCM shop; dried apple works",
+        "store_zh": "亚洲超市 / 中药铺",
+        "store_en": "Asian grocer / TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺或亚洲超市的 dried hawthorn slices",
+            "alt_en": "Dried hawthorn slices at herb shops or Asian grocers",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺/亚洲超市",
+            "alt_en": "Herb shops or Asian grocers",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "超市干货区或中药行",
+            "alt_en": "Dried-goods aisle or Chinese herb shops",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の干しサンザシ",
+            "alt_en": "Dried hawthorn at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "较少见，可省略",
+            "alt_en": "Rare; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "买不到可省略",
+            "alt_en": "Omit if unavailable",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      }
+    },
+    "sources": {}
+  },
+  "_autofixed_at": "2026-12-01T04:32:20.114Z",
+  "_autofix_rule_version": "v1",
+  "_raw_payload": {
+    "conditions": [],
+    "ingredients": {
+      "rose": {
+        "zh": "干玫瑰花",
+        "en": "Dried rose buds",
+        "alt_zh": "花草茶店或亚洲超市花茶区，茶包也行；没有就用陈皮 + 一点红茶",
+        "alt_en": "Tea shops or Asian grocers (tea bags are fine); if missing, dried tangerine peel with black tea",
+        "store_zh": "花草茶店 / 亚洲超市",
+        "store_en": "Tea shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市花草茶区、或中东超市的 edible rose buds",
+            "alt_en": "Asian tea aisle or edible rose buds at Middle Eastern grocers",
+            "store_zh": "H Mart / 中东超市",
+            "store_en": "H Mart / Middle Eastern grocer"
+          },
+          "eu": {
+            "alt_zh": "土耳其或中东超市的 edible rose buds（伊朗产常见）",
+            "alt_en": "Edible rose buds at Turkish or Middle Eastern grocers",
+            "store_zh": "Turkish grocer",
+            "store_en": "Turkish/Middle Eastern grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市花茶区；港式药材铺也有",
+            "alt_en": "Asian tea aisle; Chinese herb shops too",
+            "store_zh": "亚洲超市/药材铺",
+            "store_en": "Asian grocer / herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の乾燥バラ",
+            "alt_en": "Dried rose buds at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "中东超市香料区最常见",
+            "alt_en": "Common in Middle Eastern spice aisles",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "generic": {
+            "alt_zh": "花草茶店或网购；买不到可省略",
+            "alt_en": "Tea shops or online; omit if unavailable",
+            "store_zh": "花草茶店",
+            "store_en": "Tea shop"
+          }
+        },
+        "universal": false
+      },
+      "bergamot": {
+        "zh": "佛手（干品）",
+        "en": "Dried finger citron",
+        "alt_zh": "中药铺或花草茶店；买不到用陈皮 + 少量柠檬皮代替",
+        "alt_en": "TCM shop or herbal tea store; substitute dried tangerine peel with a little lemon zest",
+        "store_zh": "中药铺 / 花草茶店",
+        "store_en": "TCM shop / herbal tea store",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺或亚洲超市的干佛手片；没有就用新鲜柠檬皮 1 小片代替",
+            "alt_en": "Dried bergamot at herb shops; use a small strip of fresh lemon peel instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用柠檬皮",
+            "alt_en": "Herb shops; substitute lemon peel",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行/凉茶铺常见",
+            "alt_en": "Common at Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；なければレモンの皮で代用",
+            "alt_en": "Chinese grocer; otherwise lemon peel",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，直接用柠檬皮代替",
+            "alt_en": "Rarely stocked; use lemon peel",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "买不到用柠檬皮少量代替",
+            "alt_en": "Use a little lemon peel instead",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "malt": {
+        "zh": "炒麦芽",
+        "en": "Toasted malt",
+        "alt_zh": "中药铺；买不到就用陈皮 + 山楂片，思路一样（帮消化、顺气）",
+        "alt_en": "TCM shop; if missing use tangerine peel plus dried hawthorn — same idea",
+        "store_zh": "中药铺",
+        "store_en": "TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺或亚洲超市的炒麦芽；替代用麦茶包",
+            "alt_en": "Roasted malt at herb shops; barley tea bags work",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用大麦茶",
+            "alt_en": "Herb shops; barley tea as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行或杂货店",
+            "alt_en": "Chinese herb shops or grocers",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替は麦茶",
+            "alt_en": "Chinese grocer; barley tea instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Hard to find; can omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "买不到就省略",
+            "alt_en": "Omit if unavailable",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "poria": {
+        "zh": "茯苓",
+        "en": "Poria",
+        "alt_zh": "中药铺或亚洲超市汤料区；买不到用薏米 + 芡实",
+        "alt_en": "TCM shop or Asian grocer soup aisle; substitute Job's tears with foxnut",
+        "store_zh": "中药铺 / 亚洲超市",
+        "store_en": "TCM shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的茯苓片；替代用山药 + 薏米",
+            "alt_en": "Poria slices at herb shops; yam plus job's tears as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用薏米",
+            "alt_en": "Herb shops; job's tears as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行常见",
+            "alt_en": "Common at Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替はハトムギ",
+            "alt_en": "Chinese grocer; job's tears instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，省略即可",
+            "alt_en": "Rarely stocked; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用薏米代替",
+            "alt_en": "Omit and use job's tears",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "mulberry": {
+        "zh": "干桑椹",
+        "en": "Dried mulberries",
+        "alt_zh": "中东超市或亚洲超市的果干区；买不到用葡萄干 + 少量黑芝麻",
+        "alt_en": "Middle-Eastern or Asian grocers' dried-fruit aisle; raisins plus black sesame work",
+        "store_zh": "中东超市 / 亚洲超市",
+        "store_en": "Middle-Eastern / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中东超市或健康食品店的 dried mulberry",
+            "alt_en": "Dried mulberry at Middle Eastern grocers or health-food stores",
+            "store_zh": "中东超市/健康食品店",
+            "store_en": "Middle Eastern grocer"
+          },
+          "eu": {
+            "alt_zh": "土耳其超市的 dried mulberry（dut）",
+            "alt_en": "Dried mulberry (dut) at Turkish grocers",
+            "store_zh": "Turkish grocer",
+            "store_en": "Turkish grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市干货区",
+            "alt_en": "Asian dried-goods aisle",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の乾燥桑の実",
+            "alt_en": "Dried mulberry at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "中东超市很常见",
+            "alt_en": "Very common in Middle Eastern shops",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "generic": {
+            "alt_zh": "替代用葡萄干（偏甜，量减半）",
+            "alt_en": "Use raisins instead, half the amount",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "porkliver": {
+        "zh": "猪肝",
+        "en": "Pork liver",
+        "alt_zh": "超市或肉铺（清真饮食请换鸡肝）；不吃内脏就不放，改用菠菜 + 红豆补铁思路",
+        "alt_en": "Butcher or supermarket (Halal: use chicken liver); if you skip offal, lean on spinach plus adzuki",
+        "store_zh": "超市 / 肉铺",
+        "store_en": "Supermarket / butcher",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市或拉美超市的 pork liver",
+            "alt_en": "Pork liver at Asian or Latin grocers",
+            "store_zh": "亚洲/拉美超市",
+            "store_en": "Asian or Latin grocer"
+          },
+          "eu": {
+            "alt_zh": "肉铺 butcher 直接要 pig's liver（肝）",
+            "alt_en": "Ask the butcher for pig's liver",
+            "store_zh": "肉铺",
+            "store_en": "Butcher"
+          },
+          "apac": {
+            "alt_zh": "菜市场或超市肉柜",
+            "alt_en": "Wet market or supermarket counter",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーのレバーで可",
+            "alt_en": "Supermarket liver is fine",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "不易买；换鸡肝",
+            "alt_en": "Hard to find; use chicken liver",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "换鸡肝，做法一样",
+            "alt_en": "Use chicken liver the same way",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "codonopsis": {
+        "zh": "党参",
+        "en": "Codonopsis root",
+        "alt_zh": "中药铺或亚洲超市汤料区；买不到用黄芪 + 红枣代替",
+        "alt_en": "TCM shop or Asian grocer soup aisle; substitute astragalus plus dates",
+        "store_zh": "中药铺 / 亚洲超市",
+        "store_en": "TCM shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的党参；买不到用山药 + 红枣补甘味",
+            "alt_en": "Codonopsis at herb shops; yam plus dates as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用山药",
+            "alt_en": "Herb shops; yam as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行/汤料档常见",
+            "alt_en": "Common at Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替は山芋とナツメ",
+            "alt_en": "Chinese grocer; yam and dates instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Rarely stocked; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用山药红枣代替",
+            "alt_en": "Omit; use yam and dates",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "polygonatum": {
+        "zh": "玉竹",
+        "en": "Solomon's seal",
+        "alt_zh": "中药铺或亚洲超市汤料区；买不到用麦冬 + 百合",
+        "alt_en": "TCM shop or Asian grocer soup aisle; substitute ophiopogon plus lily bulb",
+        "store_zh": "中药铺 / 亚洲超市",
+        "store_en": "TCM shop / Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的玉竹片；替代用百合 + 雪梨",
+            "alt_en": "Polygonatum at herb shops; lily bulb plus pear instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用百合",
+            "alt_en": "Herb shops; lily bulb as substitute",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行/汤料档",
+            "alt_en": "Chinese herb shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替はユリ根",
+            "alt_en": "Chinese grocer; lily bulb instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Rarely stocked; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用百合代替",
+            "alt_en": "Omit; use lily bulb",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "purslane": {
+        "zh": "干马齿苋",
+        "en": "Dried purslane",
+        "alt_zh": "亚洲超市干货区或中药铺；买不到用绿豆 + 薏米",
+        "alt_en": "Asian grocer dried-goods or TCM shop; substitute mung bean plus Job's tears",
+        "store_zh": "亚洲超市 / 中药铺",
+        "store_en": "Asian grocer / TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中东超市的 dried purslane（与 mouloukhieh 同类）",
+            "alt_en": "Dried purslane at Middle Eastern grocers",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "eu": {
+            "alt_zh": "土耳其/中东超市的 dried purslane",
+            "alt_en": "Dried purslane at Turkish or Middle Eastern grocers",
+            "store_zh": "土耳其超市",
+            "store_en": "Turkish grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市干货区的马齿苋干",
+            "alt_en": "Dried purslane in Asian dried-goods aisles",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の干しスベリヒユ",
+            "alt_en": "Dried purslane at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "中东超市常见",
+            "alt_en": "Common in Middle Eastern shops",
+            "store_zh": "中东超市",
+            "store_en": "Middle Eastern grocer"
+          },
+          "generic": {
+            "alt_zh": "买不到可省略",
+            "alt_en": "Omit if unavailable",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "luffa": {
+        "zh": "丝瓜",
+        "en": "Luffa (sponge gourd)",
+        "alt_zh": "亚洲超市常见；买不到用西葫芦或冬瓜代替",
+        "alt_en": "Common at Asian grocers; courgette or winter melon work",
+        "store_zh": "亚洲超市",
+        "store_en": "Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市的 luffa / 丝瓜；替代用西葫芦",
+            "alt_en": "Luffa at Asian grocers; courgette as substitute",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "亚洲超市的 luffa；替代用 courgette",
+            "alt_en": "Luffa at Asian grocers; courgette instead",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "apac": {
+            "alt_zh": "菜市场很常见",
+            "alt_en": "Common in wet markets",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーのヘチマ（沖縄系）；代替はズッキーニ",
+            "alt_en": "Okinawan loofah; courgette instead",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "替代用西葫芦，口感接近",
+            "alt_en": "Use courgette; texture is close",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "用西葫芦代替",
+            "alt_en": "Use courgette",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "couchgrass": {
+        "zh": "白茅根",
+        "en": "Couch grass root",
+        "alt_zh": "中药铺或亚洲超市鲜品区；买不到就用芦根或冬瓜皮煮水",
+        "alt_en": "TCM shop or fresh-herb section; substitute reed root or winter-melon skin",
+        "store_zh": "中药铺",
+        "store_en": "TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺的白茅根；替代用玉米须 + 薏米",
+            "alt_en": "Couch grass root at herb shops; corn silk plus job's tears instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺；替代用薏米",
+            "alt_en": "Herb shops; job's tears instead",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "中药行或凉茶铺常见",
+            "alt_en": "Chinese herb shops or herbal tea shops",
+            "store_zh": "中药行",
+            "store_en": "Chinese herb shop"
+          },
+          "jp": {
+            "alt_zh": "中華食材店；代替はハトムギ",
+            "alt_en": "Chinese grocer; job's tears instead",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "不易买，可省略",
+            "alt_en": "Hard to find; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "省略，用薏米代替",
+            "alt_en": "Omit; use job's tears",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "woodear": {
+        "zh": "黑木耳",
+        "en": "Wood ear mushroom",
+        "alt_zh": "亚洲超市干货区；买不到用香菇或银耳",
+        "alt_en": "Asian grocer dried-goods; substitute shiitake or snow fungus",
+        "store_zh": "亚洲超市",
+        "store_en": "Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市干货区的 wood ear / black fungus",
+            "alt_en": "Wood ear in the Asian dried-goods aisle",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "亚洲超市或中东超市干货区",
+            "alt_en": "Asian or Middle Eastern grocers",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "apac": {
+            "alt_zh": "亚洲超市或杂货店常见",
+            "alt_en": "Asian grocers or general stores",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店のきくらげ",
+            "alt_en": "Dried wood ear at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "亚洲超市干货区",
+            "alt_en": "Asian dried-goods aisle",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "generic": {
+            "alt_zh": "亚洲超市干货区，或网购",
+            "alt_en": "Asian grocers or online",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          }
+        },
+        "universal": false
+      },
+      "kumquat": {
+        "zh": "金橘",
+        "en": "Kumquat",
+        "alt_zh": "亚洲超市或主流超市柑桔区；买不到用橘子连皮煮",
+        "alt_en": "Asian or mainstream citrus aisle; simmer mandarin peel instead",
+        "store_zh": "亚洲超市 / 超市",
+        "store_en": "Asian grocer / supermarket",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲或拉美超市的 kumquat（冬季常见）",
+            "alt_en": "Kumquats at Asian or Latin grocers in season",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "大型超市冬季有；替代用橙皮",
+            "alt_en": "Large supermarkets in season; orange zest instead",
+            "store_zh": "大型超市",
+            "store_en": "Supermarket"
+          },
+          "apac": {
+            "alt_zh": "菜市场很常见",
+            "alt_en": "Common in wet markets",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーのキンカン（冬）",
+            "alt_en": "Kumquats in winter",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "较少见，用橙皮少量代替",
+            "alt_en": "Rare; use a little orange zest",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "用橙皮少量代替",
+            "alt_en": "Use a little orange zest",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "garland": {
+        "zh": "茼蒿",
+        "en": "Garland chrysanthemum",
+        "alt_zh": "亚洲超市或火锅菜区；买不到用菠菜或小白菜",
+        "alt_en": "Asian grocers or hot-pot greens; spinach or bok choy work",
+        "store_zh": "亚洲超市",
+        "store_en": "Asian grocer",
+        "loc": {
+          "na": {
+            "alt_zh": "亚洲超市的 tong ho（茼蒿）",
+            "alt_en": "Tong ho at Asian grocers",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "eu": {
+            "alt_zh": "亚洲超市的 garland chrysanthemum",
+            "alt_en": "Garland chrysanthemum at Asian grocers",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "apac": {
+            "alt_zh": "菜市场很常见",
+            "alt_en": "Common in wet markets",
+            "store_zh": "菜市场",
+            "store_en": "Wet market"
+          },
+          "jp": {
+            "alt_zh": "スーパーの春菊でそのまま代用可",
+            "alt_en": "Spring chrysanthemum works directly",
+            "store_zh": "スーパー",
+            "store_en": "Supermarket"
+          },
+          "me": {
+            "alt_zh": "较少见，用菠菜代替",
+            "alt_en": "Rare; use spinach",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "用菠菜代替",
+            "alt_en": "Use spinach",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      },
+      "hawthorn": {
+        "zh": "山楂片",
+        "en": "Dried hawthorn slices",
+        "alt_zh": "亚洲超市零食区或中药铺；买不到用苹果干",
+        "alt_en": "Asian grocer snack aisle or TCM shop; dried apple works",
+        "store_zh": "亚洲超市 / 中药铺",
+        "store_en": "Asian grocer / TCM shop",
+        "loc": {
+          "na": {
+            "alt_zh": "中药铺或亚洲超市的 dried hawthorn slices",
+            "alt_en": "Dried hawthorn slices at herb shops or Asian grocers",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "eu": {
+            "alt_zh": "中药铺/亚洲超市",
+            "alt_en": "Herb shops or Asian grocers",
+            "store_zh": "中药铺",
+            "store_en": "Herb shop"
+          },
+          "apac": {
+            "alt_zh": "超市干货区或中药行",
+            "alt_en": "Dried-goods aisle or Chinese herb shops",
+            "store_zh": "亚洲超市",
+            "store_en": "Asian grocer"
+          },
+          "jp": {
+            "alt_zh": "中華食材店の干しサンザシ",
+            "alt_en": "Dried hawthorn at Chinese grocers",
+            "store_zh": "中華食材店",
+            "store_en": "Chinese grocer"
+          },
+          "me": {
+            "alt_zh": "较少见，可省略",
+            "alt_en": "Rare; omit",
+            "store_zh": "—",
+            "store_en": "—"
+          },
+          "generic": {
+            "alt_zh": "买不到可省略",
+            "alt_en": "Omit if unavailable",
+            "store_zh": "—",
+            "store_en": "—"
+          }
+        },
+        "universal": false
+      }
+    },
+    "sources": {}
+  },
+  "autofix": {
+    "count": 0,
+    "diff": [],
+    "notes": []
+  }
+}

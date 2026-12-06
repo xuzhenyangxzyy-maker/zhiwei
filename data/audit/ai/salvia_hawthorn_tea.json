@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "salvia_hawthorn_tea",
+  "score": 25,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "含丹参属仅药用食材，不该入食疗",
+      "fix": "删除丹参或整条撤下"
+    }
+  ],
+  "summary": "含仅药用丹参，按规则safety=fail。"
+}

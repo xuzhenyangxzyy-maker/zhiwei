@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "rose_peach_porridge",
+  "score": 40,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "桃仁属仅药用食材，不应作食疗",
+      "fix": "移除桃仁或整条撤下"
+    }
+  ],
+  "summary": "含仅药用桃仁，虽标孕期禁忌仍safety=fail。"
+}

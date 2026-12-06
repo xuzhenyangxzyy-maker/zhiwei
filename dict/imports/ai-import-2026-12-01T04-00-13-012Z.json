@@ -1,0 +1,190 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-12-01T04:00:13.012Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "胃口差",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "山药可以养脾胃,怎么吃最好呢? - 知乎",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "冬至雪夜",
+      "upvotes": 71
+    },
+    {
+      "title": "最近胃口不佳,有什么开胃菜推荐吗? - 知乎",
+      "url": "https://www.zhihu.com/question/1893279254529169080/answer/2106711019611608948?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "一口食光",
+      "upvotes": 47
+    },
+    {
+      "title": "食欲差可以做哪些美食来开胃? - 知乎",
+      "url": "https://www.zhihu.com/question/662075082/answer/2025167468239365546?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "冬至雪夜",
+      "upvotes": 10
+    },
+    {
+      "title": "天气炎热没有食欲,熬上一锅香软绵滑的山药粥,消暑又开胃 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/379328536?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "呵呵笋的小煮艺",
+      "upvotes": 0
+    },
+    {
+      "title": "癌中食课 | 没胃口怎么办?三招让你吃下饭! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1928508908298801317?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "癌度",
+      "upvotes": 2
+    }
+  ],
+  "thread": {
+    "state": "ok",
+    "note": "官方 API 仍能取到该回答（12 条）",
+    "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "overlap": {
+    "id": "poor_appetite",
+    "zh": "胃口差",
+    "score": 4,
+    "hits": 2,
+    "sameName": true
+  },
+  "payload": {
+    "conditions": [
+      {
+        "id": "poor_appetite",
+        "zh": "胃口差",
+        "en": "Poor Appetite",
+        "pattern_zh": "偏脾胃虚弱、食欲不振的饮食调养参考",
+        "pattern_en": "A dietary reference pattern for weak digestion and poor appetite",
+        "read_zh": "胃口差时宜选清淡、温和、易入口的食物，少油腻、少量多餐，顺着食欲安排进食时间。饮食调整只是日常辅助，持续不缓解要先排查原因。",
+        "read_en": "When appetite is poor, choose light, mild, easy-to-eat foods, avoid greasy dishes, and eat small portions more often. Dietary adjustment is only daily support; persistent poor appetite needs a proper check-up.",
+        "keywords": [
+          "没胃口",
+          "食欲差",
+          "poor appetite",
+          "no appetite"
+        ],
+        "directions": [
+          {
+            "title_zh": "山药小米粥",
+            "title_en": "Chinese Yam and Millet Porridge",
+            "mood_zh": "温和易入口的早餐粥品",
+            "mood_en": "Gentle, easy-to-eat breakfast porridge",
+            "why_zh": "小米与山药搭配口感绵软、不刺激，适合胃口差时作为清淡主食，红枣枸杞少量点缀即可。",
+            "why_en": "Millet and Chinese yam cook into a soft, mild porridge, suitable as a light staple when appetite is low; a little red date and goji adds flavor.",
+            "items": [
+              {
+                "id": "millet",
+                "q": "50克",
+                "q_zh": "50克"
+              },
+              {
+                "id": "yam",
+                "q": "100克",
+                "q_zh": "100克"
+              },
+              {
+                "id": "dates",
+                "q": "2颗",
+                "q_zh": "2颗"
+              },
+              {
+                "id": "goji",
+                "q": "5克",
+                "q_zh": "5克"
+              }
+            ],
+            "steps_zh": [
+              "小米淘洗两遍后放入开水锅，大火煮开转小火熬约10分钟并不时搅动",
+              "加入山药块和红枣续熬20至30分钟至米开花粥变稠，关火后放枸杞焖2分钟"
+            ],
+            "steps_en": [
+              "Rinse the millet twice, add to boiling water, bring to a boil then simmer about 10 minutes, stirring occasionally",
+              "add yam pieces and red dates, simmer 20–30 minutes until the millet blooms and the porridge thickens, then turn off heat and add goji for 2 minutes"
+            ],
+            "freq_zh": "每周3至4次",
+            "freq_en": "3–4 times per week",
+            "cautions_zh": [
+              "对山药过敏或食后腹胀明显者先别吃",
+              "胃口差持续两周以上、明显消瘦或伴腹痛呕吐时应就医"
+            ],
+            "cautions_en": [
+              "Skip it if allergic to Chinese yam or if bloating is obvious after eating",
+              "see a doctor if poor appetite lasts over two weeks, with marked weight loss, abdominal pain or vomiting"
+            ],
+            "sources": [
+              "ai-mx4657te"
+            ],
+            "id": "poor_appetite_d1"
+          },
+          {
+            "title_zh": "陈皮蜂蜜水",
+            "title_en": "Tangerine Peel and Honey Water",
+            "mood_zh": "餐前少量饮用的清淡饮品",
+            "mood_en": "A light drink taken in small amounts before meals",
+            "why_zh": "陈皮气味清香，温水冲泡后加少量蜂蜜，口感温和，适合饭前小口喝一点帮助放松进食情绪。",
+            "why_en": "Tangerine peel has a fresh aroma; steeped in warm water with a little honey it is mild and pleasant, suitable for sipping before meals.",
+            "items": [
+              {
+                "id": "peel",
+                "q": "3克",
+                "q_zh": "3克"
+              },
+              {
+                "id": "honey",
+                "q": "1小勺",
+                "q_zh": "1小勺"
+              }
+            ],
+            "steps_zh": [
+              "陈皮用温水冲洗后放入杯中，注入温热水加盖浸泡5至8分钟",
+              "待水温降至不烫口时加入蜂蜜搅匀，小口慢饮"
+            ],
+            "steps_en": [
+              "Rinse the tangerine peel with warm water, place in a cup, add warm hot water, cover and steep 5–8 minutes",
+              "once cooled to a comfortable temperature, stir in honey and sip slowly"
+            ],
+            "freq_zh": "每周2至3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "一岁以下婴儿不要吃蜂蜜，血糖控制不佳者也先别喝",
+              "伴反酸烧心、持续上腹不适或黑便时应就医"
+            ],
+            "cautions_en": [
+              "No honey for infants under one year, and skip it if blood sugar is poorly controlled",
+              "see a doctor if there is reflux, persistent upper abdominal discomfort or black stools"
+            ],
+            "sources": [
+              "ai-mx4657te"
+            ],
+            "id": "poor_appetite_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx4657te": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "山药可以养脾胃,怎么吃最好呢? - 知乎；最近胃口不佳,有什么开胃菜推荐吗? - 知乎；食欲差可以做哪些美食来开胃? - 知乎",
+        "excerpt_en": "山药可以养脾胃,怎么吃最好呢? - 知乎; 最近胃口不佳,有什么开胃菜推荐吗? - 知乎; 食欲差可以做哪些美食来开胃? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  }
+}

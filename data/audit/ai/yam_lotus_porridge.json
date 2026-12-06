@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "yam_lotus_porridge",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "与疑似重复条目为同一道粥，仅名称略异",
+      "fix": "合并为一条，或改名并实质改变配方"
+    },
+    {
+      "type": "cite",
+      "detail": "来源标题为体质速查、养生吃什么，未提本粥",
+      "fix": "换为直接介绍山药莲子小米粥的来源"
+    }
+  ],
+  "summary": "细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。"
+}

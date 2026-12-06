@@ -1,0 +1,22 @@
+# 凭证（绝不入库）
+probe/.env
+probe/.env.*
+*.key
+
+# 产物与二进制
+dist/
+build/
+node.exe
+runtime/
+*.zip
+*.exe
+
+# 运行时与缓存
+node_modules/
+data/client-log.jsonl
+data/snapshots/
+data/zhihu-raw/
+
+# 系统
+.DS_Store
+Thumbs.db

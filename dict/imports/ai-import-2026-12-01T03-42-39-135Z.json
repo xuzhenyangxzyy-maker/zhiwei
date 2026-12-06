@@ -1,0 +1,189 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-12-01T03:42:39.136Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "便秘",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "维他",
+      "upvotes": 40
+    },
+    {
+      "title": "经常便秘日常吃什么? - 知乎",
+      "url": "https://www.zhihu.com/question/28501228/answer/1941636029078565117?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "像不像三分样",
+      "upvotes": 47
+    },
+    {
+      "title": "便秘应该吃什么? - 知乎",
+      "url": "https://www.zhihu.com/question/346534630/answer/13908262090?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "注册营养师刘又姣",
+      "upvotes": 26
+    },
+    {
+      "title": "便秘吃香蕉?首份《便秘饮食指南》发布:这种水果才是通便NO.1! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/78363791915?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "食栗派的红烧肉",
+      "upvotes": 2
+    },
+    {
+      "title": "喝什么能通便啊 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1956992393812345608?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "腾讯医典",
+      "upvotes": 0
+    }
+  ],
+  "thread": {
+    "state": "ok",
+    "note": "官方 API 仍能取到该回答（50 条）",
+    "url": "https://www.zhihu.com/question/28501228/answer/1941636029078565117?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "overlap": {
+    "id": "constipation",
+    "zh": "便秘",
+    "score": 4,
+    "hits": 2,
+    "sameName": true
+  },
+  "payload": {
+    "conditions": [
+      {
+        "id": "constipation",
+        "zh": "便秘",
+        "en": "Constipation",
+        "pattern_zh": "偏肠道蠕动不足、津液偏少型",
+        "pattern_en": "Tends toward weak intestinal motility and insufficient fluids",
+        "read_zh": "便秘多与膳食纤维和水分摄入不足、久坐少动、排便习惯不规律有关。饮食上可优先增加水溶性膳食纤维和水分，用燕麦等全谷物替代部分精制主食。",
+        "read_en": "Constipation is often linked to low fiber and fluid intake, prolonged sitting, and irregular bowel habits. In daily diet, prioritize soluble fiber and fluids, and replace part of refined staples with whole grains such as oats.",
+        "keywords": [
+          "大便干硬",
+          "排便费力",
+          "久坐少动",
+          "膳食纤维不足",
+          "difficulty passing stool",
+          "hard stools"
+        ],
+        "directions": [
+          {
+            "title_zh": "燕麦小米粥",
+            "title_en": "Oat and Millet Porridge",
+            "mood_zh": "全谷物早餐，补纤维与水分",
+            "mood_en": "Whole-grain breakfast for fiber and fluids",
+            "why_zh": "素材提到以燕麦等全谷物替代精制碳水，在长期观察中对减少便秘有帮助，且2025年一项临床研究显示增加燕麦对改善便秘非常有效；小米与燕麦同煮，口感柔和、便于日常坚持。",
+            "why_en": "Sources note that replacing refined carbohydrates with whole grains such as oats is associated with less constipation in long-term observational studies, and a 2025 trial found increasing oats very effective for improving constipation. Millet cooked with oats makes a mild, easy-to-keep-up daily option.",
+            "items": [
+              {
+                "id": "oats",
+                "q": "40克",
+                "q_zh": "40克"
+              },
+              {
+                "id": "millet",
+                "q": "30克",
+                "q_zh": "30克"
+              },
+              {
+                "id": "dates",
+                "q": "3颗",
+                "q_zh": "3颗"
+              }
+            ],
+            "steps_zh": [
+              "燕麦与小米淘洗干净，红枣去核撕小块",
+              "加足量清水大火煮开，转小火煮20—25分钟至软糯，稍放温后食用"
+            ],
+            "steps_en": [
+              "Rinse oats and millet",
+              "pit and tear the red dates",
+              "Bring plenty of water to a boil, simmer 20–25 minutes until soft and porridge-like, then serve warm"
+            ],
+            "freq_zh": "每周4—5次",
+            "freq_en": "4–5 times per week",
+            "cautions_zh": [
+              "腹胀明显、胃肠胀气较重时先少量尝试，不要一次吃太多",
+              "若便秘持续超过数周、伴腹痛、便血、体重下降或排便习惯明显改变，应及时就医"
+            ],
+            "cautions_en": [
+              "Start with small portions if bloating or gas is prominent",
+              "See a doctor promptly if constipation lasts several weeks or is accompanied by abdominal pain, blood in stool, weight loss, or a marked change in bowel habits"
+            ],
+            "sources": [
+              "ai-mx45immc"
+            ],
+            "id": "constipation_d1"
+          },
+          {
+            "title_zh": "蜂蜜雪梨水",
+            "title_en": "Honey and Pear Water",
+            "mood_zh": "温和补水的日常饮品",
+            "mood_en": "A gentle, hydrating daily drink",
+            "why_zh": "素材提到多喝蜂蜜水可增加胃肠蠕动、帮助润肠，并强调用温开水冲泡以保护蜂蜜成分；搭配雪梨增加水分与口感，适合作为日常补水饮品。",
+            "why_en": "Sources suggest honey water can support bowel movement and hydration, and stress using warm—not boiling—water to protect honey's components. Pear adds water content and a pleasant taste, making it a practical daily hydrating drink.",
+            "items": [
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "honey",
+                "q": "1勺",
+                "q_zh": "1勺"
+              }
+            ],
+            "steps_zh": [
+              "雪梨洗净去核切块，加清水煮10—15分钟",
+              "放温至不烫口后加入蜂蜜搅匀饮用"
+            ],
+            "steps_en": [
+              "Wash, core and cube the pear, simmer in water for 10–15 minutes",
+              "Let it cool to warm, then stir in honey and drink"
+            ],
+            "freq_zh": "每天1次，早晚空腹饮用更佳",
+            "freq_en": "Once daily, preferably on an empty stomach in the morning or evening",
+            "cautions_zh": [
+              "一岁以下婴儿不宜食用蜂蜜，血糖控制需求者应减少或不加蜂蜜",
+              "若出现持续腹痛、呕吐、便血或长期不缓解，应就医评估"
+            ],
+            "cautions_en": [
+              "Honey is not suitable for infants under one year",
+              "those needing blood-sugar control should reduce or skip honey",
+              "See a doctor if persistent abdominal pain, vomiting, blood in stool, or long-standing non-improvement occurs"
+            ],
+            "sources": [
+              "ai-mx45immc"
+            ],
+            "id": "constipation_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx45immc": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎；经常便秘日常吃什么? - 知乎；便秘应该吃什么? - 知乎",
+        "excerpt_en": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎; 经常便秘日常吃什么? - 知乎; 便秘应该吃什么? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  }
+}

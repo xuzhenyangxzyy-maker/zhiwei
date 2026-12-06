@@ -1,0 +1,163 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-11-30T14:55:46.963Z",
+  "imported_by": "AI 导入台（zhida-fast-1p5）",
+  "topic": "便秘",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "维他",
+      "upvotes": 40
+    },
+    {
+      "title": "经常便秘日常吃什么? - 知乎",
+      "url": "https://www.zhihu.com/question/28501228/answer/1941636029078565117?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "像不像三分样",
+      "upvotes": 47
+    },
+    {
+      "title": "便秘应该吃什么? - 知乎",
+      "url": "https://www.zhihu.com/question/346534630/answer/13908262090?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "注册营养师刘又姣",
+      "upvotes": 26
+    },
+    {
+      "title": "便秘吃香蕉?首份《便秘饮食指南》发布:这种水果才是通便NO.1! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/78363791915?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "食栗派的红烧肉",
+      "upvotes": 2
+    },
+    {
+      "title": "喝什么能通便啊 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1956992393812345608?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "腾讯医典",
+      "upvotes": 0
+    }
+  ],
+  "payload": {
+    "conditions": [
+      {
+        "id": "constipation",
+        "zh": "便秘",
+        "en": "Constipation",
+        "pattern_zh": "偏膳食纤维与水分摄入不足、肠道蠕动偏弱",
+        "pattern_en": "Tends toward low fiber and fluid intake with sluggish bowel movement",
+        "read_zh": "便秘常与膳食纤维和水分摄入不足、久坐少动等因素相关，饮食上可优先增加含水溶性膳食纤维的食物和足量饮水。饮食调整属于日常科普方向，持续不缓解或伴报警症状时应及时就医。",
+        "read_en": "Constipation is often related to insufficient dietary fiber and fluid intake and a sedentary lifestyle; increasing soluble-fiber foods and drinking enough water is a reasonable dietary focus. Dietary adjustment is general education only, and persistent symptoms or alarm signs call for prompt medical care.",
+        "keywords": [
+          "大便干硬",
+          "排便费力",
+          "hard stools",
+          "difficulty passing stool"
+        ],
+        "directions": [
+          {
+            "title_zh": "燕麦小米粥",
+            "title_en": "Oat and Millet Porridge",
+            "mood_zh": "全谷物替代精制主食",
+            "mood_en": "Whole grains replacing refined staples",
+            "why_zh": "用燕麦等全谷物替代部分精制米面，有助于增加膳食纤维摄入，是长期饮食调整中较可取的方向。",
+            "why_en": "Replacing part of refined rice and flour with whole grains such as oats helps increase fiber intake and is a sensible long-term dietary direction.",
+            "items": [
+              {
+                "id": "oats",
+                "q": "40克",
+                "q_zh": "40克"
+              },
+              {
+                "id": "millet",
+                "q": "30克",
+                "q_zh": "30克"
+              }
+            ],
+            "steps_zh": [
+              "燕麦与小米淘洗后加足量清水浸泡10分钟",
+              "大火煮开后转小火煮20分钟至黏稠即可"
+            ],
+            "steps_en": [
+              "Rinse oats and millet, soak in plenty of water for 10 minutes",
+              "bring to a boil, then simmer 20 minutes until thick"
+            ],
+            "freq_zh": "每周3到5次",
+            "freq_en": "3 to 5 times per week",
+            "cautions_zh": [
+              "腹胀明显或对燕麦不耐受时先别吃",
+              "便秘持续超过数周不缓解，或出现便血、明显腹痛、体重下降时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid if bloating is marked or oats are poorly tolerated",
+              "see a doctor if constipation persists for weeks, or if there is blood in stool, marked abdominal pain, or weight loss"
+            ],
+            "sources": [
+              "ai-mx3e4ff7"
+            ],
+            "id": "constipation_d1"
+          },
+          {
+            "title_zh": "蜂蜜温水",
+            "title_en": "Warm Honey Water",
+            "mood_zh": "温和补充水分的日常饮品",
+            "mood_en": "A gentle daily drink for fluid intake",
+            "why_zh": "足量饮水有助于软化粪便，温蜂蜜水是较易坚持的补水方式，宜用温开水冲调。",
+            "why_en": "Adequate fluid intake helps soften stool, and warm honey water is an easy way to stay hydrated; use warm rather than boiling water.",
+            "items": [
+              {
+                "id": "honey",
+                "q": "1小勺",
+                "q_zh": "1小勺"
+              }
+            ],
+            "steps_zh": [
+              "取蜂蜜放入杯中",
+              "用温开水冲调搅匀后饮用"
+            ],
+            "steps_en": [
+              "Put honey into a cup",
+              "dissolve in warm water, stir and drink"
+            ],
+            "freq_zh": "每天1到2次",
+            "freq_en": "1 to 2 times per day",
+            "cautions_zh": [
+              "1岁以下婴儿禁止食用蜂蜜，血糖控制不佳者先别加蜂蜜",
+              "便秘伴剧烈腹痛、呕吐或停止排气排便时该去医院"
+            ],
+            "cautions_en": [
+              "Honey must not be given to infants under 1 year, and those with poorly controlled blood sugar should skip the honey",
+              "see a doctor if constipation comes with severe abdominal pain, vomiting, or absence of stool and gas"
+            ],
+            "sources": [
+              "ai-mx3e4ff7"
+            ],
+            "id": "constipation_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3e4ff7": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎；经常便秘日常吃什么? - 知乎；便秘应该吃什么? - 知乎",
+        "excerpt_en": "慢性便秘:英国饮食协会2025《成人慢性便秘饮食管理指南》 - 知乎; 经常便秘日常吃什么? - 知乎; 便秘应该吃什么? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  }
+}

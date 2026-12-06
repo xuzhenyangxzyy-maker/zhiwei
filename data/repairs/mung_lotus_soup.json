@@ -1,0 +1,33 @@
+{
+  "plan_id": "mung_lotus_soup",
+  "title": "绿豆莲子汤",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "绿豆在传统食养里是最常见的清火食材，莲子带一点收敛的回甘，煮成汤水比冰饮更不伤胃。传统上认为适合火气大、口苦、脸上冒东西的那几天。",
+    "why_en": "Mung bean is the most common cooling ingredient in traditional food therapy, and lotus seed adds a slightly astringent sweetness; cooked as a soup it is considered gentler on the stomach than iced drinks. Traditionally it is regarded as suitable for days when you feel \"heaty,\" have a bitter mouth, or break out on the face.",
+    "cautions_zh": [
+      "怕冷、吃凉就腹泻的人，以及经期前后，请先别喝。",
+      "持续发热、明显口疮两周不好，请及时到医院就诊。"
+    ],
+    "cautions_en": [
+      "People who feel cold easily or get diarrhea after cold foods, and those around their menstrual period, should not drink this for now.",
+      "If fever persists or noticeable mouth sores do not improve within two weeks, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "绿豆和莲子提前泡 1 小时。",
+      "加水煮开后转小火 30 分钟，煮到开花。",
+      "关火前放冰糖，温热着喝。"
+    ],
+    "steps_en": [
+      "Soak the mung beans and lotus seeds in advance for 1 hour.",
+      "Add water, bring to a boil, then simmer on low heat for 30 minutes until the beans split open.",
+      "Add rock sugar just before turning off the heat, and drink it warm."
+    ],
+    "note": "把「少喝」「先停」统一改为「请先别喝」，并把就医表述改为「及时到医院就诊」。"
+  },
+  "hash": "85|1"
+}

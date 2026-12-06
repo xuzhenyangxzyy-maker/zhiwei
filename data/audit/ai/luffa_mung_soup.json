@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "luffa_mung_soup",
+  "score": 80,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "未写何种情况别吃及何时就医",
+      "fix": "补充脾胃虚寒停用与就医提示"
+    }
+  ],
+  "summary": "细节可执行；安全提示偏弱缺就医指引。"
+}

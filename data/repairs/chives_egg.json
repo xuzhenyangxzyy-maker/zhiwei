@@ -1,0 +1,36 @@
+{
+  "plan_id": "chives_egg",
+  "title": "韭菜炒鸡蛋",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "韭菜在传统食养里属温性，配鸡蛋一起炒，热乎、下饭、有蛋白。传统上认为适合手脚偏凉、又不想只喝甜汤的人，这道更实在，也有人反馈吃完身上暖和。",
+    "why_en": "In traditional food therapy, chives are considered warming; stir-fried with eggs they make a hot, hearty dish with protein. Traditionally it is thought to suit people whose hands and feet feel cold and who don't want only sweet soups — this dish is more substantial, and some people report feeling warmer after eating it.",
+    "cautions_zh": [
+      "口干、长痘、便秘时先别吃（偏温）。",
+      "胃不好的人别空腹吃，容易烧心。",
+      "如果吃完出现明显胃痛、反酸加重、腹泻或过敏反应，应停止食用并及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "Skip it when you have a dry mouth, breakouts, or constipation (it is considered warming).",
+      "People with a sensitive stomach should not eat it on an empty stomach — it can cause heartburn.",
+      "If you get marked stomach pain, worse acid reflux, diarrhea, or an allergic reaction after eating, stop and go to a hospital promptly."
+    ],
+    "steps_zh": [
+      "韭菜洗净切段，鸡蛋打散。",
+      "热锅快炒鸡蛋盛出。",
+      "下韭菜大火 1 分钟，回锅拌匀。"
+    ],
+    "steps_en": [
+      "Wash and cut the chives into sections; beat the eggs.",
+      "Quickly scramble the eggs in a hot pan and set aside.",
+      "Add the chives and stir-fry over high heat for 1 minute, then return the eggs to the pan and toss to mix."
+    ],
+    "note": "在「为什么」中改为「传统上认为／有人反馈」的表述，去掉效果暗示；在「注意」中补充什么情况该去医院，其余未改。"
+  },
+  "hash": "78|2"
+}

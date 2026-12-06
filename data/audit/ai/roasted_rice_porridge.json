@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "roasted_rice_porridge",
+  "score": 68,
+  "verdict": "review",
+  "items": {
+    "cite": "fail",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为体质速查资料，不含焦米粥内容",
+      "fix": "换用含炒米止泻用法的来源"
+    }
+  ],
+  "summary": "做法频次具体，已写脱水就医提示；仅来源对不上。"
+}

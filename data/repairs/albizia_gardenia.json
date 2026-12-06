@@ -1,0 +1,31 @@
+{
+  "plan_id": "albizia_gardenia",
+  "title": "合欢栀子百合饮",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "传统上认为栀子偏清、合欢安、百合润，更适合「烦到睡不着」而不是「虚到睡不着」的情形，有人反馈喝了比较安定。",
+    "why_en": "Traditionally, gardenia is regarded as cooling, albizia as calming, and lily bulb as moistening, so this drink is considered better suited to feeling restless and unable to sleep than to feeling depleted and unable to sleep. Some people report feeling calmer after drinking it.",
+    "cautions_zh": [
+      "栀子偏寒，脾胃虚寒、容易腹泻的人，以及孕期人群，请先别喝。",
+      "失眠持续数周、白天功能明显受影响，或伴有心慌、情绪低落时，请及时到医院就诊，不要用这道饮品代替就医。"
+    ],
+    "cautions_en": [
+      "Gardenia is considered cold in nature. People with weak or cold digestion who are prone to diarrhea, as well as those who are pregnant, should not drink this for now.",
+      "If insomnia lasts for weeks, noticeably affects daytime functioning, or comes with palpitations or low mood, see a doctor promptly. Do not use this drink as a substitute for medical care."
+    ],
+    "steps_zh": [
+      "栀子拍碎，和合欢、百合一起加 500 ml 水煮 12 分钟。",
+      "温到不烫嘴再加蜂蜜。"
+    ],
+    "steps_en": [
+      "Crush the gardenia, then simmer it with the albizia and lily bulb in 500 ml of water for 12 minutes.",
+      "Let it cool until it is comfortable to drink, then add the honey."
+    ],
+    "note": "把注意里「减半」「不用」改成明确的「先别喝」，并将就医条件改为「及时」，避免用量调整和替代就医的表述。"
+  },
+  "hash": "30|1"
+}

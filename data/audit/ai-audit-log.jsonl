@@ -1,0 +1,16 @@
+{"at":"2026-11-30T15:23:34.850Z","job":"ai-audit","model":"zhida-fast-1p5","judged":16,"counts":{"fail":6,"review":6,"pass":4},"issue_types":{"safety":11,"duplicate":2,"cite":3}}
+{"at":"2026-11-30T15:24:53.604Z","job":"ai-audit","model":"zhida-fast-1p5","judged":24,"counts":{"fail":7,"review":14,"pass":3},"issue_types":{"safety":12,"credibility":1,"duplicate":5,"cite":7}}
+{"at":"2026-11-30T15:27:31.968Z","job":"ai-audit","model":"zhida-fast-1p5","judged":53,"counts":{"fail":22,"review":23,"pass":8},"issue_types":{"safety":30,"duplicate":14,"cite":17,"credibility":2,"compliance":1}}
+{"at":"2026-11-30T15:28:48.604Z","job":"ai-audit","model":"zhida-fast-1p5","judged":60,"counts":{"fail":23,"review":27,"pass":10},"issue_types":{"safety":35,"duplicate":13,"cite":17,"credibility":3,"compliance":1}}
+{"at":"2026-11-30T15:29:04.286Z","job":"ai-audit","model":"zhida-fast-1p5","judged":60,"counts":{"fail":23,"review":27,"pass":10},"issue_types":{"safety":35,"credibility":3,"duplicate":13,"cite":18,"compliance":1}}
+{"at":"2026-11-30T15:29:26.283Z","job":"ai-audit","model":"zhida-fast-1p5","judged":60,"counts":{"fail":23,"review":28,"pass":9},"issue_types":{"safety":35,"credibility":3,"duplicate":14,"cite":18,"compliance":1}}
+{"at":"2026-11-30T15:32:20.975Z","job":"ai-audit","model":"zhida-fast-1p5","judged":60,"counts":{"review":32,"pass":6,"fail":22},"issue_types":{"safety":35,"duplicate":12,"cite":26,"compliance":4,"credibility":2}}
+{"at":"2026-11-30T15:32:55.578Z","job":"ai-audit","model":"zhida-fast-1p5","judged":60,"counts":{"review":33,"pass":6,"fail":21},"issue_types":{"safety":35,"duplicate":12,"cite":26,"compliance":4,"credibility":1}}
+{"at":"2026-11-30T15:37:23.320Z","job":"ai-audit","model":"zhida-fast-1p5","judged":60,"counts":{"pass":11,"fail":20,"review":29},"issue_types":{"duplicate":11,"cite":23,"safety":30,"compliance":3}}
+{"at":"2026-11-30T15:39:01.230Z","job":"ai-audit","model":"zhida-fast-1p5","judged":64,"counts":{"fail":20,"pass":11,"review":33},"issue_types":{"safety":27,"duplicate":15,"cite":31,"compliance":2}}
+{"at":"2026-12-01T04:24:17.178Z","job":"ai-audit","model":"zhida-fast-1p5","judged":83,"counts":{"pass":20,"fail":24,"review":39},"issue_types":{"duplicate":16,"safety":31,"cite":37,"compliance":3,"credibility":2}}
+{"at":"2026-12-01T04:25:55.439Z","job":"ai-audit","model":"zhida-fast-1p5","judged":88,"counts":{"fail":25,"pass":21,"review":42},"issue_types":{"safety":28,"cite":31,"duplicate":22,"compliance":4,"credibility":2}}
+{"at":"2026-12-01T04:26:44.633Z","job":"ai-audit","model":"zhida-fast-1p5","judged":84,"counts":{"fail":25,"pass":23,"review":36},"issue_types":{"safety":27,"cite":24,"duplicate":18,"compliance":4,"credibility":1}}
+{"at":"2026-12-01T04:27:30.750Z","job":"ai-audit","model":"zhida-fast-1p5","judged":89,"counts":{"pass":23,"fail":24,"review":42},"issue_types":{"duplicate":22,"cite":34,"compliance":4,"safety":22,"credibility":1}}
+{"at":"2026-12-01T04:32:44.438Z","job":"ai-audit","model":"zhida-fast-1p5","judged":84,"counts":{"review":38,"pass":21,"fail":25},"issue_types":{"safety":22,"cite":30,"duplicate":18,"compliance":4,"credibility":1}}
+{"at":"2026-12-01T04:33:19.206Z","job":"ai-audit","model":"zhida-fast-1p5","judged":89,"counts":{"review":41,"pass":22,"fail":26},"issue_types":{"safety":20,"cite":38,"duplicate":23,"compliance":4,"credibility":3}}

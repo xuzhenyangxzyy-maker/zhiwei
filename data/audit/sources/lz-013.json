@@ -1,0 +1,112 @@
+{
+  "source_id": "lz-013",
+  "title": "有什么有效且方便的缓解痛经的方法? - 知乎",
+  "author": "wxj",
+  "url": "https://www.zhihu.com/question/458764065/answer/2650491606?utm_medium=openapi_platform&utm_source=b38f6831b176",
+  "kind": "zhihu_live",
+  "level": "L4",
+  "audited_at": "2026-12-01T04:32:30.782Z",
+  "rules_version": "v1",
+  "score": 12,
+  "max_score": 13,
+  "verdict": "pass",
+  "citable": true,
+  "must_fix": [],
+  "checks": {
+    "provenance": {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "url_kind": "answer",
+      "url": "https://www.zhihu.com/question/458764065/answer/2650491606?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "items": [
+        {
+          "ok": true,
+          "msg": "原帖链接（answer），可点开"
+        }
+      ],
+      "live_check": {
+        "state": "ok",
+        "note": "官方 API 仍能取到该回答（50 条）"
+      }
+    },
+    "compliance": {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "warn",
+      "score": 1,
+      "hits": {
+        "hard": [],
+        "soft": [
+          "疗效"
+        ]
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "诊疗口吻：疗效"
+        }
+      ]
+    },
+    "commerce": {
+      "key": "commerce",
+      "name": "商业推广",
+      "verdict": "pass",
+      "score": 2,
+      "hits": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无加微信/扫码/代购/下单"
+        }
+      ]
+    },
+    "credibility": {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "pass",
+      "score": 3,
+      "judge": "high",
+      "upvotes": 141,
+      "items": [
+        {
+          "ok": true,
+          "msg": "模型复核：高置信饮食内容"
+        },
+        {
+          "ok": true,
+          "msg": "赞同 141"
+        }
+      ]
+    },
+    "duplicate": {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "dup_of": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无重复"
+        }
+      ]
+    },
+    "completeness": {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "四项齐全"
+        }
+      ]
+    }
+  }
+}

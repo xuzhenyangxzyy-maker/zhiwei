@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "lily_rose_lotus",
+  "score": 76,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为焦虑饮食帖，未具体涉及百合玫瑰莲子茶",
+      "fix": "补充安神茶饮配方的直接来源"
+    }
+  ],
+  "summary": "配方可执行，就医提示清晰；来源与具体茶方对应不足。"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "lotus_ophiopogon",
+  "score": 20,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "含仅药用莲子心、麦冬，不应入食疗方案",
+      "fix": "移除两味药或改食材"
+    }
+  ],
+  "summary": "两味仅药用食材入方，细节虽足但安全性不符"
+}

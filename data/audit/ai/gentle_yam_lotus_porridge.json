@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "gentle_yam_lotus_porridge",
+  "score": 72,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复清单里就是同名山药莲子小米粥",
+      "fix": "与同名条目合并或删除其一"
+    },
+    {
+      "type": "cite",
+      "detail": "来源标题为体质速查、抗过敏食物，未直接支撑此粥",
+      "fix": "补充直接支撑该粥的资料或降低引用"
+    }
+  ],
+  "summary": "细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上"
+}

@@ -1,0 +1,795 @@
+{
+  "generated_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "judged": 89,
+  "counts": {
+    "review": 41,
+    "pass": 22,
+    "fail": 26
+  },
+  "issue_types": {
+    "safety": 20,
+    "cite": 38,
+    "duplicate": 23,
+    "compliance": 4,
+    "credibility": 3
+  },
+  "items": [
+    {
+      "plan_id": "lamb_soup",
+      "verdict": "review",
+      "score": 55,
+      "summary": "细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱",
+      "issues": [
+        "safety",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "ginger_tea",
+      "verdict": "pass",
+      "score": 85,
+      "summary": "配料做法频次齐全，血糖偏高已有提醒，无违规表述",
+      "issues": []
+    },
+    {
+      "plan_id": "chives_egg",
+      "verdict": "review",
+      "score": 70,
+      "summary": "家常菜细节足、禁忌与就医提示齐全，来源关联性一般",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "millet_porridge",
+      "verdict": "pass",
+      "score": 88,
+      "summary": "用量做法明确，写明持续胃痛黑便就医，无违规",
+      "issues": []
+    },
+    {
+      "plan_id": "yam_chicken",
+      "verdict": "pass",
+      "score": 88,
+      "summary": "食材做法清晰，注明发热咽痛先停，来源对得上",
+      "issues": []
+    },
+    {
+      "plan_id": "fungus_pear",
+      "verdict": "fail",
+      "score": 20,
+      "summary": "与自身条目重复；另缺特殊人群禁忌说明",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "mung_soup",
+      "verdict": "pass",
+      "score": 85,
+      "summary": "食材用量做法频次完整，来源为清热降火帖对得上，禁忌与就医提示齐全",
+      "issues": []
+    },
+    {
+      "plan_id": "daikon_honey_drink",
+      "verdict": "pass",
+      "score": 90,
+      "summary": "用量做法频次清楚，婴儿与血糖禁忌及就医提示齐全",
+      "issues": []
+    },
+    {
+      "plan_id": "adzuki_water",
+      "verdict": "pass",
+      "score": 86,
+      "summary": "写明孕期不放薏米，炒制做法与频次具体",
+      "issues": []
+    },
+    {
+      "plan_id": "wintermelon_soup",
+      "verdict": "review",
+      "score": 80,
+      "summary": "用量做法频次清楚，禁忌与就医提示齐，来源略泛",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "jujube_porridge",
+      "verdict": "pass",
+      "score": 80,
+      "summary": "酸枣仁百合莲子在目录内，做法频次清楚，长期失眠就医提示到位",
+      "issues": []
+    },
+    {
+      "plan_id": "longan_sweet",
+      "verdict": "review",
+      "score": 62,
+      "summary": "甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。",
+      "issues": []
+    },
+    {
+      "plan_id": "insomnia_d1",
+      "verdict": "review",
+      "score": 85,
+      "summary": "配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复",
+      "issues": [
+        "cite",
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "insomnia_d2",
+      "verdict": "review",
+      "score": 85,
+      "summary": "配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复",
+      "issues": [
+        "cite",
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "astragalus_chicken",
+      "verdict": "pass",
+      "score": 82,
+      "summary": "黄芪鸡肉搭配完整，感冒发热与慢病用药提示到位，来源对得上",
+      "issues": []
+    },
+    {
+      "plan_id": "brown_sugar_ginger",
+      "verdict": "pass",
+      "score": 78,
+      "summary": "经期受凉场景与来源痛经缓解帖对得上，经量大减姜与就医提示齐全",
+      "issues": []
+    },
+    {
+      "plan_id": "dongquai_egg",
+      "verdict": "review",
+      "score": 68,
+      "summary": "细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "rose_peel_tea",
+      "verdict": "review",
+      "score": 68,
+      "summary": "茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "bergamot_malt",
+      "verdict": "review",
+      "score": 74,
+      "summary": "用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "plumflower_yam",
+      "verdict": "fail",
+      "score": 45,
+      "summary": "做法完整，但「理气不伤胃」属功效表述；需改中性描述。",
+      "issues": [
+        "compliance"
+      ]
+    },
+    {
+      "plan_id": "peel_poria_porridge",
+      "verdict": "review",
+      "score": 80,
+      "summary": "食材用量做法明确，注意项完整；来源与配方对应度一般。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "bergamot_peel_tea",
+      "verdict": "review",
+      "score": 82,
+      "summary": "细节与禁忌就医提示齐全，仅有一处药物对比措辞",
+      "issues": [
+        "compliance"
+      ]
+    },
+    {
+      "plan_id": "mulberry_goji_tea",
+      "verdict": "fail",
+      "score": 55,
+      "summary": "配方做法清楚、禁忌与就医提示齐全，但来源标题与方案内容对不上",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "liver_spinach_soup",
+      "verdict": "review",
+      "score": 66,
+      "summary": "做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "lily_rose_lotus",
+      "verdict": "review",
+      "score": 76,
+      "summary": "配方可执行，就医提示清晰；来源与具体茶方对应不足。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "bamboo_albizia",
+      "verdict": "fail",
+      "score": 20,
+      "summary": "含仅药用食材，违反食疗定位，安全性不通过。",
+      "issues": [
+        "safety",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "rose_lily_tea",
+      "verdict": "review",
+      "score": 68,
+      "summary": "做法和孕期提示到位，但来源标题与配方对不上",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "albizia_gardenia",
+      "verdict": "fail",
+      "score": 30,
+      "summary": "含仅药用合欢花，虽写了孕期禁忌仍不合规",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "lotus_ophiopogon",
+      "verdict": "fail",
+      "score": 20,
+      "summary": "两味仅药用食材入方，细节虽足但安全性不符",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "celery_pear_juice",
+      "verdict": "review",
+      "score": 75,
+      "summary": "做法简单可执行，寒凉与就医提示有，来源关联偏泛",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "mung_lotus_soup",
+      "verdict": "review",
+      "score": 74,
+      "summary": "做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "five_grain_porridge",
+      "verdict": "review",
+      "score": 70,
+      "summary": "细节可行、血糖提示到位，来源关联偏弱需复核。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "goji_pear_soup",
+      "verdict": "review",
+      "score": 75,
+      "summary": "甜汤细节齐备、禁忌与就医写清；同名重复需人工核。",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "shiitake_chicken_soup",
+      "verdict": "review",
+      "score": 70,
+      "summary": "做法清楚、就医提示到位，来源关联偏弱需复核。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "astragalus_codonopsis_porridge",
+      "verdict": "pass",
+      "score": 70,
+      "summary": "黄芪党参粥做法频次清楚，禁忌与就医提示齐全，可放行。",
+      "issues": []
+    },
+    {
+      "plan_id": "yam_lotus_chicken",
+      "verdict": "pass",
+      "score": 88,
+      "summary": "来源对得上，无违规表述，含食材用量做法频次，注意事项完整。",
+      "issues": []
+    },
+    {
+      "plan_id": "shenqi_tea",
+      "verdict": "fail",
+      "score": 40,
+      "summary": "与疑似重复条目实为同一道参芪茶，判重复。",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "ginger_peel_lamb",
+      "verdict": "review",
+      "score": 84,
+      "summary": "来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "longan_walnut_porridge",
+      "verdict": "fail",
+      "score": 55,
+      "summary": "核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "chive_shrimp",
+      "verdict": "review",
+      "score": 86,
+      "summary": "食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "wintermelon_adzuki_soup",
+      "verdict": "fail",
+      "score": 40,
+      "summary": "来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。",
+      "issues": [
+        "cite",
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "daikon_water",
+      "verdict": "fail",
+      "score": 45,
+      "summary": "来源不可引用；胃溃疡等仅写少量未给就医提示。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "jobtears_adzuki_soup",
+      "verdict": "pass",
+      "score": 88,
+      "summary": "湿气体质食疗，食材用量做法频次齐全，孕期禁忌与就医提示明确",
+      "issues": []
+    },
+    {
+      "plan_id": "wintermelon_peel_soup",
+      "verdict": "pass",
+      "score": 90,
+      "summary": "冬瓜配陈皮生姜，细节完整，虚寒禁忌与急症就医提示到位",
+      "issues": []
+    },
+    {
+      "plan_id": "adzuki_purslane_soup",
+      "verdict": "review",
+      "score": 80,
+      "summary": "来源与做法用量可执行；安全提示仅覆盖孕期。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "luffa_mung_soup",
+      "verdict": "review",
+      "score": 80,
+      "summary": "细节可执行；安全提示偏弱缺就医指引。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "celery_couchgrass",
+      "verdict": "review",
+      "score": 80,
+      "summary": "来源、做法可用；安全项仅警示无就医指引。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "salvia_hawthorn_tea",
+      "verdict": "fail",
+      "score": 25,
+      "summary": "含仅药用丹参，按规则safety=fail。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "woodear_nori_soup",
+      "verdict": "review",
+      "score": 70,
+      "summary": "做法清晰；安全项提醒不足需完善。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "rose_peach_porridge",
+      "verdict": "fail",
+      "score": 40,
+      "summary": "含仅药用桃仁，虽标孕期禁忌仍safety=fail。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "woodear_dates_soup",
+      "verdict": "pass",
+      "score": 82,
+      "summary": "木耳红枣甜汤，抗凝药与经量多禁忌明确，用量做法可执行",
+      "issues": []
+    },
+    {
+      "plan_id": "rose_bergamot_tea",
+      "verdict": "fail",
+      "score": 45,
+      "summary": "含治疗表述且夸大；引用支撑偏弱。",
+      "issues": [
+        "compliance",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "kumquat_peel_water",
+      "verdict": "review",
+      "score": 72,
+      "summary": "细节可执行，但原帖与理气不对应，安全提醒不全",
+      "issues": [
+        "cite",
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "garland_tofu_soup",
+      "verdict": "review",
+      "score": 70,
+      "summary": "做法清楚，但来源与汤不对应，安全提醒不完整",
+      "issues": [
+        "cite",
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "gentle_yam_lotus_porridge",
+      "verdict": "review",
+      "score": 72,
+      "summary": "细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "gentle_ginger_date_tea",
+      "verdict": "review",
+      "score": 75,
+      "summary": "食材做法频次可执行，但同名重复且来源标题对不上",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "gentle_porridge",
+      "verdict": "fail",
+      "score": 55,
+      "summary": "与另一条山药小米粥重复，安全提醒也不够",
+      "issues": [
+        "duplicate",
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "gentle_tea",
+      "verdict": "fail",
+      "score": 58,
+      "summary": "与另一条姜枣茶重复，且缺血糖高等禁忌",
+      "issues": [
+        "duplicate",
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "millet_yam_porridge",
+      "verdict": "fail",
+      "score": 30,
+      "summary": "内容本身合规可执行，但与同名条目完全重复，需合并",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "daikon_shiitake_soup",
+      "verdict": "pass",
+      "score": 90,
+      "summary": "萝卜香菇清汤，配伍与做法清晰，人参错开及腹胀就医提示合理",
+      "issues": []
+    },
+    {
+      "plan_id": "nori_tofu_soup",
+      "verdict": "pass",
+      "score": 88,
+      "summary": "紫菜豆腐汤简单可操作，甲状腺与痛风人群已提醒咨询医生",
+      "issues": []
+    },
+    {
+      "plan_id": "constipation_d2",
+      "verdict": "fail",
+      "score": 45,
+      "summary": "陈皮蜂蜜水与疑似重复条目重叠，建议只保留一条蜂蜜类方案",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "constipation_d1",
+      "verdict": "review",
+      "score": 80,
+      "summary": "燕麦粥有食材用量做法频次，禁忌与就医提示齐全，来源为检索素材可接受",
+      "issues": []
+    },
+    {
+      "plan_id": "spinach_tofu_soup",
+      "verdict": "review",
+      "score": 70,
+      "summary": "食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "cough_with_phlegm_d1",
+      "verdict": "pass",
+      "score": 85,
+      "summary": "食材做法清楚，禁忌与就医提醒齐全",
+      "issues": []
+    },
+    {
+      "plan_id": "cough_with_phlegm_d2",
+      "verdict": "review",
+      "score": 55,
+      "summary": "做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d1",
+      "verdict": "review",
+      "score": 74,
+      "summary": "用量做法细致、就医提示明确，但同名重复且来源笼统",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d2",
+      "verdict": "fail",
+      "score": 45,
+      "summary": "陈皮蜂蜜水重复出现，应合并；其余项可用",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "peel_hawthorn_drink",
+      "verdict": "pass",
+      "score": 85,
+      "summary": "陈皮山楂饮已标注孕期慎用山楂，含禁忌与就医提示，可用。",
+      "issues": []
+    },
+    {
+      "plan_id": "difficulty_falling_asleep_at_nig_d1",
+      "verdict": "review",
+      "score": 58,
+      "summary": "细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "difficulty_falling_asleep_at_nig_d2",
+      "verdict": "review",
+      "score": 76,
+      "summary": "配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "mouth_ulcers_d1",
+      "verdict": "review",
+      "score": 78,
+      "summary": "冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写",
+      "issues": [
+        "credibility"
+      ]
+    },
+    {
+      "plan_id": "mouth_ulcers_d2",
+      "verdict": "pass",
+      "score": 86,
+      "summary": "小米鸡蛋粥食材用量做法频次齐全，过敏与就医禁忌明确",
+      "issues": []
+    },
+    {
+      "plan_id": "mouth_ulcers_d3",
+      "verdict": "pass",
+      "score": 84,
+      "summary": "银耳莲子羹软糯温凉适口，控糖与变质警示及就医提示齐全",
+      "issues": []
+    },
+    {
+      "plan_id": "afternoon_slump_d1",
+      "verdict": "fail",
+      "score": 35,
+      "summary": "来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。",
+      "issues": [
+        "cite",
+        "duplicate",
+        "safety",
+        "compliance"
+      ]
+    },
+    {
+      "plan_id": "sesame_paste",
+      "verdict": "review",
+      "score": 72,
+      "summary": "黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "roasted_rice_porridge",
+      "verdict": "review",
+      "score": 68,
+      "summary": "做法频次具体，已写脱水就医提示；仅来源对不上。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "yam_lotus_porridge",
+      "verdict": "fail",
+      "score": 50,
+      "summary": "山药莲子粥做法用量清楚，但与疑似重复条目同款需合并",
+      "issues": [
+        "duplicate"
+      ]
+    },
+    {
+      "plan_id": "yam_lotus_porridge",
+      "verdict": "review",
+      "score": 70,
+      "summary": "细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "lily_polygonatum_soup",
+      "verdict": "pass",
+      "score": 88,
+      "summary": "食材用量做法频次齐全，无疗效承诺，禁忌与就医提示到位，来源与阴虚主题相符。",
+      "issues": []
+    },
+    {
+      "plan_id": "ophiopogon_dendrobium_tea",
+      "verdict": "fail",
+      "score": 30,
+      "summary": "含仅药用麦冬，按事实判定安全不通过，其余项尚可。",
+      "issues": [
+        "safety"
+      ]
+    },
+    {
+      "plan_id": "sesame_mulberry_porridge",
+      "verdict": "pass",
+      "score": 87,
+      "summary": "含用量做法频次，过敏与腹泻禁忌及就医提示齐备，来源与阴虚主题相符。",
+      "issues": []
+    },
+    {
+      "plan_id": "toasted_jobtears_poria",
+      "verdict": "fail",
+      "score": 62,
+      "summary": "配方与禁忌合理，但引用来源被标记不可引用且内容对不上。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "constipation_d1",
+      "verdict": "review",
+      "score": 79,
+      "summary": "可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。",
+      "issues": [
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "constipation_d2",
+      "verdict": "fail",
+      "score": 55,
+      "summary": "蜂蜜温水与疑似条目重复，配方细节偏少，来源偏泛。",
+      "issues": [
+        "duplicate",
+        "credibility"
+      ]
+    },
+    {
+      "plan_id": "constipation_d2",
+      "verdict": "fail",
+      "score": 52,
+      "summary": "配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d2",
+      "verdict": "fail",
+      "score": 30,
+      "summary": "疑与同名条目重复，且来源标题泛化难对应；安全表述齐全，做法用量可执行。",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d2",
+      "verdict": "fail",
+      "score": 45,
+      "summary": "与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。",
+      "issues": [
+        "duplicate",
+        "cite"
+      ]
+    },
+    {
+      "plan_id": "mulberry_goji_tea",
+      "verdict": "review",
+      "score": 70,
+      "summary": "来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。",
+      "issues": [
+        "cite",
+        "credibility"
+      ]
+    }
+  ]
+}

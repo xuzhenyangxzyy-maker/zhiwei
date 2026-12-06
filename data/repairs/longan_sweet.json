@@ -1,0 +1,33 @@
+{
+  "plan_id": "longan_sweet",
+  "title": "桂圆红枣莲子甜汤",
+  "patched_at": "2026-12-01T04:24:17.243Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "如果喝不惯没味道的粥，甜汤是更容易坚持的做法——能长期坚持的饮食习惯才有意义。传统上认为桂圆、红枣、莲子搭配偏温润，适合当作睡前的小点心。",
+    "why_en": "If you don't like bland porridge, a sweet soup is an easier way to keep the habit going—and a habit you can stick to is what matters. Traditionally, longan, red dates and lotus seeds are considered gently warming, making this a suitable small bedtime snack.",
+    "cautions_zh": [
+      "容易上火、长痘或正处在口腔溃疡、咽喉肿痛期间，先别喝。",
+      "血糖偏高者不加糖；若喝后出现明显不适或血糖波动，请及时到医院就诊，不要用这道甜汤代替就医。"
+    ],
+    "cautions_en": [
+      "Skip it if you are prone to heatiness, breakouts, or currently have mouth ulcers or a sore throat.",
+      "If your blood sugar is high, leave out the sugar; if you feel clearly unwell or your blood sugar swings after drinking it, see a doctor promptly rather than relying on this sweet soup instead of medical care."
+    ],
+    "steps_zh": [
+      "莲子泡 1 小时，先煮 25 分钟。",
+      "放红枣、桂圆再煮 10 分钟。",
+      "冰糖关火后加，睡前 1 小时喝小半碗。"
+    ],
+    "steps_en": [
+      "Soak the lotus seeds for 1 hour, then boil for 25 minutes.",
+      "Add the red dates and longan and simmer for another 10 minutes.",
+      "Add rock sugar after turning off the heat; drink about half a small bowl one hour before bed."
+    ],
+    "note": "注意项补明出现不适或血糖波动应及时就医、不以食疗替代就医，未改食材与用量。"
+  },
+  "hash": "75|1"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "goji_pear_soup",
+  "score": 75,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复条目与本品同名同物",
+      "fix": "人工确认是否合并为一条"
+    }
+  ],
+  "summary": "甜汤细节齐备、禁忌与就医写清；同名重复需人工核。"
+}

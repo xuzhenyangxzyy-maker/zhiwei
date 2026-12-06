@@ -1,0 +1,1021 @@
+{
+  "generated_at": "2026-12-01T04:33:01.060Z",
+  "rules_version": "v1",
+  "total": 89,
+  "counts": {
+    "review": 26,
+    "pass": 56,
+    "fail": 7
+  },
+  "by_check": {
+    "provenance": {
+      "pass": 84,
+      "warn": 5,
+      "fail": 0
+    },
+    "compliance": {
+      "pass": 84,
+      "warn": 1,
+      "fail": 4
+    },
+    "safety": {
+      "pass": 64,
+      "warn": 20,
+      "fail": 5
+    },
+    "credibility": {
+      "pass": 46,
+      "warn": 43,
+      "fail": 0
+    },
+    "duplicate": {
+      "pass": 64,
+      "warn": 25,
+      "fail": 0
+    },
+    "completeness": {
+      "pass": 88,
+      "warn": 1,
+      "fail": 0
+    }
+  },
+  "items": [
+    {
+      "plan_id": "lamb_soup",
+      "title": "当归生姜羊肉汤",
+      "symptom_id": "cold",
+      "verdict": "review",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "ginger_tea",
+      "title": "姜枣桂圆茶",
+      "symptom_id": "cold",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "chives_egg",
+      "title": "韭菜炒鸡蛋",
+      "symptom_id": "cold",
+      "verdict": "review",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "millet_porridge",
+      "title": "小米山药姜粥",
+      "symptom_id": "stomach",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "yam_chicken",
+      "title": "山药红枣鸡汤",
+      "symptom_id": "stomach",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "fungus_pear",
+      "title": "银耳雪梨百合羹",
+      "symptom_id": "heat",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "mung_soup",
+      "title": "绿豆百合汤",
+      "symptom_id": "heat",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "daikon_honey_drink",
+      "title": "白萝卜蜂蜜饮",
+      "symptom_id": "heat",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "adzuki_water",
+      "title": "赤小豆薏米水",
+      "symptom_id": "damp",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "wintermelon_soup",
+      "title": "冬瓜薏米排骨汤",
+      "symptom_id": "damp",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "jujube_porridge",
+      "title": "酸枣仁百合莲子粥",
+      "symptom_id": "sleep",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "longan_sweet",
+      "title": "桂圆红枣莲子甜汤",
+      "symptom_id": "sleep",
+      "verdict": "fail",
+      "score": 12,
+      "must_fix": [
+        "医疗红线"
+      ],
+      "review_points": []
+    },
+    {
+      "plan_id": "insomnia_d1",
+      "title": "小米桂圆酸枣仁粥",
+      "symptom_id": "sleep",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "insomnia_d2",
+      "title": "莲子百合雪梨羹",
+      "symptom_id": "sleep",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "astragalus_chicken",
+      "title": "黄芪红枣鸡汤",
+      "symptom_id": "fatigue",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "yam_lotus_porridge",
+      "title": "山药莲子小米粥",
+      "symptom_id": "fatigue",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "brown_sugar_ginger",
+      "title": "红糖姜茶",
+      "symptom_id": "period",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "dongquai_egg",
+      "title": "当归红枣煮鸡蛋",
+      "symptom_id": "period",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "rose_peel_tea",
+      "title": "玫瑰陈皮茶",
+      "symptom_id": "liver_qi",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "bergamot_malt",
+      "title": "佛手麦芽汤",
+      "symptom_id": "liver_qi",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "plumflower_yam",
+      "title": "梅花山药饮",
+      "symptom_id": "liver_stomach",
+      "verdict": "fail",
+      "score": 11,
+      "must_fix": [
+        "医疗红线"
+      ],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "peel_poria_porridge",
+      "title": "陈皮茯苓粥",
+      "symptom_id": "liver_stomach",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "bergamot_peel_tea",
+      "title": "佛手陈皮茶",
+      "symptom_id": "liver_stomach",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "mulberry_goji_tea",
+      "title": "桑葚枸杞桂圆茶",
+      "symptom_id": "liver_blood",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "liver_spinach_soup",
+      "title": "猪肝菠菜汤",
+      "symptom_id": "liver_blood",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "lily_rose_lotus",
+      "title": "百合玫瑰莲子茶",
+      "symptom_id": "liver_fire_mind",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "bamboo_albizia",
+      "title": "淡竹茹合欢汤",
+      "symptom_id": "liver_fire_mind",
+      "verdict": "fail",
+      "score": 10,
+      "must_fix": [
+        "安全性"
+      ],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "rose_lily_tea",
+      "title": "玫瑰百合饮",
+      "symptom_id": "liver_fire_mind",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "albizia_gardenia",
+      "title": "合欢栀子百合饮",
+      "symptom_id": "liver_fire_heart",
+      "verdict": "fail",
+      "score": 10,
+      "must_fix": [
+        "医疗红线",
+        "安全性"
+      ],
+      "review_points": []
+    },
+    {
+      "plan_id": "lotus_ophiopogon",
+      "title": "莲心麦冬粥",
+      "symptom_id": "liver_fire_heart",
+      "verdict": "fail",
+      "score": 8,
+      "must_fix": [
+        "医疗红线",
+        "安全性"
+      ],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "celery_pear_juice",
+      "title": "芹菜雪梨汁",
+      "symptom_id": "liver_fire_heart",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "mung_lotus_soup",
+      "title": "绿豆莲子汤",
+      "symptom_id": "liver_fire_heart",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "five_grain_porridge",
+      "title": "五谷山药粥",
+      "symptom_id": "balanced",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "goji_pear_soup",
+      "title": "枸杞雪梨汤",
+      "symptom_id": "balanced",
+      "verdict": "review",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "shiitake_chicken_soup",
+      "title": "香菇鸡片汤",
+      "symptom_id": "balanced",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "astragalus_codonopsis_porridge",
+      "title": "黄芪党参红枣粥",
+      "symptom_id": "qi_deficiency",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "yam_lotus_chicken",
+      "title": "山药莲子鸡汤",
+      "symptom_id": "qi_deficiency",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "shenqi_tea",
+      "title": "参芪茶",
+      "symptom_id": "qi_deficiency",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "ginger_peel_lamb",
+      "title": "生姜陈皮羊肉汤",
+      "symptom_id": "yang_deficiency",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "longan_walnut_porridge",
+      "title": "桂圆核桃小米粥",
+      "symptom_id": "yang_deficiency",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "chive_shrimp",
+      "title": "韭菜炒虾仁",
+      "symptom_id": "yang_deficiency",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "lily_polygonatum_soup",
+      "title": "百合玉竹银耳羹",
+      "symptom_id": "yin_deficiency",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "ophiopogon_dendrobium_tea",
+      "title": "麦冬石斛茶",
+      "symptom_id": "yin_deficiency",
+      "verdict": "fail",
+      "score": 10,
+      "must_fix": [
+        "安全性"
+      ],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "sesame_mulberry_porridge",
+      "title": "黑芝麻桑椹粥",
+      "symptom_id": "yin_deficiency",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "toasted_jobtears_poria",
+      "title": "炒薏米茯苓陈皮粥",
+      "symptom_id": "phlegm_damp",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": [
+        "可点回原帖"
+      ]
+    },
+    {
+      "plan_id": "wintermelon_adzuki_soup",
+      "title": "冬瓜赤小豆汤",
+      "symptom_id": "phlegm_damp",
+      "verdict": "review",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可点回原帖",
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "daikon_water",
+      "title": "白萝卜水",
+      "symptom_id": "phlegm_damp",
+      "verdict": "review",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可点回原帖",
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "jobtears_adzuki_soup",
+      "title": "薏米赤小豆汤",
+      "symptom_id": "phlegm_damp",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": [
+        "可点回原帖"
+      ]
+    },
+    {
+      "plan_id": "wintermelon_peel_soup",
+      "title": "冬瓜陈皮汤",
+      "symptom_id": "phlegm_damp",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": [
+        "可点回原帖"
+      ]
+    },
+    {
+      "plan_id": "adzuki_purslane_soup",
+      "title": "赤小豆马齿苋瘦肉汤",
+      "symptom_id": "damp_heat",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "luffa_mung_soup",
+      "title": "丝瓜绿豆汤",
+      "symptom_id": "damp_heat",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "celery_couchgrass",
+      "title": "芹菜茅根水",
+      "symptom_id": "damp_heat",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "salvia_hawthorn_tea",
+      "title": "丹参山楂红枣茶",
+      "symptom_id": "blood_stasis",
+      "verdict": "fail",
+      "score": 11,
+      "must_fix": [
+        "安全性"
+      ],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "woodear_nori_soup",
+      "title": "木耳紫菜汤",
+      "symptom_id": "blood_stasis",
+      "verdict": "review",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "rose_peach_porridge",
+      "title": "玫瑰桃仁粥",
+      "symptom_id": "blood_stasis",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "woodear_dates_soup",
+      "title": "黑木耳红枣汤",
+      "symptom_id": "blood_stasis",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "rose_bergamot_tea",
+      "title": "玫瑰佛手茶",
+      "symptom_id": "qi_stagnation",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "医疗红线"
+      ]
+    },
+    {
+      "plan_id": "kumquat_peel_water",
+      "title": "金橘陈皮水",
+      "symptom_id": "qi_stagnation",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "安全性"
+      ]
+    },
+    {
+      "plan_id": "garland_tofu_soup",
+      "title": "茼蒿豆腐汤",
+      "symptom_id": "qi_stagnation",
+      "verdict": "pass",
+      "score": 14,
+      "must_fix": [],
+      "review_points": []
+    },
+    {
+      "plan_id": "gentle_yam_lotus_porridge",
+      "title": "山药莲子小米粥",
+      "symptom_id": "special_constitution",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "gentle_ginger_date_tea",
+      "title": "姜枣茶",
+      "symptom_id": "special_constitution",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "gentle_porridge",
+      "title": "山药小米粥",
+      "symptom_id": "general",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "gentle_tea",
+      "title": "姜枣茶",
+      "symptom_id": "general",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "millet_yam_porridge",
+      "title": "小米山药粥",
+      "symptom_id": "general",
+      "verdict": "review",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "daikon_shiitake_soup",
+      "title": "白萝卜香菇汤",
+      "symptom_id": "general",
+      "verdict": "review",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "nori_tofu_soup",
+      "title": "紫菜豆腐汤",
+      "symptom_id": "general",
+      "verdict": "pass",
+      "score": 13,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "constipation_d1",
+      "title": "燕麦小米粥",
+      "symptom_id": "constipation",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "constipation_d2",
+      "title": "蜂蜜温水",
+      "symptom_id": "constipation",
+      "verdict": "review",
+      "score": 10,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复",
+        "完整性"
+      ]
+    },
+    {
+      "plan_id": "constipation_d2",
+      "title": "蜂蜜雪梨水",
+      "symptom_id": "constipation",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "constipation_d1",
+      "title": "燕麦粥",
+      "symptom_id": "constipation",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "constipation_d2",
+      "title": "陈皮蜂蜜水",
+      "symptom_id": "constipation",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "spinach_tofu_soup",
+      "title": "菠菜豆腐汤",
+      "symptom_id": "constipation",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "cough_with_phlegm_d1",
+      "title": "陈皮粳米粥",
+      "symptom_id": "cough_with_phlegm",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "cough_with_phlegm_d2",
+      "title": "蜂蜜蒸雪梨",
+      "symptom_id": "cough_with_phlegm",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d1",
+      "title": "山药小米粥",
+      "symptom_id": "poor_appetite",
+      "verdict": "review",
+      "score": 10,
+      "must_fix": [],
+      "review_points": [
+        "安全性",
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d2",
+      "title": "山药排骨汤",
+      "symptom_id": "poor_appetite",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d2",
+      "title": "山药鸡汤",
+      "symptom_id": "poor_appetite",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "poor_appetite_d2",
+      "title": "陈皮蜂蜜水",
+      "symptom_id": "poor_appetite",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "peel_hawthorn_drink",
+      "title": "陈皮山楂饮",
+      "symptom_id": "poor_appetite",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "difficulty_falling_asleep_at_nig_d1",
+      "title": "酸枣仁小米桂圆糊",
+      "symptom_id": "difficulty_falling_asleep_at_nig",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "difficulty_falling_asleep_at_nig_d2",
+      "title": "莲子百合雪梨羹",
+      "symptom_id": "difficulty_falling_asleep_at_nig",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "mouth_ulcers_d1",
+      "title": "排骨冬瓜汤",
+      "symptom_id": "mouth_ulcers",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "mouth_ulcers_d2",
+      "title": "鸡蛋小米粥",
+      "symptom_id": "mouth_ulcers",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "mouth_ulcers_d3",
+      "title": "银耳莲子羹",
+      "symptom_id": "mouth_ulcers",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "afternoon_slump_d1",
+      "title": "参芪红枣茶",
+      "symptom_id": "afternoon_slump",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    },
+    {
+      "plan_id": "sesame_paste",
+      "title": "黑芝麻糊",
+      "symptom_id": "afternoon_slump",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "mulberry_goji_tea",
+      "title": "桑椹枸杞茶",
+      "symptom_id": "afternoon_slump",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "roasted_rice_porridge",
+      "title": "焦米粥",
+      "symptom_id": "diarrhea",
+      "verdict": "pass",
+      "score": 12,
+      "must_fix": [],
+      "review_points": [
+        "可信度"
+      ]
+    },
+    {
+      "plan_id": "yam_lotus_porridge",
+      "title": "山药莲子粥",
+      "symptom_id": "diarrhea",
+      "verdict": "review",
+      "score": 11,
+      "must_fix": [],
+      "review_points": [
+        "可信度",
+        "重复"
+      ]
+    }
+  ]
+}

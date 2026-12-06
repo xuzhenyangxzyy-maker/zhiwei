@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "millet_yam_porridge",
+  "score": 30,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复条目名称完全相同，同为小米山药粥",
+      "fix": "删除本条或与重复条目合并保留一条"
+    }
+  ],
+  "summary": "内容本身合规可执行，但与同名条目完全重复，需合并"
+}

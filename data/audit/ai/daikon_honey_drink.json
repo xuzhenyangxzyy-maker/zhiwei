@@ -1,0 +1,16 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "daikon_honey_drink",
+  "score": 90,
+  "verdict": "pass",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [],
+  "summary": "用量做法频次清楚，婴儿与血糖禁忌及就医提示齐全"
+}

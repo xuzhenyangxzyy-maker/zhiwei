@@ -1,0 +1,1017 @@
+{
+  "_schema": "v1",
+  "_count": 29,
+  "items": [
+    {
+      "id": "cold",
+      "kind": "symptom",
+      "zh": "手脚冰凉、怕冷",
+      "en": "Cold hands and feet",
+      "pattern_zh": "偏阳虚、寒象",
+      "pattern_en": "Leaning cold / yang-deficient pattern",
+      "read_zh": "你描述的是「总是暖不起来」：手脚冰凉、比别人多穿一件还冷。传统食养里，这类状态通常从「温阳、少生冷」入手——把温热性的食材放进日常的一日三餐，而不是靠某一种神奇食物。",
+      "read_en": "What we hear is “I can never get warm”: cold hands and feet, always one layer behind everyone else. Traditional food therapy approaches this by warming the diet and cutting raw-cold food — adding warming ingredients to ordinary meals rather than relying on one magic food.",
+      "keywords_zh": [
+        "手脚冰凉",
+        "手脚冰冷",
+        "怕冷",
+        "畏寒",
+        "手脚冷",
+        "总是冷",
+        "冬天冷",
+        "冬天手脚冷",
+        "觉得冷",
+        "手脚不热",
+        "比别人怕冷",
+        "总比别人穿得多"
+      ],
+      "keywords_en": [
+        "cold hands",
+        "cold feet",
+        "always cold",
+        "chilly",
+        "freezing",
+        "can't get warm",
+        "cant get warm",
+        "cold all the time"
+      ],
+      "direction_ids": [
+        "lamb_soup",
+        "ginger_tea",
+        "chives_egg"
+      ],
+      "standard": null
+    },
+    {
+      "id": "stomach",
+      "kind": "symptom",
+      "zh": "胃怕凉、吃凉的就胀",
+      "en": "Cold-sensitive stomach, bloating",
+      "pattern_zh": "偏脾胃虚寒",
+      "pattern_en": "Leaning cold-deficiency of the digestive system",
+      "read_zh": "你提到的是「胃里没火力」：喝冰饮、吃生冷就胀、隐隐不舒服。这类状态在食养上不追求「补」，而是先把主食换成温热、好消化的，再慢慢加料。",
+      "read_en": "What we hear is “my digestion has no fire”: iced drinks or raw-cold food bring bloating and a dull ache. Food therapy here isn't about “tonics” — first switch to warm, easy-to-digest staples, then build up.",
+      "keywords_zh": [
+        "胃寒",
+        "胃胀",
+        "胃不舒服",
+        "吃凉的",
+        "喝冰",
+        "拉肚子",
+        "消化不好",
+        "反酸",
+        "肚子凉",
+        "胀气",
+        "放屁",
+        "肚子胀",
+        "腹胀",
+        "没胃口",
+        "胃口差",
+        "吃不下"
+      ],
+      "keywords_en": [
+        "stomach",
+        "bloated",
+        "bloating",
+        "indigestion",
+        "cold drink",
+        "loose stool",
+        "stomach ache",
+        "stomachache",
+        "gut"
+      ],
+      "direction_ids": [
+        "millet_porridge",
+        "yam_chicken"
+      ],
+      "standard": null
+    },
+    {
+      "id": "heat",
+      "kind": "symptom",
+      "zh": "熬夜上火、口干口苦",
+      "en": "Late nights, dry mouth, “heaty”",
+      "pattern_zh": "偏阴虚内热",
+      "pattern_en": "Leaning dry-heat pattern",
+      "read_zh": "你描述的是「里面在烧」：熬夜后口干、口苦、长痘、嗓子发干。食养的方向不是吃药，而是用润、凉的食材把火烧小一点，同时把熬夜这件事本身减下来。",
+      "read_en": "What we hear is “something is burning inside”: after late nights, a dry mouth, bitter taste, breakouts, a scratchy throat. The food-therapy direction is moistening and cooling foods — plus cutting the late nights themselves.",
+      "keywords_zh": [
+        "上火",
+        "口干",
+        "口苦",
+        "熬夜",
+        "长痘",
+        "冒痘",
+        "痘",
+        "嗓子干",
+        "口腔溃疡",
+        "爆痘",
+        "熬夜上火",
+        "口干口苦",
+        "嘴破",
+        "嘴里发苦",
+        "粉刺",
+        "闭口",
+        "闭口粉刺",
+        "冒油"
+      ],
+      "keywords_en": [
+        "heaty",
+        "sore throat",
+        "dry mouth",
+        "acne",
+        "pimple",
+        "late night",
+        "ulcer",
+        "constipation",
+        "thirsty",
+        "breakout",
+        "late night heat"
+      ],
+      "direction_ids": [
+        "fungus_pear",
+        "mung_soup",
+        "daikon_honey_drink"
+      ],
+      "standard": null
+    },
+    {
+      "id": "damp",
+      "kind": "symptom",
+      "zh": "湿气重、身体沉、水肿",
+      "en": "Heavy, puffy, “damp” feeling",
+      "pattern_zh": "偏湿困脾",
+      "pattern_en": "Leaning dampness pattern",
+      "read_zh": "你描述的是「身上像背了沙袋」：早上起不来、舌苔厚、腿脚发胀。食养思路是两件事——少糖少油少冰，加上利水的食材（赤小豆、薏米、冬瓜）。",
+      "read_en": "What we hear is “I'm carrying sandbags”: hard to get up, a coated tongue, puffy legs. The food-therapy logic is two things — less sugar, oil and ice; plus watery-draining ingredients (adzuki, Job's tears, winter melon).",
+      "keywords_zh": [
+        "湿气",
+        "舌苔",
+        "水肿",
+        "身体沉",
+        "困乏",
+        "大便黏",
+        "虚胖",
+        "水湿",
+        "身体重",
+        "头身困重",
+        "晨起头昏沉"
+      ],
+      "keywords_en": [
+        "damp",
+        "water retention",
+        "puffy",
+        "heavy",
+        "sluggish",
+        "swelling",
+        "bloated",
+        "lethargic",
+        "coated tongue"
+      ],
+      "direction_ids": [
+        "adzuki_water",
+        "wintermelon_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "sleep",
+      "kind": "symptom",
+      "zh": "失眠、多梦、易醒",
+      "en": "Can't sleep, restless nights",
+      "pattern_zh": "偏心神不宁",
+      "pattern_en": "Leaning restless-shen pattern",
+      "read_zh": "你描述的是「躺下脑子停不下来」：入睡难、多梦、凌晨三四点醒。食养能做的很有限——它更像一个睡前仪式，真正起作用的往往是规律的作息。",
+      "read_en": "What we hear is “my brain won't switch off”: hard to fall asleep, lots of dreaming, waking at 3 or 4 am. Food therapy can only do so much here — it works more as a bedtime ritual, and regular sleep hours do the heavy lifting.",
+      "keywords_zh": [
+        "失眠",
+        "睡不着",
+        "多梦",
+        "易醒",
+        "睡眠差",
+        "半夜醒",
+        "入睡难",
+        "夜深辗转",
+        "夜里醒",
+        "老醒",
+        "老是醒",
+        "睡不实",
+        "一夜醒好几次"
+      ],
+      "keywords_en": [
+        "insomnia",
+        "can't sleep",
+        "cant sleep",
+        "sleepless",
+        "wake up at night",
+        "restless",
+        "bad sleep",
+        "trouble sleeping",
+        "trouble falling asleep"
+      ],
+      "direction_ids": [
+        "jujube_porridge",
+        "longan_sweet",
+        "insomnia_d1",
+        "insomnia_d2"
+      ],
+      "standard": null
+    },
+    {
+      "id": "fatigue",
+      "kind": "symptom",
+      "zh": "总是很累、说话没力气",
+      "en": "Constant tiredness, low energy",
+      "pattern_zh": "偏气虚",
+      "pattern_en": "Leaning qi-deficiency pattern",
+      "read_zh": "你描述的是「电量一直不满」：睡够了还是累、爬两层楼就喘、说话声音小。食养方向是把蛋白质和主食吃够——很多「气虚」的第一原因是吃得不够。",
+      "read_en": "What we hear is “my battery never fills”: tired even after sleeping, winded after two flights of stairs, a quiet voice. The direction is simply eating enough protein and carbs — the first cause of “qi deficiency” is often undereating.",
+      "keywords_zh": [
+        "乏力",
+        "没力气",
+        "力气",
+        "很累",
+        "太累",
+        "好累",
+        "累",
+        "疲劳",
+        "气短",
+        "易累",
+        "出虚汗",
+        "容易累",
+        "没精神",
+        "没劲",
+        "喘",
+        "疲惫",
+        "下午犯困",
+        "犯困",
+        "一到下午就没劲",
+        "提不起劲",
+        "打不起精神"
+      ],
+      "keywords_en": [
+        "tired",
+        "fatigue",
+        "no energy",
+        "exhausted",
+        "weak",
+        "breathless",
+        "burnout",
+        "drained",
+        "always tired"
+      ],
+      "direction_ids": [
+        "astragalus_chicken",
+        "yam_lotus_porridge"
+      ],
+      "standard": null
+    },
+    {
+      "id": "period",
+      "kind": "symptom",
+      "zh": "经期不适、小腹发凉",
+      "en": "Period cramps, cold lower belly",
+      "pattern_zh": "偏寒凝胞宫",
+      "pattern_en": "Leaning cold in the lower body",
+      "read_zh": "你描述的是「小腹像揣了块冰」：经期前后发凉、隐痛、喜欢热敷。食养上就是一件事——把「温热」做到位，冰饮和生冷先停一停。",
+      "read_en": "What we hear is “an ice pack in my lower belly”: cold and a dull ache around your period, and you reach for a hot water bottle. Food therapy here is one thing — get warm, and pause iced food and drinks.",
+      "keywords_zh": [
+        "痛经",
+        "月经",
+        "经期",
+        "姨妈",
+        "小腹凉",
+        "宫寒",
+        "例假"
+      ],
+      "keywords_en": [
+        "cramps",
+        "period",
+        "menstrual",
+        "pms",
+        "period pain",
+        "lower belly cold"
+      ],
+      "direction_ids": [
+        "brown_sugar_ginger",
+        "dongquai_egg"
+      ],
+      "standard": null
+    },
+    {
+      "id": "liver_qi",
+      "kind": "liver",
+      "zh": "爱叹气、胸口发闷",
+      "en": "Sighing a lot, tight chest",
+      "pattern_zh": "偏肝郁气滞",
+      "pattern_en": "Leaning liver-qi stagnation",
+      "read_zh": "叹气、胸口发闷、两肋发胀，是「气堵在那儿」的典型感觉：压力大时更明显，动一动、把话说出来反而舒服。食养走「疏」不走「补」——用带香气的食材帮气动起来。",
+      "read_en": "Sighing, a tight chest, fullness under the ribs — the classic sense of qi being stuck. It worsens under pressure and eases when you move or talk it out. Food therapy here is about moving, not tonifying.",
+      "keywords_zh": [
+        "爱叹气",
+        "老叹气",
+        "总叹气",
+        "叹气",
+        "胸口闷",
+        "胸闷",
+        "胁胀",
+        "两肋",
+        "肋胀",
+        "烦躁"
+      ],
+      "keywords_en": [
+        "sighing",
+        "tight chest",
+        "rib fullness",
+        "irritable",
+        "mood swings",
+        "frustrated"
+      ],
+      "direction_ids": [
+        "rose_peel_tea",
+        "bergamot_malt"
+      ],
+      "standard": null
+    },
+    {
+      "id": "liver_stomach",
+      "kind": "liver",
+      "zh": "一紧张就胃胀、打嗝",
+      "en": "Nervous stomach, burping",
+      "pattern_zh": "偏肝脾不和",
+      "pattern_en": "Leaning liver-stomach disharmony",
+      "read_zh": "「一紧张就胃胀、一着急就跑厕所」——传统上叫肝木犯脾土：情绪先乱，消化跟着乱。方向是先让气顺、再让脾胃暖，而不是一味吃胃药。",
+      "read_en": "“One stressful meeting and my stomach balloons; one rush and I'm running to the toilet.” Traditionally this is liver over-acting on the spleen: mood goes first, digestion follows. Calm the qi, warm the digestion — not just antacids.",
+      "keywords_zh": [
+        "一紧张",
+        "紧张就胃",
+        "压力大",
+        "嗳气",
+        "打嗝",
+        "情绪差",
+        "肠易激",
+        "考试前",
+        "一紧张就胃胀",
+        "紧张胃胀"
+      ],
+      "keywords_en": [
+        "nervous stomach",
+        "stress",
+        "burping",
+        "ibs",
+        "stress belly",
+        "stress bloating"
+      ],
+      "direction_ids": [
+        "plumflower_yam",
+        "peel_poria_porridge",
+        "bergamot_peel_tea"
+      ],
+      "standard": null
+    },
+    {
+      "id": "liver_blood",
+      "kind": "liver",
+      "zh": "眼干眼花、头晕",
+      "en": "Dry eyes, blurry vision, dizziness",
+      "pattern_zh": "偏肝血不足",
+      "pattern_en": "Leaning liver-blood deficiency",
+      "read_zh": "眼睛干、看屏幕久了眼花、蹲下起来头晕、指甲发脆——传统上归到「肝血不足」。方向是补铁补蛋白、少熬夜，而不是一直滴眼药水。",
+      "read_en": "Dry eyes, blurry vision after screen time, dizziness on standing, brittle nails — traditionally grouped as liver-blood deficiency. The direction is iron, protein and sleep, not more eye drops.",
+      "keywords_zh": [
+        "眼干",
+        "眼睛干",
+        "眼花",
+        "视力模糊",
+        "看屏幕",
+        "眼疲劳",
+        "头晕",
+        "指甲脆",
+        "面色淡",
+        "掉头发",
+        "脱发",
+        "头发掉",
+        "发质干枯",
+        "掉发",
+        "一把一把掉",
+        "面色发黄",
+        "脸色发黄",
+        "没血色"
+      ],
+      "keywords_en": [
+        "dry eyes",
+        "blurry vision",
+        "eye strain",
+        "dizziness",
+        "tired eyes",
+        "pale"
+      ],
+      "direction_ids": [
+        "mulberry_goji_tea",
+        "liver_spinach_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "liver_fire_mind",
+      "kind": "liver",
+      "zh": "焦虑、想太多、睡不踏实",
+      "en": "Anxious, overthinking, restless",
+      "pattern_zh": "偏肝郁化火、心神不宁",
+      "pattern_en": "Leaning liver-fire disturbing the mind",
+      "read_zh": "焦虑、想太多、情绪低落又容易烦，躺下脑子停不下来。食养能做的是「把火降一点、让神安一点」，真正管用的还是减负和睡眠。",
+      "read_en": "Anxiety, overthinking, low mood and irritability, a mind that won't switch off at night. Food therapy can cool things slightly and settle the mind — but reducing load and sleeping do the real work.",
+      "keywords_zh": [
+        "焦虑",
+        "烦躁",
+        "情绪低落",
+        "多虑",
+        "想太多",
+        "心神不宁",
+        "心慌",
+        "睡不踏实"
+      ],
+      "keywords_en": [
+        "anxious",
+        "anxiety",
+        "depressed",
+        "overthinking",
+        "restless mind",
+        "low mood"
+      ],
+      "direction_ids": [
+        "lily_rose_lotus",
+        "bamboo_albizia",
+        "rose_lily_tea"
+      ],
+      "standard": null
+    },
+    {
+      "id": "liver_fire_heart",
+      "kind": "liver",
+      "zh": "易怒、火气大、严重失眠",
+      "en": "Irritable, short fuse, bad insomnia",
+      "pattern_zh": "偏肝火偏旺、扰及心神",
+      "pattern_en": "Leaning liver-fire agitating the mind",
+      "read_zh": "易怒、一点就着、越困越烦、躺到凌晨还醒着——这是「火」比较旺的状态。方向是清一点、降一点，同时先把酒、咖啡和熬夜撤掉。",
+      "read_en": "Irritable, snapping at people, more wound up the more tired you get, still awake at 3 am — a hotter state. Cool and settle it a little, and cut alcohol, coffee and late nights first.",
+      "keywords_zh": [
+        "易怒",
+        "发火",
+        "暴躁",
+        "火气大",
+        "严重失眠",
+        "抑郁",
+        "爱发脾气"
+      ],
+      "keywords_en": [
+        "irritable",
+        "rage",
+        "angry",
+        "can't sleep",
+        "cant sleep",
+        "insomnia",
+        "short temper"
+      ],
+      "direction_ids": [
+        "albizia_gardenia",
+        "lotus_ophiopogon",
+        "celery_pear_juice",
+        "mung_lotus_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "balanced",
+      "kind": "constitution",
+      "zh": "平和质：状态不错",
+      "en": "Balanced constitution",
+      "pattern_zh": "平和质（气血调和）",
+      "pattern_en": "Balanced constitution",
+      "read_zh": "精力、睡眠、胃口都在线，这类体质不需要「补」，需要的是别把好东西吃乱：主食有粗有细、蛋白够、少糖少酒。",
+      "read_en": "Energy, sleep and appetite are all fine. This constitution doesn't need tonics — it needs you not to wreck a good thing: some whole grains, enough protein, less sugar and alcohol.",
+      "keywords_zh": [
+        "平和质",
+        "平和体质",
+        "体质不错",
+        "精力充沛",
+        "没什么不舒服",
+        "一切都好"
+      ],
+      "keywords_en": [
+        "balanced constitution",
+        "feel fine",
+        "no complaints"
+      ],
+      "direction_ids": [
+        "five_grain_porridge",
+        "goji_pear_soup",
+        "shiitake_chicken_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "qi_deficiency",
+      "kind": "constitution",
+      "zh": "气虚质：容易累、爱出汗",
+      "en": "Qi-deficient: easily tired, sweats easily",
+      "pattern_zh": "气虚质（气血不足）",
+      "pattern_en": "Qi-deficient constitution",
+      "read_zh": "面色无光、说话没劲、动一动就出汗、换季必感冒——这类体质的关键不是猛补，而是把蛋白质和主食吃够、别熬夜。",
+      "read_en": "Dull complexion, a weak voice, sweating with mild exertion, catching every seasonal cold. The key isn't aggressive tonics — it's enough protein, enough carbs, and sleep.",
+      "keywords_zh": [
+        "气虚质",
+        "气虚体质",
+        "容易出汗",
+        "出虚汗",
+        "面色无光",
+        "精神不振",
+        "容易感冒",
+        "气虚"
+      ],
+      "keywords_en": [
+        "qi deficiency",
+        "catch colds easily",
+        "sweat easily",
+        "low energy"
+      ],
+      "direction_ids": [
+        "astragalus_codonopsis_porridge",
+        "yam_lotus_chicken",
+        "shenqi_tea"
+      ],
+      "standard": null
+    },
+    {
+      "id": "yang_deficiency",
+      "kind": "constitution",
+      "zh": "阳虚质：怕冷、爱睡",
+      "en": "Yang-deficient: always cold, sleepy",
+      "pattern_zh": "阳虚质（阳气损耗）",
+      "pattern_en": "Yang-deficient constitution",
+      "read_zh": "畏寒喜暖、怕冷怕风、肌肉松软、总想睡——这类体质的方向是「温度」：热食热饮、少生冷，动起来比吃什么更管用。",
+      "read_en": "Aversion to cold, feeling the wind, soft muscles, always sleepy. The direction is temperature: warm food and drinks, fewer iced things — and moving does more than eating.",
+      "keywords_zh": [
+        "阳虚质",
+        "阳虚体质",
+        "畏寒",
+        "怕冷怕风",
+        "肌肉松软",
+        "嗜睡",
+        "手脚常年凉",
+        "腰膝酸软",
+        "腰酸",
+        "怕风",
+        "手脚不温"
+      ],
+      "keywords_en": [
+        "yang deficiency",
+        "always freezing",
+        "cold intolerant",
+        "sleepy"
+      ],
+      "direction_ids": [
+        "ginger_peel_lamb",
+        "longan_walnut_porridge",
+        "chive_shrimp"
+      ],
+      "standard": null
+    },
+    {
+      "id": "yin_deficiency",
+      "kind": "constitution",
+      "zh": "阴虚质：手足心热、口干",
+      "en": "Yin-deficient: hot palms, dry mouth",
+      "pattern_zh": "阴虚质（阴液耗伤）",
+      "pattern_en": "Yin-deficient constitution",
+      "read_zh": "手足心热、口干咽燥、皮肤干、喜欢冷饮、睡得少——方向是「润」：多水分的食材、少辛辣烧烤、别熬夜。",
+      "read_en": "Hot palms and soles, dry mouth and throat, dry skin, craving cold drinks, sleeping little. The direction is moisture: watery foods, less spicy grilled food, earlier nights.",
+      "keywords_zh": [
+        "阴虚质",
+        "阴虚体质",
+        "手足心热",
+        "五心烦热",
+        "口唇绯红",
+        "皮肤干燥",
+        "喜冷饮",
+        "手心脚心发热",
+        "手脚心热"
+      ],
+      "keywords_en": [
+        "yin deficiency",
+        "hot hands and feet",
+        "dry skin",
+        "always thirsty",
+        "night sweats"
+      ],
+      "direction_ids": [
+        "lily_polygonatum_soup",
+        "ophiopogon_dendrobium_tea",
+        "sesame_mulberry_porridge"
+      ],
+      "standard": null
+    },
+    {
+      "id": "phlegm_damp",
+      "kind": "constitution",
+      "zh": "痰湿质：虚胖、身沉",
+      "en": "Phlegm-damp: puffy, heavy",
+      "pattern_zh": "痰湿质（痰湿困脾）",
+      "pattern_en": "Phlegm-damp constitution",
+      "read_zh": "虚胖浮肿、身体发沉、口里黏、舌体胖大有齿痕、出汗多——方向是「减负」：少糖少油少冰，主食换粗的，动起来。",
+      "read_en": "Puffy and heavy, a sticky mouth, a swollen tongue with teeth marks, sweating easily. The direction is reducing load: less sugar, oil and ice, coarser staples, and movement.",
+      "keywords_zh": [
+        "痰湿质",
+        "痰湿体质",
+        "虚胖",
+        "浮肿",
+        "身困",
+        "口黏",
+        "舌体胖大",
+        "齿痕",
+        "痰湿",
+        "身沉",
+        "舌苔厚",
+        "喝水都胖",
+        "减不下来",
+        "容易胖",
+        "怎么减都不瘦"
+      ],
+      "keywords_en": [
+        "phlegm damp",
+        "puffy",
+        "sluggish",
+        "coated tongue",
+        "overweight"
+      ],
+      "direction_ids": [
+        "toasted_jobtears_poria",
+        "wintermelon_adzuki_soup",
+        "daikon_water",
+        "jobtears_adzuki_soup",
+        "wintermelon_peel_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "damp_heat",
+      "kind": "constitution",
+      "zh": "湿热质：口苦、长痘、大便粘",
+      "en": "Damp-heat: bitter taste, breakouts, sticky stool",
+      "pattern_zh": "湿热质（湿热内蕴）",
+      "pattern_en": "Damp-heat constitution",
+      "read_zh": "面垢油光、口苦口臭、容易长痘、大便粘马桶——方向是「清」和「少」：少甜少酒少油炸，多喝水多出汗。",
+      "read_en": "Oily complexion, bitter taste and bad breath, easy breakouts, sticky stools. The direction is cooling and cutting back: less sugar, alcohol and fried food; more water and sweat.",
+      "keywords_zh": [
+        "湿热质",
+        "湿热体质",
+        "口苦口臭",
+        "大便粘滞",
+        "小便赤",
+        "面垢",
+        "油腻",
+        "痤疮"
+      ],
+      "keywords_en": [
+        "damp heat",
+        "oily skin",
+        "acne",
+        "bitter taste",
+        "sticky stool"
+      ],
+      "direction_ids": [
+        "adzuki_purslane_soup",
+        "luffa_mung_soup",
+        "celery_couchgrass"
+      ],
+      "standard": null
+    },
+    {
+      "id": "blood_stasis",
+      "kind": "constitution",
+      "zh": "血瘀质：面色暗、易淤青",
+      "en": "Blood-stasis: dull complexion, easy bruising",
+      "pattern_zh": "血瘀质（血行不通）",
+      "pattern_en": "Blood-stasis constitution",
+      "read_zh": "面色晦暗、容易长斑、唇色发暗、身上容易淤青、经期有血块——方向是「动」：规律运动 + 温热饮食 + 少久坐。",
+      "read_en": "Dull complexion, easy pigmentation, dark lips, bruising easily, clots during periods. The direction is movement: regular exercise, warm food, and less sitting.",
+      "keywords_zh": [
+        "血瘀质",
+        "血瘀体质",
+        "面色晦暗",
+        "长斑",
+        "唇色暗",
+        "淤青",
+        "刺痛",
+        "血块",
+        "血瘀",
+        "面色暗",
+        "易淤青"
+      ],
+      "keywords_en": [
+        "blood stasis",
+        "dark lips",
+        "bruise easily",
+        "fixed pain",
+        "clots",
+        "easy bruising"
+      ],
+      "direction_ids": [
+        "salvia_hawthorn_tea",
+        "woodear_nori_soup",
+        "rose_peach_porridge",
+        "woodear_dates_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "qi_stagnation",
+      "kind": "constitution",
+      "zh": "气郁质：敏感、爱想、咽喉堵",
+      "en": "Qi-stagnation: sensitive, brooding, lump in throat",
+      "pattern_zh": "气郁质（长期情绪郁结）",
+      "pattern_en": "Qi-stagnation constitution",
+      "read_zh": "悲观、敏感紧张、胆小、睡不好、喉咙像有东西堵着——传统叫「梅核气」。方向是「疏」：香气类、柑橘类，加上把话说出来、动起来。",
+      "read_en": "Pessimistic, tense, timid, sleeping badly, a feeling of something stuck in the throat — traditionally called “plum-pit qi”. The direction is to move: aromatic and citrus foods, plus saying things out loud and moving your body.",
+      "keywords_zh": [
+        "气郁质",
+        "气郁体质",
+        "悲观",
+        "敏感",
+        "紧张",
+        "胆小",
+        "孤独",
+        "想哭",
+        "咽喉异物",
+        "梅核气",
+        "胸口堵",
+        "闷得慌",
+        "心里堵"
+      ],
+      "keywords_en": [
+        "qi stagnation",
+        "pessimistic",
+        "sensitive",
+        "lump in throat"
+      ],
+      "direction_ids": [
+        "rose_bergamot_tea",
+        "kumquat_peel_water",
+        "garland_tofu_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "special_constitution",
+      "kind": "constitution",
+      "zh": "特禀质：容易过敏",
+      "en": "Allergic constitution",
+      "pattern_zh": "特禀质（过敏倾向）",
+      "pattern_en": "Atopic / allergic constitution",
+      "read_zh": "先天易过敏、换季就打喷嚏、皮肤抓痕明显、容易腹泻恶心。这类体质的目标不是「脱敏」，而是少接触、稳住基础状态：睡够、吃够、别乱补。",
+      "read_en": "Born allergy-prone: sneezing every change of season, marked skin scratches, easy nausea and loose stools. The goal isn't “desensitising” with food — it's avoiding triggers and keeping the basics steady: sleep, eat enough, don't take random supplements.",
+      "keywords_zh": [
+        "特禀质",
+        "特禀体质",
+        "过敏体质",
+        "易过敏",
+        "过敏",
+        "鼻炎",
+        "荨麻疹",
+        "换季",
+        "打喷嚏",
+        "皮肤抓痕",
+        "起疹子",
+        "风团",
+        "皮肤痒",
+        "湿疹"
+      ],
+      "keywords_en": [
+        "allergy",
+        "allergic",
+        "hay fever",
+        "hives",
+        "sneezing"
+      ],
+      "direction_ids": [
+        "gentle_yam_lotus_porridge",
+        "gentle_ginger_date_tea"
+      ],
+      "standard": null
+    },
+    {
+      "id": "general",
+      "kind": "fallback",
+      "zh": "日常温和调理",
+      "en": "Gentle everyday eating",
+      "pattern_zh": "暂未识别到明确证型",
+      "pattern_en": "No clear pattern recognised yet",
+      "read_zh": "我们没能从你的描述里锁定明确的方向——这通常说明症状还比较泛。先给你两份最温和、几乎人人适合的日常方案；把描述写具体一点（时间、部位、什么情况下加重）会更准。",
+      "read_en": "We couldn't lock onto a clear direction — usually a sign the description is still broad. Here are two of the gentlest everyday options; adding detail (when it started, where, what makes it worse) sharpens the result.",
+      "keywords_zh": [
+        "日常调理",
+        "养生",
+        "没胃口也说不上"
+      ],
+      "keywords_en": [
+        "everyday",
+        "general wellbeing"
+      ],
+      "direction_ids": [
+        "gentle_porridge",
+        "gentle_tea",
+        "millet_yam_porridge",
+        "daikon_shiitake_soup",
+        "nori_tofu_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "constipation",
+      "kind": "symptom",
+      "zh": "便秘",
+      "en": "Constipation",
+      "pattern_zh": "偏膳食纤维与水分摄入不足、肠道蠕动偏弱",
+      "pattern_en": "Tends toward low fiber and fluid intake with sluggish bowel movement",
+      "read_zh": "便秘常与膳食纤维和水分摄入不足、久坐少动等因素相关，饮食上可优先增加含水溶性膳食纤维的食物和足量饮水。饮食调整属于日常科普方向，持续不缓解或伴报警症状时应及时就医。",
+      "read_en": "Constipation is often related to insufficient dietary fiber and fluid intake and a sedentary lifestyle; increasing soluble-fiber foods and drinking enough water is a reasonable dietary focus. Dietary adjustment is general education only, and persistent symptoms or alarm signs call for prompt medical care.",
+      "keywords_zh": [
+        "便秘",
+        "大便干硬",
+        "排便费力",
+        "增加膳食纤维",
+        "多喝水",
+        "久坐少动",
+        "膳食纤维不足",
+        "大便干"
+      ],
+      "keywords_en": [
+        "hard stools",
+        "difficulty passing stool",
+        "constipation",
+        "dietary fiber"
+      ],
+      "direction_ids": [
+        "constipation_d1",
+        "constipation_d2",
+        "constipation_d2",
+        "constipation_d1",
+        "constipation_d2",
+        "spinach_tofu_soup"
+      ],
+      "standard": null
+    },
+    {
+      "id": "cough_with_phlegm",
+      "kind": "symptom",
+      "zh": "咳嗽有痰",
+      "en": "Cough with Phlegm",
+      "pattern_zh": "偏饮食调护",
+      "pattern_en": "Dietary Care Support",
+      "read_zh": "咳嗽有痰时饮食宜清淡温和，少油炸油腻，多选新鲜蔬果与易消化主食。饮食调护只做日常搭配参考，不替代就医。",
+      "read_en": "When coughing with phlegm, keep meals light and mild, limit fried and greasy food, and favor fresh vegetables, fruits and easy-to-digest staples. Dietary care is only a daily reference and does not replace medical care.",
+      "keywords_zh": [
+        "咳嗽有痰",
+        "痰多咳不清"
+      ],
+      "keywords_en": [
+        "cough with phlegm"
+      ],
+      "direction_ids": [
+        "cough_with_phlegm_d1",
+        "cough_with_phlegm_d2"
+      ],
+      "standard": null
+    },
+    {
+      "id": "poor_appetite",
+      "kind": "symptom",
+      "zh": "胃口差",
+      "en": "Poor Appetite",
+      "pattern_zh": "偏饮食调理",
+      "pattern_en": "Dietary support for poor appetite",
+      "read_zh": "胃口差常见于天气炎热、作息紊乱或情绪紧张时，表现为进食量减少、看到饭菜提不起兴趣。饮食上宜选择清淡、易消化、气味温和的食物，少量多次进食，避免油腻和气味刺激。",
+      "read_en": "Poor appetite often occurs with hot weather, irregular routines, or stress, showing as reduced food intake and little interest in meals. Choose light, easy-to-digest foods with mild aromas, eat small amounts more often, and avoid greasy or strong-smelling dishes.",
+      "keywords_zh": [
+        "胃口差",
+        "没胃口",
+        "食欲不佳",
+        "食欲差",
+        "吃不下",
+        "不想吃饭"
+      ],
+      "keywords_en": [
+        "poor appetite",
+        "low appetite",
+        "no appetite"
+      ],
+      "direction_ids": [
+        "poor_appetite_d1",
+        "poor_appetite_d2",
+        "poor_appetite_d2",
+        "poor_appetite_d2",
+        "peel_hawthorn_drink"
+      ],
+      "standard": null
+    },
+    {
+      "id": "difficulty_falling_asleep_at_nig",
+      "kind": "symptom",
+      "zh": "夜里睡不着",
+      "en": "Difficulty falling asleep at night",
+      "pattern_zh": "偏心脾两虚、心神不宁的饮食调养方向",
+      "pattern_en": "Dietary support direction for disturbed sleep with heart-spleen deficiency pattern",
+      "read_zh": "夜里睡不着在饮食科普中通常归入心神不宁、心脾两虚的调养范畴，重点是用温和食材帮助身体放松。饮食只能作为日常作息的一部分，不替代专业评估。",
+      "read_en": "Poor sleep at night is commonly framed in food-science writing as a heart-spleen support topic, using gentle ingredients to help the body wind down. Diet is only part of daily routine and does not replace professional assessment.",
+      "keywords_zh": [
+        "夜里睡不着",
+        "入睡困难",
+        "睡眠浅易醒"
+      ],
+      "keywords_en": [
+        "trouble falling asleep"
+      ],
+      "direction_ids": [
+        "difficulty_falling_asleep_at_nig_d1",
+        "difficulty_falling_asleep_at_nig_d2"
+      ],
+      "standard": null
+    },
+    {
+      "id": "mouth_ulcers",
+      "kind": "symptom",
+      "zh": "口腔溃疡",
+      "en": "Mouth Ulcers",
+      "pattern_zh": "偏饮食清淡、温凉软食、少刺激",
+      "pattern_en": "Tending toward mild, warm-cool, soft foods with fewer irritants",
+      "read_zh": "口腔溃疡是口腔黏膜破损，进食时对温度、酸度和摩擦较敏感，饮食上以温凉、软烂、少刺激为原则。以下条目只作日常饮食参考，不针对病因，也不替代就医。",
+      "read_en": "Mouth ulcers are breaks in the oral lining that make eating sensitive to temperature, acidity and friction, so warm-cool, soft, low-irritation foods are preferred. The entries below are everyday dietary references only; they do not address causes and do not replace medical care.",
+      "keywords_zh": [
+        "口腔溃疡",
+        "口疮"
+      ],
+      "keywords_en": [
+        "mouth ulcer"
+      ],
+      "direction_ids": [
+        "mouth_ulcers_d1",
+        "mouth_ulcers_d2",
+        "mouth_ulcers_d3"
+      ],
+      "standard": null
+    },
+    {
+      "id": "afternoon_slump",
+      "kind": "symptom",
+      "zh": "下午三四点就困",
+      "en": "Afternoon slump",
+      "pattern_zh": "偏气虚",
+      "pattern_en": "Leaning qi deficiency",
+      "read_zh": "午后犯困、喝咖啡也没用，传统上多从「气虚」或「午饭太重」两个方向看。",
+      "read_en": "An afternoon slump that coffee doesn't fix is read as qi deficiency or a heavy lunch.",
+      "keywords_zh": [
+        "下午三四点就困",
+        "下午犯困",
+        "午后犯困",
+        "下午没精神",
+        "下午就困",
+        "午后没精神"
+      ],
+      "keywords_en": [
+        "afternoon slump",
+        "sleepy afternoon"
+      ],
+      "direction_ids": [
+        "afternoon_slump_d1",
+        "sesame_paste",
+        "mulberry_goji_tea"
+      ],
+      "standard": null
+    },
+    {
+      "id": "diarrhea",
+      "kind": "symptom",
+      "zh": "拉肚子、大便稀",
+      "en": "Loose stools",
+      "pattern_zh": "偏脾胃虚弱、受凉或饮食不洁后肠道敏感",
+      "pattern_en": "Sensitive gut after cold or upset food",
+      "read_zh": "偶尔大便偏稀、吃凉的就跑厕所，多与脾胃偏弱、受凉或吃了不合适的东西有关。饮食上先减油、减生冷，用温热好消化的主食把肠胃稳住；如果一天超过三次水样便、伴发热或脱水，必须就医。",
+      "read_en": "Occasional loose stools, especially after cold food, point to a sensitive gut. Cut oil and cold food and use warm, easily digested staples; see a doctor if there are more than three watery stools a day, fever or dehydration.",
+      "keywords_zh": [
+        "拉肚子、大便稀",
+        "拉肚子",
+        "大便稀",
+        "腹泻"
+      ],
+      "keywords_en": [
+        "diarrhea",
+        "loose stool"
+      ],
+      "direction_ids": [
+        "roasted_rice_porridge",
+        "yam_lotus_porridge"
+      ],
+      "standard": null
+    }
+  ]
+}

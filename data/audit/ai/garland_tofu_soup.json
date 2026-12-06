@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "garland_tofu_soup",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "原帖主题是情绪营养，与茼蒿汤无关",
+      "fix": "换用茼蒿或豆腐汤相关来源"
+    },
+    {
+      "type": "safety",
+      "detail": "曾写豆制品注意，但未说何时就医",
+      "fix": "补上何时就医的提醒"
+    }
+  ],
+  "summary": "做法清楚，但来源与汤不对应，安全提醒不完整"
+}

@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "gentle_porridge",
+  "score": 55,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "与疑似重复条目是同一道山药小米粥",
+      "fix": "合并或删去重复的那条"
+    },
+    {
+      "type": "safety",
+      "detail": "只写持续不适要就医，没说不适别吃",
+      "fix": "补上腹胀、血糖高时少吃"
+    }
+  ],
+  "summary": "与另一条山药小米粥重复，安全提醒也不够"
+}

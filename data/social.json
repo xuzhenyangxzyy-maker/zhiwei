@@ -1,0 +1,306 @@
+{
+  "_note": "点赞与评论（演示数据，likes 的初始值是示例基线）",
+  "plans": {
+    "lamb_soup": {
+      "likes": 46,
+      "seeded": true,
+      "comments": [
+        {
+          "by": "路演访客",
+          "text": "在温哥华做过，当归在中药铺买到的",
+          "at": "2026-11-30T09:31:58.591Z",
+          "like": 0,
+          "mine": true
+        },
+        {
+          "by": "海外党_Lin",
+          "text": "在温哥华做了一次，当归在中药铺买到的，羊肉用羊肩。喝完确实暖到后背。",
+          "at": "2026-11-24T09:12:00Z",
+          "like": 18
+        },
+        {
+          "by": "小满",
+          "text": "提醒一下怀孕的别喝，我朋友孕期被医生劝住了。",
+          "at": "2026-11-25T14:03:00Z",
+          "like": 31
+        }
+      ]
+    },
+    "ginger_tea": {
+      "likes": 33,
+      "seeded": true,
+      "comments": [
+        {
+          "by": "办公室阿May",
+          "text": "保温杯版本太适合我了，上午一杯，下午就不想喝冰的了。",
+          "at": "2026-11-26T02:40:00Z",
+          "like": 12
+        }
+      ]
+    },
+    "millet_porridge": {
+      "likes": 33,
+      "seeded": true,
+      "comments": [
+        {
+          "by": "Kiki",
+          "text": "小米加山药，胃确实舒服，比吃面包强。",
+          "at": "2026-11-23T23:10:00Z",
+          "like": 9
+        }
+      ]
+    },
+    "yam_chicken": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "fungus_pear": {
+      "likes": 33,
+      "seeded": true,
+      "comments": [
+        {
+          "by": "伦敦的雨",
+          "text": "银耳在英国中超有卖，炖锅慢炖 40 分钟很出胶。",
+          "at": "2026-11-27T11:22:00Z",
+          "like": 7
+        }
+      ]
+    },
+    "mung_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "adzuki_water": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "wintermelon_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "jujube_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "longan_sweet": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "astragalus_chicken": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "yam_lotus_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "brown_sugar_ginger": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "dongquai_egg": {
+      "likes": 3,
+      "seeded": true,
+      "comments": []
+    },
+    "rose_peel_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "bergamot_malt": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "plumflower_yam": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "peel_poria_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "mulberry_goji_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "liver_spinach_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "lily_rose_lotus": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "bamboo_albizia": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "albizia_gardenia": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "lotus_ophiopogon": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "five_grain_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "goji_pear_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "shiitake_chicken_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "astragalus_codonopsis_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "yam_lotus_chicken": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "shenqi_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "ginger_peel_lamb": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "longan_walnut_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "chive_shrimp": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "lily_polygonatum_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "ophiopogon_dendrobium_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "sesame_mulberry_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "toasted_jobtears_poria": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "wintermelon_adzuki_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "daikon_water": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "adzuki_purslane_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "luffa_mung_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "celery_couchgrass": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "salvia_hawthorn_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "woodear_nori_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "rose_peach_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "rose_bergamot_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "kumquat_peel_water": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "garland_tofu_soup": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "gentle_yam_lotus_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "gentle_ginger_date_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "gentle_porridge": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    },
+    "gentle_tea": {
+      "likes": 0,
+      "seeded": true,
+      "comments": []
+    }
+  }
+}

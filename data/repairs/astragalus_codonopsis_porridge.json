@@ -1,0 +1,31 @@
+{
+  "plan_id": "astragalus_codonopsis_porridge",
+  "title": "黄芪党参红枣粥",
+  "patched_at": "2026-12-01T04:24:17.243Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "黄芪、党参是传统「补气」的经典搭配，红枣调味。传统上认为这是一款温和的粥品，重点其实是把它当成一顿正经早饭，而不是药。",
+    "why_en": "Astragalus and codonopsis are a classic traditional pairing described as \"tonifying qi\", with red dates for flavor. Traditionally this is regarded as a mild porridge — the point is to treat it as a proper breakfast, not as medicine.",
+    "cautions_zh": [
+      "感冒发热时先别吃；血压偏高者长期大量用黄芪前先问医生。对其中食材过敏者先别吃。",
+      "若感冒发热持续不退、血压明显异常或出现其他明显不适，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "Skip it during a cold with fever; those with high blood pressure should ask a doctor before using large amounts of astragalus long-term. People allergic to any ingredient should not eat it for now.",
+      "If cold and fever persist, blood pressure is clearly abnormal, or other obvious discomfort occurs, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "黄芪、党参加 500 ml 水煮 15 分钟，取汁。",
+      "用药汁加米和红枣煮成粥。"
+    ],
+    "steps_en": [
+      "Simmer astragalus and codonopsis in 500 ml water for 15 minutes, then strain out the liquid.",
+      "Cook rice and red dates with the strained liquid into porridge."
+    ],
+    "note": "为什么把「不是药」讲清楚、不承诺效果；注意补充过敏先别吃和去医院情形。"
+  },
+  "hash": "80|1"
+}

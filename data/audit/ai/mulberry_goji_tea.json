@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "mulberry_goji_tea",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "warn"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为体质速查资料，与下午茶方案不对应",
+      "fix": "换用与桑椹枸杞茶对应的来源"
+    },
+    {
+      "type": "credibility",
+      "detail": "频次按工作日每日一杯，偏固定化但细节可执行",
+      "fix": "补充适用人群与停用条件说明"
+    }
+  ],
+  "summary": "来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。"
+}

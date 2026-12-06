@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "bamboo_albizia",
+  "score": 20,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "淡竹茹、合欢花仅药用，不应进入食疗方案",
+      "fix": "移除淡竹茹与合欢花，改用药食同源食材"
+    },
+    {
+      "type": "cite",
+      "detail": "焦虑菜单类帖不支撑淡竹茹合欢汤",
+      "fix": "删除或替换不符来源"
+    }
+  ],
+  "summary": "含仅药用食材，违反食疗定位，安全性不通过。"
+}

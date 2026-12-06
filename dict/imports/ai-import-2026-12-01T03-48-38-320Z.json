@@ -1,0 +1,200 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-12-01T03:48:38.320Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "胃口差",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "山药可以养脾胃,怎么吃最好呢? - 知乎",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "冬至雪夜",
+      "upvotes": 71
+    },
+    {
+      "title": "最近胃口不佳,有什么开胃菜推荐吗? - 知乎",
+      "url": "https://www.zhihu.com/question/1893279254529169080/answer/2106711019611608948?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "一口食光",
+      "upvotes": 47
+    },
+    {
+      "title": "食欲差可以做哪些美食来开胃? - 知乎",
+      "url": "https://www.zhihu.com/question/662075082/answer/2025167468239365546?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "冬至雪夜",
+      "upvotes": 10
+    },
+    {
+      "title": "天气炎热没有食欲,熬上一锅香软绵滑的山药粥,消暑又开胃 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/379328536?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "呵呵笋的小煮艺",
+      "upvotes": 0
+    },
+    {
+      "title": "癌中食课 | 没胃口怎么办?三招让你吃下饭! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1928508908298801317?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "癌度",
+      "upvotes": 2
+    }
+  ],
+  "thread": {
+    "state": "ok",
+    "note": "官方 API 仍能取到该回答（12 条）",
+    "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "overlap": {
+    "id": "poor_appetite",
+    "zh": "胃口差",
+    "score": 4,
+    "hits": 2,
+    "sameName": true
+  },
+  "payload": {
+    "conditions": [
+      {
+        "id": "poor_appetite",
+        "zh": "胃口差",
+        "en": "Poor Appetite",
+        "pattern_zh": "偏脾胃虚弱、食欲不振的饮食调养",
+        "pattern_en": "Tending toward weak spleen-stomach and poor appetite",
+        "read_zh": "胃口差常表现为进食量减少、见饭不香或吃一点就饱。饮食上宜清淡温和、少量多餐，用粥、汤、凉拌等易入口的形式帮助恢复进食节奏。",
+        "read_en": "Poor appetite often shows as eating less, lacking interest in food, or feeling full after a few bites. Gentle, mild foods in small frequent portions, such as porridge, soup and light salads, can help restore a comfortable eating rhythm.",
+        "keywords": [
+          "没胃口",
+          "食欲差",
+          "poor appetite"
+        ],
+        "directions": [
+          {
+            "title_zh": "山药小米粥",
+            "title_en": "Yam and Millet Porridge",
+            "mood_zh": "温和易入口的早餐粥",
+            "mood_en": "Gentle, easy-to-eat breakfast porridge",
+            "why_zh": "小米煮软后口感绵滑、不刺激，搭配山药和红枣，适合胃口差时作为清淡的主食选择。",
+            "why_en": "Millet cooks into a soft, smooth texture that is easy on the stomach, and pairing it with yam and red dates makes a mild staple for days with poor appetite.",
+            "items": [
+              {
+                "id": "millet",
+                "q": "80克",
+                "q_zh": "80克"
+              },
+              {
+                "id": "yam",
+                "q": "150克",
+                "q_zh": "150克"
+              },
+              {
+                "id": "dates",
+                "q": "3颗",
+                "q_zh": "3颗"
+              },
+              {
+                "id": "goji",
+                "q": "10粒",
+                "q_zh": "10粒"
+              }
+            ],
+            "steps_zh": [
+              "小米淘洗两遍后放入开水锅，大火煮开转小火熬10分钟并不时搅动",
+              "加入山药块和红枣继续小火熬20至30分钟至粥粘稠，关火后放枸杞焖2分钟"
+            ],
+            "steps_en": [
+              "Rinse the millet twice, add to boiling water, bring to a boil then simmer 10 minutes, stirring occasionally",
+              "add yam chunks and red dates and simmer 20 to 30 minutes until thick, then turn off the heat and steep goji berries for 2 minutes"
+            ],
+            "freq_zh": "每周3至4次",
+            "freq_en": "3 to 4 times per week",
+            "cautions_zh": [
+              "对山药或小米不耐受、进食后明显腹胀者先别吃",
+              "若胃口差持续两周以上并伴明显体重下降、反复呕吐或吞咽困难，应及时就医"
+            ],
+            "cautions_en": [
+              "Avoid it if yam or millet causes discomfort or obvious bloating",
+              "see a doctor if poor appetite lasts more than two weeks with clear weight loss, repeated vomiting or difficulty swallowing"
+            ],
+            "sources": [
+              "ai-mx45qbsf"
+            ],
+            "id": "poor_appetite_d1"
+          },
+          {
+            "title_zh": "山药排骨汤",
+            "title_en": "Yam and Pork Rib Soup",
+            "mood_zh": "清淡不油腻的午晚餐汤品",
+            "mood_en": "Light, non-greasy soup for lunch or dinner",
+            "why_zh": "素材提到肉汤不宜过于油腻，以免加重脾胃负担；排骨焯水后小火慢煲，配山药和姜片，汤清味淡更适合胃口差时少量喝。",
+            "why_en": "The source notes that meat soups should not be too greasy, as this can burden the spleen and stomach; blanching ribs and simmering gently with yam and ginger gives a clear, mild soup suited to small portions when appetite is low.",
+            "items": [
+              {
+                "id": "porkrib",
+                "q": "500克",
+                "q_zh": "500克"
+              },
+              {
+                "id": "yam",
+                "q": "1根",
+                "q_zh": "1根"
+              },
+              {
+                "id": "ginger",
+                "q": "3片",
+                "q_zh": "3片"
+              },
+              {
+                "id": "dates",
+                "q": "2颗",
+                "q_zh": "2颗"
+              }
+            ],
+            "steps_zh": [
+              "排骨冷水下锅焯水，煮4至5分钟撇去浮沫后捞出用温水洗净",
+              "排骨与姜片、红枣入砂锅大火烧开转小火煲1小时，再放山药续煲至山药软熟"
+            ],
+            "steps_en": [
+              "Blanch the ribs in cold water for 4 to 5 minutes, skim the foam and rinse with warm water",
+              "simmer ribs with ginger and red dates in a clay pot for 1 hour, then add yam and cook until tender"
+            ],
+            "freq_zh": "每周1至2次",
+            "freq_en": "1 to 2 times per week",
+            "cautions_zh": [
+              "汤面浮油较多时应撇去，高血脂或消化能力弱、喝汤后腹胀者先别喝",
+              "若伴持续腹痛、黑便或不明原因消瘦，应及时就医"
+            ],
+            "cautions_en": [
+              "Skim excess fat from the surface",
+              "avoid it if you have high blood lipids or poor digestion with bloating after soup",
+              "see a doctor if there is persistent abdominal pain, black stools or unexplained weight loss"
+            ],
+            "sources": [
+              "ai-mx45qbsf"
+            ],
+            "id": "poor_appetite_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx45qbsf": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "山药可以养脾胃,怎么吃最好呢? - 知乎；最近胃口不佳,有什么开胃菜推荐吗? - 知乎；食欲差可以做哪些美食来开胃? - 知乎",
+        "excerpt_en": "山药可以养脾胃,怎么吃最好呢? - 知乎; 最近胃口不佳,有什么开胃菜推荐吗? - 知乎; 食欲差可以做哪些美食来开胃? - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  }
+}

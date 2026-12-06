@@ -1,0 +1,33 @@
+{
+  "plan_id": "brown_sugar_ginger",
+  "title": "红糖姜茶",
+  "patched_at": "2026-11-30T15:36:15.107Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "它几乎不需要厨艺，作用更像「从里面做热敷」：姜的辛辣加上糖带来的快速热量，让身体先暖起来。传统上认为姜偏温，适合受凉后喝一杯热的。",
+    "why_en": "It needs almost no cooking skill and works more like a \"warm compress from the inside\": the pungency of ginger plus the quick energy from sugar helps the body warm up. Traditionally, ginger is considered warming and suited to a hot drink after feeling cold.",
+    "cautions_zh": [
+      "经量很大时减少姜的用量；容易上火或胃部不适时先别喝。",
+      "疼痛剧烈、影响日常生活，或症状反复不见好，请就医排查。"
+    ],
+    "cautions_en": [
+      "Reduce the ginger if your menstrual flow is heavy; skip it if you are prone to heat symptoms or stomach discomfort.",
+      "If the pain is severe and affects daily life, or symptoms keep recurring, see a doctor for evaluation."
+    ],
+    "steps_zh": [
+      "姜切厚片，和撕开的红枣一起煮 8 分钟。",
+      "关火后加红糖搅匀。",
+      "趁热小口喝，同时热敷小腹。"
+    ],
+    "steps_en": [
+      "Cut the ginger into thick slices and simmer with torn red dates for 8 minutes.",
+      "Turn off the heat and stir in the brown sugar.",
+      "Sip while hot and apply a warm compress to the lower abdomen at the same time."
+    ],
+    "note": "为什么改为传统说法、不承诺效果；注意补上「什么情况先别吃」和就医条件。"
+  },
+  "hash": "86|1"
+}

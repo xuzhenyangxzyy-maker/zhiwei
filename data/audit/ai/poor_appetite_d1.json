@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "poor_appetite_d1",
+  "score": 74,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复清单即同名山药小米粥",
+      "fix": "与同名条目合并"
+    },
+    {
+      "type": "cite",
+      "detail": "来源为AI抽取素材，非具体原始帖子",
+      "fix": "补充可直接引用的原始来源"
+    }
+  ],
+  "summary": "用量做法细致、就医提示明确，但同名重复且来源笼统"
+}

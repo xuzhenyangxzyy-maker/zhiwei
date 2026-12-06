@@ -1,0 +1,33 @@
+{
+  "plan_id": "lotus_ophiopogon",
+  "title": "莲心麦冬粥",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。",
+    "why_en": "The bitterness of lotus plumule is traditionally regarded as helping to \"clear heart fire\"; ophiopogon is moistening and japonica rice is gentle on the stomach, making this easier to keep up than drinking a bitter tea on its own. Some people report that the combination tastes more balanced.",
+    "cautions_zh": [
+      "低血压、手脚常年冰凉的人，请先别喝。",
+      "若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"
+    ],
+    "cautions_en": [
+      "People with low blood pressure or chronically cold hands and feet should not drink this for now.",
+      "If you notice obvious palpitations, worsening insomnia, or persistent discomfort, see a doctor promptly. Do not use this porridge as a substitute for medical care."
+    ],
+    "steps_zh": [
+      "麦冬加水煮 10 分钟，取汁去渣。",
+      "用药汁加米煮成粥（约 25 分钟）。",
+      "关火前放莲心焖 3 分钟，苦味刚好。"
+    ],
+    "steps_en": [
+      "Simmer the ophiopogon in water for 10 minutes, then strain and keep the liquid.",
+      "Cook the rice into porridge with that liquid (about 25 minutes).",
+      "Add the lotus plumule just before turning off the heat and let it sit covered for 3 minutes, so the bitterness is just right."
+    ],
+    "note": "把「先别喝」明确为「请先别喝」，并统一就医表述为「及时到医院就诊」。"
+  },
+  "hash": "25|1"
+}

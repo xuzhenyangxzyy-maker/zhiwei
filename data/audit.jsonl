@@ -1,0 +1,44 @@
+{"at":"2026-11-30T09:22:18.584Z","job":"daily","sample":6,"checked":6,"duplicates":4,"queue_pending":21,"actions":{"needs_real_link":52}}
+{"at":"2026-11-30T09:22:53.137Z","job":"daily","sample":8,"checked":8,"duplicates":4,"queue_pending":21,"actions":{"needs_real_link":52}}
+{"at":"2026-11-30T09:31:58.592Z","job":"comment","plan":"lamb_soup","by":"路演访客"}
+{"at":"2026-11-30T09:31:58.596Z","job":"review","qid":"src-root","decision":"deferred","by":"乐子","note":"等真链接接完","title":"根因：当前 52 个方案没有任何一条「真原帖」链接"}
+{"at":"2026-11-30T11:43:19.672Z","job":"like","plan":"dongquai_egg","likes":1}
+{"at":"2026-11-30T11:43:20.997Z","job":"like","plan":"dongquai_egg","likes":2}
+{"at":"2026-11-30T11:43:23.091Z","job":"like","plan":"dongquai_egg","likes":3}
+{"at":"2026-11-30T11:53:41.617Z","job":"review","qid":"wl-5","decision":"deferred","by":"乐子","note":"","title":"麦冬（疑似仅药用）"}
+{"at":"2026-11-30T13:43:07.199Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":11,"actions":{"keep":49,"needs_real_link":3}}
+{"at":"2026-11-30T14:10:05.295Z","job":"review","qid":"dup-1","decision":"deferred","by":"测试审核人","note":"接口验收","title":"山药莲子小米粥 ⟷ 山药莲子小米粥","prev":"pending"}
+{"at":"2026-11-30T14:10:12.611Z","job":"daily","sample":12,"checked":0,"duplicates":4,"queue_pending":9,"actions":{"keep":49,"needs_real_link":3}}
+{"at":"2026-11-30T14:10:27.299Z","job":"daily","sample":12,"checked":0,"duplicates":2,"queue_pending":7,"actions":{"keep":49,"needs_real_link":3}}
+{"at":"2026-11-30T14:39:35.023Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":9,"actions":{"keep":49,"needs_real_link":4}}
+{"at":"2026-11-30T14:41:13.453Z","job":"review","qid":"src-t_admin","decision":"approved","by":"乐子","note":"","title":"来源 t_admin（none） → 1 个方案","prev":"pending"}
+{"at":"2026-11-30T14:51:27.270Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":49,"needs_real_link":4}}
+{"at":"2026-11-30T14:51:38.736Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":49,"needs_real_link":4}}
+{"at":"2026-11-30T14:56:41.942Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":55,"needs_real_link":4}}
+{"at":"2026-11-30T14:56:52.367Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":55,"needs_real_link":4}}
+{"at":"2026-11-30T14:57:11.662Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":55,"needs_real_link":4}}
+{"at":"2026-11-30T14:57:27.417Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":55,"needs_real_link":4}}
+{"at":"2026-11-30T15:10:12.573Z","job":"daily","sample":12,"checked":0,"duplicates":3,"queue_pending":8,"actions":{"keep":57,"needs_real_link":4}}
+{"at":"2026-11-30T15:20:27.560Z","job":"daily","sample":12,"checked":0,"duplicates":10,"queue_pending":16,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:21:07.122Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":11,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:21:19.530Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":11,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:21:32.724Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":11,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:21:59.345Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":11,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:29:26.454Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":11,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:32:55.756Z","job":"daily","sample":12,"checked":0,"duplicates":5,"queue_pending":32,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T15:33:00.283Z","job":"review","qid":"ai-fungus_pear","decision":"approved","by":"测试审核人","note":"已确认禁忌足够","title":"AI 复核不通过：银耳雪梨百合羹"}
+{"at":"2026-11-30T15:39:01.411Z","job":"daily","sample":12,"checked":0,"duplicates":9,"queue_pending":34,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T16:49:31.518Z","job":"daily","sample":12,"checked":0,"duplicates":9,"queue_pending":87,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T16:49:47.195Z","job":"daily","sample":12,"checked":0,"duplicates":9,"queue_pending":68,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-11-30T16:55:57.071Z","job":"review","qid":"chk-albizia_gardenia","decision":"rejected","by":"我","note":"","title":"抽检不通过：合欢栀子百合饮","prev":"pending"}
+{"at":"2026-11-30T16:56:16.074Z","job":"review","qid":"chk-bamboo_albizia","decision":"approved","by":"乐子","note":"","title":"抽检不通过：淡竹茹合欢汤","prev":"pending"}
+{"at":"2026-12-01T03:48:36.820Z","job":"review","qid":"chk-fungus_pear","decision":"rejected","by":"测试复核","note":"演示驳回是否真拦住","title":"抽检不通过：银耳雪梨百合羹"}
+{"at":"2026-12-01T03:54:13.987Z","job":"human-edit","plan":"lamb_soup","by":"测试复核人","note":"人工补充禁忌","fields":["why_zh","cautions_zh"],"applied":["staging"]}
+{"at":"2026-12-01T03:54:29.132Z","job":"human-edit","plan":"wintermelon_soup","by":"测试复核人","note":"人工补禁忌","fields":["cautions_zh"],"applied":["staging","production"]}
+{"at":"2026-12-01T03:59:05.523Z","job":"human-edit","plan":"lamb_soup","by":"测试复核人","note":"人工修改","fields":["source_ids"],"applied":["staging"]}
+{"at":"2026-12-01T04:00:29.749Z","job":"daily","sample":12,"checked":0,"duplicates":9,"queue_pending":65,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-12-01T04:10:33.680Z","job":"engage-queue","added":1,"titles":["当归生姜羊肉汤"]}
+{"at":"2026-12-01T04:10:59.135Z","job":"daily","sample":12,"checked":0,"duplicates":9,"queue_pending":66,"actions":{"keep":59,"needs_real_link":4}}
+{"at":"2026-12-01T04:25:55.640Z","job":"daily","sample":12,"checked":0,"duplicates":12,"queue_pending":86,"actions":{"keep":72,"needs_real_link":9}}
+{"at":"2026-12-01T04:27:30.965Z","job":"daily","sample":12,"checked":0,"duplicates":12,"queue_pending":85,"actions":{"keep":72,"needs_real_link":10}}
+{"at":"2026-12-01T04:33:19.414Z","job":"daily","sample":12,"checked":0,"duplicates":12,"queue_pending":83,"actions":{"keep":72,"needs_real_link":10}}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "mouth_ulcers_d1",
+  "score": 78,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "credibility",
+      "detail": "未说明排骨用量与去油，食材清单与做法略有出入",
+      "fix": "补排骨克数与撇油步骤"
+    }
+  ],
+  "summary": "冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写"
+}

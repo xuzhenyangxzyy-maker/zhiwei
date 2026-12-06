@@ -1,0 +1,31 @@
+{
+  "plan_id": "yam_lotus_chicken",
+  "title": "山药莲子鸡汤",
+  "patched_at": "2026-12-01T04:24:17.243Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "好消化、有滋味、蛋白质够——比起各种粉状补品，这一锅更接近一顿踏实的日常饭菜。传统上认为适合作为家常汤品。",
+    "why_en": "Easy to digest, flavorful and a decent source of protein — compared with various powdered supplements, this pot is closer to an honest everyday meal. Traditionally it is regarded as a home-style soup.",
+    "cautions_zh": [
+      "感冒发热时先别喝；对鸡肉、山药、莲子过敏者先别喝。",
+      "若发热持续、进食后明显不适或出现过敏样症状，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "Skip it during a cold with fever; people allergic to chicken, yam or lotus seeds should not drink it for now.",
+      "If fever persists, clear discomfort occurs after eating, or allergy-like symptoms appear, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "鸡肉焯水冲净，莲子泡 1 小时。",
+      "全部加水 1.5 L 小火 50 分钟，最后 15 分钟放山药。"
+    ],
+    "steps_en": [
+      "Blanch the chicken and rinse it, and soak the lotus seeds for 1 hour.",
+      "Add 1.5 L water to everything and simmer on low heat for 50 minutes, adding the yam in the last 15 minutes."
+    ],
+    "note": "为什么去掉「吃了有用」的效果暗示，改为不承诺效果；注意补充过敏先别喝和去医院情形，保留清真饮食提示。"
+  },
+  "hash": "84|1"
+}

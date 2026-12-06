@@ -1,0 +1,330 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-11-30T15:10:07.628Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "夜里睡不着",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "食指大动",
+      "upvotes": 72
+    },
+    {
+      "title": "药补不如食补,建议多吃十大助眠好物 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1902036371515897771?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "俗人美食家",
+      "upvotes": 50
+    },
+    {
+      "title": "疗愈餐桌 · 第二期 | 睡不好觉怎么办?——患癌康复期间的安睡食物清单! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1920079561208624813?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "癌度",
+      "upvotes": 0
+    },
+    {
+      "title": "桂圆和它们一起煮,倒头就睡,还补气养血,睡眠足了,面若桃花 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/30623274015?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "不吐不快君",
+      "upvotes": 99
+    },
+    {
+      "title": "失眠睡不好,吃什么调理? - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1958442463669778329?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "腾讯医典",
+      "upvotes": 0
+    }
+  ],
+  "payload": {
+    "conditions": [
+      {
+        "id": "difficulty_falling_asleep_at_nig",
+        "zh": "夜里睡不着",
+        "en": "Difficulty falling asleep at night",
+        "pattern_zh": "偏心脾两虚、心神不宁的饮食调养方向",
+        "pattern_en": "Dietary support direction for disturbed sleep with heart-spleen deficiency pattern",
+        "read_zh": "夜里睡不着在饮食科普中通常归入心神不宁、心脾两虚的调养范畴，重点是用温和食材帮助身体放松。饮食只能作为日常作息的一部分，不替代专业评估。",
+        "read_en": "Poor sleep at night is commonly framed in food-science writing as a heart-spleen support topic, using gentle ingredients to help the body wind down. Diet is only part of daily routine and does not replace professional assessment.",
+        "keywords": [
+          "入睡困难",
+          "睡眠浅易醒",
+          "trouble falling asleep"
+        ],
+        "directions": [
+          {
+            "title_zh": "酸枣仁小米桂圆糊",
+            "title_en": "Wild Jujube Seed Millet Longan Porridge",
+            "mood_zh": "晚餐或睡前温饮的谷物糊",
+            "mood_en": "Warm grain porridge for dinner or pre-bed",
+            "why_zh": "小米和桂圆是常见的谷物与果干搭配，睡前温热食用口感柔和，适合作为晚间固定的放松饮食环节。",
+            "why_en": "Millet and dried longan form a familiar grain-and-fruit pairing; a warm serving in the evening works as a calm, repeatable part of the bedtime routine.",
+            "items": [
+              {
+                "id": "jujube_seed",
+                "q": "10 g",
+                "q_zh": "10 g"
+              },
+              {
+                "id": "millet",
+                "q": "50 g",
+                "q_zh": "50 g"
+              },
+              {
+                "id": "longan",
+                "q": "6 颗",
+                "q_zh": "6 颗"
+              }
+            ],
+            "steps_zh": [
+              "酸枣仁小火干炒至微黄，小米淘洗干净，桂圆去壳",
+              "全部放入锅中加清水煮约25分钟至软糯，稍凉后温食"
+            ],
+            "steps_en": [
+              "Dry-toast the wild jujube seeds over low heat until lightly golden, rinse the millet, and peel the dried longan",
+              "simmer everything in water for about 25 minutes until soft, then serve warm"
+            ],
+            "freq_zh": "每周2到3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "血糖控制不佳或夜间易腹胀者先别吃",
+              "若连续数周入睡困难并明显影响白天状态，应前往医院就诊"
+            ],
+            "cautions_en": [
+              "Skip it if blood sugar is poorly controlled or you bloat easily at night",
+              "see a doctor if difficulty falling asleep persists for weeks and clearly affects daytime functioning"
+            ],
+            "sources": [
+              "ai-mx3emvii"
+            ],
+            "id": "difficulty_falling_asleep_at_nig_d1"
+          },
+          {
+            "title_zh": "莲子百合雪梨羹",
+            "title_en": "Lotus Seed Lily and Pear Soup",
+            "mood_zh": "清润型晚间甜羹",
+            "mood_en": "Light, moistening evening sweet soup",
+            "why_zh": "莲子、百合与雪梨搭配煮成羹，口感清润不厚重，适合晚间想吃点温润食物的人。",
+            "why_en": "Lotus seed, lily bulb and pear make a light, moistening soup that suits an evening when you want something warm but not heavy.",
+            "items": [
+              {
+                "id": "lotus",
+                "q": "15 g",
+                "q_zh": "15 g"
+              },
+              {
+                "id": "lily",
+                "q": "10 g",
+                "q_zh": "10 g"
+              },
+              {
+                "id": "pear",
+                "q": "1 个",
+                "q_zh": "1 个"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "5 g",
+                "q_zh": "5 g"
+              }
+            ],
+            "steps_zh": [
+              "莲子提前浸泡1小时并去芯，雪梨去皮切块",
+              "与百合同煮约30分钟至莲子变软，加冰糖调味后温食"
+            ],
+            "steps_en": [
+              "Soak the lotus seeds for 1 hour and remove the cores, then peel and cube the pear",
+              "simmer with lily bulb for about 30 minutes until the seeds are tender, sweeten with rock sugar, and serve warm"
+            ],
+            "freq_zh": "每周2次",
+            "freq_en": "Twice per week",
+            "cautions_zh": [
+              "血糖控制不佳者先别吃",
+              "若夜间反复惊醒伴心慌、明显消瘦或情绪持续低落，应前往医院就诊"
+            ],
+            "cautions_en": [
+              "Skip it if blood sugar is poorly controlled",
+              "see a doctor if repeated night waking comes with palpitations, marked weight loss, or persistently low mood"
+            ],
+            "sources": [
+              "ai-mx3emvii"
+            ],
+            "id": "difficulty_falling_asleep_at_nig_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3emvii": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "食指大动 / 俗人美食家 / 癌度",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎；药补不如食补,建议多吃十大助眠好物 - 知乎；疗愈餐桌 · 第二期 | 睡不好觉怎么办?——患癌康复期间的安睡食物清单! - 知乎",
+        "excerpt_en": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎; 药补不如食补,建议多吃十大助眠好物 - 知乎; 疗愈餐桌 · 第二期 | 睡不好觉怎么办?——患癌康复期间的安睡食物清单! - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "_autofixed_at": "2026-12-01T04:32:20.083Z",
+  "_autofix_rule_version": "v1",
+  "_raw_payload": {
+    "conditions": [
+      {
+        "id": "difficulty_falling_asleep_at_nig",
+        "zh": "夜里睡不着",
+        "en": "Difficulty falling asleep at night",
+        "pattern_zh": "偏心脾两虚、心神不宁的饮食调养方向",
+        "pattern_en": "Dietary support direction for disturbed sleep with heart-spleen deficiency pattern",
+        "read_zh": "夜里睡不着在饮食科普中通常归入心神不宁、心脾两虚的调养范畴，重点是用温和食材帮助身体放松。饮食只能作为日常作息的一部分，不替代专业评估。",
+        "read_en": "Poor sleep at night is commonly framed in food-science writing as a heart-spleen support topic, using gentle ingredients to help the body wind down. Diet is only part of daily routine and does not replace professional assessment.",
+        "keywords": [
+          "入睡困难",
+          "睡眠浅易醒",
+          "trouble falling asleep"
+        ],
+        "directions": [
+          {
+            "title_zh": "酸枣仁小米桂圆糊",
+            "title_en": "Wild Jujube Seed Millet Longan Porridge",
+            "mood_zh": "晚餐或睡前温饮的谷物糊",
+            "mood_en": "Warm grain porridge for dinner or pre-bed",
+            "why_zh": "小米和桂圆是常见的谷物与果干搭配，睡前温热食用口感柔和，适合作为晚间固定的放松饮食环节。",
+            "why_en": "Millet and dried longan form a familiar grain-and-fruit pairing; a warm serving in the evening works as a calm, repeatable part of the bedtime routine.",
+            "items": [
+              {
+                "id": "jujube_seed",
+                "q": "10 g",
+                "q_zh": "10 g"
+              },
+              {
+                "id": "millet",
+                "q": "50 g",
+                "q_zh": "50 g"
+              },
+              {
+                "id": "longan",
+                "q": "6 颗",
+                "q_zh": "6 颗"
+              }
+            ],
+            "steps_zh": [
+              "酸枣仁小火干炒至微黄，小米淘洗干净，桂圆去壳",
+              "全部放入锅中加清水煮约25分钟至软糯，稍凉后温食"
+            ],
+            "steps_en": [
+              "Dry-toast the wild jujube seeds over low heat until lightly golden, rinse the millet, and peel the dried longan",
+              "simmer everything in water for about 25 minutes until soft, then serve warm"
+            ],
+            "freq_zh": "每周2到3次",
+            "freq_en": "2–3 times per week",
+            "cautions_zh": [
+              "血糖控制不佳或夜间易腹胀者先别吃",
+              "若连续数周入睡困难并明显影响白天状态，应前往医院就诊"
+            ],
+            "cautions_en": [
+              "Skip it if blood sugar is poorly controlled or you bloat easily at night",
+              "see a doctor if difficulty falling asleep persists for weeks and clearly affects daytime functioning"
+            ],
+            "sources": [
+              "ai-mx3emvii"
+            ],
+            "id": "difficulty_falling_asleep_at_nig_d1"
+          },
+          {
+            "title_zh": "莲子百合雪梨羹",
+            "title_en": "Lotus Seed Lily and Pear Soup",
+            "mood_zh": "清润型晚间甜羹",
+            "mood_en": "Light, moistening evening sweet soup",
+            "why_zh": "莲子、百合与雪梨搭配煮成羹，口感清润不厚重，适合晚间想吃点温润食物的人。",
+            "why_en": "Lotus seed, lily bulb and pear make a light, moistening soup that suits an evening when you want something warm but not heavy.",
+            "items": [
+              {
+                "id": "lotus",
+                "q": "15 g",
+                "q_zh": "15 g"
+              },
+              {
+                "id": "lily",
+                "q": "10 g",
+                "q_zh": "10 g"
+              },
+              {
+                "id": "pear",
+                "q": "1 个",
+                "q_zh": "1 个"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "5 g",
+                "q_zh": "5 g"
+              }
+            ],
+            "steps_zh": [
+              "莲子提前浸泡1小时并去芯，雪梨去皮切块",
+              "与百合同煮约30分钟至莲子变软，加冰糖调味后温食"
+            ],
+            "steps_en": [
+              "Soak the lotus seeds for 1 hour and remove the cores, then peel and cube the pear",
+              "simmer with lily bulb for about 30 minutes until the seeds are tender, sweeten with rock sugar, and serve warm"
+            ],
+            "freq_zh": "每周2次",
+            "freq_en": "Twice per week",
+            "cautions_zh": [
+              "血糖控制不佳者先别吃",
+              "若夜间反复惊醒伴心慌、明显消瘦或情绪持续低落，应前往医院就诊"
+            ],
+            "cautions_en": [
+              "Skip it if blood sugar is poorly controlled",
+              "see a doctor if repeated night waking comes with palpitations, marked weight loss, or persistently low mood"
+            ],
+            "sources": [
+              "ai-mx3emvii"
+            ],
+            "id": "difficulty_falling_asleep_at_nig_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3emvii": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "食指大动 / 俗人美食家 / 癌度",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎；药补不如食补,建议多吃十大助眠好物 - 知乎；疗愈餐桌 · 第二期 | 睡不好觉怎么办?——患癌康复期间的安睡食物清单! - 知乎",
+        "excerpt_en": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎; 药补不如食补,建议多吃十大助眠好物 - 知乎; 疗愈餐桌 · 第二期 | 睡不好觉怎么办?——患癌康复期间的安睡食物清单! - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "autofix": {
+    "count": 0,
+    "diff": [],
+    "notes": []
+  }
+}

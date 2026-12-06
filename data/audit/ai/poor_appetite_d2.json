@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "poor_appetite_d2",
+  "score": 45,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "warn",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "与疑似重复列表同名条目重叠，需与山药排骨汤区分",
+      "fix": "确认是否同一道菜并去重"
+    },
+    {
+      "type": "cite",
+      "detail": "来源标题为泛化检索素材，无法对应陈皮蜂蜜水",
+      "fix": "换用可对应内容的具体来源"
+    }
+  ],
+  "summary": "与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。"
+}

@@ -1,0 +1,32 @@
+{
+  "plan_id": "bamboo_albizia",
+  "title": "淡竹茹合欢汤",
+  "patched_at": "2026-11-30T15:37:23.373Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。",
+    "why_en": "Albizia is traditionally regarded as a soothing, calming ingredient, while bamboo shavings are considered cooling; paired with red dates, the bitterness stays mild. Some people report feeling more relaxed after drinking it before bed.",
+    "cautions_zh": [
+      "孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。",
+      "情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"
+    ],
+    "cautions_en": [
+      "Avoid albizia during pregnancy; those with a cold, weak digestion or easy diarrhea should start with a small amount.",
+      "If low mood lasts more than two weeks and clearly affects sleep and daily life, or you have thoughts of self-harm, seek help from a mental health professional promptly."
+    ],
+    "steps_zh": [
+      "材料冲净，加 600 ml 水煮 15 分钟。",
+      "关火焖 5 分钟，加冰糖调味。"
+    ],
+    "steps_en": [
+      "Rinse the ingredients, add 600 ml water, and simmer for 15 minutes.",
+      "Turn off the heat, cover for 5 minutes, and sweeten with rock sugar."
+    ],
+    "note": "为什么去掉效果承诺、改为传统说法；注意补充情绪问题的就医时机。"
+  },
+  "hash": "20|2"
+}

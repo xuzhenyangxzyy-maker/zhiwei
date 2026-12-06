@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "gentle_tea",
+  "score": 58,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "与疑似重复条目是同一道姜枣茶",
+      "fix": "合并或只保留一条"
+    },
+    {
+      "type": "safety",
+      "detail": "没写血糖高、易上火者何时别喝",
+      "fix": "补上血糖高、上火时别喝"
+    }
+  ],
+  "summary": "与另一条姜枣茶重复，且缺血糖高等禁忌"
+}

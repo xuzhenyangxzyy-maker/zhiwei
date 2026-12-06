@@ -1,0 +1,202 @@
+{
+  "source_id": "s6",
+  "title": "总是很累、说话都没力气，是气虚吗？",
+  "author": "陈皮",
+  "url": "https://www.zhihu.com/search?type=content&q=气虚",
+  "kind": "zhihu",
+  "level": "L4",
+  "audited_at": "2026-12-01T04:32:20.324Z",
+  "rules_version": "v1",
+  "score": 6,
+  "max_score": 13,
+  "verdict": "fail",
+  "citable": false,
+  "must_fix": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "why": [
+        "搜索页，不是原帖 —— 用户点开看到的是结果列表"
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "why": []
+    }
+  ],
+  "checks": {
+    "provenance": {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "fail",
+      "score": 0,
+      "url_kind": "search",
+      "url": "https://www.zhihu.com/search?type=content&q=气虚",
+      "items": [
+        {
+          "ok": false,
+          "msg": "搜索页，不是原帖 —— 用户点开看到的是结果列表"
+        }
+      ]
+    },
+    "compliance": {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现越界表述"
+        }
+      ]
+    },
+    "commerce": {
+      "key": "commerce",
+      "name": "商业推广",
+      "verdict": "pass",
+      "score": 2,
+      "hits": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无加微信/扫码/代购/下单"
+        }
+      ]
+    },
+    "credibility": {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "fail",
+      "score": 0,
+      "judge": null,
+      "upvotes": 0,
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "未经模型复核"
+        }
+      ]
+    },
+    "duplicate": {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "warn",
+      "score": 1,
+      "dup_of": [
+        {
+          "id": "s1",
+          "why": "同链接"
+        },
+        {
+          "id": "s2",
+          "why": "同链接"
+        },
+        {
+          "id": "s3",
+          "why": "同链接"
+        },
+        {
+          "id": "s4",
+          "why": "同链接"
+        },
+        {
+          "id": "s5",
+          "why": "同链接"
+        },
+        {
+          "id": "s7",
+          "why": "同链接"
+        },
+        {
+          "id": "s8",
+          "why": "同链接"
+        },
+        {
+          "id": "s9",
+          "why": "同链接"
+        },
+        {
+          "id": "s10",
+          "why": "同链接"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s1 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s2 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s3 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s4 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s5 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s7 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s8 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s9 同链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与 s10 同链接"
+        }
+      ]
+    },
+    "completeness": {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "warn",
+      "score": 1,
+      "missing": [
+        "链接",
+        "摘要/资料说明"
+      ],
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "缺：链接"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "缺：摘要/资料说明"
+        }
+      ]
+    }
+  }
+}

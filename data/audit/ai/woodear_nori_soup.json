@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "woodear_nori_soup",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "甲状腺异常仅提醒未写别吃及就医",
+      "fix": "明确甲功异常者避免与就医"
+    }
+  ],
+  "summary": "做法清晰；安全项提醒不足需完善。"
+}

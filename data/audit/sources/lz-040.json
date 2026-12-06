@@ -1,0 +1,109 @@
+{
+  "source_id": "lz-040",
+  "title": "我懂一些食物营养知识,不会吃那些高脂高糖的食物,但我该吃点啥能缓解我的消极情绪呢? - 知乎",
+  "author": "公共营养师米乐",
+  "url": "https://www.zhihu.com/question/631297894/answer/3356411652?utm_medium=openapi_platform&utm_source=b38f6831b176",
+  "kind": "zhihu_live",
+  "level": "L4",
+  "audited_at": "2026-12-01T04:32:36.403Z",
+  "rules_version": "v1",
+  "score": 13,
+  "max_score": 13,
+  "verdict": "pass",
+  "citable": true,
+  "must_fix": [],
+  "checks": {
+    "provenance": {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "url_kind": "answer",
+      "url": "https://www.zhihu.com/question/631297894/answer/3356411652?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "items": [
+        {
+          "ok": true,
+          "msg": "原帖链接（answer），可点开"
+        }
+      ],
+      "live_check": {
+        "state": "ok",
+        "note": "官方 API 仍能取到该回答（50 条）"
+      }
+    },
+    "compliance": {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现越界表述"
+        }
+      ]
+    },
+    "commerce": {
+      "key": "commerce",
+      "name": "商业推广",
+      "verdict": "pass",
+      "score": 2,
+      "hits": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无加微信/扫码/代购/下单"
+        }
+      ]
+    },
+    "credibility": {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "pass",
+      "score": 3,
+      "judge": "high",
+      "upvotes": 1,
+      "items": [
+        {
+          "ok": true,
+          "msg": "模型复核：高置信饮食内容"
+        },
+        {
+          "ok": true,
+          "msg": "专业来源：公共营养师米乐"
+        }
+      ]
+    },
+    "duplicate": {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "dup_of": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无重复"
+        }
+      ]
+    },
+    "completeness": {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "四项齐全"
+        }
+      ]
+    }
+  }
+}

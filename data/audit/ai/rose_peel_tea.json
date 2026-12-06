@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "rose_peel_tea",
+  "score": 68,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为情绪与脾胃、茼蒿疏肝帖，未直接对应玫瑰陈皮茶",
+      "fix": "补充玫瑰陈皮理气的直接来源或团队资料"
+    }
+  ],
+  "summary": "茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。"
+}

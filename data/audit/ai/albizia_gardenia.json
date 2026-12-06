@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "albizia_gardenia",
+  "score": 30,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "含仅药用合欢花，不应入食疗方案",
+      "fix": "移除合欢花或改普通食材"
+    }
+  ],
+  "summary": "含仅药用合欢花，虽写了孕期禁忌仍不合规"
+}

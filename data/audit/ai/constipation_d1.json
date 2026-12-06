@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "constipation_d1",
+  "score": 79,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源仅为「AI 抽取依据」泛称，未支撑具体方案",
+      "fix": "补充明确膳食纤维出处或具体原帖"
+    }
+  ],
+  "summary": "可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。"
+}

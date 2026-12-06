@@ -1,0 +1,34 @@
+{
+  "plan_id": "yam_lotus_porridge",
+  "title": "山药莲子小米粥",
+  "patched_at": "2026-11-30T15:36:15.107Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "cite",
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "素食者容易在热量和蛋白质上吃不够，这碗粥负责「吃得下、扛得住」，再配一个水煮蛋或豆腐，就更接近完整的一餐。传统上认为山药、莲子、小米搭配比较平和好消化。",
+    "why_en": "Vegetarians can easily fall short on calories and protein; this porridge is about being easy to eat and sustaining, and pairing it with a boiled egg or tofu makes it closer to a complete meal. Traditionally, yam, lotus seeds and millet are considered mild and easy to digest.",
+    "cautions_zh": [
+      "坚果过敏就别加坚果，换南瓜籽或直接不加。",
+      "若长期食欲差、体重明显下降或持续胃肠不适，别只靠这碗粥，及时就医检查。"
+    ],
+    "cautions_en": [
+      "If you are allergic to nuts, omit them—use pumpkin seeds or leave them out entirely.",
+      "If you have a long-standing poor appetite, marked weight loss or persistent digestive discomfort, do not rely on this porridge alone—see a doctor."
+    ],
+    "steps_zh": [
+      "莲子泡 1 小时，小米洗净。",
+      "加水 800 ml 小火煮 20 分钟。",
+      "下山药块再煮 10 分钟，撒一把坚果碎更顶饱。"
+    ],
+    "steps_en": [
+      "Soak the lotus seeds for 1 hour and rinse the millet.",
+      "Add 800 ml of water and simmer on low heat for 20 minutes.",
+      "Add the yam chunks and simmer 10 more minutes; sprinkle with crushed nuts for extra satiety."
+    ],
+    "note": "为什么改为不承诺效果、加入传统说法；注意补上就医提示。"
+  },
+  "hash": "84|2"
+}

@@ -1,0 +1,118 @@
+{
+  "_type": "import-candidate",
+  "imported_at": "2026-11-30T14:43:26.140Z",
+  "imported_by": "admin 后台",
+  "status": "pending_audit",
+  "note": "候选草稿，未进生产库。需跑 tools/pipeline.js 抽检 + promote 签字后才对外。",
+  "payload": {
+    "conditions": [
+      {
+        "id": "afternoon_slump",
+        "zh": "下午三四点就困",
+        "en": "Afternoon slump",
+        "pattern_zh": "偏气虚",
+        "pattern_en": "Leaning qi deficiency",
+        "read_zh": "午后犯困、喝咖啡也没用，传统上多从「气虚」或「午饭太重」两个方向看。先别急着补，把午饭和午休调一调。",
+        "read_en": "An afternoon slump that coffee doesn't fix is read as either qi deficiency or a heavy lunch. Adjust the meal and try a short nap first.",
+        "keywords": [
+          "下午犯困",
+          "午后犯困",
+          "下午没精神",
+          "afternoon slump"
+        ],
+        "directions": [
+          {
+            "title_zh": "参芪红枣茶",
+            "title_en": "Pseudostellaria & Date Tea",
+            "mood_zh": "办公室 · 保温杯",
+            "mood_en": "Desk · thermos",
+            "why_zh": "太子参比人参温和，配黄芪、红枣，适合「一到下午就断电」的人当日常茶饮。",
+            "why_en": "Pseudostellaria is gentler than ginseng; with astragalus and dates it suits people who run out of steam every afternoon.",
+            "items": [
+              {
+                "id": "taizishen",
+                "q": "6 g",
+                "q_zh": "6 g"
+              },
+              {
+                "id": "astragalus",
+                "q": "6 g",
+                "q_zh": "6 g"
+              },
+              {
+                "id": "dates",
+                "q": "2 颗",
+                "q_zh": "2 颗"
+              }
+            ],
+            "steps_zh": [
+              "材料冲洗后放保温杯",
+              "加沸水焖 20 分钟",
+              "喝完可续水两次"
+            ],
+            "steps_en": [
+              "Rinse everything into a thermos",
+              "Cover with boiling water and steep 20 min",
+              "Re-steep twice"
+            ],
+            "freq_zh": "每周 4–5 天，午饭后喝",
+            "freq_en": "4–5 days a week, after lunch",
+            "cautions_zh": [
+              "感冒发热、喉咙痛时停",
+              "高血压、失眠者减量"
+            ],
+            "cautions_en": [
+              "Stop during a fever or sore throat",
+              "Reduce if you have high blood pressure or insomnia"
+            ],
+            "sources": [
+              "lnk_1",
+              "lnk_2"
+            ],
+            "id": "afternoon_slump_d1"
+          }
+        ]
+      }
+    ],
+    "sources": {
+      "lnk_1": {
+        "kind": "zhihu",
+        "title_zh": "下午犯困的几种解释      ← 可选",
+        "title_en": "下午犯困的几种解释      ← 可选",
+        "author": "知乎用户              ← 可选",
+        "meta_zh": "知乎链接 · 导入",
+        "meta_en": "Zhihu link · imported",
+        "url": "https://www.zhihu.com/question/…",
+        "excerpt_zh": "（导入时未附摘要，点击打开原帖）",
+        "excerpt_en": "(No excerpt added — open the thread)",
+        "tags_zh": [
+          "知乎",
+          "导入"
+        ],
+        "tags_en": [
+          "zhihu",
+          "imported"
+        ]
+      },
+      "lnk_2": {
+        "kind": "zhihu",
+        "title_zh": "下午犯困的几种解释      ← 可选",
+        "title_en": "下午犯困的几种解释      ← 可选",
+        "author": "知乎用户              ← 可选",
+        "meta_zh": "知乎链接 · 导入",
+        "meta_en": "Zhihu link · imported",
+        "url": "https://…）",
+        "excerpt_zh": "（导入时未附摘要，点击打开原帖）",
+        "excerpt_en": "(No excerpt added — open the thread)",
+        "tags_zh": [
+          "知乎",
+          "导入"
+        ],
+        "tags_en": [
+          "zhihu",
+          "imported"
+        ]
+      }
+    }
+  }
+}

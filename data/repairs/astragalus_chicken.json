@@ -1,0 +1,34 @@
+{
+  "plan_id": "astragalus_chicken",
+  "title": "黄芪红枣鸡汤",
+  "patched_at": "2026-11-30T15:36:15.107Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "黄芪在传统食养里常与「补气」连在一起，配鸡肉补充蛋白质、红枣调味。一锅分三天，比每天点外卖更省事也更省钱，有人反馈这样吃比较扛饿。",
+    "why_en": "In traditional food culture, astragalus is often associated with \"tonifying qi\"; chicken adds protein and red dates add flavor. One pot lasting three days is easier and cheaper than ordering takeout daily, and some people report it keeps them fuller for longer.",
+    "cautions_zh": [
+      "感冒发热期间先别喝，等恢复后再考虑。",
+      "买不到黄芪就省略，多加 2 颗枣；若喝后出现皮疹、明显不适，或本身有慢性病正在用药，先咨询医生再决定是否食用。"
+    ],
+    "cautions_en": [
+      "Do not drink it while you have a cold or fever; wait until you have recovered.",
+      "If astragalus is unavailable, omit it and add 2 more red dates; if you develop a rash or marked discomfort, or if you have a chronic condition and are on medication, consult a doctor before eating it."
+    ],
+    "steps_zh": [
+      "鸡肉焯水冲净，黄芪快速冲洗（别久泡）。",
+      "全部材料加 1.5 L 水，小火煮 60 分钟。",
+      "枸杞最后 3 分钟放；汤、肉、枣都吃掉。"
+    ],
+    "steps_en": [
+      "Blanch the chicken and rinse; give the astragalus a quick rinse (do not soak it long).",
+      "Add all ingredients to 1.5 L of water and simmer on low heat for 60 minutes.",
+      "Add the goji berries in the last 3 minutes; eat the soup, meat and dates."
+    ],
+    "note": "为什么补上传统说法与「有人反馈」；注意补充先别吃的情形和就医提示。"
+  },
+  "hash": "62|2"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "ginger_peel_lamb",
+  "score": 84,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "写清口干上火时别喝，但未写何时就医",
+      "fix": "补一句不适持续或加重请就医"
+    }
+  ],
+  "summary": "来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。"
+}

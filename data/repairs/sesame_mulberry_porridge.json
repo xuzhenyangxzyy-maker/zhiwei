@@ -1,0 +1,33 @@
+{
+  "plan_id": "sesame_mulberry_porridge",
+  "title": "黑芝麻桑椹粥",
+  "patched_at": "2026-12-01T04:32:44.494Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "黑色食材在传统里对应「补肾填精」的说法，实际上这是一碗含钙和油脂较丰富的粥，有人反馈对皮肤干、头发干的人比较友好。",
+    "why_en": "Black-colored foods are traditionally associated with nourishing the kidneys; in practice this is a porridge relatively rich in calcium and oils, and some people report it suits those with dry skin and dry hair.",
+    "cautions_zh": [
+      "容易腹泻的人先别吃，或从少量试起。",
+      "对芝麻过敏的人不要吃。",
+      "吃后出现皮疹、瘙痒、腹泻等不适，或皮肤、头发干燥长期无改善，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "People prone to diarrhea should not eat it for now, or start with a small amount.",
+      "Those allergic to sesame should not eat it.",
+      "If rash, itching or diarrhea occurs after eating, or dry skin and hair show no improvement over time, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "黑芝麻干锅小火炒香，研碎更易吸收。",
+      "与米同煮 25 分钟，最后放桑椹。"
+    ],
+    "steps_en": [
+      "Toast the black sesame in a dry pan over low heat until fragrant; grinding it makes it easier to absorb.",
+      "Cook with the rice for 25 minutes, adding the mulberries at the end."
+    ],
+    "note": "为什么去掉效果暗示，改为「传统说法+有人反馈」；注意补充先别吃的情形和就医提示。"
+  },
+  "hash": "86|1"
+}

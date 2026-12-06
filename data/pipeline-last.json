@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-01T04:33:19.427Z",
+  "by": "团队手工补地区数据（代签）",
+  "live": true,
+  "steps": [
+    {
+      "label": "autofix 自动修正候选",
+      "ok": true,
+      "ms": 101
+    },
+    {
+      "label": "build-dict 编译候选字典",
+      "ok": true,
+      "ms": 74
+    },
+    {
+      "label": "merge 合并重复条目",
+      "ok": true,
+      "ms": 72
+    },
+    {
+      "label": "audit-sources 来源级审计",
+      "ok": true,
+      "ms": 16970
+    },
+    {
+      "label": "audit 方案六项抽检",
+      "ok": true,
+      "ms": 114
+    },
+    {
+      "label": "ai-audit AI 复核",
+      "ok": true,
+      "ms": 7089
+    },
+    {
+      "label": "ai-repair AI 自动返修",
+      "ok": true,
+      "ms": 16500
+    },
+    {
+      "label": "build-dict 应用返修稿",
+      "ok": true,
+      "ms": 66
+    },
+    {
+      "label": "audit 重抽检（返修后）",
+      "ok": true,
+      "ms": 111
+    },
+    {
+      "label": "ai-audit 重判（返修后）",
+      "ok": true,
+      "ms": 18091
+    },
+    {
+      "label": "promote 发布到生产库",
+      "ok": true,
+      "ms": 70
+    },
+    {
+      "label": "build-web-data 编译前台数据",
+      "ok": true,
+      "ms": 64
+    },
+    {
+      "label": "daily 重算审查队列",
+      "ok": true,
+      "ms": 72
+    }
+  ],
+  "ok": true
+}

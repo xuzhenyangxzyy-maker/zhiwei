@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "difficulty_falling_asleep_at_nig_d2",
+  "score": 76,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复清单即同名莲子百合雪梨羹",
+      "fix": "与同名条目去重合并"
+    },
+    {
+      "type": "cite",
+      "detail": "来源仅为AI抽取素材，非原帖",
+      "fix": "换为可支撑的原始来源"
+    }
+  ],
+  "summary": "配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "celery_couchgrass",
+  "score": 80,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "缺低血压及孕期之外的就医提示",
+      "fix": "补充异常即停并就医"
+    }
+  ],
+  "summary": "来源、做法可用；安全项仅警示无就医指引。"
+}

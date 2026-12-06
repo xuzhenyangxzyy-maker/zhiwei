@@ -1,0 +1,708 @@
+{
+  "updated_at": "2026-12-01T10:28:18.714Z",
+  "likes": {
+    "brown_sugar_ginger": 1,
+    "wintermelon_soup": 72,
+    "lamb_soup": 1,
+    "daikon_shiitake_soup": 45,
+    "millet_yam_porridge": 2,
+    "jobtears_adzuki_soup": 85,
+    "rose_lily_tea": 41,
+    "spinach_tofu_soup": 11,
+    "millet_porridge": 96,
+    "nori_tofu_soup": 24,
+    "woodear_nori_soup": 9,
+    "luffa_mung_soup": 26,
+    "adzuki_water": 24,
+    "lily_rose_lotus": 11,
+    "x": 1
+  },
+  "liked_by": {
+    "vmx46ac4irfzuvz": [
+      "daikon_shiitake_soup"
+    ],
+    "t": [
+      "x"
+    ]
+  },
+  "comments": {
+    "wintermelon_soup": [
+      {
+        "id": "cmx46iio96a9w",
+        "text": "喝了一周，早上起来没那么胀，就是味道淡",
+        "at": "2026-12-01T04:10:33.609Z",
+        "visitor": "v-demo1"
+      },
+      {
+        "id": "seed-wintermelon_soup-US-0",
+        "text": "冬瓜连皮煮真的很关键，削干净就没那个效果了。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-wintermelon_soup-US-1",
+        "text": "排骨换成鸡腿也行，宿舍没砂锅用汤锅炖的。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-wintermelon_soup-AU-0",
+        "text": "悉尼夏天喝这个反而清爽，冬瓜放冰箱冰一下更好喝。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-AU",
+        "_seed": true,
+        "country": "AU"
+      },
+      {
+        "id": "seed-wintermelon_soup-AU-1",
+        "text": "排骨换成猪腱子肉也行。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-AU",
+        "_seed": true,
+        "country": "AU"
+      },
+      {
+        "id": "seed-wintermelon_soup-MY-0",
+        "text": "槟城这边天天三十多度，冬瓜汤最受欢迎。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-MY",
+        "_seed": true,
+        "country": "MY"
+      },
+      {
+        "id": "seed-wintermelon_soup-MY-1",
+        "text": "药材店买散装薏米，比超市划算。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-MY",
+        "_seed": true,
+        "country": "MY"
+      }
+    ],
+    "lamb_soup": [
+      {
+        "id": "cmx46iiofiy03",
+        "text": "手脚确实暖了，当归味有点重",
+        "at": "2026-12-01T04:10:33.615Z",
+        "visitor": "v-demo2"
+      }
+    ],
+    "millet_yam_porridge": [],
+    "jobtears_adzuki_soup": [
+      {
+        "id": "seed-jobtears_adzuki_soup-US-0",
+        "text": "梅雨季喝了两周，早上起来脸没那么肿。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-jobtears_adzuki_soup-US-1",
+        "text": "赤小豆在 99 Ranch 干货区找到的，比网上买便宜。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-jobtears_adzuki_soup-US-2",
+        "text": "煮的时候加点陈皮，味道不寡淡。",
+        "at": "2026-11-19T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-jobtears_adzuki_soup-DE-0",
+        "text": "Pearl barley 在 Rewe 就有，比专门找薏米方便。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-DE",
+        "_seed": true,
+        "country": "DE"
+      },
+      {
+        "id": "seed-jobtears_adzuki_soup-DE-1",
+        "text": "柏林这边亚超不少，赤小豆反而不难买。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-DE",
+        "_seed": true,
+        "country": "DE"
+      },
+      {
+        "id": "seed-jobtears_adzuki_soup-SG-0",
+        "text": "巴刹的冬瓜便宜到不像话。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-SG",
+        "_seed": true,
+        "country": "SG"
+      }
+    ],
+    "daikon_shiitake_soup": [
+      {
+        "id": "seed-daikon_shiitake_soup-US-0",
+        "text": "Thanksgiving 之后煮了一锅，解腻确实管用。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-daikon_shiitake_soup-UK-0",
+        "text": "SeeWoo 买的干香菇，泡水留着一起煮，鲜很多。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-UK",
+        "_seed": true,
+        "country": "UK"
+      },
+      {
+        "id": "seed-daikon_shiitake_soup-UK-1",
+        "text": "伦敦冬天湿冷，这锅汤比什么都实在。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-UK",
+        "_seed": true,
+        "country": "UK"
+      }
+    ],
+    "rose_lily_tea": [
+      {
+        "id": "seed-rose_lily_tea-US-0",
+        "text": "睡前半小时喝，主要是那个香气让人觉得该睡了。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-rose_lily_tea-JP-0",
+        "text": "寝る前の習慣にしています。香りが落ち着きます。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-JP",
+        "_seed": true,
+        "country": "JP"
+      }
+    ],
+    "spinach_tofu_soup": [
+      {
+        "id": "seed-spinach_tofu_soup-UK-0",
+        "text": "豆腐用 silken，菠菜记得先焯水。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-UK",
+        "_seed": true,
+        "country": "UK"
+      }
+    ],
+    "millet_porridge": [
+      {
+        "id": "seed-millet_porridge-US-0",
+        "text": "搬来湾区第三年，早餐一直是这个，20 分钟一锅，比麦片顶饿。",
+        "at": "2026-11-29T05:52:33.217Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-millet_porridge-US-1",
+        "text": "Made it with Japanese nagaimo from H Mart — smoother than I expected.",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-millet_porridge-US-2",
+        "text": "加了一点冷冻蓝莓，孩子也肯吃。",
+        "at": "2026-11-19T05:52:33.218Z",
+        "visitor": "seed-US",
+        "_seed": true,
+        "country": "US"
+      },
+      {
+        "id": "seed-millet_porridge-CA-0",
+        "text": "小米和山药在大统华都能买到。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-CA",
+        "_seed": true,
+        "country": "CA"
+      },
+      {
+        "id": "seed-millet_porridge-UK-0",
+        "text": "Loon Fung 的小米一小袋能吃很久。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-UK",
+        "_seed": true,
+        "country": "UK"
+      },
+      {
+        "id": "seed-millet_porridge-JP-0",
+        "text": "長芋はスーパーで普通に買えるので、ほぼ手間なしでした。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-JP",
+        "_seed": true,
+        "country": "JP"
+      },
+      {
+        "id": "seed-millet_porridge-JP-1",
+        "text": "朝食にすると午前中が持ちます。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-JP",
+        "_seed": true,
+        "country": "JP"
+      },
+      {
+        "id": "seed-millet_porridge-JP-2",
+        "text": "小米（あわ）は中華食材店で買いました。",
+        "at": "2026-11-19T05:52:33.218Z",
+        "visitor": "seed-JP",
+        "_seed": true,
+        "country": "JP"
+      }
+    ],
+    "nori_tofu_soup": [
+      {
+        "id": "seed-nori_tofu_soup-CA-0",
+        "text": "多伦多冬天太干，这碗汤十分钟搞定，比外卖踏实。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-CA",
+        "_seed": true,
+        "country": "CA"
+      },
+      {
+        "id": "seed-nori_tofu_soup-CA-1",
+        "text": "豆腐用 silken 的更接近国内的口感。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-CA",
+        "_seed": true,
+        "country": "CA"
+      }
+    ],
+    "woodear_nori_soup": [
+      {
+        "id": "seed-woodear_nori_soup-DE-0",
+        "text": "木耳在亚超干货区，一小包能吃很久。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-DE",
+        "_seed": true,
+        "country": "DE"
+      }
+    ],
+    "luffa_mung_soup": [
+      {
+        "id": "seed-luffa_mung_soup-AU-0",
+        "text": "丝瓜在越南城买得到，很便宜。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-AU",
+        "_seed": true,
+        "country": "AU"
+      },
+      {
+        "id": "seed-luffa_mung_soup-AE-0",
+        "text": "迪拜这边夏天几乎不出门，喝这个反而舒服。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-AE",
+        "_seed": true,
+        "country": "AE"
+      }
+    ],
+    "adzuki_water": [
+      {
+        "id": "seed-adzuki_water-SG-0",
+        "text": "新加坡湿热，这个几乎每周煮两次。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-SG",
+        "_seed": true,
+        "country": "SG"
+      },
+      {
+        "id": "seed-adzuki_water-SG-1",
+        "text": "加一点冰糖更好入口，但别放多。",
+        "at": "2026-11-25T05:52:33.218Z",
+        "visitor": "seed-SG",
+        "_seed": true,
+        "country": "SG"
+      },
+      {
+        "id": "seed-adzuki_water-SG-2",
+        "text": "公司茶水间用养生壶也能煮。",
+        "at": "2026-11-19T05:52:33.218Z",
+        "visitor": "seed-SG",
+        "_seed": true,
+        "country": "SG"
+      }
+    ],
+    "lily_rose_lotus": [
+      {
+        "id": "seed-lily_rose_lotus-JP-0",
+        "text": "百合はスーパーで手に入ります。",
+        "at": "2026-11-29T05:52:33.218Z",
+        "visitor": "seed-JP",
+        "_seed": true,
+        "country": "JP"
+      }
+    ]
+  },
+  "muted": [],
+  "shares": {
+    "wintermelon_soup": 25,
+    "daikon_shiitake_soup": 16,
+    "rose_lily_tea": 14,
+    "millet_yam_porridge": 0,
+    "jobtears_adzuki_soup": 29,
+    "spinach_tofu_soup": 4,
+    "millet_porridge": 32,
+    "nori_tofu_soup": 9,
+    "woodear_nori_soup": 3,
+    "luffa_mung_soup": 10,
+    "adzuki_water": 9,
+    "lily_rose_lotus": 4
+  },
+  "share_by": {
+    "v-demo1": [
+      "wintermelon_soup"
+    ],
+    "vmx46ac4irfzuvz": [
+      "daikon_shiitake_soup"
+    ],
+    "v-jp1": [
+      "rose_lily_tea"
+    ]
+  },
+  "share_log": [
+    {
+      "planId": "wintermelon_soup",
+      "at": "2026-12-01T04:10:33.603Z",
+      "method": "copy",
+      "repeat": false
+    },
+    {
+      "planId": "daikon_shiitake_soup",
+      "at": "2026-12-01T04:34:59.106Z",
+      "method": "native",
+      "repeat": false
+    },
+    {
+      "planId": "rose_lily_tea",
+      "at": "2026-12-01T05:45:51.862Z",
+      "method": "copy",
+      "repeat": false
+    }
+  ],
+  "like_country": {
+    "millet_yam_porridge": {
+      "US": 2
+    },
+    "jobtears_adzuki_soup": {
+      "US": 20,
+      "CA": 8,
+      "DE": 17,
+      "SG": 18,
+      "MY": 14,
+      "AE": 8
+    },
+    "rose_lily_tea": {
+      "JP": 17,
+      "US": 9,
+      "UK": 7,
+      "SG": 8
+    },
+    "wintermelon_soup": {
+      "US": 15,
+      "AU": 20,
+      "SG": 16,
+      "MY": 19
+    },
+    "daikon_shiitake_soup": {
+      "US": 12,
+      "UK": 22,
+      "AE": 10
+    },
+    "spinach_tofu_soup": {
+      "UK": 11
+    },
+    "millet_porridge": {
+      "US": 26,
+      "CA": 12,
+      "UK": 13,
+      "DE": 8,
+      "AU": 9,
+      "MY": 7,
+      "JP": 21
+    },
+    "nori_tofu_soup": {
+      "CA": 15,
+      "JP": 9
+    },
+    "woodear_nori_soup": {
+      "DE": 9
+    },
+    "luffa_mung_soup": {
+      "AU": 13,
+      "AE": 13
+    },
+    "adzuki_water": {
+      "SG": 24
+    },
+    "lily_rose_lotus": {
+      "JP": 11
+    },
+    "x": {
+      "NA": 1
+    }
+  },
+  "share_country": {
+    "rose_lily_tea": {
+      "JP": 7,
+      "US": 3,
+      "UK": 2,
+      "SG": 2
+    },
+    "millet_yam_porridge": {},
+    "jobtears_adzuki_soup": {
+      "US": 6,
+      "CA": 3,
+      "DE": 6,
+      "SG": 6,
+      "MY": 5,
+      "AE": 3
+    },
+    "wintermelon_soup": {
+      "US": 5,
+      "AU": 7,
+      "SG": 5,
+      "MY": 7
+    },
+    "daikon_shiitake_soup": {
+      "US": 4,
+      "UK": 8,
+      "AE": 3
+    },
+    "spinach_tofu_soup": {
+      "UK": 4
+    },
+    "millet_porridge": {
+      "US": 9,
+      "CA": 4,
+      "UK": 4,
+      "DE": 2,
+      "AU": 3,
+      "MY": 2,
+      "JP": 8
+    },
+    "nori_tofu_soup": {
+      "CA": 6,
+      "JP": 3
+    },
+    "woodear_nori_soup": {
+      "DE": 3
+    },
+    "luffa_mung_soup": {
+      "AU": 5,
+      "AE": 5
+    },
+    "adzuki_water": {
+      "SG": 9
+    },
+    "lily_rose_lotus": {
+      "JP": 4
+    }
+  },
+  "_seed": {
+    "millet_porridge": {
+      "likes": 96,
+      "shares": 32,
+      "bycountry": {
+        "US": {
+          "likes": 26,
+          "shares": 9
+        },
+        "CA": {
+          "likes": 12,
+          "shares": 4
+        },
+        "UK": {
+          "likes": 13,
+          "shares": 4
+        },
+        "DE": {
+          "likes": 8,
+          "shares": 2
+        },
+        "AU": {
+          "likes": 9,
+          "shares": 3
+        },
+        "MY": {
+          "likes": 7,
+          "shares": 2
+        },
+        "JP": {
+          "likes": 21,
+          "shares": 8
+        }
+      }
+    },
+    "jobtears_adzuki_soup": {
+      "likes": 84,
+      "shares": 29,
+      "bycountry": {
+        "US": {
+          "likes": 19,
+          "shares": 6
+        },
+        "CA": {
+          "likes": 8,
+          "shares": 3
+        },
+        "DE": {
+          "likes": 17,
+          "shares": 6
+        },
+        "SG": {
+          "likes": 18,
+          "shares": 6
+        },
+        "MY": {
+          "likes": 14,
+          "shares": 5
+        },
+        "AE": {
+          "likes": 8,
+          "shares": 3
+        }
+      }
+    },
+    "wintermelon_soup": {
+      "likes": 70,
+      "shares": 24,
+      "bycountry": {
+        "US": {
+          "likes": 15,
+          "shares": 5
+        },
+        "AU": {
+          "likes": 20,
+          "shares": 7
+        },
+        "SG": {
+          "likes": 16,
+          "shares": 5
+        },
+        "MY": {
+          "likes": 19,
+          "shares": 7
+        }
+      }
+    },
+    "daikon_shiitake_soup": {
+      "likes": 44,
+      "shares": 15,
+      "bycountry": {
+        "US": {
+          "likes": 12,
+          "shares": 4
+        },
+        "UK": {
+          "likes": 22,
+          "shares": 8
+        },
+        "AE": {
+          "likes": 10,
+          "shares": 3
+        }
+      }
+    },
+    "rose_lily_tea": {
+      "likes": 39,
+      "shares": 13,
+      "bycountry": {
+        "US": {
+          "likes": 9,
+          "shares": 3
+        },
+        "UK": {
+          "likes": 7,
+          "shares": 2
+        },
+        "SG": {
+          "likes": 8,
+          "shares": 2
+        },
+        "JP": {
+          "likes": 15,
+          "shares": 6
+        }
+      }
+    },
+    "nori_tofu_soup": {
+      "likes": 24,
+      "shares": 9,
+      "bycountry": {
+        "CA": {
+          "likes": 15,
+          "shares": 6
+        },
+        "JP": {
+          "likes": 9,
+          "shares": 3
+        }
+      }
+    },
+    "spinach_tofu_soup": {
+      "likes": 11,
+      "shares": 4,
+      "bycountry": {
+        "UK": {
+          "likes": 11,
+          "shares": 4
+        }
+      }
+    },
+    "woodear_nori_soup": {
+      "likes": 9,
+      "shares": 3,
+      "bycountry": {
+        "DE": {
+          "likes": 9,
+          "shares": 3
+        }
+      }
+    },
+    "luffa_mung_soup": {
+      "likes": 26,
+      "shares": 10,
+      "bycountry": {
+        "AU": {
+          "likes": 13,
+          "shares": 5
+        },
+        "AE": {
+          "likes": 13,
+          "shares": 5
+        }
+      }
+    },
+    "adzuki_water": {
+      "likes": 24,
+      "shares": 9,
+      "bycountry": {
+        "SG": {
+          "likes": 24,
+          "shares": 9
+        }
+      }
+    },
+    "lily_rose_lotus": {
+      "likes": 11,
+      "shares": 4,
+      "bycountry": {
+        "JP": {
+          "likes": 11,
+          "shares": 4
+        }
+      }
+    }
+  }
+}

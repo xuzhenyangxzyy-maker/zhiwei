@@ -1,0 +1,32 @@
+{
+  "_layer": "production",
+  "promoted_at": "2026-12-01T04:33:19.266Z",
+  "promoted_by": "团队手工补地区数据（代签）",
+  "rules_version": "v1",
+  "audit_generated_at": "2026-12-01T04:33:01.060Z",
+  "verdicts_allowed": [
+    "pass",
+    "review"
+  ],
+  "counts": {
+    "plans": 64,
+    "symptoms": 29,
+    "foods": 52,
+    "sources": 44,
+    "skipped": 25
+  },
+  "skipped_summary": {
+    "审查队列已驳回": 1,
+    "抽检结论为 fail（不在 pass/review 白名单）": 1,
+    "AI 复核不通过（compliance），待人工在审查队列放行": 1,
+    "已按合规下架（药材）": 5,
+    "AI 复核不通过（duplicate），待人工在审查队列放行": 2,
+    "AI 复核不通过（safety），待人工在审查队列放行": 2,
+    "AI 复核不通过（cite），待人工在审查队列放行": 2,
+    "AI 复核不通过（cite/safety），待人工在审查队列放行": 1,
+    "AI 复核不通过（compliance/cite），待人工在审查队列放行": 1,
+    "AI 复核不通过（duplicate/safety），待人工在审查队列放行": 2,
+    "AI 复核不通过（duplicate/cite），待人工在审查队列放行": 6,
+    "AI 复核不通过（cite/duplicate/safety/compliance），待人工在审查队列放行": 1
+  }
+}

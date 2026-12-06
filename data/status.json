@@ -1,0 +1,1858 @@
+{
+  "lamb_soup": {
+    "title": "当归生姜羊肉汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-001",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-002",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "ginger_tea": {
+    "title": "姜枣桂圆茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-001",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-002",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "chives_egg": {
+    "title": "韭菜炒鸡蛋",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-001",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-002",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "millet_porridge": {
+    "title": "小米山药姜粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-003",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-004",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "yam_chicken": {
+    "title": "山药红枣鸡汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-003",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-004",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "fungus_pear": {
+    "title": "银耳雪梨百合羹",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-006",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "mung_soup": {
+    "title": "绿豆百合汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-006",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "daikon_honey_drink": {
+    "title": "白萝卜蜂蜜饮",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-006",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "adzuki_water": {
+    "title": "赤小豆薏米水",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-007",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-008",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "wintermelon_soup": {
+    "title": "冬瓜薏米排骨汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-007",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-008",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "jujube_porridge": {
+    "title": "酸枣仁百合莲子粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-009",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-010",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "longan_sweet": {
+    "title": "桂圆红枣莲子甜汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-009",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-010",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "insomnia_d1": {
+    "title": "小米桂圆酸枣仁粥",
+    "sources": [
+      {
+        "id": "ai-mx3ezubq",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-009",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-010",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "insomnia_d2": {
+    "title": "莲子百合雪梨羹",
+    "sources": [
+      {
+        "id": "ai-mx3ezubq",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-009",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-010",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "astragalus_chicken": {
+    "title": "黄芪红枣鸡汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-011",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-012",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "yam_lotus_porridge": {
+    "title": "山药莲子粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "brown_sugar_ginger": {
+    "title": "红糖姜茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-013",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-014",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "dongquai_egg": {
+    "title": "当归红枣煮鸡蛋",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-013",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-014",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "rose_peel_tea": {
+    "title": "玫瑰陈皮茶",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-015",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-016",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "bergamot_malt": {
+    "title": "佛手麦芽汤",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-015",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-016",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "plumflower_yam": {
+    "title": "梅花山药饮",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-017",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-018",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "peel_poria_porridge": {
+    "title": "陈皮茯苓粥",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-017",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-018",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "bergamot_peel_tea": {
+    "title": "佛手陈皮茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-017",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-018",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "mulberry_goji_tea": {
+    "title": "桑椹枸杞茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "liver_spinach_soup": {
+    "title": "猪肝菠菜汤",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-020",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "lily_rose_lotus": {
+    "title": "百合玫瑰莲子茶",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-021",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-022",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "bamboo_albizia": {
+    "title": "淡竹茹合欢汤",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-021",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-022",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "rose_lily_tea": {
+    "title": "玫瑰百合饮",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-021",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-022",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "albizia_gardenia": {
+    "title": "合欢栀子百合饮",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-024",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "lotus_ophiopogon": {
+    "title": "莲心麦冬粥",
+    "sources": [
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-024",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "celery_pear_juice": {
+    "title": "芹菜雪梨汁",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-024",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "mung_lotus_soup": {
+    "title": "绿豆莲子汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-024",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "five_grain_porridge": {
+    "title": "五谷山药粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-025",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-026",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "goji_pear_soup": {
+    "title": "枸杞雪梨汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-025",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-026",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "shiitake_chicken_soup": {
+    "title": "香菇鸡片汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-025",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-026",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "astragalus_codonopsis_porridge": {
+    "title": "黄芪党参红枣粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "yam_lotus_chicken": {
+    "title": "山药莲子鸡汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "shenqi_tea": {
+    "title": "参芪茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "ginger_peel_lamb": {
+    "title": "生姜陈皮羊肉汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-029",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-030",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "longan_walnut_porridge": {
+    "title": "桂圆核桃小米粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-029",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-030",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "chive_shrimp": {
+    "title": "韭菜炒虾仁",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-029",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-030",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "lily_polygonatum_soup": {
+    "title": "百合玉竹银耳羹",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-031",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-032",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "ophiopogon_dendrobium_tea": {
+    "title": "麦冬石斛茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-031",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-032",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "sesame_mulberry_porridge": {
+    "title": "黑芝麻桑椹粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-031",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-032",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "toasted_jobtears_poria": {
+    "title": "炒薏米茯苓陈皮粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-034",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "wintermelon_adzuki_soup": {
+    "title": "冬瓜赤小豆汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-034",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "daikon_water": {
+    "title": "白萝卜水",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-034",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "jobtears_adzuki_soup": {
+    "title": "薏米赤小豆汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-034",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "wintermelon_peel_soup": {
+    "title": "冬瓜陈皮汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-034",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "adzuki_purslane_soup": {
+    "title": "赤小豆马齿苋瘦肉汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-035",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "luffa_mung_soup": {
+    "title": "丝瓜绿豆汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-035",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "celery_couchgrass": {
+    "title": "芹菜茅根水",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-035",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "salvia_hawthorn_tea": {
+    "title": "丹参山楂红枣茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-037",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "woodear_nori_soup": {
+    "title": "木耳紫菜汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-037",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "rose_peach_porridge": {
+    "title": "玫瑰桃仁粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-037",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "woodear_dates_soup": {
+    "title": "黑木耳红枣汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-037",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "rose_bergamot_tea": {
+    "title": "玫瑰佛手茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "t2",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-039",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-040",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "kumquat_peel_water": {
+    "title": "金橘陈皮水",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-039",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-040",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "garland_tofu_soup": {
+    "title": "茼蒿豆腐汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-039",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-040",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "gentle_yam_lotus_porridge": {
+    "title": "山药莲子小米粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-041",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "gentle_ginger_date_tea": {
+    "title": "姜枣茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-041",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "gentle_porridge": {
+    "title": "山药小米粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-043",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-044",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "gentle_tea": {
+    "title": "姜枣茶",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-043",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-044",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "millet_yam_porridge": {
+    "title": "小米山药粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-043",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-044",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "daikon_shiitake_soup": {
+    "title": "白萝卜香菇汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-043",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-044",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "nori_tofu_soup": {
+    "title": "紫菜豆腐汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-043",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      },
+      {
+        "id": "lz-044",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "constipation_d1": {
+    "title": "燕麦粥",
+    "sources": [
+      {
+        "id": "ai-mx3fvyyk",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "constipation_d2": {
+    "title": "陈皮蜂蜜水",
+    "sources": [
+      {
+        "id": "ai-mx3fvyyk",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "spinach_tofu_soup": {
+    "title": "菠菜豆腐汤",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "cough_with_phlegm_d1": {
+    "title": "陈皮粳米粥",
+    "sources": [
+      {
+        "id": "ai-mx3e55tr",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "cough_with_phlegm_d2": {
+    "title": "蜂蜜蒸雪梨",
+    "sources": [
+      {
+        "id": "ai-mx3e55tr",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "poor_appetite_d1": {
+    "title": "山药小米粥",
+    "sources": [
+      {
+        "id": "ai-mx3e5hl9",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "poor_appetite_d2": {
+    "title": "陈皮蜂蜜水",
+    "sources": [
+      {
+        "id": "ai-mx4657te",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "peel_hawthorn_drink": {
+    "title": "陈皮山楂饮",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "difficulty_falling_asleep_at_nig_d1": {
+    "title": "酸枣仁小米桂圆糊",
+    "sources": [
+      {
+        "id": "ai-mx3emvii",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "difficulty_falling_asleep_at_nig_d2": {
+    "title": "莲子百合雪梨羹",
+    "sources": [
+      {
+        "id": "ai-mx3emvii",
+        "kind": "article",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "mouth_ulcers_d1": {
+    "title": "排骨冬瓜汤",
+    "sources": [
+      {
+        "id": "ai-mx45oet0",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "mouth_ulcers_d2": {
+    "title": "鸡蛋小米粥",
+    "sources": [
+      {
+        "id": "ai-mx45oet0",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "mouth_ulcers_d3": {
+    "title": "银耳莲子羹",
+    "sources": [
+      {
+        "id": "ai-mx45oet0",
+        "kind": "answer",
+        "state": "unchecked",
+        "dead_streak": 0
+      }
+    ],
+    "action": "keep",
+    "reason": [],
+    "has_real_link": true,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "afternoon_slump_d1": {
+    "title": "参芪红枣茶",
+    "sources": [
+      {
+        "id": "t_admin",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "sesame_paste": {
+    "title": "黑芝麻糊",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  },
+  "roasted_rice_porridge": {
+    "title": "焦米粥",
+    "sources": [
+      {
+        "id": "t1",
+        "kind": "none",
+        "state": "missing",
+        "dead_streak": 0
+      }
+    ],
+    "action": "needs_real_link",
+    "reason": [
+      "没有原帖链接（只有搜索页/团队资料），不能作为对外溯源依据"
+    ],
+    "has_real_link": false,
+    "updated_at": "2026-12-01T04:33:19.401Z"
+  }
+}

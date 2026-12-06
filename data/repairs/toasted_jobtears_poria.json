@@ -1,0 +1,33 @@
+{
+  "plan_id": "toasted_jobtears_poria",
+  "title": "炒薏米茯苓陈皮粥",
+  "patched_at": "2026-12-01T04:32:44.494Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "传统上认为薏米干炒后再用，寒性会降低；茯苓、陈皮搭配，有人反馈比单喝薏米水更顶饱，适合作为日常粥品。",
+    "why_en": "Traditionally, job's tears are dry-fried before use to reduce their cooling nature; paired with poria and tangerine peel, some people report it is more filling than job's tears water alone and suitable as an everyday porridge.",
+    "cautions_zh": [
+      "孕期先别吃（不放薏米）。",
+      "口干、便秘时先别吃，或从少量试起。",
+      "吃后出现明显腹泻、腹胀等不适，或口干、便秘持续不缓解，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "Do not eat during pregnancy (omit the job's tears).",
+      "If you have dry mouth or constipation, do not eat it for now, or start with a small amount.",
+      "If marked diarrhea or bloating occurs after eating, or dry mouth and constipation persist, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "薏米干锅小火炒到微黄有香味，这一步别省。",
+      "全部材料加 800 ml 水煮 30 分钟。"
+    ],
+    "steps_en": [
+      "Dry-fry the job's tears in a pan over low heat until lightly golden and fragrant; do not skip this step.",
+      "Add all ingredients to 800 ml of water and simmer for 30 minutes."
+    ],
+    "note": "为什么改为「传统上认为/有人反馈」；注意补充先别吃的情形和就医提示。"
+  },
+  "hash": "45|1"
+}

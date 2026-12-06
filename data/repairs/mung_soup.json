@@ -1,0 +1,35 @@
+{
+  "plan_id": "mung_soup",
+  "title": "绿豆百合汤",
+  "patched_at": "2026-11-30T15:36:15.107Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "绿豆在传统食养里是最典型的「清」字食材，配百合更润。煮到「开花」是关键，传统上认为没开花的绿豆汤口感和食养思路都差一截，不少人也有同感。",
+    "why_en": "In traditional food therapy, mung beans are the most typical ingredient in the \"cooling\" category, and lily bulb adds a moistening touch. Cooking until the beans \"bloom\" is key — traditionally, mung bean soup that hasn't bloomed is considered inferior in both texture and food-therapy logic, and many people agree.",
+    "cautions_zh": [
+      "经期、手脚常年冰凉的人少喝。",
+      "别冰镇猛灌，室温或微凉更舒服；肠胃怕凉的人先别喝。",
+      "若出现明显腹痛、腹泻、呕吐或症状加重，请及时去医院。"
+    ],
+    "cautions_en": [
+      "Drink less during menstruation or if your hands and feet are chronically cold.",
+      "Don't gulp it ice-cold; room temperature or slightly cool is more comfortable. Skip it if your digestion is sensitive to cold.",
+      "Go to a hospital promptly if you have marked abdominal pain, diarrhea, vomiting, or worsening symptoms."
+    ],
+    "steps_zh": [
+      "绿豆泡 2 小时（赶时间就用热水泡 30 分钟）。",
+      "加水 1 L 煮 30 分钟至开花，撇掉浮沫。",
+      "放百合再 5 分钟，冰糖关火后加。"
+    ],
+    "steps_en": [
+      "Soak the mung beans for 2 hours (if short on time, soak in hot water for 30 minutes).",
+      "Add 1 L of water and cook for 30 minutes until the beans bloom, skimming off the foam.",
+      "Add the lily bulb for another 5 minutes; add rock sugar after turning off the heat."
+    ],
+    "note": "为什么去掉「功效」承诺，改为传统认为/有人反馈；注意补上肠胃怕凉先别喝和就医时机。"
+  },
+  "hash": "70|1"
+}

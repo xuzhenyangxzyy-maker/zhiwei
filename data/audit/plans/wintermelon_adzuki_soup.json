@@ -1,0 +1,175 @@
+{
+  "plan_id": "wintermelon_adzuki_soup",
+  "title": "冬瓜赤小豆汤",
+  "symptom_id": "phlegm_damp",
+  "audited_at": "2026-12-01T04:33:01.060Z",
+  "auditor": "ai",
+  "rules_version": "v1",
+  "score": 13,
+  "max_score": 14,
+  "verdict": "review",
+  "must_fix": [],
+  "review_points": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "why": [
+        "引用了来源审计判定不可引用的 1 条：lz-034（需补来源或改挂团队资料）"
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "why": [
+        "没有识别到人群禁忌标签"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "warn",
+      "score": 2,
+      "real": [
+        {
+          "id": "lz-034",
+          "title": "体内湿气太重,容易虚胖,日常饮食中如何有效调理? - 知乎",
+          "url": "https://www.zhihu.com/question/657299490/answer/2075716277532876938?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        }
+      ],
+      "team": [
+        {
+          "id": "t1",
+          "title": "九种体质速查：症状与饮食方向",
+          "author": "乐子（团队中医顾问）"
+        }
+      ],
+      "problems": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "有 1 条知乎原帖可点回"
+        },
+        {
+          "ok": true,
+          "level": "L3",
+          "msg": "有 1 条团队资料（需署名审核人）"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "引用了来源审计判定不可引用的 1 条：lz-034（需补来源或改挂团队资料）"
+        },
+        {
+          "ok": true,
+          "msg": "1 条来源已通过来源审计"
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": [],
+        "dosage": []
+      },
+      "has_disclaimer": true,
+      "items": [
+        {
+          "ok": true,
+          "msg": "有边界提示/就医建议"
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "verdict": "warn",
+      "score": 1,
+      "whitelist_in": [
+        "冬瓜",
+        "赤小豆",
+        "生姜"
+      ],
+      "whitelist_out": [],
+      "plain_count": 1,
+      "restricted": false,
+      "taboo_tags": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "3 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "1 种普通食材，无需目录确认"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "没有识别到人群禁忌标签"
+        }
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "pass",
+      "score": 4,
+      "levels": {
+        "L3": 1,
+        "L4": 1
+      },
+      "high_judge": 1,
+      "l1_foods": 3,
+      "items": [
+        {
+          "ok": true,
+          "msg": "L1：其中 3 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "L3：有团队资料依据"
+        },
+        {
+          "ok": true,
+          "msg": "1 条知乎来源经模型复核为高置信"
+        },
+        {
+          "ok": true,
+          "msg": "有「为什么这么吃」的解释"
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "pairs": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现重复"
+        }
+      ]
+    },
+    {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "9 个必填项齐全"
+        }
+      ]
+    }
+  ]
+}

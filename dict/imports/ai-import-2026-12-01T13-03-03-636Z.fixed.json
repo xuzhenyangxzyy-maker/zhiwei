@@ -1,0 +1,348 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-12-01T13:03:03.636Z",
+  "imported_by": "AI 导入台（web）",
+  "topic": "喉咙痛",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "嗓子疼得像吞刀片,建议:多喝这7种汤水,清燥润肺,止咳又润喉 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/685805363?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "多思味",
+      "upvotes": 55
+    },
+    {
+      "title": "喉咙痛、发烧吃什么食物好? - 知乎",
+      "url": "https://www.zhihu.com/question/573967328/answer/2814777446?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "市井觅食记",
+      "upvotes": 100
+    },
+    {
+      "title": "喉咙发炎肿痛吃什么好得快 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1979822306915271082?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "腾讯医典",
+      "upvotes": 0
+    },
+    {
+      "title": "嗓子痛,不吃抗生素,2天内好转! - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/252595009?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "阿毛聊管理",
+      "upvotes": 371
+    },
+    {
+      "title": "喉咙痛吃什么食物? - 知乎",
+      "url": "https://www.zhihu.com/question/20792548/answer/2822576511?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "菜菜美食日记",
+      "upvotes": 13
+    }
+  ],
+  "thread": {
+    "state": "ok",
+    "note": "官方 API 仍能取到该回答（13 条）",
+    "url": "https://www.zhihu.com/question/573967328/answer/2814777446?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "overlap": null,
+  "payload": {
+    "conditions": [
+      {
+        "id": "sore_throat",
+        "zh": "喉咙痛",
+        "en": "Sore Throat",
+        "pattern_zh": "偏饮食调养参考，不构成诊断",
+        "pattern_en": "Dietary reference only, not a diagnosis",
+        "read_zh": "喉咙痛时饮食以温润、清淡、易吞咽为主，可参考雪梨、红糖、银耳、百合等常见食材做汤饮。饮食调整只是日常舒适度层面的辅助，症状明显或持续时应及时就医。",
+        "read_en": "When the throat is sore, warm, mild and easy-to-swallow foods are preferred, such as pear, brown sugar, white fungus and lily bulb in soups and drinks. Dietary adjustment is only a comfort-level support, and persistent or severe symptoms call for medical attention.",
+        "keywords": [
+          "嗓子疼",
+          "咽干咽痛",
+          "sore throat"
+        ],
+        "directions": [
+          {
+            "title_zh": "冰糖雪梨红糖饮",
+            "title_en": "Rock Sugar Pear and Brown Sugar Drink",
+            "mood_zh": "温润清甜的日常饮",
+            "mood_en": "Warm, mildly sweet everyday drink",
+            "why_zh": "雪梨多汁，煮成温热甜饮口感柔润，加少量红糖调味，适合喉咙干痒时小口慢慢喝。",
+            "why_en": "Pear is juicy and simmered into a warm sweet drink with a soft mouthfeel; a little brown sugar adds flavor, making it suitable for slow sipping when the throat feels dry and scratchy.",
+            "items": [
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "brownsugar",
+                "q": "适量",
+                "q_zh": "适量"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "适量",
+                "q_zh": "适量"
+              }
+            ],
+            "steps_zh": [
+              "雪梨用盐搓洗后去核切块",
+              "放入锅中加清水，小火煮20-30分钟，起锅前放冰糖和红糖搅至融化，温热饮用"
+            ],
+            "steps_en": [
+              "Rub the pear with salt, core and cut into pieces",
+              "simmer in water over low heat for 20-30 minutes, add rock sugar and brown sugar at the end and stir until dissolved",
+              "drink warm."
+            ],
+            "freq_zh": "每日1次，连续不超过3-5天",
+            "freq_en": "Once daily for no more than 3-5 days",
+            "cautions_zh": [
+              "血糖偏高或需控糖者不宜饮用",
+              "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+            ],
+            "cautions_en": [
+              "Avoid if blood sugar is high or needs strict control",
+              "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+            ],
+            "sources": [
+              "ai-mx4pjbfv"
+            ],
+            "id": "sore_throat_d1"
+          },
+          {
+            "title_zh": "银耳百合雪梨羹",
+            "title_en": "White Fungus, Lily Bulb and Pear Soup",
+            "mood_zh": "软糯易吞咽的温润甜羹",
+            "mood_en": "Soft, easy-to-swallow sweet soup",
+            "why_zh": "银耳炖至软糯、百合与雪梨清甜，整体质地顺滑，喉咙不适、吞咽干涩时比干硬食物更友好。",
+            "why_en": "White fungus stewed until soft, with lily bulb and pear, gives a smooth texture that is friendlier than dry or hard foods when swallowing feels rough.",
+            "items": [
+              {
+                "id": "fungus",
+                "q": "1朵",
+                "q_zh": "1朵"
+              },
+              {
+                "id": "lily",
+                "q": "20克",
+                "q_zh": "20克"
+              },
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "goji",
+                "q": "10克",
+                "q_zh": "10克"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "适量",
+                "q_zh": "适量"
+              }
+            ],
+            "steps_zh": [
+              "银耳提前泡发洗净撕小朵，小火炖约1小时至软糯",
+              "加入去皮切块的雪梨和百合再煮20分钟，最后放枸杞和冰糖煮3分钟即可"
+            ],
+            "steps_en": [
+              "Soak and clean the white fungus, tear into small pieces and simmer about 1 hour until soft",
+              "add peeled, cubed pear and lily bulb and cook 20 minutes more, then add goji berries and rock sugar and cook 3 minutes."
+            ],
+            "freq_zh": "每周2-3次",
+            "freq_en": "2-3 times per week",
+            "cautions_zh": [
+              "银耳需充分泡发并煮熟，不宜食用隔夜久置的银耳羹",
+              "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+            ],
+            "cautions_en": [
+              "Soak white fungus thoroughly and cook it fully, and avoid eating white fungus soup kept overnight",
+              "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+            ],
+            "sources": [
+              "ai-mx4pjbfv"
+            ],
+            "id": "sore_throat_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx4pjbfv": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "多思味 / 市井觅食记 / 腾讯医典",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "嗓子疼得像吞刀片,建议:多喝这7种汤水,清燥润肺,止咳又润喉 - 知乎；喉咙痛、发烧吃什么食物好? - 知乎；喉咙发炎肿痛吃什么好得快 - 知乎",
+        "excerpt_en": "嗓子疼得像吞刀片,建议:多喝这7种汤水,清燥润肺,止咳又润喉 - 知乎; 喉咙痛、发烧吃什么食物好? - 知乎; 喉咙发炎肿痛吃什么好得快 - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/685805363?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "_autofixed_at": "2026-12-01T13:03:03.647Z",
+  "_autofix_rule_version": "v1",
+  "_raw_payload": {
+    "conditions": [
+      {
+        "id": "sore_throat",
+        "zh": "喉咙痛",
+        "en": "Sore Throat",
+        "pattern_zh": "偏饮食调养参考，不构成诊断",
+        "pattern_en": "Dietary reference only, not a diagnosis",
+        "read_zh": "喉咙痛时饮食以温润、清淡、易吞咽为主，可参考雪梨、红糖、银耳、百合等常见食材做汤饮。饮食调整只是日常舒适度层面的辅助，症状明显或持续时应及时就医。",
+        "read_en": "When the throat is sore, warm, mild and easy-to-swallow foods are preferred, such as pear, brown sugar, white fungus and lily bulb in soups and drinks. Dietary adjustment is only a comfort-level support, and persistent or severe symptoms call for medical attention.",
+        "keywords": [
+          "嗓子疼",
+          "咽干咽痛",
+          "sore throat"
+        ],
+        "directions": [
+          {
+            "title_zh": "冰糖雪梨红糖饮",
+            "title_en": "Rock Sugar Pear and Brown Sugar Drink",
+            "mood_zh": "温润清甜的日常饮",
+            "mood_en": "Warm, mildly sweet everyday drink",
+            "why_zh": "雪梨多汁，煮成温热甜饮口感柔润，加少量红糖调味，适合喉咙干痒时小口慢慢喝。",
+            "why_en": "Pear is juicy and simmered into a warm sweet drink with a soft mouthfeel; a little brown sugar adds flavor, making it suitable for slow sipping when the throat feels dry and scratchy.",
+            "items": [
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "brownsugar",
+                "q": "适量",
+                "q_zh": "适量"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "适量",
+                "q_zh": "适量"
+              }
+            ],
+            "steps_zh": [
+              "雪梨用盐搓洗后去核切块",
+              "放入锅中加清水，小火煮20-30分钟，起锅前放冰糖和红糖搅至融化，温热饮用"
+            ],
+            "steps_en": [
+              "Rub the pear with salt, core and cut into pieces",
+              "simmer in water over low heat for 20-30 minutes, add rock sugar and brown sugar at the end and stir until dissolved",
+              "drink warm."
+            ],
+            "freq_zh": "每日1次，连续不超过3-5天",
+            "freq_en": "Once daily for no more than 3-5 days",
+            "cautions_zh": [
+              "血糖偏高或需控糖者不宜饮用",
+              "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+            ],
+            "cautions_en": [
+              "Avoid if blood sugar is high or needs strict control",
+              "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+            ],
+            "sources": [
+              "ai-mx4pjbfv"
+            ],
+            "id": "sore_throat_d1"
+          },
+          {
+            "title_zh": "银耳百合雪梨羹",
+            "title_en": "White Fungus, Lily Bulb and Pear Soup",
+            "mood_zh": "软糯易吞咽的温润甜羹",
+            "mood_en": "Soft, easy-to-swallow sweet soup",
+            "why_zh": "银耳炖至软糯、百合与雪梨清甜，整体质地顺滑，喉咙不适、吞咽干涩时比干硬食物更友好。",
+            "why_en": "White fungus stewed until soft, with lily bulb and pear, gives a smooth texture that is friendlier than dry or hard foods when swallowing feels rough.",
+            "items": [
+              {
+                "id": "fungus",
+                "q": "1朵",
+                "q_zh": "1朵"
+              },
+              {
+                "id": "lily",
+                "q": "20克",
+                "q_zh": "20克"
+              },
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "goji",
+                "q": "10克",
+                "q_zh": "10克"
+              },
+              {
+                "id": "rock_sugar",
+                "q": "适量",
+                "q_zh": "适量"
+              }
+            ],
+            "steps_zh": [
+              "银耳提前泡发洗净撕小朵，小火炖约1小时至软糯",
+              "加入去皮切块的雪梨和百合再煮20分钟，最后放枸杞和冰糖煮3分钟即可"
+            ],
+            "steps_en": [
+              "Soak and clean the white fungus, tear into small pieces and simmer about 1 hour until soft",
+              "add peeled, cubed pear and lily bulb and cook 20 minutes more, then add goji berries and rock sugar and cook 3 minutes."
+            ],
+            "freq_zh": "每周2-3次",
+            "freq_en": "2-3 times per week",
+            "cautions_zh": [
+              "银耳需充分泡发并煮熟，不宜食用隔夜久置的银耳羹",
+              "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+            ],
+            "cautions_en": [
+              "Soak white fungus thoroughly and cook it fully, and avoid eating white fungus soup kept overnight",
+              "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+            ],
+            "sources": [
+              "ai-mx4pjbfv"
+            ],
+            "id": "sore_throat_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx4pjbfv": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "多思味 / 市井觅食记 / 腾讯医典",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "嗓子疼得像吞刀片,建议:多喝这7种汤水,清燥润肺,止咳又润喉 - 知乎；喉咙痛、发烧吃什么食物好? - 知乎；喉咙发炎肿痛吃什么好得快 - 知乎",
+        "excerpt_en": "嗓子疼得像吞刀片,建议:多喝这7种汤水,清燥润肺,止咳又润喉 - 知乎; 喉咙痛、发烧吃什么食物好? - 知乎; 喉咙发炎肿痛吃什么好得快 - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://zhuanlan.zhihu.com/p/685805363?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "autofix": {
+    "count": 0,
+    "diff": [],
+    "notes": []
+  }
+}

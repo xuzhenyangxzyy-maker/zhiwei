@@ -1,0 +1,35 @@
+{
+  "plan_id": "mulberry_goji_tea",
+  "title": "桑椹枸杞茶",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "干桑椹带自然的酸甜，配几粒枸杞泡水，比咖啡温和，传统上认为适合下午想喝点有味道的水、又怕晚上睡不着的人，也有人反馈喝完不影响夜间睡眠。",
+    "why_en": "Dried mulberries have a natural sweet-sour taste, and steeping them with a few goji berries makes a gentler drink than coffee. Traditionally it is thought to suit an afternoon when you want something flavorful but are worried about not sleeping at night, and some people report it doesn't affect their sleep.",
+    "cautions_zh": [
+      "正在服用抗凝药的人，枸杞量先问医生。",
+      "感冒发热期间先停。",
+      "如果出现明显出血倾向（如牙龈出血、皮下瘀斑）、过敏反应或发热持续不退，应停止饮用并去医院就诊。"
+    ],
+    "cautions_en": [
+      "If you are taking anticoagulants, ask your doctor about the amount of goji berries first.",
+      "Pause it during a cold with fever.",
+      "If you notice an obvious bleeding tendency (such as bleeding gums or bruising), an allergic reaction, or a fever that won't go away, stop drinking it and go to a hospital."
+    ],
+    "steps_zh": [
+      "两样放进保温杯。",
+      "加 80℃ 左右的水，焖 10 分钟。",
+      "喝到一半再续一次水。"
+    ],
+    "steps_en": [
+      "Put both ingredients into a thermos.",
+      "Add water at about 80°C and let it steep for 10 minutes.",
+      "When you've drunk half, top it up with water once more."
+    ],
+    "note": "在「为什么」中补充「传统上认为／有人反馈」，避免效果承诺；在「注意」中补充什么情况该去医院，其余未改。"
+  },
+  "hash": "70|1"
+}

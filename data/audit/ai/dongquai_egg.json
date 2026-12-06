@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "dongquai_egg",
+  "score": 68,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "体质速查与痛经帖均不直接支撑经后当归食疗",
+      "fix": "换用明确讲经后调理或当归食疗的来源"
+    }
+  ],
+  "summary": "细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。"
+}

@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "insomnia_d2",
+  "score": 85,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为AI抽取素材与泛助眠标题，未直接支撑本羹：",
+      "fix": "补充直接提及莲子百合雪梨羹的来源"
+    },
+    {
+      "type": "duplicate",
+      "detail": "名称与疑似重复条目完全相同，需核对是否同一道菜：",
+      "fix": "与重复条目合并或修改名称与配方"
+    }
+  ],
+  "summary": "配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复"
+}

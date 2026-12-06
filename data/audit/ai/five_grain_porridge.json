@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "five_grain_porridge",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "体质类来源泛泛，未具体支撑五谷山药粥",
+      "fix": "补充膳食或主食搭配类来源"
+    }
+  ],
+  "summary": "细节可行、血糖提示到位，来源关联偏弱需复核。"
+}

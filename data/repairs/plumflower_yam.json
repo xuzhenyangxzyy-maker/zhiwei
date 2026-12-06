@@ -1,0 +1,32 @@
+{
+  "plan_id": "plumflower_yam",
+  "title": "梅花山药饮",
+  "patched_at": "2026-12-01T04:24:17.243Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "传统上认为梅花理气又不伤胃，山药给脾胃垫一层「底」，适合情绪一波动就吃不下、胀气的人，有人反馈喝着比较舒服。",
+    "why_en": "Traditionally, plum blossom is thought to move qi without upsetting the stomach, while yam gives the digestive system a gentle base. It suits people who lose their appetite or feel bloated whenever their mood shifts, and some people report it feels comfortable to drink.",
+    "cautions_zh": [
+      "胀得厉害时少量多次，别一次一大碗；对山药黏液易过敏的人处理时戴手套。",
+      "持续胃痛、黑便、呕血或体重明显下降，应尽快到医院就诊，不要用这道饮品代替就医。"
+    ],
+    "cautions_en": [
+      "When bloating is severe, take it in small amounts more often rather than a big bowl at once; if you are sensitive to yam's mucilage, wear gloves when handling it.",
+      "For persistent stomach pain, black stools, vomiting blood or obvious weight loss, go to hospital as soon as possible rather than using this drink instead of medical care."
+    ],
+    "steps_zh": [
+      "山药去皮切片（戴手套，黏液容易痒），加 500 ml 水煮 15 分钟。",
+      "关火后放梅花和陈皮，焖 3 分钟再喝。"
+    ],
+    "steps_en": [
+      "Peel and slice the yam (wear gloves—the mucilage can itch), add 500 ml water and boil for 15 minutes.",
+      "After turning off the heat, add the plum blossom and dried tangerine peel, cover and steep for 3 minutes before drinking."
+    ],
+    "note": "注意项改为明确的就医提示并说明不以食疗替代就医，其余保持原样。"
+  },
+  "hash": "55|2"
+}

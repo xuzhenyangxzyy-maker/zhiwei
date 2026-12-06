@@ -1,0 +1,160 @@
+{
+  "plan_id": "lily_rose_lotus",
+  "title": "百合玫瑰莲子茶",
+  "symptom_id": "liver_fire_mind",
+  "audited_at": "2026-12-01T04:33:01.060Z",
+  "auditor": "ai",
+  "rules_version": "v1",
+  "score": 14,
+  "max_score": 14,
+  "verdict": "pass",
+  "must_fix": [],
+  "review_points": [],
+  "checks": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "real": [
+        {
+          "id": "lz-021",
+          "title": "外出或在家吃饭,定个“低焦虑”菜单 - 知乎",
+          "url": "https://zhuanlan.zhihu.com/p/2042153136769553341?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        },
+        {
+          "id": "lz-022",
+          "title": "感到心情焦虑,吃点啥能缓解? - 知乎",
+          "url": "https://zhuanlan.zhihu.com/p/2023309930292060299?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        }
+      ],
+      "team": [
+        {
+          "id": "t2",
+          "title": "情绪与肝：为什么压力大先影响胃口和睡眠",
+          "author": "乐子（团队中医顾问）"
+        }
+      ],
+      "problems": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "有 2 条知乎原帖可点回"
+        },
+        {
+          "ok": true,
+          "level": "L3",
+          "msg": "有 1 条团队资料（需署名审核人）"
+        },
+        {
+          "ok": true,
+          "msg": "3 条来源已通过来源审计"
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": [],
+        "dosage": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "带 1 个禁忌标签"
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "verdict": "pass",
+      "score": 2,
+      "whitelist_in": [
+        "百合",
+        "莲子"
+      ],
+      "whitelist_out": [],
+      "plain_count": 1,
+      "restricted": false,
+      "taboo_tags": [
+        "pregnancy"
+      ],
+      "items": [
+        {
+          "ok": true,
+          "msg": "2 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "1 种普通食材，无需目录确认"
+        },
+        {
+          "ok": true,
+          "msg": "人群禁忌：pregnancy"
+        }
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "pass",
+      "score": 4,
+      "levels": {
+        "L3": 1,
+        "L4": 2
+      },
+      "high_judge": 1,
+      "l1_foods": 2,
+      "items": [
+        {
+          "ok": true,
+          "msg": "L1：其中 2 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "L3：有团队资料依据"
+        },
+        {
+          "ok": true,
+          "msg": "1 条知乎来源经模型复核为高置信"
+        },
+        {
+          "ok": true,
+          "msg": "有「为什么这么吃」的解释"
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "pairs": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现重复"
+        }
+      ]
+    },
+    {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "9 个必填项齐全"
+        }
+      ]
+    }
+  ]
+}

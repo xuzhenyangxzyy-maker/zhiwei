@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "peel_poria_porridge",
+  "score": 80,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为胀气经验帖，未具体对应此粥配方",
+      "fix": "补充陈皮茯苓粥的直接依据"
+    }
+  ],
+  "summary": "食材用量做法明确，注意项完整；来源与配方对应度一般。"
+}

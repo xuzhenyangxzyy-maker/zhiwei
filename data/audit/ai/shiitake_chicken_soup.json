@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "shiitake_chicken_soup",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "体质类来源泛泛，未具体支撑香菇鸡片汤",
+      "fix": "补充蛋白质或汤品类来源"
+    }
+  ],
+  "summary": "做法清楚、就医提示到位，来源关联偏弱需复核。"
+}

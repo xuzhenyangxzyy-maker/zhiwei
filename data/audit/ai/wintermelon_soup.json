@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "wintermelon_soup",
+  "score": 80,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为湿气调理帖，未直接给出此汤方",
+      "fix": "补与汤方直接对应的来源"
+    }
+  ],
+  "summary": "用量做法频次清楚，禁忌与就医提示齐，来源略泛"
+}

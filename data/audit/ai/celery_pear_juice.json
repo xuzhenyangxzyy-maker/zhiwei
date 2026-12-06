@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "celery_pear_juice",
+  "score": 75,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为体质速查与清热帖，未直接给出此汁",
+      "fix": "补直接对应来源"
+    }
+  ],
+  "summary": "做法简单可执行，寒凉与就医提示有，来源关联偏泛"
+}

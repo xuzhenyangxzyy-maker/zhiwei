@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "chive_shrimp",
+  "score": 86,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "有过敏与上火提示，但未写何时就医",
+      "fix": "补过敏或不适加重及时就医"
+    }
+  ],
+  "summary": "食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。"
+}

@@ -1,0 +1,1940 @@
+{
+  "_note": "AI 复核缓存：内容没变就不再重判",
+  "items": {
+    "jujube_porridge": {
+      "hash": "e25a990ea8614083",
+      "result": {
+        "id": "jujube_porridge",
+        "score": 80,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "酸枣仁百合莲子在目录内，做法频次清楚，长期失眠就医提示到位"
+      },
+      "at": "2026-11-30T15:37:16.518Z"
+    },
+    "longan_sweet": {
+      "hash": "2d8510a4268b12d6",
+      "result": {
+        "id": "longan_sweet",
+        "score": 62,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。"
+      },
+      "at": "2026-12-01T04:25:45.031Z"
+    },
+    "insomnia_d1": {
+      "hash": "8bf4d0cb9c646a48",
+      "result": {
+        "id": "insomnia_d1",
+        "score": 85,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为AI抽取素材与泛助眠标题，未直接支撑本粥：",
+            "fix": "补充直接提及小米桂圆酸枣仁粥的来源"
+          },
+          {
+            "type": "duplicate",
+            "detail": "名称与疑似重复条目完全相同，需核对是否同一道菜：",
+            "fix": "与重复条目合并或修改名称与配方"
+          }
+        ],
+        "summary": "配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复"
+      },
+      "at": "2026-11-30T15:30:17.464Z"
+    },
+    "insomnia_d2": {
+      "hash": "ff82a70cd54793bd",
+      "result": {
+        "id": "insomnia_d2",
+        "score": 85,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为AI抽取素材与泛助眠标题，未直接支撑本羹：",
+            "fix": "补充直接提及莲子百合雪梨羹的来源"
+          },
+          {
+            "type": "duplicate",
+            "detail": "名称与疑似重复条目完全相同，需核对是否同一道菜：",
+            "fix": "与重复条目合并或修改名称与配方"
+          }
+        ],
+        "summary": "配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复"
+      },
+      "at": "2026-11-30T15:30:17.464Z"
+    },
+    "astragalus_chicken": {
+      "hash": "e3ff72cfbf9d3f77",
+      "result": {
+        "id": "astragalus_chicken",
+        "score": 82,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "黄芪鸡肉搭配完整，感冒发热与慢病用药提示到位，来源对得上"
+      },
+      "at": "2026-11-30T15:37:16.518Z"
+    },
+    "yam_lotus_porridge": {
+      "hash": "0cc71e5b26c1a066",
+      "result": {
+        "id": "yam_lotus_porridge",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "与疑似重复条目为同一道粥，仅名称略异",
+            "fix": "合并为一条，或改名并实质改变配方"
+          },
+          {
+            "type": "cite",
+            "detail": "来源标题为体质速查、养生吃什么，未提本粥",
+            "fix": "换为直接介绍山药莲子小米粥的来源"
+          }
+        ],
+        "summary": "细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "brown_sugar_ginger": {
+      "hash": "703d3eef673c364d",
+      "result": {
+        "id": "brown_sugar_ginger",
+        "score": 78,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "经期受凉场景与来源痛经缓解帖对得上，经量大减姜与就医提示齐全"
+      },
+      "at": "2026-11-30T15:37:16.518Z"
+    },
+    "dongquai_egg": {
+      "hash": "a721f2da1d3e8e98",
+      "result": {
+        "id": "dongquai_egg",
+        "score": 68,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "体质速查与痛经帖均不直接支撑经后当归食疗",
+            "fix": "换用明确讲经后调理或当归食疗的来源"
+          }
+        ],
+        "summary": "细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。"
+      },
+      "at": "2026-11-30T15:38:50.529Z"
+    },
+    "rose_peel_tea": {
+      "hash": "bb0b87c447371ccf",
+      "result": {
+        "id": "rose_peel_tea",
+        "score": 68,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为情绪与脾胃、茼蒿疏肝帖，未直接对应玫瑰陈皮茶",
+            "fix": "补充玫瑰陈皮理气的直接来源或团队资料"
+          }
+        ],
+        "summary": "茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。"
+      },
+      "at": "2026-11-30T15:30:29.812Z"
+    },
+    "bergamot_malt": {
+      "hash": "b5f933ad84a697d3",
+      "result": {
+        "id": "bergamot_malt",
+        "score": 74,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源未涉及佛手麦芽汤组成与用法",
+            "fix": "换成佛手、麦芽消食理气的直接来源"
+          }
+        ],
+        "summary": "用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。"
+      },
+      "at": "2026-11-30T15:30:29.812Z"
+    },
+    "plumflower_yam": {
+      "hash": "9b80c9957d470be1",
+      "result": {
+        "id": "plumflower_yam",
+        "score": 45,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "fail",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "compliance",
+            "detail": "含「理气」等功效导向表述，偏诊疗语感",
+            "fix": "改为食物搭配描述，删去理气说法"
+          }
+        ],
+        "summary": "做法完整，但「理气不伤胃」属功效表述；需改中性描述。"
+      },
+      "at": "2026-12-01T04:25:45.031Z"
+    },
+    "peel_poria_porridge": {
+      "hash": "5add3fac7e950487",
+      "result": {
+        "id": "peel_poria_porridge",
+        "score": 80,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为胀气经验帖，未具体对应此粥配方",
+            "fix": "补充陈皮茯苓粥的直接依据"
+          }
+        ],
+        "summary": "食材用量做法明确，注意项完整；来源与配方对应度一般。"
+      },
+      "at": "2026-11-30T15:30:29.812Z"
+    },
+    "mulberry_goji_tea": {
+      "hash": "948ae6674ad9a7f8",
+      "result": {
+        "id": "mulberry_goji_tea",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "warn"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为体质速查资料，与下午茶方案不对应",
+            "fix": "换用与桑椹枸杞茶对应的来源"
+          },
+          {
+            "type": "credibility",
+            "detail": "频次按工作日每日一杯，偏固定化但细节可执行",
+            "fix": "补充适用人群与停用条件说明"
+          }
+        ],
+        "summary": "来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。"
+      },
+      "at": "2026-12-01T04:33:19.157Z"
+    },
+    "liver_spinach_soup": {
+      "hash": "9139688d2cd664ec",
+      "result": {
+        "id": "liver_spinach_soup",
+        "score": 66,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为干眼症饮食，未支撑猪肝菠菜汤",
+            "fix": "换用猪肝补铁或菠菜汤的直接来源"
+          }
+        ],
+        "summary": "做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。"
+      },
+      "at": "2026-11-30T15:30:29.812Z"
+    },
+    "lily_rose_lotus": {
+      "hash": "822f77e73df6c200",
+      "result": {
+        "id": "lily_rose_lotus",
+        "score": 76,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为焦虑饮食帖，未具体涉及百合玫瑰莲子茶",
+            "fix": "补充安神茶饮配方的直接来源"
+          }
+        ],
+        "summary": "配方可执行，就医提示清晰；来源与具体茶方对应不足。"
+      },
+      "at": "2026-11-30T15:30:29.812Z"
+    },
+    "bamboo_albizia": {
+      "hash": "94ed18c1bd1247fb",
+      "result": {
+        "id": "bamboo_albizia",
+        "score": 20,
+        "verdict": "fail",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "淡竹茹、合欢花仅药用，不应进入食疗方案",
+            "fix": "移除淡竹茹与合欢花，改用药食同源食材"
+          },
+          {
+            "type": "cite",
+            "detail": "焦虑菜单类帖不支撑淡竹茹合欢汤",
+            "fix": "删除或替换不符来源"
+          }
+        ],
+        "summary": "含仅药用食材，违反食疗定位，安全性不通过。"
+      },
+      "at": "2026-11-30T15:38:50.529Z"
+    },
+    "albizia_gardenia": {
+      "hash": "2cf682b35ef7b53b",
+      "result": {
+        "id": "albizia_gardenia",
+        "score": 30,
+        "verdict": "fail",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "含仅药用合欢花，不应入食疗方案",
+            "fix": "移除合欢花或改普通食材"
+          }
+        ],
+        "summary": "含仅药用合欢花，虽写了孕期禁忌仍不合规"
+      },
+      "at": "2026-12-01T04:27:19.382Z"
+    },
+    "lotus_ophiopogon": {
+      "hash": "db58a9f574ddb6a4",
+      "result": {
+        "id": "lotus_ophiopogon",
+        "score": 20,
+        "verdict": "fail",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "含仅药用莲子心、麦冬，不应入食疗方案",
+            "fix": "移除两味药或改食材"
+          }
+        ],
+        "summary": "两味仅药用食材入方，细节虽足但安全性不符"
+      },
+      "at": "2026-12-01T04:27:19.382Z"
+    },
+    "five_grain_porridge": {
+      "hash": "10fb42b276801cf8",
+      "result": {
+        "id": "five_grain_porridge",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "体质类来源泛泛，未具体支撑五谷山药粥",
+            "fix": "补充膳食或主食搭配类来源"
+          }
+        ],
+        "summary": "细节可行、血糖提示到位，来源关联偏弱需复核。"
+      },
+      "at": "2026-11-30T15:38:50.529Z"
+    },
+    "goji_pear_soup": {
+      "hash": "e28a54319c27cbb3",
+      "result": {
+        "id": "goji_pear_soup",
+        "score": 75,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复条目与本品同名同物",
+            "fix": "人工确认是否合并为一条"
+          }
+        ],
+        "summary": "甜汤细节齐备、禁忌与就医写清；同名重复需人工核。"
+      },
+      "at": "2026-12-01T04:25:45.031Z"
+    },
+    "shiitake_chicken_soup": {
+      "hash": "78338dd2a1e0bd5d",
+      "result": {
+        "id": "shiitake_chicken_soup",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "体质类来源泛泛，未具体支撑香菇鸡片汤",
+            "fix": "补充蛋白质或汤品类来源"
+          }
+        ],
+        "summary": "做法清楚、就医提示到位，来源关联偏弱需复核。"
+      },
+      "at": "2026-11-30T15:38:50.529Z"
+    },
+    "astragalus_codonopsis_porridge": {
+      "hash": "2a49a144588954dc",
+      "result": {
+        "id": "astragalus_codonopsis_porridge",
+        "score": 70,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "黄芪党参粥做法频次清楚，禁忌与就医提示齐全，可放行。"
+      },
+      "at": "2026-12-01T04:25:45.031Z"
+    },
+    "yam_lotus_chicken": {
+      "hash": "c8f5bf0462cd52a6",
+      "result": {
+        "id": "yam_lotus_chicken",
+        "score": 88,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "来源对得上，无违规表述，含食材用量做法频次，注意事项完整。"
+      },
+      "at": "2026-12-01T04:25:55.379Z"
+    },
+    "shenqi_tea": {
+      "hash": "52550933db3dae07",
+      "result": {
+        "id": "shenqi_tea",
+        "score": 40,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复条目即参芪茶，同一道茶",
+            "fix": "删除本条或与疑似条目合并"
+          }
+        ],
+        "summary": "与疑似重复条目实为同一道参芪茶，判重复。"
+      },
+      "at": "2026-12-01T04:25:55.379Z"
+    },
+    "ginger_peel_lamb": {
+      "hash": "ce415071274132cb",
+      "result": {
+        "id": "ginger_peel_lamb",
+        "score": 84,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "写清口干上火时别喝，但未写何时就医",
+            "fix": "补一句不适持续或加重请就医"
+          }
+        ],
+        "summary": "来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。"
+      },
+      "at": "2026-11-30T15:31:48.038Z"
+    },
+    "longan_walnut_porridge": {
+      "hash": "b6aafc109adcb373",
+      "result": {
+        "id": "longan_walnut_porridge",
+        "score": 55,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "核桃仁属仅药用清单，不应入食疗方案",
+            "fix": "去掉核桃仁，换黑芝麻或南瓜子"
+          }
+        ],
+        "summary": "核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。"
+      },
+      "at": "2026-11-30T15:31:48.038Z"
+    },
+    "chive_shrimp": {
+      "hash": "314c990eb6e9a31a",
+      "result": {
+        "id": "chive_shrimp",
+        "score": 86,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "有过敏与上火提示，但未写何时就医",
+            "fix": "补过敏或不适加重及时就医"
+          }
+        ],
+        "summary": "食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。"
+      },
+      "at": "2026-11-30T15:31:48.038Z"
+    },
+    "lily_polygonatum_soup": {
+      "hash": "5e09bb3e8a558483",
+      "result": {
+        "id": "lily_polygonatum_soup",
+        "score": 88,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "食材用量做法频次齐全，无疗效承诺，禁忌与就医提示到位，来源与阴虚主题相符。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "ophiopogon_dendrobium_tea": {
+      "hash": "11abe18c79db7c8d",
+      "result": {
+        "id": "ophiopogon_dendrobium_tea",
+        "score": 30,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "含仅药用麦冬，违规出现在食疗方案中",
+            "fix": "删除麦冬或替换为目录内食材"
+          }
+        ],
+        "summary": "含仅药用麦冬，按事实判定安全不通过，其余项尚可。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "sesame_mulberry_porridge": {
+      "hash": "8c5817b316ac2cb4",
+      "result": {
+        "id": "sesame_mulberry_porridge",
+        "score": 87,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "含用量做法频次，过敏与腹泻禁忌及就医提示齐备，来源与阴虚主题相符。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "toasted_jobtears_poria": {
+      "hash": "ccb1cabf547db58e",
+      "result": {
+        "id": "toasted_jobtears_poria",
+        "score": 62,
+        "verdict": "fail",
+        "items": {
+          "cite": "fail",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "唯一相关原帖已判定不可引用，标题也未提此粥",
+            "fix": "补充可引用的直接来源或移出"
+          }
+        ],
+        "summary": "配方与禁忌合理，但引用来源被标记不可引用且内容对不上。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "wintermelon_adzuki_soup": {
+      "hash": "270142313104ce64",
+      "result": {
+        "id": "wintermelon_adzuki_soup",
+        "score": 40,
+        "verdict": "fail",
+        "items": {
+          "cite": "fail",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "对应原帖已被判不可引用，来源支撑不足",
+            "fix": "补可引用来源"
+          },
+          {
+            "type": "safety",
+            "detail": "写了就医提示，但缺特殊人群禁忌说明",
+            "fix": "补孕产、儿童、慢病人群提示"
+          }
+        ],
+        "summary": "来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。"
+      },
+      "at": "2026-11-30T15:31:48.038Z"
+    },
+    "daikon_water": {
+      "hash": "14bf9f72c23ae783",
+      "result": {
+        "id": "daikon_water",
+        "score": 45,
+        "verdict": "fail",
+        "items": {
+          "cite": "fail",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源lz-034已判定不可引用，其余仅泛论体质",
+            "fix": "补充可引用且对得上的来源"
+          }
+        ],
+        "summary": "来源不可引用；胃溃疡等仅写少量未给就医提示。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "adzuki_purslane_soup": {
+      "hash": "e6ef191842253284",
+      "result": {
+        "id": "adzuki_purslane_soup",
+        "score": 80,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "仅写孕期不吃，未写何时就医",
+            "fix": "补充异常症状就医提示"
+          }
+        ],
+        "summary": "来源与做法用量可执行；安全提示仅覆盖孕期。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "luffa_mung_soup": {
+      "hash": "11dfe326892ead29",
+      "result": {
+        "id": "luffa_mung_soup",
+        "score": 80,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "未写何种情况别吃及何时就医",
+            "fix": "补充脾胃虚寒停用与就医提示"
+          }
+        ],
+        "summary": "细节可执行；安全提示偏弱缺就医指引。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "celery_couchgrass": {
+      "hash": "5e9dc20ddc5e054b",
+      "result": {
+        "id": "celery_couchgrass",
+        "score": 80,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "缺低血压及孕期之外的就医提示",
+            "fix": "补充异常即停并就医"
+          }
+        ],
+        "summary": "来源、做法可用；安全项仅警示无就医指引。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "salvia_hawthorn_tea": {
+      "hash": "e97855eb1213221e",
+      "result": {
+        "id": "salvia_hawthorn_tea",
+        "score": 25,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "含丹参属仅药用食材，不该入食疗",
+            "fix": "删除丹参或整条撤下"
+          }
+        ],
+        "summary": "含仅药用丹参，按规则safety=fail。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "woodear_nori_soup": {
+      "hash": "78692bf0f5767fc0",
+      "result": {
+        "id": "woodear_nori_soup",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "甲状腺异常仅提醒未写别吃及就医",
+            "fix": "明确甲功异常者避免与就医"
+          }
+        ],
+        "summary": "做法清晰；安全项提醒不足需完善。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "rose_peach_porridge": {
+      "hash": "541b76e1f2f0a1f7",
+      "result": {
+        "id": "rose_peach_porridge",
+        "score": 40,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "桃仁属仅药用食材，不应作食疗",
+            "fix": "移除桃仁或整条撤下"
+          }
+        ],
+        "summary": "含仅药用桃仁，虽标孕期禁忌仍safety=fail。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "rose_bergamot_tea": {
+      "hash": "fa719a1ea3b96928",
+      "result": {
+        "id": "rose_bergamot_tea",
+        "score": 45,
+        "verdict": "fail",
+        "items": {
+          "cite": "warn",
+          "compliance": "fail",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "compliance",
+            "detail": "出现“治疗的一部分”表述",
+            "fix": "改为放松身心等非疗效表述"
+          },
+          {
+            "type": "cite",
+            "detail": "引用偏情绪营养，支撑解郁不足",
+            "fix": "换更贴合来源或删多余来源"
+          }
+        ],
+        "summary": "含治疗表述且夸大；引用支撑偏弱。"
+      },
+      "at": "2026-11-30T15:31:58.627Z"
+    },
+    "kumquat_peel_water": {
+      "hash": "4a1c4c633abad74d",
+      "result": {
+        "id": "kumquat_peel_water",
+        "score": 72,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "原帖讲抑郁营养，与金橘理气无关",
+            "fix": "换用有金橘或陈皮消食理气的来源"
+          },
+          {
+            "type": "safety",
+            "detail": "未写胃酸多、反酸者不喝的情况",
+            "fix": "注意补上胃酸多、反酸者别喝"
+          }
+        ],
+        "summary": "细节可执行，但原帖与理气不对应，安全提醒不全"
+      },
+      "at": "2026-11-30T15:32:11.510Z"
+    },
+    "garland_tofu_soup": {
+      "hash": "1c96a34c8a83f863",
+      "result": {
+        "id": "garland_tofu_soup",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "原帖主题是情绪营养，与茼蒿汤无关",
+            "fix": "换用茼蒿或豆腐汤相关来源"
+          },
+          {
+            "type": "safety",
+            "detail": "曾写豆制品注意，但未说何时就医",
+            "fix": "补上何时就医的提醒"
+          }
+        ],
+        "summary": "做法清楚，但来源与汤不对应，安全提醒不完整"
+      },
+      "at": "2026-11-30T15:32:11.510Z"
+    },
+    "gentle_porridge": {
+      "hash": "d558ecb7bc258356",
+      "result": {
+        "id": "gentle_porridge",
+        "score": 55,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "与疑似重复条目是同一道山药小米粥",
+            "fix": "合并或删去重复的那条"
+          },
+          {
+            "type": "safety",
+            "detail": "只写持续不适要就医，没说不适别吃",
+            "fix": "补上腹胀、血糖高时少吃"
+          }
+        ],
+        "summary": "与另一条山药小米粥重复，安全提醒也不够"
+      },
+      "at": "2026-11-30T15:32:11.510Z"
+    },
+    "gentle_tea": {
+      "hash": "688b023be7e52b18",
+      "result": {
+        "id": "gentle_tea",
+        "score": 58,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "与疑似重复条目是同一道姜枣茶",
+            "fix": "合并或只保留一条"
+          },
+          {
+            "type": "safety",
+            "detail": "没写血糖高、易上火者何时别喝",
+            "fix": "补上血糖高、上火时别喝"
+          }
+        ],
+        "summary": "与另一条姜枣茶重复，且缺血糖高等禁忌"
+      },
+      "at": "2026-11-30T15:32:11.510Z"
+    },
+    "constipation_d1": {
+      "hash": "26892481044878a6",
+      "result": {
+        "id": "constipation_d1",
+        "score": 79,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源仅为「AI 抽取依据」泛称，未支撑具体方案",
+            "fix": "补充明确膳食纤维出处或具体原帖"
+          }
+        ],
+        "summary": "可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "constipation_d2": {
+      "hash": "64902e9f26555b68",
+      "result": {
+        "id": "constipation_d2",
+        "score": 52,
+        "verdict": "fail",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "与蜂蜜温水、蜂蜜雪梨水属同一类蜂蜜饮",
+            "fix": "去重，仅保留一种陈皮蜂蜜饮"
+          },
+          {
+            "type": "cite",
+            "detail": "来源为泛称素材，未直接支撑陈皮配方",
+            "fix": "补充可引用的直接来源"
+          }
+        ],
+        "summary": "配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。"
+      },
+      "at": "2026-12-01T04:33:09.444Z"
+    },
+    "cough_with_phlegm_d1": {
+      "hash": "02b7122656e912c1",
+      "result": {
+        "id": "cough_with_phlegm_d1",
+        "score": 85,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "食材做法清楚，禁忌与就医提醒齐全"
+      },
+      "at": "2026-11-30T15:32:11.510Z"
+    },
+    "cough_with_phlegm_d2": {
+      "hash": "3b744a74df009e43",
+      "result": {
+        "id": "cough_with_phlegm_d2",
+        "score": 55,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "warn",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "名称与疑似重复条目完全相同",
+            "fix": "核对是否为同一道菜，重复则合并"
+          }
+        ],
+        "summary": "做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。"
+      },
+      "at": "2026-11-30T15:32:20.934Z"
+    },
+    "poor_appetite_d2": {
+      "hash": "9f70d8aeaf648c76",
+      "result": {
+        "id": "poor_appetite_d2",
+        "score": 45,
+        "verdict": "fail",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "warn",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "与疑似重复列表同名条目重叠，需与山药排骨汤区分",
+            "fix": "确认是否同一道菜并去重"
+          },
+          {
+            "type": "cite",
+            "detail": "来源标题为泛化检索素材，无法对应陈皮蜂蜜水",
+            "fix": "换用可对应内容的具体来源"
+          }
+        ],
+        "summary": "与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。"
+      },
+      "at": "2026-12-01T04:33:19.157Z"
+    },
+    "difficulty_falling_asleep_at_nig_d1": {
+      "hash": "815bb599435fbb4a",
+      "result": {
+        "id": "difficulty_falling_asleep_at_nig_d1",
+        "score": 58,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "warn",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "名称与疑似重复条目完全一致",
+            "fix": "确认是否同一道菜并去重"
+          }
+        ],
+        "summary": "细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。"
+      },
+      "at": "2026-11-30T15:32:20.934Z"
+    },
+    "afternoon_slump_d1": {
+      "hash": "5865b3427bab19f8",
+      "result": {
+        "id": "afternoon_slump_d1",
+        "score": 35,
+        "verdict": "fail",
+        "items": {
+          "cite": "fail",
+          "compliance": "warn",
+          "duplicate": "fail",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为后台补录，非原帖，无法对应",
+            "fix": "补充可核对的公开来源"
+          },
+          {
+            "type": "duplicate",
+            "detail": "名称与疑似重复条目完全相同",
+            "fix": "合并或说明差异"
+          },
+          {
+            "type": "safety",
+            "detail": "慢性病人群用黄芪仅写减量未写禁忌",
+            "fix": "写明高血压等慢性病人群慎用或遵医"
+          },
+          {
+            "type": "compliance",
+            "detail": "减肥食材“减量”近似剂量调整表述",
+            "fix": "删除具体减量提示"
+          }
+        ],
+        "summary": "来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。"
+      },
+      "at": "2026-11-30T15:32:20.934Z"
+    },
+    "lamb_soup": {
+      "hash": "2f3aad140546c11b",
+      "result": {
+        "id": "lamb_soup",
+        "score": 55,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "fail",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "safety",
+            "detail": "含当归活血，孕期/产后未写禁忌",
+            "fix": "补孕期、产后慎用提示"
+          },
+          {
+            "type": "cite",
+            "detail": "来源为体质速查与秋冬养生，未直接支撑当归生姜羊肉汤",
+            "fix": "换能对应此方的来源"
+          }
+        ],
+        "summary": "细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱"
+      },
+      "at": "2026-12-01T04:27:19.382Z"
+    },
+    "ginger_tea": {
+      "hash": "759101c2a2853a96",
+      "result": {
+        "id": "ginger_tea",
+        "score": 85,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "配料做法频次齐全，血糖偏高已有提醒，无违规表述"
+      },
+      "at": "2026-11-30T15:30:03.361Z"
+    },
+    "millet_porridge": {
+      "hash": "29ea631bfc4a2567",
+      "result": {
+        "id": "millet_porridge",
+        "score": 88,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "用量做法明确，写明持续胃痛黑便就医，无违规"
+      },
+      "at": "2026-11-30T15:30:03.361Z"
+    },
+    "yam_chicken": {
+      "hash": "ccd5890fd1f68513",
+      "result": {
+        "id": "yam_chicken",
+        "score": 88,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "食材做法清晰，注明发热咽痛先停，来源对得上"
+      },
+      "at": "2026-11-30T15:30:03.361Z"
+    },
+    "fungus_pear": {
+      "hash": "11691aca967f1075",
+      "result": {
+        "id": "fungus_pear",
+        "score": 20,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "warn",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "与疑似重复条目同为银耳雪梨百合羹，仅名不同",
+            "fix": "确认是否同一方案并合并或删除"
+          }
+        ],
+        "summary": "与自身条目重复；另缺特殊人群禁忌说明"
+      },
+      "at": "2026-11-30T15:30:03.361Z"
+    },
+    "mung_soup": {
+      "hash": "586c5193101ba29a",
+      "result": {
+        "id": "mung_soup",
+        "score": 85,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "食材用量做法频次完整，来源为清热降火帖对得上，禁忌与就医提示齐全"
+      },
+      "at": "2026-11-30T15:37:16.518Z"
+    },
+    "adzuki_water": {
+      "hash": "7801149c24455539",
+      "result": {
+        "id": "adzuki_water",
+        "score": 86,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "写明孕期不放薏米，炒制做法与频次具体"
+      },
+      "at": "2026-11-30T15:30:03.361Z"
+    },
+    "wintermelon_soup": {
+      "hash": "a10596ac654515af",
+      "result": {
+        "id": "wintermelon_soup",
+        "score": 80,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为湿气调理帖，未直接给出此汤方",
+            "fix": "补与汤方直接对应的来源"
+          }
+        ],
+        "summary": "用量做法频次清楚，禁忌与就医提示齐，来源略泛"
+      },
+      "at": "2026-12-01T04:27:19.382Z"
+    },
+    "gentle_yam_lotus_porridge": {
+      "hash": "08eeae81c063ef1d",
+      "result": {
+        "id": "gentle_yam_lotus_porridge",
+        "score": 72,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复清单里就是同名山药莲子小米粥",
+            "fix": "与同名条目合并或删除其一"
+          },
+          {
+            "type": "cite",
+            "detail": "来源标题为体质速查、抗过敏食物，未直接支撑此粥",
+            "fix": "补充直接支撑该粥的资料或降低引用"
+          }
+        ],
+        "summary": "细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上"
+      },
+      "at": "2026-11-30T15:39:01.189Z"
+    },
+    "gentle_ginger_date_tea": {
+      "hash": "68cb8352ff12b875",
+      "result": {
+        "id": "gentle_ginger_date_tea",
+        "score": 75,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复清单里即同名姜枣茶",
+            "fix": "去重或合并条目"
+          },
+          {
+            "type": "cite",
+            "detail": "来源标题为体质速查与抗过敏食物，不支持姜枣茶",
+            "fix": "补直接支撑来源"
+          }
+        ],
+        "summary": "食材做法频次可执行，但同名重复且来源标题对不上"
+      },
+      "at": "2026-11-30T15:39:01.189Z"
+    },
+    "poor_appetite_d1": {
+      "hash": "3af6df7c92faf3da",
+      "result": {
+        "id": "poor_appetite_d1",
+        "score": 74,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复清单即同名山药小米粥",
+            "fix": "与同名条目合并"
+          },
+          {
+            "type": "cite",
+            "detail": "来源为AI抽取素材，非具体原始帖子",
+            "fix": "补充可直接引用的原始来源"
+          }
+        ],
+        "summary": "用量做法细致、就医提示明确，但同名重复且来源笼统"
+      },
+      "at": "2026-11-30T15:39:01.189Z"
+    },
+    "difficulty_falling_asleep_at_nig_d2": {
+      "hash": "daa0143bc269f439",
+      "result": {
+        "id": "difficulty_falling_asleep_at_nig_d2",
+        "score": 76,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复清单即同名莲子百合雪梨羹",
+            "fix": "与同名条目去重合并"
+          },
+          {
+            "type": "cite",
+            "detail": "来源仅为AI抽取素材，非原帖",
+            "fix": "换为可支撑的原始来源"
+          }
+        ],
+        "summary": "配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统"
+      },
+      "at": "2026-11-30T15:39:01.189Z"
+    },
+    "chives_egg": {
+      "hash": "c87607750f030ead",
+      "result": {
+        "id": "chives_egg",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为体质速查与秋冬养生，未直接对应韭菜炒鸡蛋",
+            "fix": "换与菜品直接相关的来源"
+          }
+        ],
+        "summary": "家常菜细节足、禁忌与就医提示齐全，来源关联性一般"
+      },
+      "at": "2026-12-01T04:27:19.382Z"
+    },
+    "daikon_honey_drink": {
+      "hash": "22091125bbda891d",
+      "result": {
+        "id": "daikon_honey_drink",
+        "score": 90,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "用量做法频次清楚，婴儿与血糖禁忌及就医提示齐全"
+      },
+      "at": "2026-12-01T04:23:44.013Z"
+    },
+    "bergamot_peel_tea": {
+      "hash": "a4625a6ee4685cf7",
+      "result": {
+        "id": "bergamot_peel_tea",
+        "score": 82,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "compliance",
+            "detail": "「比消食片温和」隐含对比疗效",
+            "fix": "删去与药物的比较表述"
+          }
+        ],
+        "summary": "细节与禁忌就医提示齐全，仅有一处药物对比措辞"
+      },
+      "at": "2026-12-01T04:23:44.013Z"
+    },
+    "rose_lily_tea": {
+      "hash": "c1660961c3fced22",
+      "result": {
+        "id": "rose_lily_tea",
+        "score": 68,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "焦虑饮食帖未涉及玫瑰百合饮",
+            "fix": "补一条直接相关来源"
+          }
+        ],
+        "summary": "做法和孕期提示到位，但来源标题与配方对不上"
+      },
+      "at": "2026-12-01T04:23:44.013Z"
+    },
+    "celery_pear_juice": {
+      "hash": "fa450195adaa0dce",
+      "result": {
+        "id": "celery_pear_juice",
+        "score": 75,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为体质速查与清热帖，未直接给出此汁",
+            "fix": "补直接对应来源"
+          }
+        ],
+        "summary": "做法简单可执行，寒凉与就医提示有，来源关联偏泛"
+      },
+      "at": "2026-12-01T04:27:19.382Z"
+    },
+    "mung_lotus_soup": {
+      "hash": "bb3016fc0e61b64b",
+      "result": {
+        "id": "mung_lotus_soup",
+        "score": 74,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源仅泛讲清火与体质，未支撑绿豆莲子汤配比",
+            "fix": "补充可直接对应绿豆莲子汤的做法来源"
+          }
+        ],
+        "summary": "做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群"
+      },
+      "at": "2026-12-01T04:27:30.695Z"
+    },
+    "jobtears_adzuki_soup": {
+      "hash": "bcdecc07a6d2a47f",
+      "result": {
+        "id": "jobtears_adzuki_soup",
+        "score": 88,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "湿气体质食疗，食材用量做法频次齐全，孕期禁忌与就医提示明确"
+      },
+      "at": "2026-12-01T04:23:54.229Z"
+    },
+    "wintermelon_peel_soup": {
+      "hash": "44ef5b35427d260e",
+      "result": {
+        "id": "wintermelon_peel_soup",
+        "score": 90,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "冬瓜配陈皮生姜，细节完整，虚寒禁忌与急症就医提示到位"
+      },
+      "at": "2026-12-01T04:23:54.229Z"
+    },
+    "woodear_dates_soup": {
+      "hash": "f023673bb555885a",
+      "result": {
+        "id": "woodear_dates_soup",
+        "score": 82,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "木耳红枣甜汤，抗凝药与经量多禁忌明确，用量做法可执行"
+      },
+      "at": "2026-12-01T04:23:54.229Z"
+    },
+    "millet_yam_porridge": {
+      "hash": "03860f4e657b98d8",
+      "result": {
+        "id": "millet_yam_porridge",
+        "score": 30,
+        "verdict": "fail",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "fail",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "duplicate",
+            "detail": "疑似重复条目名称完全相同，同为小米山药粥",
+            "fix": "删除本条或与重复条目合并保留一条"
+          }
+        ],
+        "summary": "内容本身合规可执行，但与同名条目完全重复，需合并"
+      },
+      "at": "2026-12-01T04:23:54.229Z"
+    },
+    "daikon_shiitake_soup": {
+      "hash": "538ea50a1f606687",
+      "result": {
+        "id": "daikon_shiitake_soup",
+        "score": 90,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "萝卜香菇清汤，配伍与做法清晰，人参错开及腹胀就医提示合理"
+      },
+      "at": "2026-12-01T04:23:54.229Z"
+    },
+    "nori_tofu_soup": {
+      "hash": "001980c88e00a4aa",
+      "result": {
+        "id": "nori_tofu_soup",
+        "score": 88,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "紫菜豆腐汤简单可操作，甲状腺与痛风人群已提醒咨询医生"
+      },
+      "at": "2026-12-01T04:23:54.229Z"
+    },
+    "spinach_tofu_soup": {
+      "hash": "3436b939170f2ba2",
+      "result": {
+        "id": "spinach_tofu_soup",
+        "score": 70,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "团队资料标题为体质速查，未含菠菜豆腐汤",
+            "fix": "补充能对应此汤的来源"
+          }
+        ],
+        "summary": "食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应"
+      },
+      "at": "2026-12-01T04:24:08.339Z"
+    },
+    "mouth_ulcers_d1": {
+      "hash": "36d28cb0710b243b",
+      "result": {
+        "id": "mouth_ulcers_d1",
+        "score": 78,
+        "verdict": "review",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "credibility",
+            "detail": "未说明排骨用量与去油，食材清单与做法略有出入",
+            "fix": "补排骨克数与撇油步骤"
+          }
+        ],
+        "summary": "冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写"
+      },
+      "at": "2026-12-01T04:24:08.339Z"
+    },
+    "mouth_ulcers_d2": {
+      "hash": "432c204507ec8fae",
+      "result": {
+        "id": "mouth_ulcers_d2",
+        "score": 86,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "小米鸡蛋粥食材用量做法频次齐全，过敏与就医禁忌明确"
+      },
+      "at": "2026-12-01T04:24:08.339Z"
+    },
+    "mouth_ulcers_d3": {
+      "hash": "8cbdc2219026518f",
+      "result": {
+        "id": "mouth_ulcers_d3",
+        "score": 84,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "银耳莲子羹软糯温凉适口，控糖与变质警示及就医提示齐全"
+      },
+      "at": "2026-12-01T04:24:08.339Z"
+    },
+    "sesame_paste": {
+      "hash": "a93b26cea7790e8d",
+      "result": {
+        "id": "sesame_paste",
+        "score": 72,
+        "verdict": "review",
+        "items": {
+          "cite": "warn",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "团队资料为体质速查，未涉及黑芝麻糊",
+            "fix": "换成能支撑此方案的来源"
+          }
+        ],
+        "summary": "黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应"
+      },
+      "at": "2026-12-01T04:24:08.339Z"
+    },
+    "roasted_rice_porridge": {
+      "hash": "2d4c915b350346e2",
+      "result": {
+        "id": "roasted_rice_porridge",
+        "score": 68,
+        "verdict": "review",
+        "items": {
+          "cite": "fail",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [
+          {
+            "type": "cite",
+            "detail": "来源为体质速查资料，不含焦米粥内容",
+            "fix": "换用含炒米止泻用法的来源"
+          }
+        ],
+        "summary": "做法频次具体，已写脱水就医提示；仅来源对不上。"
+      },
+      "at": "2026-12-01T04:24:17.122Z"
+    },
+    "peel_hawthorn_drink": {
+      "hash": "ebc7a673c6d3c247",
+      "result": {
+        "id": "peel_hawthorn_drink",
+        "score": 85,
+        "verdict": "pass",
+        "items": {
+          "cite": "pass",
+          "compliance": "pass",
+          "duplicate": "pass",
+          "safety": "pass",
+          "credibility": "pass"
+        },
+        "issues": [],
+        "summary": "陈皮山楂饮已标注孕期慎用山楂，含禁忌与就医提示，可用。"
+      },
+      "at": "2026-12-01T04:26:44.581Z"
+    }
+  }
+}

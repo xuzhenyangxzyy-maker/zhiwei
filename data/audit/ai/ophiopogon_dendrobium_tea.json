@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "ophiopogon_dendrobium_tea",
+  "score": 30,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "含仅药用麦冬，违规出现在食疗方案中",
+      "fix": "删除麦冬或替换为目录内食材"
+    }
+  ],
+  "summary": "含仅药用麦冬，按事实判定安全不通过，其余项尚可。"
+}

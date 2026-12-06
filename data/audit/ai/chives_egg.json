@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "chives_egg",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为体质速查与秋冬养生，未直接对应韭菜炒鸡蛋",
+      "fix": "换与菜品直接相关的来源"
+    }
+  ],
+  "summary": "家常菜细节足、禁忌与就医提示齐全，来源关联性一般"
+}

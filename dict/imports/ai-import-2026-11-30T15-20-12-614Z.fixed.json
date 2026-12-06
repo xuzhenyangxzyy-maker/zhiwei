@@ -1,0 +1,332 @@
+{
+  "_type": "import-candidate",
+  "_source": "ai-extract",
+  "imported_at": "2026-11-30T15:20:12.614Z",
+  "imported_by": "AI 导入台（zhida-fast-1p5）",
+  "topic": "失眠",
+  "status": "pending_audit",
+  "note": "AI 从知乎素材抽取的候选草稿。必须跑 tools/pipeline.js 抽检 + 人签字，才会进生产库。",
+  "material": [
+    {
+      "title": "有哪些有助于睡眠的食物? - 知乎",
+      "url": "https://www.zhihu.com/question/24434590/answer/242840777?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "甜心爱吃小笼包",
+      "upvotes": 101
+    },
+    {
+      "title": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "食指大动",
+      "upvotes": 72
+    },
+    {
+      "title": "药补不如食补,建议多吃十大助眠好物 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1902036371515897771?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "俗人美食家",
+      "upvotes": 50
+    },
+    {
+      "title": "失眠睡不好,吃什么调理? - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1958442463669778329?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "腾讯医典",
+      "upvotes": 0
+    },
+    {
+      "title": "长期失眠多喝这6碗汤,一周喝三次,入睡快,睡得香,精神也足了 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1903869957869114445?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "author": "多思味",
+      "upvotes": 22
+    }
+  ],
+  "payload": {
+    "conditions": [
+      {
+        "id": "insomnia",
+        "zh": "失眠",
+        "en": "Insomnia",
+        "pattern_zh": "偏入睡困难、睡眠浅或醒后难再睡",
+        "pattern_en": "Mainly difficulty falling asleep, restless sleep, or trouble getting back to sleep",
+        "read_zh": "日常饮食可围绕清淡、易消化、睡前不过饱来安排。晚间饮品和羹粥宜温热适量，避免空腹或临睡前大量进食。",
+        "read_en": "Daily meals can be kept light, easy to digest, and not too heavy before bed. Warm evening drinks and porridges should be taken in moderate amounts, avoiding large meals right before sleep.",
+        "keywords": [
+          "睡不着",
+          "入睡难",
+          "夜深辗转",
+          "trouble falling asleep"
+        ],
+        "directions": [
+          {
+            "title_zh": "小米桂圆酸枣仁粥",
+            "title_en": "Millet Porridge with Longan and Spine Date Seed",
+            "mood_zh": "睡前温热的谷物粥",
+            "mood_en": "Warm grain porridge for the evening",
+            "why_zh": "小米配桂圆、酸枣仁煮成粥，口感绵软，适合作为晚餐或睡前的温热主食。",
+            "why_en": "Millet cooked with longan and spine date seed makes a soft, warm porridge that works well as an evening staple.",
+            "items": [
+              {
+                "id": "millet",
+                "q": "50克",
+                "q_zh": "50克"
+              },
+              {
+                "id": "longan",
+                "q": "8颗",
+                "q_zh": "8颗"
+              },
+              {
+                "id": "jujube_seed",
+                "q": "10克",
+                "q_zh": "10克"
+              }
+            ],
+            "steps_zh": [
+              "酸枣仁小火炒至微黄，小米和桂圆洗净",
+              "全部食材加水煮成软粥，滤去酸枣仁渣后温服"
+            ],
+            "steps_en": [
+              "Stir-fry the spine date seed over low heat until lightly yellowed, and rinse the millet and longan",
+              "Simmer all ingredients with water into a soft porridge, strain out the seed residue, and serve warm"
+            ],
+            "freq_zh": "每周2到3次",
+            "freq_en": "2 to 3 times per week",
+            "cautions_zh": [
+              "对小米、桂圆或酸枣仁过敏、胃肠不适时先别吃",
+              "失眠持续超过一个月或伴明显情绪低落、白天功能受影响时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid it if allergic to millet, longan, or spine date seed, or when the stomach feels uncomfortable",
+              "See a doctor if sleep problems last over a month or come with low mood or impaired daytime functioning"
+            ],
+            "sources": [
+              "ai-mx3ezubq"
+            ],
+            "id": "insomnia_d1"
+          },
+          {
+            "title_zh": "莲子百合雪梨羹",
+            "title_en": "Lotus Seed, Lily Bulb and Pear Soup",
+            "mood_zh": "清润的晚间甜羹",
+            "mood_en": "Light and moist evening sweet soup",
+            "why_zh": "莲子、百合配雪梨煮成羹，清润不腻，适合晚餐后作为温热甜品少量食用。",
+            "why_en": "Lotus seed and lily bulb cooked with pear make a light, moist soup that suits a small warm dessert after dinner.",
+            "items": [
+              {
+                "id": "lotus",
+                "q": "15克",
+                "q_zh": "15克"
+              },
+              {
+                "id": "lily",
+                "q": "15克",
+                "q_zh": "15克"
+              },
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "millet",
+                "q": "10克",
+                "q_zh": "10克"
+              }
+            ],
+            "steps_zh": [
+              "莲子提前泡1小时，雪梨去皮切块",
+              "全部食材加水煮至软烂成羹，脾胃弱者滤渣喝汤"
+            ],
+            "steps_en": [
+              "Soak the lotus seeds for 1 hour and peel and cube the pear",
+              "Simmer all ingredients with water until soft, and strain the soup for those with weaker digestion"
+            ],
+            "freq_zh": "每周2到3次",
+            "freq_en": "2 to 3 times per week",
+            "cautions_zh": [
+              "对莲子、百合或雪梨过敏、腹泻或胃部发凉时先别吃",
+              "睡眠问题伴心慌、胸闷或长期加重时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid it if allergic to lotus seed, lily bulb, or pear, or during diarrhea or a cold feeling in the stomach",
+              "See a doctor if sleep problems come with palpitations, chest tightness, or persistent worsening"
+            ],
+            "sources": [
+              "ai-mx3ezubq"
+            ],
+            "id": "insomnia_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3ezubq": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "甜心爱吃小笼包 / 食指大动 / 俗人美食家",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "有哪些有助于睡眠的食物? - 知乎；对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎；药补不如食补,建议多吃十大助眠好物 - 知乎",
+        "excerpt_en": "有哪些有助于睡眠的食物? - 知乎; 对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎; 药补不如食补,建议多吃十大助眠好物 - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://www.zhihu.com/question/24434590/answer/242840777?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "_autofixed_at": "2026-12-01T04:32:20.088Z",
+  "_autofix_rule_version": "v1",
+  "_raw_payload": {
+    "conditions": [
+      {
+        "id": "insomnia",
+        "zh": "失眠",
+        "en": "Insomnia",
+        "pattern_zh": "偏入睡困难、睡眠浅或醒后难再睡",
+        "pattern_en": "Mainly difficulty falling asleep, restless sleep, or trouble getting back to sleep",
+        "read_zh": "日常饮食可围绕清淡、易消化、睡前不过饱来安排。晚间饮品和羹粥宜温热适量，避免空腹或临睡前大量进食。",
+        "read_en": "Daily meals can be kept light, easy to digest, and not too heavy before bed. Warm evening drinks and porridges should be taken in moderate amounts, avoiding large meals right before sleep.",
+        "keywords": [
+          "睡不着",
+          "入睡难",
+          "夜深辗转",
+          "trouble falling asleep"
+        ],
+        "directions": [
+          {
+            "title_zh": "小米桂圆酸枣仁粥",
+            "title_en": "Millet Porridge with Longan and Spine Date Seed",
+            "mood_zh": "睡前温热的谷物粥",
+            "mood_en": "Warm grain porridge for the evening",
+            "why_zh": "小米配桂圆、酸枣仁煮成粥，口感绵软，适合作为晚餐或睡前的温热主食。",
+            "why_en": "Millet cooked with longan and spine date seed makes a soft, warm porridge that works well as an evening staple.",
+            "items": [
+              {
+                "id": "millet",
+                "q": "50克",
+                "q_zh": "50克"
+              },
+              {
+                "id": "longan",
+                "q": "8颗",
+                "q_zh": "8颗"
+              },
+              {
+                "id": "jujube_seed",
+                "q": "10克",
+                "q_zh": "10克"
+              }
+            ],
+            "steps_zh": [
+              "酸枣仁小火炒至微黄，小米和桂圆洗净",
+              "全部食材加水煮成软粥，滤去酸枣仁渣后温服"
+            ],
+            "steps_en": [
+              "Stir-fry the spine date seed over low heat until lightly yellowed, and rinse the millet and longan",
+              "Simmer all ingredients with water into a soft porridge, strain out the seed residue, and serve warm"
+            ],
+            "freq_zh": "每周2到3次",
+            "freq_en": "2 to 3 times per week",
+            "cautions_zh": [
+              "对小米、桂圆或酸枣仁过敏、胃肠不适时先别吃",
+              "失眠持续超过一个月或伴明显情绪低落、白天功能受影响时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid it if allergic to millet, longan, or spine date seed, or when the stomach feels uncomfortable",
+              "See a doctor if sleep problems last over a month or come with low mood or impaired daytime functioning"
+            ],
+            "sources": [
+              "ai-mx3ezubq"
+            ],
+            "id": "insomnia_d1"
+          },
+          {
+            "title_zh": "莲子百合雪梨羹",
+            "title_en": "Lotus Seed, Lily Bulb and Pear Soup",
+            "mood_zh": "清润的晚间甜羹",
+            "mood_en": "Light and moist evening sweet soup",
+            "why_zh": "莲子、百合配雪梨煮成羹，清润不腻，适合晚餐后作为温热甜品少量食用。",
+            "why_en": "Lotus seed and lily bulb cooked with pear make a light, moist soup that suits a small warm dessert after dinner.",
+            "items": [
+              {
+                "id": "lotus",
+                "q": "15克",
+                "q_zh": "15克"
+              },
+              {
+                "id": "lily",
+                "q": "15克",
+                "q_zh": "15克"
+              },
+              {
+                "id": "pear",
+                "q": "1个",
+                "q_zh": "1个"
+              },
+              {
+                "id": "millet",
+                "q": "10克",
+                "q_zh": "10克"
+              }
+            ],
+            "steps_zh": [
+              "莲子提前泡1小时，雪梨去皮切块",
+              "全部食材加水煮至软烂成羹，脾胃弱者滤渣喝汤"
+            ],
+            "steps_en": [
+              "Soak the lotus seeds for 1 hour and peel and cube the pear",
+              "Simmer all ingredients with water until soft, and strain the soup for those with weaker digestion"
+            ],
+            "freq_zh": "每周2到3次",
+            "freq_en": "2 to 3 times per week",
+            "cautions_zh": [
+              "对莲子、百合或雪梨过敏、腹泻或胃部发凉时先别吃",
+              "睡眠问题伴心慌、胸闷或长期加重时该去医院"
+            ],
+            "cautions_en": [
+              "Avoid it if allergic to lotus seed, lily bulb, or pear, or during diarrhea or a cold feeling in the stomach",
+              "See a doctor if sleep problems come with palpitations, chest tightness, or persistent worsening"
+            ],
+            "sources": [
+              "ai-mx3ezubq"
+            ],
+            "id": "insomnia_d2"
+          }
+        ]
+      }
+    ],
+    "ingredients": {},
+    "sources": {
+      "ai-mx3ezubq": {
+        "kind": "zhihu",
+        "title_zh": "知乎检索素材（AI 抽取依据）",
+        "title_en": "Zhihu threads used (AI extraction)",
+        "author": "甜心爱吃小笼包 / 食指大动 / 俗人美食家",
+        "meta_zh": "知乎 · 5 条讨论 · 社区经验（未经医学审校）",
+        "meta_en": "Zhihu · 5 threads · community experience (not medically reviewed)",
+        "excerpt_zh": "有哪些有助于睡眠的食物? - 知乎；对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎；药补不如食补,建议多吃十大助眠好物 - 知乎",
+        "excerpt_en": "有哪些有助于睡眠的食物? - 知乎; 对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎; 药补不如食补,建议多吃十大助眠好物 - 知乎",
+        "tags_zh": [
+          "社区经验",
+          "L4"
+        ],
+        "tags_en": [
+          "community",
+          "L4"
+        ],
+        "url": "https://www.zhihu.com/question/24434590/answer/242840777?utm_medium=openapi_platform&utm_source=b38f6831b176"
+      }
+    }
+  },
+  "autofix": {
+    "count": 0,
+    "diff": [],
+    "notes": []
+  }
+}

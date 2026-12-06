@@ -1,0 +1,53 @@
+{
+  "_note": "对外不推荐的方案：用药材而非食材，或药食同源归属未核。保留在库内供内部查阅，前台不推荐、不计数。核实后从这里移除即可恢复。",
+  "_decided_by": "团队决策（合规优先）",
+  "_decided_at": "2026-11-30",
+  "_principle": "宁可少一个方，不越一条线。等顾问对照《既是食品又是中药材的物质目录》官方原文核实后，逐条放回。",
+  "items": [
+    {
+      "plan_id": "salvia_hawthorn_tea",
+      "title": "丹参山楂红枣茶",
+      "symptom_id": "blood_stasis",
+      "herbs": ["salvia"],
+      "reason": "丹参属药材（活血），不属普通食材；本方原本已标注「抗凝药禁用」，风险等级高于其它方。",
+      "action": "前台下架",
+      "recheck": "若确认丹参不在目录内，改为「山楂红枣茶」，去掉丹参后仍成立。"
+    },
+    {
+      "plan_id": "ophiopogon_dendrobium_tea",
+      "title": "麦冬石斛茶",
+      "symptom_id": "yin_deficiency",
+      "herbs": ["ophiopogon", "dendrobium"],
+      "reason": "麦冬不属药食同源；石斛仅「铁皮石斛」在 2023 新增目录内，本方案未限定品种。",
+      "action": "前台下架",
+      "recheck": "若限定为「铁皮石斛」并去掉麦冬，可改写为「石斛雪梨饮」再评估。"
+    },
+    {
+      "plan_id": "bamboo_albizia",
+      "title": "淡竹茹合欢汤",
+      "symptom_id": "liver_fire_mind",
+      "herbs": ["bamboo", "albizia"],
+      "reason": "淡竹茹、合欢花均属药材，不在药食同源目录内。",
+      "action": "前台下架",
+      "recheck": "同类可用现有食材级方案替代：百合玫瑰莲子茶。"
+    },
+    {
+      "plan_id": "albizia_gardenia",
+      "title": "合欢栀子百合饮",
+      "symptom_id": "liver_fire_heart",
+      "herbs": ["albizia"],
+      "reason": "合欢花属药材；栀子虽在目录内，但整方以药材为主。",
+      "action": "前台下架",
+      "recheck": "保留百合、栀子的食材部分，去掉合欢花后可重做。"
+    },
+    {
+      "plan_id": "lotus_ophiopogon",
+      "title": "莲心麦冬粥",
+      "symptom_id": "liver_fire_heart",
+      "herbs": ["lotusplumule", "ophiopogon"],
+      "reason": "莲子心、麦冬均属药材（莲子心与「莲子」不是同一目录条目）。",
+      "action": "前台下架",
+      "recheck": "改为「莲子百合小米粥」（用莲子，不用莲子心）。"
+    }
+  ]
+}

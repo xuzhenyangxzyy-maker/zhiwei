@@ -1,0 +1,31 @@
+{
+  "plan_id": "five_grain_porridge",
+  "title": "五谷山药粥",
+  "patched_at": "2026-11-30T15:37:23.373Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "粳米、小米、燕麦三种主食搭配，口感层次更丰富，加山药更绵。日常饮食不必花哨，规律、均衡比「补」更重要。",
+    "why_en": "Combining japonica rice, millet, and oats gives a richer texture, and yam makes it smoother. Everyday eating doesn't need to be fancy—regularity and balance matter more than 'tonifying.'",
+    "cautions_zh": [
+      "血糖偏高者先别吃太稀的粥，可把粥煮稠一些。",
+      "若血糖控制不稳或出现明显不适，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "People with elevated blood sugar should avoid very thin porridge for now; cook it thicker instead.",
+      "If blood sugar is unstable or significant discomfort occurs, seek medical attention promptly."
+    ],
+    "steps_zh": [
+      "三种米洗净泡 20 分钟。",
+      "加 800 ml 水煮 25 分钟，最后 10 分钟放山药。"
+    ],
+    "steps_en": [
+      "Rinse the three grains and soak for 20 minutes.",
+      "Add 800 ml water and cook for 25 minutes, adding the yam in the last 10 minutes."
+    ],
+    "note": "删去了「错开升糖速度」等效果性表述，改为口感与饮食原则描述；注意中补充了就医提示。"
+  },
+  "hash": "82|1"
+}

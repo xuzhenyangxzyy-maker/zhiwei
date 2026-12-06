@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "toasted_jobtears_poria",
+  "score": 62,
+  "verdict": "fail",
+  "items": {
+    "cite": "fail",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "唯一相关原帖已判定不可引用，标题也未提此粥",
+      "fix": "补充可引用的直接来源或移出"
+    }
+  ],
+  "summary": "配方与禁忌合理，但引用来源被标记不可引用且内容对不上。"
+}

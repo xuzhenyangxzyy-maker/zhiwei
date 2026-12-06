@@ -1,0 +1,36 @@
+{
+  "plan_id": "lamb_soup",
+  "title": "当归生姜羊肉汤",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "羊肉在传统食养里属温性，配生姜驱寒、当归养血，再加红枣回甘——北方冬天最家常的一锅汤，逻辑是「用一顿热饭把身体焐热」。传统上认为这类搭配适合天冷时暖身，也有人反馈喝完身上发暖。",
+    "why_en": "In traditional food therapy, lamb is considered warming; it is paired with ginger to dispel cold and danggui to nourish blood, with red dates adding sweetness — a very common winter pot of soup in the north. The idea is simply 'warming the body with a hot meal.' Traditionally this combination is thought to suit cold weather, and some people report feeling warmer after eating it.",
+    "cautions_zh": [
+      "正在口干、长痘、便秘时先别喝。",
+      "不吃羊：换鸡腿 + 多两片姜，思路不变。",
+      "如果出现持续腹痛、腹泻、发热或皮肤明显不适，应停止食用并前往医院就诊。"
+    ],
+    "cautions_en": [
+      "Skip it while you have a dry mouth, breakouts, or constipation.",
+      "If you don't eat lamb: swap in chicken legs plus two extra slices of ginger — the idea stays the same.",
+      "If you develop persistent abdominal pain, diarrhea, fever, or obvious skin discomfort, stop eating and go to a hospital."
+    ],
+    "steps_zh": [
+      "羊肉冷水下锅焯去血沫，捞出冲净——这一步决定汤清不清。",
+      "加 1.5 L 水，放羊肉、姜片、当归、红枣，大火煮开转小火 60–90 分钟。",
+      "出锅前撒黑胡椒和一点盐。汤和肉一起吃，别只喝汤。"
+    ],
+    "steps_en": [
+      "Blanch the lamb in cold water to remove the blood foam, then rinse — this step determines how clear the soup turns out.",
+      "Add 1.5 L water with the lamb, ginger slices, danggui, and red dates; bring to a boil, then turn to low heat for 60–90 minutes.",
+      "Sprinkle black pepper and a little salt before serving. Eat the soup together with the meat, not just the broth."
+    ],
+    "note": "在「为什么」中补充「传统上认为／有人反馈」，避免效果承诺；在「注意」中补充什么情况该去医院，其余未改。"
+  },
+  "hash": "55|2"
+}

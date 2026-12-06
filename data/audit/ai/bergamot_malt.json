@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "bergamot_malt",
+  "score": 74,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源未涉及佛手麦芽汤组成与用法",
+      "fix": "换成佛手、麦芽消食理气的直接来源"
+    }
+  ],
+  "summary": "用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。"
+}

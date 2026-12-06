@@ -1,0 +1,37 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "afternoon_slump_d1",
+  "score": 35,
+  "verdict": "fail",
+  "items": {
+    "cite": "fail",
+    "compliance": "warn",
+    "duplicate": "fail",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "来源为后台补录，非原帖，无法对应",
+      "fix": "补充可核对的公开来源"
+    },
+    {
+      "type": "duplicate",
+      "detail": "名称与疑似重复条目完全相同",
+      "fix": "合并或说明差异"
+    },
+    {
+      "type": "safety",
+      "detail": "慢性病人群用黄芪仅写减量未写禁忌",
+      "fix": "写明高血压等慢性病人群慎用或遵医"
+    },
+    {
+      "type": "compliance",
+      "detail": "减肥食材“减量”近似剂量调整表述",
+      "fix": "删除具体减量提示"
+    }
+  ],
+  "summary": "来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "sesame_paste",
+  "score": 72,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "团队资料为体质速查，未涉及黑芝麻糊",
+      "fix": "换成能支撑此方案的来源"
+    }
+  ],
+  "summary": "黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应"
+}

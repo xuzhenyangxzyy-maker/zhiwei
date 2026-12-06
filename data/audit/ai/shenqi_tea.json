@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "shenqi_tea",
+  "score": 40,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复条目即参芪茶，同一道茶",
+      "fix": "删除本条或与疑似条目合并"
+    }
+  ],
+  "summary": "与疑似重复条目实为同一道参芪茶，判重复。"
+}

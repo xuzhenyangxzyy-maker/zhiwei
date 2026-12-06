@@ -1,0 +1,164 @@
+{
+  "plan_id": "insomnia_d1",
+  "title": "小米桂圆酸枣仁粥",
+  "symptom_id": "sleep",
+  "audited_at": "2026-12-01T04:33:01.060Z",
+  "auditor": "ai",
+  "rules_version": "v1",
+  "score": 13,
+  "max_score": 14,
+  "verdict": "pass",
+  "must_fix": [],
+  "review_points": [
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "why": [
+        "与「酸枣仁小米桂圆糊」食材组合高度重合（标题相似 0.71，食材重合 1）"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "real": [
+        {
+          "id": "ai-mx3ezubq",
+          "title": "知乎检索素材（AI 抽取依据）",
+          "url": "https://www.zhihu.com/question/24434590/answer/242840777?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        },
+        {
+          "id": "lz-009",
+          "title": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎",
+          "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        },
+        {
+          "id": "lz-010",
+          "title": "药补不如食补,建议多吃十大助眠好物 - 知乎",
+          "url": "https://zhuanlan.zhihu.com/p/1902036371515897771?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        }
+      ],
+      "team": [],
+      "problems": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "有 3 条知乎原帖可点回"
+        },
+        {
+          "ok": true,
+          "msg": "3 条来源已通过来源审计"
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": [],
+        "dosage": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "带 2 个禁忌标签"
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "verdict": "pass",
+      "score": 2,
+      "whitelist_in": [
+        "小米",
+        "桂圆（龙眼干）",
+        "酸枣仁"
+      ],
+      "whitelist_out": [],
+      "plain_count": 0,
+      "restricted": false,
+      "taboo_tags": [
+        "allergy",
+        "insomnia"
+      ],
+      "items": [
+        {
+          "ok": true,
+          "msg": "3 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "人群禁忌：allergy、insomnia"
+        }
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "pass",
+      "score": 4,
+      "levels": {
+        "L4": 3
+      },
+      "high_judge": 2,
+      "l1_foods": 3,
+      "items": [
+        {
+          "ok": true,
+          "msg": "L1：其中 3 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "2 条知乎来源经模型复核为高置信"
+        },
+        {
+          "ok": true,
+          "msg": "有「为什么这么吃」的解释"
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "warn",
+      "score": 1,
+      "pairs": [
+        {
+          "other": "酸枣仁小米桂圆糊",
+          "reason": "食材组合高度重合",
+          "title_sim": 0.71,
+          "food_sim": 1,
+          "level": "low"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与「酸枣仁小米桂圆糊」食材组合高度重合（标题相似 0.71，食材重合 1）"
+        }
+      ]
+    },
+    {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "9 个必填项齐全"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "source_id": "lz-034",
+  "title": "体内湿气太重,容易虚胖,日常饮食中如何有效调理? - 知乎",
+  "author": "123婉娩公主",
+  "url": "https://www.zhihu.com/question/657299490/answer/2075716277532876938?utm_medium=openapi_platform&utm_source=b38f6831b176",
+  "kind": "zhihu_live",
+  "level": "L4",
+  "audited_at": "2026-12-01T04:32:34.614Z",
+  "rules_version": "v1",
+  "score": 10,
+  "max_score": 13,
+  "verdict": "fail",
+  "citable": false,
+  "must_fix": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "why": []
+    }
+  ],
+  "checks": {
+    "provenance": {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "fail",
+      "score": 0,
+      "url_kind": "answer",
+      "url": "https://www.zhihu.com/question/657299490/answer/2075716277532876938?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "items": [
+        {
+          "ok": true,
+          "msg": "原帖链接（answer），可点开"
+        }
+      ],
+      "live_check": {
+        "state": "dead",
+        "note": "该问题下已取不到这个回答（可能已删除/折叠）"
+      }
+    },
+    "compliance": {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现越界表述"
+        }
+      ]
+    },
+    "commerce": {
+      "key": "commerce",
+      "name": "商业推广",
+      "verdict": "pass",
+      "score": 2,
+      "hits": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无加微信/扫码/代购/下单"
+        }
+      ]
+    },
+    "credibility": {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "warn",
+      "score": 2,
+      "judge": "high",
+      "upvotes": 1,
+      "items": [
+        {
+          "ok": true,
+          "msg": "模型复核：高置信饮食内容"
+        }
+      ]
+    },
+    "duplicate": {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "pass",
+      "score": 2,
+      "dup_of": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "无重复"
+        }
+      ]
+    },
+    "completeness": {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "四项齐全"
+        }
+      ]
+    }
+  }
+}

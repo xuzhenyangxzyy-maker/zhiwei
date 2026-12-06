@@ -1,0 +1,605 @@
+{
+  "_note": "统一信源登记表。任何新数据源只需在这里加一条 + 写一个 adapter，主数据不动。",
+  "levels": {
+    "L1": "官方标准 / 目录 / 指南（最高，定能不能吃、属于什么证型）",
+    "L2": "循证文献（PubMed / Cochrane 摘要、政府科普）",
+    "L3": "医案与团队临床经验（历史印证，不作处方）",
+    "L4": "社区经验（知乎等，只作生活场景与语感参考）"
+  },
+  "items": [
+    {
+      "id": "l1-yaoshi",
+      "level": "L1",
+      "type": "目录",
+      "title": "既是食品又是中药材的物质目录（2002 / 2019 / 2023 三批）",
+      "issuer": "国家卫生健康委员会",
+      "url": "http://www.nhc.gov.cn/",
+      "license": "官方公开，可引用条目",
+      "usage": "食材白名单（R2 规则）",
+      "status": "todo"
+    },
+    {
+      "id": "l1-tizhi",
+      "level": "L1",
+      "type": "标准",
+      "title": "中医体质分类与判定 ZYYXH/T157-2009",
+      "issuer": "中华中医药学会",
+      "url": "",
+      "license": "行业标准，可引用条目",
+      "usage": "九种体质判定与命名",
+      "status": "todo"
+    },
+    {
+      "id": "l1-shanshi",
+      "level": "L1",
+      "type": "指南",
+      "title": "中国居民膳食指南（2022）",
+      "issuer": "中国营养学会",
+      "url": "",
+      "license": "可 paraphrse 引用，不整本搬运",
+      "usage": "膳食结构与份量原则",
+      "status": "todo"
+    },
+    {
+      "id": "l2-pubmed",
+      "level": "L2",
+      "type": "数据库",
+      "title": "PubMed E-utilities（esearch / efetch）",
+      "issuer": "NCBI / NIH",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "license": "免费，无需 Key；摘要可引用",
+      "usage": "英文循证补强，异步调用",
+      "status": "todo"
+    },
+    {
+      "id": "l2-nccih",
+      "level": "L2",
+      "type": "科普",
+      "title": "NCCIH（美国国家补充与整合健康中心）草本科普",
+      "issuer": "NIH",
+      "url": "https://www.nccih.nih.gov/",
+      "license": "美国政府作品，可引用",
+      "usage": "面向海外用户的英文风险表述",
+      "status": "todo"
+    },
+    {
+      "id": "l3-zenodo",
+      "level": "L3",
+      "type": "数据集",
+      "title": "12,366 条人工校验中医医案",
+      "issuer": "湖南中医药大学 / Zenodo",
+      "url": "https://zenodo.org/records/17097284",
+      "license": "CDLA-Sharing-1.0",
+      "usage": "证型印证 + 评测集（不输出处方）",
+      "status": "todo"
+    },
+    {
+      "id": "l3-book",
+      "level": "L3",
+      "type": "团队素材",
+      "title": "体质食疗方汇编（素材整理稿）",
+      "issuer": "团队中医顾问",
+      "url": "",
+      "license": "团队内部",
+      "usage": "证型—关键词—方名 骨架（已 100% 落入 data.js）",
+      "status": "ok"
+    },
+    {
+      "id": "l4-zhihu",
+      "level": "L4",
+      "type": "社区",
+      "title": "知乎站内检索（zhihu_search）",
+      "issuer": "知乎数据开放平台",
+      "url": "https://developer.zhihu.com/",
+      "license": "官方 API，摘要 + 原帖链接",
+      "usage": "生活场景侧栏 + 语感校准 + 传播出口",
+      "status": "todo"
+    }
+  ],
+  "legacy": [
+    {
+      "id": "s1",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "为什么有的人一到冬天手脚就像冰块？",
+      "author": "青囊",
+      "url": "https://www.zhihu.com/search?type=content&q=手脚冰凉"
+    },
+    {
+      "id": "s2",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "胃寒的人早上到底该吃什么？",
+      "author": "小柴胡",
+      "url": "https://www.zhihu.com/search?type=content&q=胃寒"
+    },
+    {
+      "id": "s3",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "长期熬夜的人，身体是怎么一步步上火的？",
+      "author": "竹沥",
+      "url": "https://www.zhihu.com/search?type=content&q=熬夜上火"
+    },
+    {
+      "id": "s4",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "湿气重到底是什么感觉？怎么判断自己有没有？",
+      "author": "半夏",
+      "url": "https://www.zhihu.com/search?type=content&q=湿气重"
+    },
+    {
+      "id": "s5",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "不吃药，怎么让自己睡得着？",
+      "author": "夜交藤",
+      "url": "https://www.zhihu.com/search?type=content&q=失眠"
+    },
+    {
+      "id": "s6",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "总是很累、说话都没力气，是气虚吗？",
+      "author": "陈皮",
+      "url": "https://www.zhihu.com/search?type=content&q=气虚"
+    },
+    {
+      "id": "s7",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "痛经的女生，冬天到底该怎么过？",
+      "author": "当归",
+      "url": "https://www.zhihu.com/search?type=content&q=痛经"
+    },
+    {
+      "id": "s8",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "山药为什么被叫作「平价人参」？",
+      "author": "白芨",
+      "url": "https://www.zhihu.com/search?type=content&q=山药"
+    },
+    {
+      "id": "s9",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "银耳的胶质到底有没有用？",
+      "author": "玉竹",
+      "url": "https://www.zhihu.com/search?type=content&q=银耳"
+    },
+    {
+      "id": "s10",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "红豆薏米水到底能不能祛湿？试了一个月说说感受",
+      "author": "薏苡",
+      "url": "https://www.zhihu.com/search?type=content&q=红豆薏米"
+    },
+    {
+      "id": "t1",
+      "kind": "team",
+      "level": "L3",
+      "title_zh": "九种体质速查：症状与饮食方向",
+      "author": "乐子（团队中医顾问）",
+      "url": null
+    },
+    {
+      "id": "t2",
+      "kind": "team",
+      "level": "L3",
+      "title_zh": "情绪与肝：为什么压力大先影响胃口和睡眠",
+      "author": "乐子（团队中医顾问）",
+      "url": null
+    },
+    {
+      "id": "ai-mx3e4ff7",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3e55tr",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "e术说 / 甜多多 / 慕容",
+      "url": "https://zhuanlan.zhihu.com/p/700670331?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3e5hl9",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3emvii",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "食指大动 / 俗人美食家 / 癌度",
+      "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3eu3q3",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3ezubq",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "甜心爱吃小笼包 / 食指大动 / 俗人美食家",
+      "url": "https://www.zhihu.com/question/24434590/answer/242840777?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3fvyyk",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx3i23x3",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx45immc",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx45iyj6",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx45oet0",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "余生随心 / 武汉奇人李战云 / 暗夜看花",
+      "url": "https://www.zhihu.com/question/2091131001741362256/answer/2091144423472158557?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx45qbsf",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx4657te",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
+      "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "t_admin",
+      "kind": "team",
+      "level": "L3",
+      "title_zh": "内容后台补录",
+      "author": "内容团队",
+      "url": null
+    },
+    {
+      "id": "lnk_1",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "下午犯困的几种解释      ← 可选",
+      "author": "知乎用户              ← 可选",
+      "url": "https://www.zhihu.com/question/…"
+    },
+    {
+      "id": "lnk_2",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "下午犯困的几种解释      ← 可选",
+      "author": "知乎用户              ← 可选",
+      "url": "https://…）"
+    },
+    {
+      "id": "lz-001",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "《天气渐寒,秋冬科学养生饮食指南》 - 知乎",
+      "author": "Lithos",
+      "url": "https://zhuanlan.zhihu.com/p/2101035403704849080?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-002",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "今日小雪,牢记 “吃 3 样、忌 2 样”,火力旺一冬,为寒冬做准备 - 知乎",
+      "author": "市井觅食记",
+      "url": "https://zhuanlan.zhihu.com/p/2107858969863759340?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-003",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "胃寒胃不舒服吃这十种食物暖胃最有效 - 知乎",
+      "author": "落寞少年",
+      "url": "https://zhuanlan.zhihu.com/p/30414187?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-004",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "脾胃虚寒的人什么都不敢吃?这些食物推荐给你! - 知乎",
+      "author": "艾蓬轩生活小达人",
+      "url": "https://zhuanlan.zhihu.com/p/92531996?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-006",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "什么食物可以清热降火? - 知乎",
+      "author": "Lithos",
+      "url": "https://www.zhihu.com/question/644248362/answer/2104172019126478213?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-007",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "身体湿气太重怎么调理? - 知乎",
+      "author": "心若白莲",
+      "url": "https://www.zhihu.com/question/656471421/answer/2008298782169797514?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-008",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "体内湿气过重怎么调理? - 知乎",
+      "author": "腾讯医典",
+      "url": "https://zhuanlan.zhihu.com/p/2007005304500536936?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-009",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎",
+      "author": "食指大动",
+      "url": "https://zhuanlan.zhihu.com/p/1901947256757809320?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-010",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "药补不如食补,建议多吃十大助眠好物 - 知乎",
+      "author": "俗人美食家",
+      "url": "https://zhuanlan.zhihu.com/p/1902036371515897771?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-011",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "养生吃什么?补充气血? - 知乎",
+      "author": "心若白莲",
+      "url": "https://www.zhihu.com/question/11143870947/answer/2005187150442939116?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-012",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "这3个“古法食疗方”,比维生素片更养人 - 知乎",
+      "author": "知乎用户BL8yKC",
+      "url": "https://zhuanlan.zhihu.com/p/23657144727?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-013",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "有什么有效且方便的缓解痛经的方法? - 知乎",
+      "author": "wxj",
+      "url": "https://www.zhihu.com/question/458764065/answer/2650491606?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-014",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "2020年12月21日早上煮姨妈餐,经期情绪差,原发性痛经的妹子可以试试 - 知乎",
+      "author": "避孕侠",
+      "url": "https://zhuanlan.zhihu.com/p/338560388?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-015",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "【道医养生】借春生之气,养出肝血充盈、气机畅达的好身体! - 知乎",
+      "author": "山久的修行手记",
+      "url": "https://zhuanlan.zhihu.com/p/1896329452037850931?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-016",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "两三块的茼蒿,竟是调理植物神经紊乱的扫地僧!凉拌疏肝气,煮汤养脾胃,把肝脾调顺,情绪才稳的下来 - 知乎",
+      "author": "阿良叭叭说",
+      "url": "https://zhuanlan.zhihu.com/p/2074518297224155467?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-017",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "关于我多年脾胃虚弱的自救(已上岸,胀气、反酸同样适用) - 知乎",
+      "author": "电竞林品如",
+      "url": "https://zhuanlan.zhihu.com/p/657227198?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-018",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "一个月后我的胀气嗳气渐渐好转 - 知乎",
+      "author": "养胃一小只",
+      "url": "https://zhuanlan.zhihu.com/p/2009992283446084130?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-020",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "干眼症吃什么食物好 - 知乎",
+      "author": "腾讯医典",
+      "url": "https://zhuanlan.zhihu.com/p/2045052064095590147?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-021",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "外出或在家吃饭,定个“低焦虑”菜单 - 知乎",
+      "author": "腾讯医典",
+      "url": "https://zhuanlan.zhihu.com/p/2042153136769553341?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-022",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "感到心情焦虑,吃点啥能缓解? - 知乎",
+      "author": "腾讯医典",
+      "url": "https://zhuanlan.zhihu.com/p/2023309930292060299?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-024",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "什么食物可以清热降火? - 知乎",
+      "author": "Lithos",
+      "url": "https://www.zhihu.com/question/644248362/answer/2104172019126478213?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-025",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "人的九种体质及养生保健丨中医学 - 知乎",
+      "author": "瑞兹是个医学僧",
+      "url": "https://zhuanlan.zhihu.com/p/511220763?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-026",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "怎么调养身体,九种体质及其调养 - 知乎",
+      "author": "yuan学习",
+      "url": "https://zhuanlan.zhihu.com/p/33674370?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-029",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "阳虚体质(怕冷型),如何养生 - 知乎",
+      "author": "健康管理人",
+      "url": "https://zhuanlan.zhihu.com/p/266564050?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-030",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "怕冷畏寒怎么办? - 知乎",
+      "author": "不二哥",
+      "url": "https://www.zhihu.com/question/66403391/answer/241990099?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-031",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "阴虚应该吃什么 - 知乎",
+      "author": "腾讯医典",
+      "url": "https://zhuanlan.zhihu.com/p/2042516517921805584?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-032",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "阴虚体质怎么能改善? - 知乎",
+      "author": "百合",
+      "url": "https://www.zhihu.com/question/486171409/answer/2240937885?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-034",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "体内湿气太重,容易虚胖,日常饮食中如何有效调理? - 知乎",
+      "author": "123婉娩公主",
+      "url": "https://www.zhihu.com/question/657299490/answer/2075716277532876938?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-035",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "中医九种体质养生建议,你需要知道的健康真相 - 知乎",
+      "author": "医工小智",
+      "url": "https://zhuanlan.zhihu.com/p/2025859856138008520?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-037",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "如何全面系统地内调外养,包括去湿气,肠胃保养,补血气,痘痘肌,脸黄长斑等等? - 知乎",
+      "author": "凯丽",
+      "url": "https://www.zhihu.com/question/30297556/answer/47514867?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-039",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "抑郁别只靠吃药!膳食营养调理,从吃开始修复情绪 - 知乎",
+      "author": "知乎用户VuDKSm",
+      "url": "https://zhuanlan.zhihu.com/p/2028861756319998175?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-040",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "我懂一些食物营养知识,不会吃那些高脂高糖的食物,但我该吃点啥能缓解我的消极情绪呢? - 知乎",
+      "author": "公共营养师米乐",
+      "url": "https://www.zhihu.com/question/631297894/answer/3356411652?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-041",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "十四类最好的天然抗过敏食物(anti-allergy) - 知乎",
+      "author": "python风控模型",
+      "url": "https://zhuanlan.zhihu.com/p/640402054?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-043",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "日常生活中如何低成本养生,提升气血精神? - 知乎",
+      "author": "加勒比大海盗",
+      "url": "https://www.zhihu.com/question/1899482796336079594/answer/2078806707308868396?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "lz-044",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "title_zh": "节后别瞎节食!温和饮食调整,轻松甩掉肠胃+心血管负担 - 知乎",
+      "author": "幸运都督",
+      "url": "https://zhuanlan.zhihu.com/p/2010449029264328106?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    }
+  ]
+}

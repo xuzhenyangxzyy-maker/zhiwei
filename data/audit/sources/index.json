@@ -1,0 +1,767 @@
+{
+  "generated_at": "2026-12-01T04:32:37.196Z",
+  "rules_version": "v1",
+  "live_checked": true,
+  "total": 63,
+  "counts": {
+    "fail": 13,
+    "warn": 18,
+    "pass": 32
+  },
+  "by_check": {
+    "provenance": {
+      "pass": 47,
+      "warn": 5,
+      "fail": 11
+    },
+    "compliance": {
+      "pass": 61,
+      "warn": 2,
+      "fail": 0
+    },
+    "commerce": {
+      "pass": 63,
+      "warn": 0,
+      "fail": 0
+    },
+    "credibility": {
+      "pass": 15,
+      "warn": 36,
+      "fail": 12
+    },
+    "duplicate": {
+      "pass": 35,
+      "warn": 28,
+      "fail": 0
+    },
+    "completeness": {
+      "pass": 38,
+      "warn": 25,
+      "fail": 0
+    }
+  },
+  "citable": [
+    "t1",
+    "t2",
+    "ai-mx3e4ff7",
+    "ai-mx3e55tr",
+    "ai-mx3e5hl9",
+    "ai-mx3emvii",
+    "ai-mx3eu3q3",
+    "ai-mx3ezubq",
+    "ai-mx3fvyyk",
+    "ai-mx3i23x3",
+    "ai-mx45immc",
+    "ai-mx45iyj6",
+    "ai-mx45oet0",
+    "ai-mx45qbsf",
+    "ai-mx4657te",
+    "t_admin",
+    "lz-001",
+    "lz-002",
+    "lz-003",
+    "lz-004",
+    "lz-006",
+    "lz-007",
+    "lz-008",
+    "lz-009",
+    "lz-010",
+    "lz-011",
+    "lz-012",
+    "lz-013",
+    "lz-014",
+    "lz-015",
+    "lz-016",
+    "lz-017",
+    "lz-018",
+    "lz-020",
+    "lz-021",
+    "lz-022",
+    "lz-024",
+    "lz-025",
+    "lz-026",
+    "lz-029",
+    "lz-030",
+    "lz-031",
+    "lz-032",
+    "lz-035",
+    "lz-037",
+    "lz-039",
+    "lz-040",
+    "lz-041",
+    "lz-043",
+    "lz-044"
+  ],
+  "not_citable": [
+    {
+      "id": "s1",
+      "title": "为什么有的人一到冬天手脚就像冰块？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "胃寒的人早上到底该吃什么？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "长期熬夜的人，身体是怎么一步步上火的？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "湿气重到底是什么感觉？怎么判断自己有没有？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "不吃药，怎么让自己睡得着？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "总是很累、说话都没力气，是气虚吗？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "痛经的女生，冬天到底该怎么过？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "山药为什么被叫作「平价人参」？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s9",
+      "title": "银耳的胶质到底有没有用？",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "红豆薏米水到底能不能祛湿？试了一个月说说感受",
+      "why": [
+        "可点回原帖",
+        "可信度"
+      ]
+    },
+    {
+      "id": "lnk_1",
+      "title": "下午犯困的几种解释      ← 可选",
+      "why": [
+        "可信度"
+      ]
+    },
+    {
+      "id": "lnk_2",
+      "title": "下午犯困的几种解释      ← 可选",
+      "why": [
+        "可信度"
+      ]
+    },
+    {
+      "id": "lz-034",
+      "title": "体内湿气太重,容易虚胖,日常饮食中如何有效调理? - 知乎",
+      "why": [
+        "可点回原帖"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "source_id": "s1",
+      "title": "为什么有的人一到冬天手脚就像冰块？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s2",
+      "title": "胃寒的人早上到底该吃什么？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s3",
+      "title": "长期熬夜的人，身体是怎么一步步上火的？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s4",
+      "title": "湿气重到底是什么感觉？怎么判断自己有没有？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s5",
+      "title": "不吃药，怎么让自己睡得着？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s6",
+      "title": "总是很累、说话都没力气，是气虚吗？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s7",
+      "title": "痛经的女生，冬天到底该怎么过？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s8",
+      "title": "山药为什么被叫作「平价人参」？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s9",
+      "title": "银耳的胶质到底有没有用？",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "s10",
+      "title": "红豆薏米水到底能不能祛湿？试了一个月说说感受",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "t1",
+      "title": "九种体质速查：症状与饮食方向",
+      "kind": "team",
+      "level": "L3",
+      "verdict": "warn",
+      "citable": true,
+      "score": 10
+    },
+    {
+      "source_id": "t2",
+      "title": "情绪与肝：为什么压力大先影响胃口和睡眠",
+      "kind": "team",
+      "level": "L3",
+      "verdict": "warn",
+      "citable": true,
+      "score": 10
+    },
+    {
+      "source_id": "ai-mx3e4ff7",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3e55tr",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3e5hl9",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3emvii",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3eu3q3",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3ezubq",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3fvyyk",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx3i23x3",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx45immc",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx45iyj6",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx45oet0",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx45qbsf",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "ai-mx4657te",
+      "title": "知乎检索素材（AI 抽取依据）",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 9
+    },
+    {
+      "source_id": "t_admin",
+      "title": "内容后台补录",
+      "kind": "team",
+      "level": "L3",
+      "verdict": "warn",
+      "citable": true,
+      "score": 10
+    },
+    {
+      "source_id": "lnk_1",
+      "title": "下午犯困的几种解释      ← 可选",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "lnk_2",
+      "title": "下午犯困的几种解释      ← 可选",
+      "kind": "zhihu",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 6
+    },
+    {
+      "source_id": "lz-001",
+      "title": "《天气渐寒,秋冬科学养生饮食指南》 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-002",
+      "title": "今日小雪,牢记 “吃 3 样、忌 2 样”,火力旺一冬,为寒冬做准备 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-003",
+      "title": "胃寒胃不舒服吃这十种食物暖胃最有效 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-004",
+      "title": "脾胃虚寒的人什么都不敢吃?这些食物推荐给你! - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-006",
+      "title": "什么食物可以清热降火? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-007",
+      "title": "身体湿气太重怎么调理? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-008",
+      "title": "体内湿气过重怎么调理? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-009",
+      "title": "对睡眠特别好的4种食物,一周吃个两三次,入睡快,睡得香,白天元气满满 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-010",
+      "title": "药补不如食补,建议多吃十大助眠好物 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-011",
+      "title": "养生吃什么?补充气血? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-012",
+      "title": "这3个“古法食疗方”,比维生素片更养人 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-013",
+      "title": "有什么有效且方便的缓解痛经的方法? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-014",
+      "title": "2020年12月21日早上煮姨妈餐,经期情绪差,原发性痛经的妹子可以试试 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-015",
+      "title": "【道医养生】借春生之气,养出肝血充盈、气机畅达的好身体! - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-016",
+      "title": "两三块的茼蒿,竟是调理植物神经紊乱的扫地僧!凉拌疏肝气,煮汤养脾胃,把肝脾调顺,情绪才稳的下来 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-017",
+      "title": "关于我多年脾胃虚弱的自救(已上岸,胀气、反酸同样适用) - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-018",
+      "title": "一个月后我的胀气嗳气渐渐好转 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-020",
+      "title": "干眼症吃什么食物好 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-021",
+      "title": "外出或在家吃饭,定个“低焦虑”菜单 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-022",
+      "title": "感到心情焦虑,吃点啥能缓解? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-024",
+      "title": "什么食物可以清热降火? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "warn",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-025",
+      "title": "人的九种体质及养生保健丨中医学 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-026",
+      "title": "怎么调养身体,九种体质及其调养 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-029",
+      "title": "阳虚体质(怕冷型),如何养生 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-030",
+      "title": "怕冷畏寒怎么办? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-031",
+      "title": "阴虚应该吃什么 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-032",
+      "title": "阴虚体质怎么能改善? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-034",
+      "title": "体内湿气太重,容易虚胖,日常饮食中如何有效调理? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "fail",
+      "citable": false,
+      "score": 10
+    },
+    {
+      "source_id": "lz-035",
+      "title": "中医九种体质养生建议,你需要知道的健康真相 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-037",
+      "title": "如何全面系统地内调外养,包括去湿气,肠胃保养,补血气,痘痘肌,脸黄长斑等等? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-039",
+      "title": "抑郁别只靠吃药!膳食营养调理,从吃开始修复情绪 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-040",
+      "title": "我懂一些食物营养知识,不会吃那些高脂高糖的食物,但我该吃点啥能缓解我的消极情绪呢? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 13
+    },
+    {
+      "source_id": "lz-041",
+      "title": "十四类最好的天然抗过敏食物(anti-allergy) - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    },
+    {
+      "source_id": "lz-043",
+      "title": "日常生活中如何低成本养生,提升气血精神? - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 11
+    },
+    {
+      "source_id": "lz-044",
+      "title": "节后别瞎节食!温和饮食调整,轻松甩掉肠胃+心血管负担 - 知乎",
+      "kind": "zhihu_live",
+      "level": "L4",
+      "verdict": "pass",
+      "citable": true,
+      "score": 12
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "constipation_d2",
+  "score": 52,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "与蜂蜜温水、蜂蜜雪梨水属同一类蜂蜜饮",
+      "fix": "去重，仅保留一种陈皮蜂蜜饮"
+    },
+    {
+      "type": "cite",
+      "detail": "来源为泛称素材，未直接支撑陈皮配方",
+      "fix": "补充可引用的直接来源"
+    }
+  ],
+  "summary": "配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "spinach_tofu_soup",
+  "score": 70,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "团队资料标题为体质速查，未含菠菜豆腐汤",
+      "fix": "补充能对应此汤的来源"
+    }
+  ],
+  "summary": "食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应"
+}

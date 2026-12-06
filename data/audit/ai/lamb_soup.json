@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "lamb_soup",
+  "score": 55,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "fail",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "含当归活血，孕期/产后未写禁忌",
+      "fix": "补孕期、产后慎用提示"
+    },
+    {
+      "type": "cite",
+      "detail": "来源为体质速查与秋冬养生，未直接支撑当归生姜羊肉汤",
+      "fix": "换能对应此方的来源"
+    }
+  ],
+  "summary": "细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱"
+}

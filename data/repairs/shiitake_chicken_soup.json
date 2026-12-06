@@ -1,0 +1,31 @@
+{
+  "plan_id": "shiitake_chicken_soup",
+  "title": "香菇鸡片汤",
+  "patched_at": "2026-11-30T15:37:23.373Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "清淡的蛋白质来源，香菇提鲜，不用放味精。适合「什么都不缺、只想吃得干净」的日常，有人反馈汤味清爽。",
+    "why_en": "A light protein source; shiitake adds umami so no MSG is needed. Suitable for everyday eating when you 'lack nothing and just want clean food'; some people report the soup tastes refreshing.",
+    "cautions_zh": [
+      "感冒发热时先别加补品，以清淡为主。",
+      "若发热持续不退、症状加重或出现呼吸困难，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "During a cold with fever, avoid adding tonics for now and keep it light.",
+      "If fever persists, symptoms worsen, or breathing difficulty occurs, seek medical attention promptly."
+    ],
+    "steps_zh": [
+      "鸡肉切薄片，用一点盐和淀粉抓匀。",
+      "香菇与姜煮 10 分钟出味，再下鸡片煮 3 分钟。"
+    ],
+    "steps_en": [
+      "Slice chicken thinly and mix with a little salt and starch.",
+      "Simmer shiitake and ginger for 10 minutes to release flavor, then add chicken slices and cook for 3 minutes."
+    ],
+    "note": "补充了有人反馈的表述，避免效果承诺；注意中明确感冒发热先别加补品及就医提示。"
+  },
+  "hash": "85|1"
+}

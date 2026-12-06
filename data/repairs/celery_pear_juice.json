@@ -1,0 +1,33 @@
+{
+  "plan_id": "celery_pear_juice",
+  "title": "芹菜雪梨汁",
+  "patched_at": "2026-12-01T04:26:44.691Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "safety"
+  ],
+  "patch": {
+    "why_zh": "芹菜水分足、气味清，雪梨润口，两样打在一起比单喝果汁更解燥。传统上认为这类偏凉的食材适合火气上来、口苦口干的时候，用来替掉含糖饮料比较合适。",
+    "why_en": "Celery is high in water and has a fresh scent, and pear is moistening on the palate; blended together they are considered more refreshing than juice alone. Traditionally, such cooling ingredients are regarded as suitable when you feel \"heaty,\" bitter-mouthed, and dry-mouthed, and this is a reasonable swap for sugary drinks.",
+    "cautions_zh": [
+      "脾胃偏寒、容易拉肚子的人，请先别喝凉的，可温着喝。",
+      "若烦躁同时伴心慌、血压升高，请及时到医院就诊，不要只靠饮食。"
+    ],
+    "cautions_en": [
+      "People with a cold-prone stomach and intestines, or who easily get diarrhea, should not drink this cold for now; it may be drunk warm instead.",
+      "If restlessness comes with palpitations or rising blood pressure, see a doctor promptly. Do not rely on diet alone."
+    ],
+    "steps_zh": [
+      "芹菜洗净切段，雪梨去核切块。",
+      "一起打碎，滤不滤都行。",
+      "凉着喝，小口慢饮。"
+    ],
+    "steps_en": [
+      "Wash and cut the celery into sections, and core and chop the pear.",
+      "Blend them together; straining is optional.",
+      "Drink it cool, in small sips."
+    ],
+    "note": "把「别喝凉的」改成「请先别喝凉的，可温着喝」，并将就医条件明确为「及时到医院就诊」。"
+  },
+  "hash": "80|1"
+}

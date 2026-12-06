@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-01T04:32:20.073Z",
+  "files": [
+    {
+      "file": "ai-import-2026-11-30T14-55-46-963Z.json",
+      "fixed": "ai-import-2026-11-30T14-55-46-963Z.fixed.json",
+      "diff": 0,
+      "notes": [
+        "direction.constipation_d2：剔除后食材不足 2 种，需人工补"
+      ]
+    },
+    {
+      "file": "ai-import-2026-11-30T14-56-21-183Z.json",
+      "fixed": "ai-import-2026-11-30T14-56-21-183Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-11-30T14-56-36-429Z.json",
+      "fixed": "ai-import-2026-11-30T14-56-36-429Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-11-30T15-10-07-628Z.json",
+      "fixed": "ai-import-2026-11-30T15-10-07-628Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-11-30T15-15-44-859Z.json",
+      "fixed": "ai-import-2026-11-30T15-15-44-859Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-11-30T15-20-12-614Z.json",
+      "fixed": "ai-import-2026-11-30T15-20-12-614Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-11-30T15-45-11-612Z.json",
+      "fixed": "ai-import-2026-11-30T15-45-11-612Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-11-30T16-45-57-212Z.json",
+      "fixed": "ai-import-2026-11-30T16-45-57-212Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-12-01T03-42-39-135Z.json",
+      "fixed": "ai-import-2026-12-01T03-42-39-135Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-12-01T03-42-54-547Z.json",
+      "fixed": "ai-import-2026-12-01T03-42-54-547Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-12-01T03-47-08-918Z.json",
+      "fixed": "ai-import-2026-12-01T03-47-08-918Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-12-01T03-48-38-320Z.json",
+      "fixed": "ai-import-2026-12-01T03-48-38-320Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ai-import-2026-12-01T04-00-13-012Z.json",
+      "fixed": "ai-import-2026-12-01T04-00-13-012Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "import-2026-11-30T14-39-19-694Z.json",
+      "fixed": "import-2026-11-30T14-39-19-694Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "import-2026-11-30T14-43-11-539Z.json",
+      "fixed": "import-2026-11-30T14-43-11-539Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "import-2026-11-30T14-43-20-961Z.json",
+      "fixed": "import-2026-11-30T14-43-20-961Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "import-2026-11-30T14-43-26-140Z.json",
+      "fixed": "import-2026-11-30T14-43-26-140Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "import-2026-11-30T16-54-22-229Z.json",
+      "fixed": "import-2026-11-30T16-54-22-229Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "ingredients-regions-2026-12-01T04-32-17-645Z.json",
+      "fixed": "ingredients-regions-2026-12-01T04-32-17-645Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "manual-library-2026-12-01T04-23-14-883Z.json",
+      "fixed": "manual-library-2026-12-01T04-23-14-883Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    },
+    {
+      "file": "manual-library-2026-12-01T04-26-17-780Z.json",
+      "fixed": "manual-library-2026-12-01T04-26-17-780Z.fixed.json",
+      "diff": 0,
+      "notes": []
+    }
+  ]
+}

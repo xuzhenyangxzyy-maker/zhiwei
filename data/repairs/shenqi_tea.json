@@ -1,0 +1,32 @@
+{
+  "plan_id": "shenqi_tea",
+  "title": "参芪茶",
+  "patched_at": "2026-12-01T04:24:17.243Z",
+  "model": "zhida-fast-1p5",
+  "issues_before": [
+    "duplicate",
+    "cite"
+  ],
+  "patch": {
+    "why_zh": "太子参比人参温和很多，配黄芪、红枣，传统上常被当作日常茶饮，有人反馈喝着顺口。可以当普通茶喝，不承诺效果。",
+    "why_en": "Tai zi shen is much milder than ginseng; paired with astragalus and red dates, it is traditionally enjoyed as an everyday tea, and some people say it tastes pleasant. It can be drunk as an ordinary tea, with no promise of effect.",
+    "cautions_zh": [
+      "感冒发热、喉咙痛时先别喝；对其中食材过敏者先别喝。高血压、失眠者不宜自行长期大量饮用，可先咨询医生。",
+      "若感冒发热或喉咙痛持续加重，或出现明显不适，应及时去医院就诊。"
+    ],
+    "cautions_en": [
+      "Skip it during a cold with fever or a sore throat; people allergic to any ingredient should not drink it for now. Those with high blood pressure or insomnia should not drink large amounts long-term on their own; consulting a doctor first is advisable.",
+      "If cold, fever or sore throat keeps worsening, or obvious discomfort appears, see a doctor promptly."
+    ],
+    "steps_zh": [
+      "材料冲洗后放保温杯，加沸水焖 20 分钟。",
+      "可续水 2 次，红枣吃掉。"
+    ],
+    "steps_en": [
+      "Rinse the ingredients, put them in a thermos, add boiling water and let steep for 20 minutes.",
+      "It can be refilled with water twice; eat the red dates."
+    ],
+    "note": "为什么去掉「适合一累就感冒的人」的效果暗示，改为不承诺效果；注意补充过敏先别喝，并把减量改为咨询医生、明确去医院情形。"
+  },
+  "hash": "66|2"
+}

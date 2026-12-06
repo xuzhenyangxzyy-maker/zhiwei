@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:24:17.127Z",
+  "model": "zhida-fast-1p5",
+  "id": "poor_appetite_d2（陈皮蜂蜜水）",
+  "score": 35,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "与constipation_d2的陈皮蜂蜜水为同一道菜，仅证型不同",
+      "fix": "合并去重，保留一条并标注证型"
+    },
+    {
+      "type": "cite",
+      "detail": "来源为AI抽取素材，标题未体现开胃用途",
+      "fix": "补充对应开胃场景的来源"
+    }
+  ],
+  "summary": "与便秘条目的陈皮蜂蜜水同名同方，重复需合并"
+}

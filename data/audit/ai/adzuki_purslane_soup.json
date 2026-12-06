@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "adzuki_purslane_soup",
+  "score": 80,
+  "verdict": "review",
+  "items": {
+    "cite": "pass",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "safety",
+      "detail": "仅写孕期不吃，未写何时就医",
+      "fix": "补充异常症状就医提示"
+    }
+  ],
+  "summary": "来源与做法用量可执行；安全提示仅覆盖孕期。"
+}

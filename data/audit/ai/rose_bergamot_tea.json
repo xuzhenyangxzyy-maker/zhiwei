@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "rose_bergamot_tea",
+  "score": 45,
+  "verdict": "fail",
+  "items": {
+    "cite": "warn",
+    "compliance": "fail",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "compliance",
+      "detail": "出现“治疗的一部分”表述",
+      "fix": "改为放松身心等非疗效表述"
+    },
+    {
+      "type": "cite",
+      "detail": "引用偏情绪营养，支撑解郁不足",
+      "fix": "换更贴合来源或删多余来源"
+    }
+  ],
+  "summary": "含治疗表述且夸大；引用支撑偏弱。"
+}

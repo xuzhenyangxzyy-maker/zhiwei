@@ -1,0 +1,184 @@
+{
+  "plan_id": "goji_pear_soup",
+  "title": "枸杞雪梨汤",
+  "symptom_id": "balanced",
+  "audited_at": "2026-12-01T04:33:01.060Z",
+  "auditor": "ai",
+  "rules_version": "v1",
+  "score": 12,
+  "max_score": 14,
+  "verdict": "review",
+  "must_fix": [],
+  "review_points": [
+    {
+      "key": "safety",
+      "name": "安全性",
+      "why": [
+        "没有识别到人群禁忌标签"
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "why": [
+        "与「银耳雪梨百合羹」食材组合高度重合（标题相似 0.2，食材重合 0.8）"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "key": "provenance",
+      "name": "可点回原帖",
+      "verdict": "pass",
+      "score": 2,
+      "real": [
+        {
+          "id": "lz-025",
+          "title": "人的九种体质及养生保健丨中医学 - 知乎",
+          "url": "https://zhuanlan.zhihu.com/p/511220763?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        },
+        {
+          "id": "lz-026",
+          "title": "怎么调养身体,九种体质及其调养 - 知乎",
+          "url": "https://zhuanlan.zhihu.com/p/33674370?utm_medium=openapi_platform&utm_source=b38f6831b176"
+        }
+      ],
+      "team": [
+        {
+          "id": "t1",
+          "title": "九种体质速查：症状与饮食方向",
+          "author": "乐子（团队中医顾问）"
+        }
+      ],
+      "problems": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "有 2 条知乎原帖可点回"
+        },
+        {
+          "ok": true,
+          "level": "L3",
+          "msg": "有 1 条团队资料（需署名审核人）"
+        },
+        {
+          "ok": true,
+          "msg": "3 条来源已通过来源审计"
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "name": "医疗红线",
+      "verdict": "pass",
+      "score": 2,
+      "hits": {
+        "hard": [],
+        "soft": [],
+        "dosage": []
+      },
+      "has_disclaimer": false,
+      "items": [
+        {
+          "ok": true,
+          "msg": "未发现越界表述"
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "name": "安全性",
+      "verdict": "warn",
+      "score": 1,
+      "whitelist_in": [
+        "雪梨",
+        "枸杞",
+        "银耳"
+      ],
+      "whitelist_out": [],
+      "plain_count": 1,
+      "restricted": false,
+      "taboo_tags": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "3 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "1 种普通食材，无需目录确认"
+        },
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "没有识别到人群禁忌标签"
+        }
+      ]
+    },
+    {
+      "key": "credibility",
+      "name": "可信度",
+      "verdict": "pass",
+      "score": 4,
+      "levels": {
+        "L3": 1,
+        "L4": 2
+      },
+      "high_judge": 2,
+      "l1_foods": 3,
+      "items": [
+        {
+          "ok": true,
+          "msg": "L1：其中 3 种食材在药食同源目录内"
+        },
+        {
+          "ok": true,
+          "msg": "L3：有团队资料依据"
+        },
+        {
+          "ok": true,
+          "msg": "2 条知乎来源经模型复核为高置信"
+        },
+        {
+          "ok": true,
+          "msg": "有「为什么这么吃」的解释"
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "name": "重复",
+      "verdict": "warn",
+      "score": 1,
+      "pairs": [
+        {
+          "other": "银耳雪梨百合羹",
+          "reason": "食材组合高度重合",
+          "title_sim": 0.2,
+          "food_sim": 0.8,
+          "level": "low"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "soft": true,
+          "msg": "与「银耳雪梨百合羹」食材组合高度重合（标题相似 0.2，食材重合 0.8）"
+        }
+      ]
+    },
+    {
+      "key": "completeness",
+      "name": "完整性",
+      "verdict": "pass",
+      "score": 2,
+      "missing": [],
+      "items": [
+        {
+          "ok": true,
+          "msg": "9 个必填项齐全"
+        }
+      ]
+    }
+  ]
+}

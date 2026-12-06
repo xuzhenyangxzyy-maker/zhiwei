@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "gentle_ginger_date_tea",
+  "score": 75,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "fail",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "duplicate",
+      "detail": "疑似重复清单里即同名姜枣茶",
+      "fix": "去重或合并条目"
+    },
+    {
+      "type": "cite",
+      "detail": "来源标题为体质速查与抗过敏食物，不支持姜枣茶",
+      "fix": "补直接支撑来源"
+    }
+  ],
+  "summary": "食材做法频次可执行，但同名重复且来源标题对不上"
+}

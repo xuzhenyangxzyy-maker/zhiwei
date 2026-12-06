@@ -1,0 +1,22 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "plumflower_yam",
+  "score": 45,
+  "verdict": "fail",
+  "items": {
+    "cite": "pass",
+    "compliance": "fail",
+    "duplicate": "pass",
+    "safety": "pass",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "compliance",
+      "detail": "含「理气」等功效导向表述，偏诊疗语感",
+      "fix": "改为食物搭配描述，删去理气说法"
+    }
+  ],
+  "summary": "做法完整，但「理气不伤胃」属功效表述；需改中性描述。"
+}

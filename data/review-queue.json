@@ -1,0 +1,1517 @@
+{
+  "generated_at": "2026-12-01T04:33:19.413Z",
+  "counts": {
+    "total": 81,
+    "pending": 76,
+    "by_type": {
+      "duplicate": 12,
+      "source": 2,
+      "whitelist": 6,
+      "check": 61
+    }
+  },
+  "items": [
+    {
+      "qid": "dup-1",
+      "type": "duplicate",
+      "level": "high",
+      "title": "莲子百合雪梨羹 ⟷ 莲子百合雪梨羹",
+      "detail": "标题完全相同（标题相似 1，食材重合 0.6）",
+      "refs": [
+        {
+          "id": "insomnia_d2",
+          "title": "莲子百合雪梨羹",
+          "symptom": "sleep"
+        },
+        {
+          "id": "difficulty_falling_asleep_at_nig_d2",
+          "title": "莲子百合雪梨羹",
+          "symptom": "difficulty_falling_asleep_at_nig"
+        }
+      ],
+      "action_suggest": "合并为一条（保留较完整的那个，另一条改成引用）",
+      "status": "deferred",
+      "created_at": "2026-12-01T04:33:19.401Z",
+      "decided_by": "测试审核人",
+      "decided_at": "2026-11-30T14:10:05.293Z",
+      "note": "接口验收"
+    },
+    {
+      "qid": "dup-2",
+      "type": "duplicate",
+      "level": "high",
+      "title": "山药莲子小米粥 ⟷ 山药莲子小米粥",
+      "detail": "标题完全相同（标题相似 1，食材重合 0.75）",
+      "refs": [
+        {
+          "id": "yam_lotus_porridge",
+          "title": "山药莲子小米粥",
+          "symptom": "fatigue"
+        },
+        {
+          "id": "gentle_yam_lotus_porridge",
+          "title": "山药莲子小米粥",
+          "symptom": "special_constitution"
+        }
+      ],
+      "action_suggest": "合并为一条（保留较完整的那个，另一条改成引用）",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-3",
+      "type": "duplicate",
+      "level": "high",
+      "title": "姜枣茶 ⟷ 姜枣茶",
+      "detail": "标题完全相同（标题相似 1，食材重合 0.67）",
+      "refs": [
+        {
+          "id": "gentle_ginger_date_tea",
+          "title": "姜枣茶",
+          "symptom": "special_constitution"
+        },
+        {
+          "id": "gentle_tea",
+          "title": "姜枣茶",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "合并为一条（保留较完整的那个，另一条改成引用）",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-4",
+      "type": "duplicate",
+      "level": "high",
+      "title": "山药小米粥 ⟷ 山药小米粥",
+      "detail": "标题完全相同（标题相似 1，食材重合 0.75）",
+      "refs": [
+        {
+          "id": "gentle_porridge",
+          "title": "山药小米粥",
+          "symptom": "general"
+        },
+        {
+          "id": "poor_appetite_d1",
+          "title": "山药小米粥",
+          "symptom": "poor_appetite"
+        }
+      ],
+      "action_suggest": "合并为一条（保留较完整的那个，另一条改成引用）",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-5",
+      "type": "duplicate",
+      "level": "high",
+      "title": "陈皮蜂蜜水 ⟷ 陈皮蜂蜜水",
+      "detail": "标题完全相同（标题相似 1，食材重合 1）",
+      "refs": [
+        {
+          "id": "constipation_d2",
+          "title": "陈皮蜂蜜水",
+          "symptom": "constipation"
+        },
+        {
+          "id": "poor_appetite_d2",
+          "title": "陈皮蜂蜜水",
+          "symptom": "poor_appetite"
+        }
+      ],
+      "action_suggest": "合并为一条（保留较完整的那个，另一条改成引用）",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-6",
+      "type": "duplicate",
+      "level": "low",
+      "title": "小米桂圆酸枣仁粥 ⟷ 酸枣仁小米桂圆糊",
+      "detail": "食材组合高度重合（标题相似 0.71，食材重合 1）",
+      "refs": [
+        {
+          "id": "insomnia_d1",
+          "title": "小米桂圆酸枣仁粥",
+          "symptom": "sleep"
+        },
+        {
+          "id": "difficulty_falling_asleep_at_nig_d1",
+          "title": "酸枣仁小米桂圆糊",
+          "symptom": "difficulty_falling_asleep_at_nig"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-7",
+      "type": "duplicate",
+      "level": "low",
+      "title": "山药红枣鸡汤 ⟷ 山药鸡汤",
+      "detail": "食材组合高度重合（标题相似 0.5，食材重合 1）",
+      "refs": [
+        {
+          "id": "yam_chicken",
+          "title": "山药红枣鸡汤",
+          "symptom": "stomach"
+        },
+        {
+          "id": "poor_appetite_d2",
+          "title": "山药鸡汤",
+          "symptom": "poor_appetite"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-8",
+      "type": "duplicate",
+      "level": "low",
+      "title": "山药小米粥 ⟷ 小米山药粥",
+      "detail": "食材组合高度重合（标题相似 0.5，食材重合 1）",
+      "refs": [
+        {
+          "id": "gentle_porridge",
+          "title": "山药小米粥",
+          "symptom": "general"
+        },
+        {
+          "id": "millet_yam_porridge",
+          "title": "小米山药粥",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-9",
+      "type": "duplicate",
+      "level": "low",
+      "title": "蜂蜜雪梨水 ⟷ 蜂蜜蒸雪梨",
+      "detail": "食材组合高度重合（标题相似 0.5，食材重合 1）",
+      "refs": [
+        {
+          "id": "constipation_d2",
+          "title": "蜂蜜雪梨水",
+          "symptom": "constipation"
+        },
+        {
+          "id": "cough_with_phlegm_d2",
+          "title": "蜂蜜蒸雪梨",
+          "symptom": "cough_with_phlegm"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-10",
+      "type": "duplicate",
+      "level": "low",
+      "title": "参芪茶 ⟷ 参芪红枣茶",
+      "detail": "食材组合高度重合（标题相似 0.33，食材重合 1）",
+      "refs": [
+        {
+          "id": "shenqi_tea",
+          "title": "参芪茶",
+          "symptom": "qi_deficiency"
+        },
+        {
+          "id": "afternoon_slump_d1",
+          "title": "参芪红枣茶",
+          "symptom": "afternoon_slump"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-11",
+      "type": "duplicate",
+      "level": "low",
+      "title": "银耳雪梨百合羹 ⟷ 枸杞雪梨汤",
+      "detail": "食材组合高度重合（标题相似 0.2，食材重合 0.8）",
+      "refs": [
+        {
+          "id": "fungus_pear",
+          "title": "银耳雪梨百合羹",
+          "symptom": "heat"
+        },
+        {
+          "id": "goji_pear_soup",
+          "title": "枸杞雪梨汤",
+          "symptom": "balanced"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "dup-12",
+      "type": "duplicate",
+      "level": "low",
+      "title": "红糖姜茶 ⟷ 姜枣茶",
+      "detail": "食材组合高度重合（标题相似 0，食材重合 1）",
+      "refs": [
+        {
+          "id": "brown_sugar_ginger",
+          "title": "红糖姜茶",
+          "symptom": "period"
+        },
+        {
+          "id": "gentle_tea",
+          "title": "姜枣茶",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "人工判断是否同一个方",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.401Z"
+    },
+    {
+      "qid": "src-t1",
+      "type": "source",
+      "level": "mid",
+      "title": "来源 t1（none） → 9 个方案",
+      "detail": "来源状态异常，涉及：山药莲子粥、桑椹枸杞茶、黄芪党参红枣粥、山药莲子鸡汤、参芪茶 等 9 个",
+      "refs": [
+        {
+          "id": "yam_lotus_porridge",
+          "title": "山药莲子粥",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "mulberry_goji_tea",
+          "title": "桑椹枸杞茶",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "astragalus_codonopsis_porridge",
+          "title": "黄芪党参红枣粥",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "yam_lotus_chicken",
+          "title": "山药莲子鸡汤",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "shenqi_tea",
+          "title": "参芪茶",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "spinach_tofu_soup",
+          "title": "菠菜豆腐汤",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "peel_hawthorn_drink",
+          "title": "陈皮山楂饮",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "sesame_paste",
+          "title": "黑芝麻糊",
+          "action": "needs_real_link"
+        },
+        {
+          "id": "roasted_rice_porridge",
+          "title": "焦米粥",
+          "action": "needs_real_link"
+        }
+      ],
+      "action_suggest": "确认来源可用性；不可用则替换或下架",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.402Z"
+    },
+    {
+      "qid": "src-t_admin",
+      "type": "source",
+      "level": "mid",
+      "title": "来源 t_admin（none） → 1 个方案",
+      "detail": "来源状态异常，涉及：参芪红枣茶",
+      "refs": [
+        {
+          "id": "afternoon_slump_d1",
+          "title": "参芪红枣茶",
+          "action": "needs_real_link"
+        }
+      ],
+      "action_suggest": "确认来源可用性；不可用则替换或下架",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.402Z"
+    },
+    {
+      "qid": "wl-1",
+      "type": "whitelist",
+      "level": "mid",
+      "title": "核桃仁（目录归属不确定）",
+      "detail": "涉及方案：桂圆核桃小米粥",
+      "refs": [
+        {
+          "id": "longan_walnut_porridge",
+          "title": "桂圆核桃小米粥",
+          "symptom": "yang_deficiency"
+        }
+      ],
+      "action_suggest": "对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.403Z"
+    },
+    {
+      "qid": "wl-2",
+      "type": "whitelist",
+      "level": "high",
+      "title": "淡竹茹（疑似仅药用）",
+      "detail": "涉及方案：淡竹茹合欢汤",
+      "refs": [
+        {
+          "id": "bamboo_albizia",
+          "title": "淡竹茹合欢汤",
+          "symptom": "liver_fire_mind"
+        }
+      ],
+      "action_suggest": "对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.403Z"
+    },
+    {
+      "qid": "wl-3",
+      "type": "whitelist",
+      "level": "high",
+      "title": "合欢花（疑似仅药用）",
+      "detail": "涉及方案：淡竹茹合欢汤、合欢栀子百合饮",
+      "refs": [
+        {
+          "id": "bamboo_albizia",
+          "title": "淡竹茹合欢汤",
+          "symptom": "liver_fire_mind"
+        },
+        {
+          "id": "albizia_gardenia",
+          "title": "合欢栀子百合饮",
+          "symptom": "liver_fire_heart"
+        }
+      ],
+      "action_suggest": "对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.403Z"
+    },
+    {
+      "qid": "wl-4",
+      "type": "whitelist",
+      "level": "high",
+      "title": "莲子心（疑似仅药用）",
+      "detail": "涉及方案：莲心麦冬粥",
+      "refs": [
+        {
+          "id": "lotus_ophiopogon",
+          "title": "莲心麦冬粥",
+          "symptom": "liver_fire_heart"
+        }
+      ],
+      "action_suggest": "对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.403Z"
+    },
+    {
+      "qid": "wl-5",
+      "type": "whitelist",
+      "level": "high",
+      "title": "麦冬（疑似仅药用）",
+      "detail": "涉及方案：莲心麦冬粥、麦冬石斛茶",
+      "refs": [
+        {
+          "id": "lotus_ophiopogon",
+          "title": "莲心麦冬粥",
+          "symptom": "liver_fire_heart"
+        },
+        {
+          "id": "ophiopogon_dendrobium_tea",
+          "title": "麦冬石斛茶",
+          "symptom": "yin_deficiency"
+        }
+      ],
+      "action_suggest": "对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理",
+      "status": "deferred",
+      "created_at": "2026-12-01T04:33:19.403Z",
+      "decided_by": "乐子",
+      "decided_at": "2026-11-30T11:53:41.615Z",
+      "note": ""
+    },
+    {
+      "qid": "wl-6",
+      "type": "whitelist",
+      "level": "high",
+      "title": "丹参（疑似仅药用）",
+      "detail": "涉及方案：丹参山楂红枣茶",
+      "refs": [
+        {
+          "id": "salvia_hawthorn_tea",
+          "title": "丹参山楂红枣茶",
+          "symptom": "blood_stasis"
+        }
+      ],
+      "action_suggest": "对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.403Z"
+    },
+    {
+      "qid": "chk-lamb_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：当归生姜羊肉汤",
+      "detail": "规则：review 12/14（安全性、可信度）　|　AI：review 55 分（safety、cite）　|　AI 结论：细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱　|　建议：补孕期、产后慎用提示；换能对应此方的来源",
+      "refs": [
+        {
+          "id": "lamb_soup",
+          "title": "当归生姜羊肉汤",
+          "symptom": "cold"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-chives_egg",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：韭菜炒鸡蛋",
+      "detail": "规则：review 12/14（安全性、可信度）　|　AI：review 70 分（cite）　|　AI 结论：家常菜细节足、禁忌与就医提示齐全，来源关联性一般　|　建议：换与菜品直接相关的来源",
+      "refs": [
+        {
+          "id": "chives_egg",
+          "title": "韭菜炒鸡蛋",
+          "symptom": "cold"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-fungus_pear",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：银耳雪梨百合羹",
+      "detail": "规则：pass 13/14（重复）　|　AI：fail 20 分（duplicate）　|　AI 结论：与自身条目重复；另缺特殊人群禁忌说明　|　建议：确认是否同一方案并合并或删除",
+      "refs": [
+        {
+          "id": "fungus_pear",
+          "title": "银耳雪梨百合羹",
+          "symptom": "heat"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "rejected",
+      "created_at": "2026-12-01T04:33:19.409Z",
+      "decided_by": "测试复核",
+      "decided_at": "2026-12-01T03:48:36.818Z",
+      "note": "演示驳回是否真拦住"
+    },
+    {
+      "qid": "chk-wintermelon_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：冬瓜薏米排骨汤",
+      "detail": "规则：pass 13/14（安全性）　|　AI：review 80 分（cite）　|　AI 结论：用量做法频次清楚，禁忌与就医提示齐，来源略泛　|　建议：补与汤方直接对应的来源",
+      "refs": [
+        {
+          "id": "wintermelon_soup",
+          "title": "冬瓜薏米排骨汤",
+          "symptom": "damp"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-longan_sweet",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：桂圆红枣莲子甜汤",
+      "detail": "规则：fail 12/14　|　AI：review 62 分　|　AI 结论：甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。",
+      "refs": [
+        {
+          "id": "longan_sweet",
+          "title": "桂圆红枣莲子甜汤",
+          "symptom": "sleep"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-insomnia_d1",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：小米桂圆酸枣仁粥",
+      "detail": "规则：pass 13/14（重复）　|　AI：review 85 分（cite、duplicate）　|　AI 结论：配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复　|　建议：补充直接提及小米桂圆酸枣仁粥的来源；与重复条目合并或修改名称与配方",
+      "refs": [
+        {
+          "id": "insomnia_d1",
+          "title": "小米桂圆酸枣仁粥",
+          "symptom": "sleep"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-insomnia_d2",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：莲子百合雪梨羹",
+      "detail": "规则：pass 13/14（重复）　|　AI：review 85 分（cite、duplicate）　|　AI 结论：配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复　|　建议：补充直接提及莲子百合雪梨羹的来源；与重复条目合并或修改名称与配方",
+      "refs": [
+        {
+          "id": "insomnia_d2",
+          "title": "莲子百合雪梨羹",
+          "symptom": "sleep"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-yam_lotus_porridge",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：山药莲子粥",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：review 70 分（duplicate、cite）　|　AI 结论：细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。　|　建议：合并为一条，或改名并实质改变配方；换为直接介绍山药莲子小米粥的来源",
+      "refs": [
+        {
+          "id": "yam_lotus_porridge",
+          "title": "山药莲子粥",
+          "symptom": "diarrhea"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-dongquai_egg",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：当归红枣煮鸡蛋",
+      "detail": "规则：pass 14/14　|　AI：review 68 分（cite）　|　AI 结论：细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。　|　建议：换用明确讲经后调理或当归食疗的来源",
+      "refs": [
+        {
+          "id": "dongquai_egg",
+          "title": "当归红枣煮鸡蛋",
+          "symptom": "period"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-rose_peel_tea",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：玫瑰陈皮茶",
+      "detail": "规则：pass 13/14（可信度）　|　AI：review 68 分（cite）　|　AI 结论：茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。　|　建议：补充玫瑰陈皮理气的直接来源或团队资料",
+      "refs": [
+        {
+          "id": "rose_peel_tea",
+          "title": "玫瑰陈皮茶",
+          "symptom": "liver_qi"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-bergamot_malt",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：佛手麦芽汤",
+      "detail": "规则：pass 13/14（可信度）　|　AI：review 74 分（cite）　|　AI 结论：用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。　|　建议：换成佛手、麦芽消食理气的直接来源",
+      "refs": [
+        {
+          "id": "bergamot_malt",
+          "title": "佛手麦芽汤",
+          "symptom": "liver_qi"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-plumflower_yam",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：梅花山药饮",
+      "detail": "规则：fail 11/14（安全性）　|　AI：fail 45 分（compliance）　|　AI 结论：做法完整，但「理气不伤胃」属功效表述；需改中性描述。　|　建议：改为食物搭配描述，删去理气说法",
+      "refs": [
+        {
+          "id": "plumflower_yam",
+          "title": "梅花山药饮",
+          "symptom": "liver_stomach"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-peel_poria_porridge",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：陈皮茯苓粥",
+      "detail": "规则：pass 14/14　|　AI：review 80 分（cite）　|　AI 结论：食材用量做法明确，注意项完整；来源与配方对应度一般。　|　建议：补充陈皮茯苓粥的直接依据",
+      "refs": [
+        {
+          "id": "peel_poria_porridge",
+          "title": "陈皮茯苓粥",
+          "symptom": "liver_stomach"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-bergamot_peel_tea",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：佛手陈皮茶",
+      "detail": "规则：pass 13/14（安全性）　|　AI：review 82 分（compliance）　|　AI 结论：细节与禁忌就医提示齐全，仅有一处药物对比措辞　|　建议：删去与药物的比较表述",
+      "refs": [
+        {
+          "id": "bergamot_peel_tea",
+          "title": "佛手陈皮茶",
+          "symptom": "liver_stomach"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-mulberry_goji_tea",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：桑椹枸杞茶",
+      "detail": "规则：pass 12/14（可信度）　|　AI：review 70 分（cite、credibility）　|　AI 结论：来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。　|　建议：换用与桑椹枸杞茶对应的来源；补充适用人群与停用条件说明",
+      "refs": [
+        {
+          "id": "mulberry_goji_tea",
+          "title": "桑椹枸杞茶",
+          "symptom": "afternoon_slump"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-liver_spinach_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：猪肝菠菜汤",
+      "detail": "规则：pass 14/14　|　AI：review 66 分（cite）　|　AI 结论：做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。　|　建议：换用猪肝补铁或菠菜汤的直接来源",
+      "refs": [
+        {
+          "id": "liver_spinach_soup",
+          "title": "猪肝菠菜汤",
+          "symptom": "liver_blood"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-lily_rose_lotus",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：百合玫瑰莲子茶",
+      "detail": "规则：pass 14/14　|　AI：review 76 分（cite）　|　AI 结论：配方可执行，就医提示清晰；来源与具体茶方对应不足。　|　建议：补充安神茶饮配方的直接来源",
+      "refs": [
+        {
+          "id": "lily_rose_lotus",
+          "title": "百合玫瑰莲子茶",
+          "symptom": "liver_fire_mind"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-bamboo_albizia",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：淡竹茹合欢汤",
+      "detail": "规则：fail 10/14（可信度）　|　AI：fail 20 分（safety、cite）　|　AI 结论：含仅药用食材，违反食疗定位，安全性不通过。　|　建议：移除淡竹茹与合欢花，改用药食同源食材；删除或替换不符来源",
+      "refs": [
+        {
+          "id": "bamboo_albizia",
+          "title": "淡竹茹合欢汤",
+          "symptom": "liver_fire_mind"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "approved",
+      "created_at": "2026-12-01T04:33:19.409Z",
+      "decided_by": "乐子",
+      "decided_at": "2026-11-30T16:56:16.072Z",
+      "note": ""
+    },
+    {
+      "qid": "chk-rose_lily_tea",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：玫瑰百合饮",
+      "detail": "规则：pass 14/14　|　AI：review 68 分（cite）　|　AI 结论：做法和孕期提示到位，但来源标题与配方对不上　|　建议：补一条直接相关来源",
+      "refs": [
+        {
+          "id": "rose_lily_tea",
+          "title": "玫瑰百合饮",
+          "symptom": "liver_fire_mind"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-albizia_gardenia",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：合欢栀子百合饮",
+      "detail": "规则：fail 10/14　|　AI：fail 30 分（safety）　|　AI 结论：含仅药用合欢花，虽写了孕期禁忌仍不合规　|　建议：移除合欢花或改普通食材",
+      "refs": [
+        {
+          "id": "albizia_gardenia",
+          "title": "合欢栀子百合饮",
+          "symptom": "liver_fire_heart"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "rejected",
+      "created_at": "2026-12-01T04:33:19.409Z",
+      "decided_by": "我",
+      "decided_at": "2026-11-30T16:55:57.068Z",
+      "note": ""
+    },
+    {
+      "qid": "chk-lotus_ophiopogon",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：莲心麦冬粥",
+      "detail": "规则：fail 8/14（可信度）　|　AI：fail 20 分（safety）　|　AI 结论：两味仅药用食材入方，细节虽足但安全性不符　|　建议：移除两味药或改食材",
+      "refs": [
+        {
+          "id": "lotus_ophiopogon",
+          "title": "莲心麦冬粥",
+          "symptom": "liver_fire_heart"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-celery_pear_juice",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：芹菜雪梨汁",
+      "detail": "规则：pass 14/14　|　AI：review 75 分（cite）　|　AI 结论：做法简单可执行，寒凉与就医提示有，来源关联偏泛　|　建议：补直接对应来源",
+      "refs": [
+        {
+          "id": "celery_pear_juice",
+          "title": "芹菜雪梨汁",
+          "symptom": "liver_fire_heart"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-mung_lotus_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：绿豆莲子汤",
+      "detail": "规则：pass 14/14　|　AI：review 74 分（cite）　|　AI 结论：做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群　|　建议：补充可直接对应绿豆莲子汤的做法来源",
+      "refs": [
+        {
+          "id": "mung_lotus_soup",
+          "title": "绿豆莲子汤",
+          "symptom": "liver_fire_heart"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-five_grain_porridge",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：五谷山药粥",
+      "detail": "规则：pass 14/14　|　AI：review 70 分（cite）　|　AI 结论：细节可行、血糖提示到位，来源关联偏弱需复核。　|　建议：补充膳食或主食搭配类来源",
+      "refs": [
+        {
+          "id": "five_grain_porridge",
+          "title": "五谷山药粥",
+          "symptom": "balanced"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-goji_pear_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：枸杞雪梨汤",
+      "detail": "规则：review 12/14（安全性、重复）　|　AI：review 75 分（duplicate）　|　AI 结论：甜汤细节齐备、禁忌与就医写清；同名重复需人工核。　|　建议：人工确认是否合并为一条",
+      "refs": [
+        {
+          "id": "goji_pear_soup",
+          "title": "枸杞雪梨汤",
+          "symptom": "balanced"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-shiitake_chicken_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：香菇鸡片汤",
+      "detail": "规则：pass 14/14　|　AI：review 70 分（cite）　|　AI 结论：做法清楚、就医提示到位，来源关联偏弱需复核。　|　建议：补充蛋白质或汤品类来源",
+      "refs": [
+        {
+          "id": "shiitake_chicken_soup",
+          "title": "香菇鸡片汤",
+          "symptom": "balanced"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-shenqi_tea",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：参芪茶",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：fail 40 分（duplicate）　|　AI 结论：与疑似重复条目实为同一道参芪茶，判重复。　|　建议：删除本条或与疑似条目合并",
+      "refs": [
+        {
+          "id": "shenqi_tea",
+          "title": "参芪茶",
+          "symptom": "qi_deficiency"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-ginger_peel_lamb",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：生姜陈皮羊肉汤",
+      "detail": "规则：pass 13/14（安全性）　|　AI：review 84 分（safety）　|　AI 结论：来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。　|　建议：补一句不适持续或加重请就医",
+      "refs": [
+        {
+          "id": "ginger_peel_lamb",
+          "title": "生姜陈皮羊肉汤",
+          "symptom": "yang_deficiency"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-longan_walnut_porridge",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：桂圆核桃小米粥",
+      "detail": "规则：pass 13/14（安全性）　|　AI：fail 55 分（safety）　|　AI 结论：核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。　|　建议：去掉核桃仁，换黑芝麻或南瓜子",
+      "refs": [
+        {
+          "id": "longan_walnut_porridge",
+          "title": "桂圆核桃小米粥",
+          "symptom": "yang_deficiency"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-chive_shrimp",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：韭菜炒虾仁",
+      "detail": "规则：pass 14/14　|　AI：review 86 分（safety）　|　AI 结论：食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。　|　建议：补过敏或不适加重及时就医",
+      "refs": [
+        {
+          "id": "chive_shrimp",
+          "title": "韭菜炒虾仁",
+          "symptom": "yang_deficiency"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-ophiopogon_dendrobium_tea",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：麦冬石斛茶",
+      "detail": "规则：fail 10/14（可信度）　|　AI：fail 30 分（safety）　|　AI 结论：含仅药用麦冬，按事实判定安全不通过，其余项尚可。　|　建议：删除麦冬或替换为目录内食材",
+      "refs": [
+        {
+          "id": "ophiopogon_dendrobium_tea",
+          "title": "麦冬石斛茶",
+          "symptom": "yin_deficiency"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-toasted_jobtears_poria",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：炒薏米茯苓陈皮粥",
+      "detail": "规则：pass 14/14（可点回原帖）　|　AI：fail 62 分（cite）　|　AI 结论：配方与禁忌合理，但引用来源被标记不可引用且内容对不上。　|　建议：补充可引用的直接来源或移出",
+      "refs": [
+        {
+          "id": "toasted_jobtears_poria",
+          "title": "炒薏米茯苓陈皮粥",
+          "symptom": "phlegm_damp"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-wintermelon_adzuki_soup",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：冬瓜赤小豆汤",
+      "detail": "规则：review 13/14（可点回原帖、安全性）　|　AI：fail 40 分（cite、safety）　|　AI 结论：来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。　|　建议：补可引用来源；补孕产、儿童、慢病人群提示",
+      "refs": [
+        {
+          "id": "wintermelon_adzuki_soup",
+          "title": "冬瓜赤小豆汤",
+          "symptom": "phlegm_damp"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-daikon_water",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：白萝卜水",
+      "detail": "规则：review 13/14（可点回原帖、安全性）　|　AI：fail 45 分（cite）　|　AI 结论：来源不可引用；胃溃疡等仅写少量未给就医提示。　|　建议：补充可引用且对得上的来源",
+      "refs": [
+        {
+          "id": "daikon_water",
+          "title": "白萝卜水",
+          "symptom": "phlegm_damp"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-adzuki_purslane_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：赤小豆马齿苋瘦肉汤",
+      "detail": "规则：pass 14/14　|　AI：review 80 分（safety）　|　AI 结论：来源与做法用量可执行；安全提示仅覆盖孕期。　|　建议：补充异常症状就医提示",
+      "refs": [
+        {
+          "id": "adzuki_purslane_soup",
+          "title": "赤小豆马齿苋瘦肉汤",
+          "symptom": "damp_heat"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-luffa_mung_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：丝瓜绿豆汤",
+      "detail": "规则：pass 14/14　|　AI：review 80 分（safety）　|　AI 结论：细节可执行；安全提示偏弱缺就医指引。　|　建议：补充脾胃虚寒停用与就医提示",
+      "refs": [
+        {
+          "id": "luffa_mung_soup",
+          "title": "丝瓜绿豆汤",
+          "symptom": "damp_heat"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-celery_couchgrass",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：芹菜茅根水",
+      "detail": "规则：pass 14/14　|　AI：review 80 分（safety）　|　AI 结论：来源、做法可用；安全项仅警示无就医指引。　|　建议：补充异常即停并就医",
+      "refs": [
+        {
+          "id": "celery_couchgrass",
+          "title": "芹菜茅根水",
+          "symptom": "damp_heat"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-salvia_hawthorn_tea",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：丹参山楂红枣茶",
+      "detail": "规则：fail 11/14（可信度）　|　AI：fail 25 分（safety）　|　AI 结论：含仅药用丹参，按规则safety=fail。　|　建议：删除丹参或整条撤下",
+      "refs": [
+        {
+          "id": "salvia_hawthorn_tea",
+          "title": "丹参山楂红枣茶",
+          "symptom": "blood_stasis"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-woodear_nori_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：木耳紫菜汤",
+      "detail": "规则：review 12/14（安全性、可信度）　|　AI：review 70 分（safety）　|　AI 结论：做法清晰；安全项提醒不足需完善。　|　建议：明确甲功异常者避免与就医",
+      "refs": [
+        {
+          "id": "woodear_nori_soup",
+          "title": "木耳紫菜汤",
+          "symptom": "blood_stasis"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-rose_peach_porridge",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：玫瑰桃仁粥",
+      "detail": "规则：pass 13/14（可信度）　|　AI：fail 40 分（safety）　|　AI 结论：含仅药用桃仁，虽标孕期禁忌仍safety=fail。　|　建议：移除桃仁或整条撤下",
+      "refs": [
+        {
+          "id": "rose_peach_porridge",
+          "title": "玫瑰桃仁粥",
+          "symptom": "blood_stasis"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-rose_bergamot_tea",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：玫瑰佛手茶",
+      "detail": "规则：pass 13/14（医疗红线）　|　AI：fail 45 分（compliance、cite）　|　AI 结论：含治疗表述且夸大；引用支撑偏弱。　|　建议：改为放松身心等非疗效表述；换更贴合来源或删多余来源",
+      "refs": [
+        {
+          "id": "rose_bergamot_tea",
+          "title": "玫瑰佛手茶",
+          "symptom": "qi_stagnation"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-kumquat_peel_water",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：金橘陈皮水",
+      "detail": "规则：pass 13/14（安全性）　|　AI：review 72 分（cite、safety）　|　AI 结论：细节可执行，但原帖与理气不对应，安全提醒不全　|　建议：换用有金橘或陈皮消食理气的来源；注意补上胃酸多、反酸者别喝",
+      "refs": [
+        {
+          "id": "kumquat_peel_water",
+          "title": "金橘陈皮水",
+          "symptom": "qi_stagnation"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-garland_tofu_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：茼蒿豆腐汤",
+      "detail": "规则：pass 14/14　|　AI：review 70 分（cite、safety）　|　AI 结论：做法清楚，但来源与汤不对应，安全提醒不完整　|　建议：换用茼蒿或豆腐汤相关来源；补上何时就医的提醒",
+      "refs": [
+        {
+          "id": "garland_tofu_soup",
+          "title": "茼蒿豆腐汤",
+          "symptom": "qi_stagnation"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-gentle_yam_lotus_porridge",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：山药莲子小米粥",
+      "detail": "规则：pass 13/14（重复）　|　AI：review 72 分（duplicate、cite）　|　AI 结论：细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上　|　建议：与同名条目合并或删除其一；补充直接支撑该粥的资料或降低引用",
+      "refs": [
+        {
+          "id": "gentle_yam_lotus_porridge",
+          "title": "山药莲子小米粥",
+          "symptom": "special_constitution"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-gentle_ginger_date_tea",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：姜枣茶",
+      "detail": "规则：pass 13/14（重复）　|　AI：review 75 分（duplicate、cite）　|　AI 结论：食材做法频次可执行，但同名重复且来源标题对不上　|　建议：去重或合并条目；补直接支撑来源",
+      "refs": [
+        {
+          "id": "gentle_ginger_date_tea",
+          "title": "姜枣茶",
+          "symptom": "special_constitution"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-gentle_porridge",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：山药小米粥",
+      "detail": "规则：review 11/14（安全性、可信度、重复）　|　AI：fail 55 分（duplicate、safety）　|　AI 结论：与另一条山药小米粥重复，安全提醒也不够　|　建议：合并或删去重复的那条；补上腹胀、血糖高时少吃",
+      "refs": [
+        {
+          "id": "gentle_porridge",
+          "title": "山药小米粥",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-gentle_tea",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：姜枣茶",
+      "detail": "规则：review 11/14（安全性、可信度、重复）　|　AI：fail 58 分（duplicate、safety）　|　AI 结论：与另一条姜枣茶重复，且缺血糖高等禁忌　|　建议：合并或只保留一条；补上血糖高、上火时别喝",
+      "refs": [
+        {
+          "id": "gentle_tea",
+          "title": "姜枣茶",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-millet_yam_porridge",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：小米山药粥",
+      "detail": "规则：review 12/14（可信度、重复）　|　AI：fail 30 分（duplicate）　|　AI 结论：内容本身合规可执行，但与同名条目完全重复，需合并　|　建议：删除本条或与重复条目合并保留一条",
+      "refs": [
+        {
+          "id": "millet_yam_porridge",
+          "title": "小米山药粥",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-daikon_shiitake_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：白萝卜香菇汤",
+      "detail": "规则：review 12/14（安全性、可信度）　|　AI：pass 90 分　|　AI 结论：萝卜香菇清汤，配伍与做法清晰，人参错开及腹胀就医提示合理",
+      "refs": [
+        {
+          "id": "daikon_shiitake_soup",
+          "title": "白萝卜香菇汤",
+          "symptom": "general"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-constipation_d1",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：燕麦粥",
+      "detail": "规则：review 11/14（安全性、可信度）　|　AI：review 79 分（cite）　|　AI 结论：可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。　|　建议：补充明确膳食纤维出处或具体原帖",
+      "refs": [
+        {
+          "id": "constipation_d1",
+          "title": "燕麦粥",
+          "symptom": "constipation"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-constipation_d2",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：陈皮蜂蜜水",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：fail 52 分（duplicate、cite）　|　AI 结论：配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。　|　建议：去重，仅保留一种陈皮蜂蜜饮；补充可引用的直接来源",
+      "refs": [
+        {
+          "id": "constipation_d2",
+          "title": "陈皮蜂蜜水",
+          "symptom": "constipation"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-spinach_tofu_soup",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：菠菜豆腐汤",
+      "detail": "规则：review 11/14（安全性、可信度）　|　AI：review 70 分（cite）　|　AI 结论：食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应　|　建议：补充能对应此汤的来源",
+      "refs": [
+        {
+          "id": "spinach_tofu_soup",
+          "title": "菠菜豆腐汤",
+          "symptom": "constipation"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-cough_with_phlegm_d2",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：蜂蜜蒸雪梨",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：review 55 分（duplicate）　|　AI 结论：做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。　|　建议：核对是否为同一道菜，重复则合并",
+      "refs": [
+        {
+          "id": "cough_with_phlegm_d2",
+          "title": "蜂蜜蒸雪梨",
+          "symptom": "cough_with_phlegm"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-poor_appetite_d1",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：山药小米粥",
+      "detail": "规则：review 10/14（安全性、可信度、重复）　|　AI：review 74 分（duplicate、cite）　|　AI 结论：用量做法细致、就医提示明确，但同名重复且来源笼统　|　建议：与同名条目合并；补充可直接引用的原始来源",
+      "refs": [
+        {
+          "id": "poor_appetite_d1",
+          "title": "山药小米粥",
+          "symptom": "poor_appetite"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-poor_appetite_d2",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：陈皮蜂蜜水",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：fail 45 分（duplicate、cite）　|　AI 结论：与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。　|　建议：确认是否同一道菜并去重；换用可对应内容的具体来源",
+      "refs": [
+        {
+          "id": "poor_appetite_d2",
+          "title": "陈皮蜂蜜水",
+          "symptom": "poor_appetite"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-difficulty_falling_asleep_at_nig_d1",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：酸枣仁小米桂圆糊",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：review 58 分（duplicate）　|　AI 结论：细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。　|　建议：确认是否同一道菜并去重",
+      "refs": [
+        {
+          "id": "difficulty_falling_asleep_at_nig_d1",
+          "title": "酸枣仁小米桂圆糊",
+          "symptom": "difficulty_falling_asleep_at_nig"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-difficulty_falling_asleep_at_nig_d2",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：莲子百合雪梨羹",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：review 76 分（duplicate、cite）　|　AI 结论：配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统　|　建议：与同名条目去重合并；换为可支撑的原始来源",
+      "refs": [
+        {
+          "id": "difficulty_falling_asleep_at_nig_d2",
+          "title": "莲子百合雪梨羹",
+          "symptom": "difficulty_falling_asleep_at_nig"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-mouth_ulcers_d1",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：排骨冬瓜汤",
+      "detail": "规则：pass 12/14（可信度）　|　AI：review 78 分（credibility）　|　AI 结论：冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写　|　建议：补排骨克数与撇油步骤",
+      "refs": [
+        {
+          "id": "mouth_ulcers_d1",
+          "title": "排骨冬瓜汤",
+          "symptom": "mouth_ulcers"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-afternoon_slump_d1",
+      "type": "check",
+      "level": "high",
+      "title": "抽检不通过：参芪红枣茶",
+      "detail": "规则：review 11/14（可信度、重复）　|　AI：fail 35 分（cite、duplicate、safety、compliance）　|　AI 结论：来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。　|　建议：补充可核对的公开来源；合并或说明差异；写明高血压等慢性病人群慎用或遵医",
+      "refs": [
+        {
+          "id": "afternoon_slump_d1",
+          "title": "参芪红枣茶",
+          "symptom": "afternoon_slump"
+        }
+      ],
+      "action_suggest": "要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-sesame_paste",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：黑芝麻糊",
+      "detail": "规则：pass 12/14（可信度）　|　AI：review 72 分（cite）　|　AI 结论：黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应　|　建议：换成能支撑此方案的来源",
+      "refs": [
+        {
+          "id": "sesame_paste",
+          "title": "黑芝麻糊",
+          "symptom": "afternoon_slump"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    },
+    {
+      "qid": "chk-roasted_rice_porridge",
+      "type": "check",
+      "level": "mid",
+      "title": "抽检待看：焦米粥",
+      "detail": "规则：pass 12/14（可信度）　|　AI：review 68 分（cite）　|　AI 结论：做法频次具体，已写脱水就医提示；仅来源对不上。　|　建议：换用含炒米止泻用法的来源",
+      "refs": [
+        {
+          "id": "roasted_rice_porridge",
+          "title": "焦米粥",
+          "symptom": "diarrhea"
+        }
+      ],
+      "action_suggest": "看一眼是否可接受；可接受就通过，否则驳回改内容",
+      "status": "pending",
+      "created_at": "2026-12-01T04:33:19.409Z"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "wintermelon_adzuki_soup",
+  "score": 40,
+  "verdict": "fail",
+  "items": {
+    "cite": "fail",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "对应原帖已被判不可引用，来源支撑不足",
+      "fix": "补可引用来源"
+    },
+    {
+      "type": "safety",
+      "detail": "写了就医提示，但缺特殊人群禁忌说明",
+      "fix": "补孕产、儿童、慢病人群提示"
+    }
+  ],
+  "summary": "来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。"
+}

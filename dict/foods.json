@@ -1,0 +1,2176 @@
+{
+  "_schema": "v1",
+  "_count": 63,
+  "items": [
+    {
+      "id": "ginger",
+      "zh": "生姜",
+      "en": "Fresh ginger",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "生姜",
+      "category": null,
+      "taboo_tags": [
+        "diabetes",
+        "insomnia",
+        "fever",
+        "pregnancy",
+        "menstruation",
+        "diarrhea",
+        "allergy",
+        "anticoagulant",
+        "child",
+        "elderly"
+      ]
+    },
+    {
+      "id": "pear",
+      "zh": "雪梨",
+      "en": "Pear",
+      "universal": true,
+      "local": {},
+      "note_zh": "选 Bartlett / Conference 等水分足的梨即可",
+      "note_en": "Any juicy pear works (Bartlett, Conference)",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "雪梨",
+      "category": null,
+      "taboo_tags": [
+        "diarrhea",
+        "allergy",
+        "insomnia",
+        "hypertension",
+        "diabetes",
+        "fever"
+      ]
+    },
+    {
+      "id": "brownsugar",
+      "zh": "红糖",
+      "en": "Brown / muscovado sugar",
+      "universal": true,
+      "local": {},
+      "note_zh": "没有红糖可用黑糖或 muscovado 代替",
+      "note_en": "Dark muscovado is the closest match",
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "diabetes",
+        "insomnia",
+        "menstruation",
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "rock_sugar",
+      "zh": "冰糖",
+      "en": "Rock sugar",
+      "universal": true,
+      "local": {},
+      "note_zh": "可用白砂糖减量代替",
+      "note_en": "White sugar works, use less",
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "diarrhea",
+        "menstruation",
+        "diabetes",
+        "pregnancy",
+        "insomnia",
+        "hypertension",
+        "fever",
+        "anticoagulant"
+      ]
+    },
+    {
+      "id": "honey",
+      "zh": "蜂蜜",
+      "en": "Honey",
+      "universal": true,
+      "local": {},
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "diabetes",
+        "pregnancy",
+        "menstruation",
+        "diarrhea",
+        "hypertension",
+        "allergy",
+        "fever"
+      ]
+    },
+    {
+      "id": "egg",
+      "zh": "鸡蛋",
+      "en": "Eggs",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "鸡蛋",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "menstruation",
+        "gout",
+        "allergy"
+      ]
+    },
+    {
+      "id": "chicken",
+      "zh": "鸡肉",
+      "en": "Chicken",
+      "universal": true,
+      "local": {},
+      "note_zh": "清真饮食请选 Halal 认证禽肉",
+      "note_en": "Choose Halal-certified poultry if applicable",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "鸡肉",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "lamb",
+      "zh": "羊肉",
+      "en": "Lamb",
+      "universal": true,
+      "local": {},
+      "note_zh": "超市或清真肉铺的羊肩/羊腿肉都可",
+      "note_en": "Lamb shoulder or leg from any butcher or Halal shop",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "羊肉",
+      "category": null,
+      "taboo_tags": []
+    },
+    {
+      "id": "pepper",
+      "zh": "黑胡椒",
+      "en": "Black pepper",
+      "universal": true,
+      "local": {},
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": []
+    },
+    {
+      "id": "mung",
+      "zh": "绿豆",
+      "en": "Mung beans",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市或印度杂货店的 whole mung bean",
+          "alt_en": "Whole mung beans at Asian or Indian grocers",
+          "store_zh": "H Mart / 印度杂货店",
+          "store_en": "H Mart / Indian grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市或中东杂货店的 mung bean",
+          "alt_en": "Asian or Middle-Eastern grocers stock mung beans",
+          "store_zh": "亚洲超市 / 中东杂货店",
+          "store_en": "Asian / Middle-Eastern grocer"
+        },
+        "apac": {
+          "alt_zh": "超市杂粮区即有（FairPrice、Coles 常见）",
+          "alt_en": "In the dried-goods aisle at FairPrice / Coles",
+          "store_zh": "FairPrice / Coles",
+          "store_en": "FairPrice / Coles"
+        },
+        "jp": {
+          "alt_zh": "業務スーパー の緑豆（もやし豆）",
+          "alt_en": "Gyomu Super sells dried mung beans",
+          "store_zh": "業務スーパー",
+          "store_en": "Gyomu Super"
+        },
+        "me": {
+          "alt_zh": "印度/亚洲杂货店的 mung bean",
+          "alt_en": "Indian or Asian grocers carry mung beans",
+          "store_zh": "Spinneys / 印度杂货店",
+          "store_en": "Spinneys / Indian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市或印度杂货店",
+          "alt_en": "Asian or Indian grocery store",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "menstruation",
+        "fever",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "yam",
+      "zh": "山药",
+      "en": "Chinese yam (nagaimo)",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "H Mart / 99 Ranch 的日本长芋（nagaimo）；买不到就用欧防风 parsnip 或白心地瓜，口感接近",
+          "alt_en": "Nagaimo at H Mart / 99 Ranch; if missing, parsnip or white sweet potato gives a similar starchy texture",
+          "store_zh": "H Mart / 99 Ranch",
+          "store_en": "H Mart / 99 Ranch"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市（SeeWoo、Loon Fung）的长芋；替代用 parsnip 或 cassava",
+          "alt_en": "Nagaimo at SeeWoo / Loon Fung; substitute parsnip or cassava",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市的 nagaimo；替代用 parsnip、芋头或日本山药",
+          "alt_en": "Nagaimo at Asian grocers; substitute parsnip or taro",
+          "store_zh": "亚洲超市 / Donki",
+          "store_en": "Asian grocer / Don Don Donki"
+        },
+        "jp": {
+          "alt_zh": "スーパーの長芋でそのまま代用可",
+          "alt_en": "Japanese nagaimo straight from any supermarket",
+          "store_zh": "スーパー",
+          "store_en": "Any supermarket"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的 nagaimo；替代用 parsnip",
+          "alt_en": "Nagaimo at Asian grocers; parsnip as a stand-in",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的 nagaimo，或本地 parsnip / 白薯",
+          "alt_en": "Nagaimo at an Asian grocer, or local parsnip / white sweet potato",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "山药",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "allergy",
+        "diabetes",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "dates",
+      "zh": "红枣",
+      "en": "Dried red dates (jujube)",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市或 Costco 的 dried jujube；买不到用中东超市的 Medjool 椰枣，甜度高需减半",
+          "alt_en": "Dried jujube at Asian grocers or Costco; Medjool dates from a Middle-Eastern shop work if you halve the amount",
+          "store_zh": "H Mart / Amazon / 中东杂货店",
+          "store_en": "H Mart / Amazon / Middle-Eastern grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市或 Holland & Barrett 的红枣；替代用 Medjool 椰枣",
+          "alt_en": "Asian grocers or Holland & Barrett; substitute Medjool dates",
+          "store_zh": "亚洲超市 / Holland & Barrett",
+          "store_en": "Asian grocer / Holland & Barrett"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市、中药行的红枣；替代用椰枣",
+          "alt_en": "Asian grocers and herb halls stock jujube; dates as a substitute",
+          "store_zh": "亚洲超市 / 中药行",
+          "store_en": "Asian grocer / herb hall"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の乾燥なつめ；代替はデーツ",
+          "alt_en": "Dried jujube at Chinese grocery stores; dates as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "中东超市就有 dried jujube，或用当地 Medjool 椰枣",
+          "alt_en": "Local Middle-Eastern shops sell dried jujube — or just use Medjool dates",
+          "store_zh": "中东超市",
+          "store_en": "Middle-Eastern grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的红枣，或中东椰枣",
+          "alt_en": "Dried jujube at an Asian grocer, or Medjool dates",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "红枣",
+      "category": null,
+      "taboo_tags": [
+        "diabetes",
+        "insomnia",
+        "fever",
+        "allergy",
+        "menstruation",
+        "pregnancy",
+        "hypertension",
+        "anticoagulant",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "longan",
+      "zh": "桂圆（龙眼干）",
+      "en": "Dried longan",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市干货区的 dried longan；替代用葡萄干或黑糖增加甜润",
+          "alt_en": "Dried longan in the Asian dried-goods aisle; raisins or dark sugar work as a stand-in",
+          "store_zh": "H Mart / 99 Ranch",
+          "store_en": "H Mart / 99 Ranch"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 dried longan；替代用葡萄干 + 少许黑糖",
+          "alt_en": "Dried longan at Asian grocers; raisins plus dark sugar as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/中药行的桂圆干；替代用葡萄干",
+          "alt_en": "Asian grocers and herb halls; raisins as substitute",
+          "store_zh": "亚洲超市 / 中药行",
+          "store_en": "Asian grocer / herb hall"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の干し龍眼；代替はレーズン",
+          "alt_en": "Dried longan at Chinese grocery; raisins as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的 dried longan；替代用椰枣或葡萄干",
+          "alt_en": "Asian grocers stock it; dates or raisins as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的桂圆干，替代用葡萄干",
+          "alt_en": "Dried longan at an Asian grocer, or raisins",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "桂圆",
+      "category": null,
+      "taboo_tags": [
+        "diabetes",
+        "insomnia",
+        "allergy",
+        "fever"
+      ]
+    },
+    {
+      "id": "millet",
+      "zh": "小米",
+      "en": "Millet",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "健康食品店/印度杂货店的 millet；替代用玉米糁 polenta 或藜麦",
+          "alt_en": "Millet at health-food or Indian grocers; polenta or quinoa are close substitutes",
+          "store_zh": "Whole Foods / 印度杂货店",
+          "store_en": "Whole Foods / Indian grocer"
+        },
+        "eu": {
+          "alt_zh": "Reformhaus / 有机超市的 hirse（小米）；替代用玉米糁",
+          "alt_en": "Hirse (millet) at Reformhaus or organic stores; polenta as substitute",
+          "store_zh": "Reformhaus / 有机超市",
+          "store_en": "Reformhaus / organic store"
+        },
+        "apac": {
+          "alt_zh": "超市杂粮区的小米；替代用玉米糁",
+          "alt_en": "Millet in supermarket grain aisles; polenta as substitute",
+          "store_zh": "FairPrice / Coles",
+          "store_en": "FairPrice / Coles"
+        },
+        "jp": {
+          "alt_zh": "スーパーの粟（あわ）；代替はとうもろこしの粉",
+          "alt_en": "Awa (millet) at supermarkets; cornmeal as substitute",
+          "store_zh": "スーパー",
+          "store_en": "Supermarket"
+        },
+        "me": {
+          "alt_zh": "有机超市的 millet；替代用玉米糁",
+          "alt_en": "Millet at organic stores; cornmeal as substitute",
+          "store_zh": "Organic store",
+          "store_en": "Organic store"
+        },
+        "generic": {
+          "alt_zh": "健康食品店的小米，替代用玉米糁或藜麦",
+          "alt_en": "Millet at health-food stores; cornmeal or quinoa",
+          "store_zh": "健康食品店",
+          "store_en": "Health-food store"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "小米",
+      "category": null,
+      "taboo_tags": [
+        "insomnia",
+        "allergy",
+        "diarrhea",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "goji",
+      "zh": "枸杞",
+      "en": "Goji berries",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "Costco / Whole Foods 的 goji berries；替代用蔓越莓干（偏酸）",
+          "alt_en": "Goji berries at Costco / Whole Foods; dried cranberries as substitute (tarter)",
+          "store_zh": "Costco / Whole Foods",
+          "store_en": "Costco / Whole Foods"
+        },
+        "eu": {
+          "alt_zh": "Holland & Barrett 的 goji berries；替代用蔓越莓干",
+          "alt_en": "Goji berries at Holland & Barrett; cranberries as substitute",
+          "store_zh": "Holland & Barrett",
+          "store_en": "Holland & Barrett"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/中药行的枸杞；替代用蔓越莓干",
+          "alt_en": "Asian grocers and herb halls; cranberries as substitute",
+          "store_zh": "亚洲超市 / 中药行",
+          "store_en": "Asian grocer / herb hall"
+        },
+        "jp": {
+          "alt_zh": "中華食材店のクコの実；代替はドライクランベリー",
+          "alt_en": "Goji at Chinese grocery; dried cranberries as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "有机超市的 goji berries；替代用蔓越莓干",
+          "alt_en": "Goji at organic stores; cranberries as substitute",
+          "store_zh": "Organic store",
+          "store_en": "Organic store"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的枸杞，替代用蔓越莓干",
+          "alt_en": "Goji at an Asian grocer, or dried cranberries",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "枸杞",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "diarrhea",
+        "diabetes",
+        "pregnancy",
+        "anticoagulant"
+      ]
+    },
+    {
+      "id": "fungus",
+      "zh": "银耳",
+      "en": "White fungus (snow fungus)",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市干货区的 snow fungus；买不到用燕麦片 + 少许奇亚籽煮出黏稠口感",
+          "alt_en": "Snow fungus in the Asian dried-goods aisle; oats plus a little chia mimic the silky texture",
+          "store_zh": "H Mart / 99 Ranch",
+          "store_en": "H Mart / 99 Ranch"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 snow fungus；替代用燕麦 + 奇亚籽",
+          "alt_en": "Snow fungus at Asian grocers; oats plus chia as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/中药行的雪耳；替代用燕麦 + 奇亚籽",
+          "alt_en": "Asian grocers and herb halls; oats plus chia as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の白きくらげ；代替はオートミール＋チアシード",
+          "alt_en": "White fungus at Chinese grocery; oats plus chia as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的 snow fungus；替代用燕麦 + 奇亚籽",
+          "alt_en": "Asian grocers stock it; oats plus chia as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的银耳，替代用燕麦 + 奇亚籽",
+          "alt_en": "White fungus at an Asian grocer; oats plus chia",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "银耳",
+      "category": null,
+      "taboo_tags": [
+        "diarrhea",
+        "fever",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "lily",
+      "zh": "百合",
+      "en": "Lily bulb",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市冷藏区的鲜百合或干货区干百合；实在没有就用雪梨 + 蜂蜜走同一思路",
+          "alt_en": "Fresh or dried lily bulb at Asian grocers; if missing, pear plus honey follows the same idea",
+          "store_zh": "H Mart / 99 Ranch",
+          "store_en": "H Mart / 99 Ranch"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的干百合；替代用雪梨 + 蜂蜜",
+          "alt_en": "Dried lily bulb at Asian grocers; pear plus honey as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/中药行的百合；替代用雪梨 + 蜂蜜",
+          "alt_en": "Asian grocers and herb halls; pear plus honey as substitute",
+          "store_zh": "亚洲超市 / 中药行",
+          "store_en": "Asian grocer / herb hall"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の百合根；代替は梨＋はちみつ",
+          "alt_en": "Lily bulb at Chinese grocery; pear plus honey as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的干百合；替代用雪梨 + 蜂蜜",
+          "alt_en": "Dried lily bulb at Asian grocers; pear plus honey as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的百合，替代用雪梨 + 蜂蜜",
+          "alt_en": "Lily bulb at an Asian grocer; pear plus honey",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "百合",
+      "category": null,
+      "taboo_tags": [
+        "diarrhea",
+        "menstruation",
+        "insomnia",
+        "allergy",
+        "pregnancy",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "adzuki",
+      "zh": "赤小豆",
+      "en": "Adzuki beans",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市/日本超市的 adzuki；替代用无糖罐装 red kidney beans，煮前冲净",
+          "alt_en": "Adzuki at Asian or Japanese grocers; unsweetened canned kidney beans work, rinsed first",
+          "store_zh": "H Mart / 日本超市",
+          "store_en": "H Mart / Japanese grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 adzuki；替代用无糖罐装红腰豆",
+          "alt_en": "Adzuki at Asian grocers; unsweetened canned kidney beans as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/超市杂粮区的红豆；替代用红腰豆",
+          "alt_en": "Adzuki in Asian grocers or supermarket grain aisles; kidney beans as substitute",
+          "store_zh": "亚洲超市 / FairPrice",
+          "store_en": "Asian grocer / FairPrice"
+        },
+        "jp": {
+          "alt_zh": "スーパーの小豆でそのまま",
+          "alt_en": "Japanese azuki straight from the supermarket",
+          "store_zh": "スーパー",
+          "store_en": "Supermarket"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的 adzuki；替代用红腰豆",
+          "alt_en": "Adzuki at Asian grocers; kidney beans as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的赤小豆，替代用红腰豆",
+          "alt_en": "Adzuki at an Asian grocer, or kidney beans",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "赤小豆",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "jobtears",
+      "zh": "薏米",
+      "en": "Job's tears (pearl barley)",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市的 Job's tears；替代用 pearl barley（主流超市就有，口感最接近）",
+          "alt_en": "Job's tears at Asian grocers; pearl barley from any supermarket is the closest match",
+          "store_zh": "H Mart / 主流超市",
+          "store_en": "H Mart / any supermarket"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 Job's tears；替代用 pearl barley（超市常见）",
+          "alt_en": "Job's tears at Asian grocers; pearl barley is everywhere",
+          "store_zh": "亚洲超市 / 超市",
+          "store_en": "Asian grocer / supermarket"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市的薏米；替代用 pearl barley",
+          "alt_en": "Job's tears at Asian grocers; pearl barley as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店のハトムギ；代替は押し麦",
+          "alt_en": "Job's tears at Chinese grocery; pearl barley as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的薏米；替代用 pearl barley",
+          "alt_en": "Job's tears at Asian grocers; pearl barley as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的薏米，替代用 pearl barley（大麦仁）",
+          "alt_en": "Job's tears at an Asian grocer, or pearl barley",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "薏米",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "peel",
+      "zh": "陈皮",
+      "en": "Dried tangerine peel",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺/亚洲超市的陈皮；替代用新鲜橙皮擦屑，晒干 10 分钟",
+          "alt_en": "TCM shops or Asian grocers; fresh orange zest dried for 10 minutes works",
+          "store_zh": "中药铺 / 亚洲超市",
+          "store_en": "TCM shop / Asian grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的陈皮；替代用新鲜橙皮屑",
+          "alt_en": "Asian grocers; fresh orange zest as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "中药行/亚洲超市的陈皮；替代用橙皮屑",
+          "alt_en": "Herb halls and Asian grocers; orange zest as substitute",
+          "store_zh": "中药行",
+          "store_en": "Herb hall"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の陳皮；代替はオレンジの皮",
+          "alt_en": "Dried peel at Chinese grocery; orange zest as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的陈皮；替代用橙皮屑",
+          "alt_en": "Asian grocers; orange zest as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "中药铺的陈皮，替代用橙皮屑",
+          "alt_en": "Dried peel at a TCM shop, or orange zest",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "陈皮",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "menstruation",
+        "fever",
+        "diarrhea",
+        "allergy",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "jujube_seed",
+      "zh": "酸枣仁",
+      "en": "Sour jujube seed",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "需去中药铺或线上配方店；买不到就省略，用百合 + 莲子走安神思路",
+          "alt_en": "Only at TCM dispensaries or online herb shops; if unavailable, skip it and rely on lily bulb plus lotus seed",
+          "store_zh": "中药铺 / 线上",
+          "store_en": "TCM dispensary / online"
+        },
+        "eu": {
+          "alt_zh": "中医诊所药房或线上；买不到就省略，用百合 + 莲子",
+          "alt_en": "TCM clinic dispensary or online; otherwise skip and use lily bulb plus lotus seed",
+          "store_zh": "中医诊所药房",
+          "store_en": "TCM clinic dispensary"
+        },
+        "apac": {
+          "alt_zh": "中药行即有；买不到就省略，用百合 + 莲子",
+          "alt_en": "Available at Chinese herb halls; otherwise skip and use lily bulb plus lotus seed",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb hall"
+        },
+        "jp": {
+          "alt_zh": "漢方薬局で購入可；なければ省略して百合＋蓮子で",
+          "alt_en": "Kampo pharmacies stock it; otherwise skip and use lily plus lotus seed",
+          "store_zh": "漢方薬局",
+          "store_en": "Kampo pharmacy"
+        },
+        "me": {
+          "alt_zh": "亚洲超市/中药铺或线上；买不到就省略",
+          "alt_en": "Asian grocers, TCM shops, or online; skip if unavailable",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "中药铺或线上，买不到就省略",
+          "alt_en": "TCM shop or online; skip if unavailable",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "酸枣仁",
+      "category": null,
+      "taboo_tags": [
+        "insomnia",
+        "allergy",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "lotus",
+      "zh": "莲子",
+      "en": "Lotus seeds",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市干货区的 dried lotus seeds；替代用板栗或白芸豆",
+          "alt_en": "Dried lotus seeds at Asian grocers; chestnuts or white beans as substitute",
+          "store_zh": "H Mart / 99 Ranch",
+          "store_en": "H Mart / 99 Ranch"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 dried lotus seeds；替代用板栗",
+          "alt_en": "Dried lotus seeds at Asian grocers; chestnuts as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/中药行的莲子；替代用板栗",
+          "alt_en": "Asian grocers and herb halls; chestnuts as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の蓮の実；代替は栗",
+          "alt_en": "Lotus seeds at Chinese grocery; chestnuts as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的莲子；替代用板栗",
+          "alt_en": "Asian grocers stock them; chestnuts as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的莲子，替代用板栗",
+          "alt_en": "Lotus seeds at an Asian grocer, or chestnuts",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "莲子",
+      "category": null,
+      "taboo_tags": [
+        "insomnia",
+        "diabetes",
+        "allergy",
+        "diarrhea",
+        "pregnancy",
+        "fever",
+        "menstruation"
+      ]
+    },
+    {
+      "id": "astragalus",
+      "zh": "黄芪",
+      "en": "Astragalus root",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺或亚洲超市汤料区；买不到就省略，用红枣 + 山药补足甘润",
+          "alt_en": "TCM shops or the soup section of Asian grocers; if missing, skip and lean on dates plus yam",
+          "store_zh": "中药铺 / 亚洲超市",
+          "store_en": "TCM shop / Asian grocer"
+        },
+        "eu": {
+          "alt_zh": "中医诊所药房或线上；买不到就省略",
+          "alt_en": "TCM clinic dispensary or online; skip if unavailable",
+          "store_zh": "中医诊所药房",
+          "store_en": "TCM clinic dispensary"
+        },
+        "apac": {
+          "alt_zh": "中药行/亚洲超市汤料区；买不到就省略",
+          "alt_en": "Chinese herb halls or Asian grocers; skip if unavailable",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb hall"
+        },
+        "jp": {
+          "alt_zh": "漢方薬局の黄芪（オウギ）；なければ省略",
+          "alt_en": "Ougi at kampo pharmacies; skip if unavailable",
+          "store_zh": "漢方薬局",
+          "store_en": "Kampo pharmacy"
+        },
+        "me": {
+          "alt_zh": "亚洲超市汤料区；买不到就省略",
+          "alt_en": "Asian grocers' soup aisle; skip if unavailable",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "中药铺，买不到就省略",
+          "alt_en": "TCM shop; skip if unavailable",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "黄芪",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "hypertension",
+        "insomnia"
+      ]
+    },
+    {
+      "id": "dongquai",
+      "zh": "当归",
+      "en": "Dong quai",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺或线上；买不到就省略，用生姜 + 黑糖达到同样的温热方向",
+          "alt_en": "TCM shops or online; if missing, skip and use ginger plus dark sugar for the same warming direction",
+          "store_zh": "中药铺 / 线上",
+          "store_en": "TCM shop / online"
+        },
+        "eu": {
+          "alt_zh": "中医诊所药房或线上；买不到就省略",
+          "alt_en": "TCM clinic dispensary or online; skip if unavailable",
+          "store_zh": "中医诊所药房",
+          "store_en": "TCM clinic dispensary"
+        },
+        "apac": {
+          "alt_zh": "中药行即有；买不到就省略",
+          "alt_en": "Chinese herb halls stock it; skip if unavailable",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb hall"
+        },
+        "jp": {
+          "alt_zh": "漢方薬局の当帰；なければ省略",
+          "alt_en": "Touki at kampo pharmacies; skip if unavailable",
+          "store_zh": "漢方薬局",
+          "store_en": "Kampo pharmacy"
+        },
+        "me": {
+          "alt_zh": "中药铺/亚洲超市；买不到就省略",
+          "alt_en": "TCM shops or Asian grocers; skip if unavailable",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        },
+        "generic": {
+          "alt_zh": "中药铺，买不到就省略",
+          "alt_en": "TCM shop; skip if unavailable",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "当归",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "menstruation"
+      ]
+    },
+    {
+      "id": "wintermelon",
+      "zh": "冬瓜",
+      "en": "Winter melon",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市的 winter melon；替代用西葫芦 courgette 或节瓜",
+          "alt_en": "Winter melon at Asian grocers; courgette or fuzzy melon as substitute",
+          "store_zh": "H Mart / 99 Ranch",
+          "store_en": "H Mart / 99 Ranch"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 winter melon；替代用 courgette",
+          "alt_en": "Winter melon at Asian grocers; courgette as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市/湿巴刹的冬瓜；替代用节瓜",
+          "alt_en": "Asian grocers and wet markets; fuzzy melon as substitute",
+          "store_zh": "亚洲超市 / 湿巴刹",
+          "store_en": "Asian grocer / wet market"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の冬瓜；代替はズッキーニ",
+          "alt_en": "Tougan at Chinese grocery; courgette as substitute",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocery"
+        },
+        "me": {
+          "alt_zh": "亚洲超市的 winter melon；替代用 courgette",
+          "alt_en": "Asian grocers stock it; courgette as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市的冬瓜，替代用西葫芦",
+          "alt_en": "Winter melon at an Asian grocer, or courgette",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "冬瓜",
+      "category": null,
+      "taboo_tags": [
+        "diarrhea",
+        "fever"
+      ]
+    },
+    {
+      "id": "porkrib",
+      "zh": "排骨",
+      "en": "Pork ribs",
+      "universal": true,
+      "local": {},
+      "note_zh": "清真饮食请换成牛肋条或鸡腿肉",
+      "note_en": "For Halal diets swap in beef ribs or chicken thighs",
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "fever",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "rice",
+      "zh": "粳米（短粒米）",
+      "en": "Short-grain rice",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "粳米",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "diarrhea",
+        "hypertension",
+        "diabetes",
+        "allergy",
+        "pregnancy",
+        "anticoagulant",
+        "menstruation",
+        "child",
+        "elderly"
+      ]
+    },
+    {
+      "id": "oats",
+      "zh": "燕麦",
+      "en": "Oats",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "燕麦",
+      "category": null,
+      "taboo_tags": [
+        "diabetes"
+      ]
+    },
+    {
+      "id": "shiitake",
+      "zh": "香菇",
+      "en": "Shiitake mushrooms",
+      "universal": true,
+      "local": {},
+      "note_zh": "亚洲超市或主流超市的鲜/干香菇都行",
+      "note_en": "Fresh or dried, from Asian or mainstream stores",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "香菇",
+      "category": null,
+      "taboo_tags": [
+        "fever"
+      ]
+    },
+    {
+      "id": "walnut",
+      "zh": "核桃仁",
+      "en": "Walnuts",
+      "universal": true,
+      "local": {},
+      "note_zh": "坚果过敏者请直接去掉",
+      "note_en": "Skip entirely if you have a nut allergy",
+      "whitelist": "proposed_uncertain",
+      "whitelist_hit": "核桃仁",
+      "category": null,
+      "taboo_tags": [
+        "allergy"
+      ]
+    },
+    {
+      "id": "chives",
+      "zh": "韭菜",
+      "en": "Garlic chives",
+      "universal": true,
+      "local": {},
+      "note_zh": "亚洲超市常见；没有就用小葱或蒜苗",
+      "note_en": "At Asian grocers; spring onion or leek greens work",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "韭菜",
+      "category": null,
+      "taboo_tags": [
+        "allergy"
+      ]
+    },
+    {
+      "id": "shrimp",
+      "zh": "虾仁",
+      "en": "Shrimp",
+      "universal": true,
+      "local": {},
+      "note_zh": "甲壳类过敏者去掉",
+      "note_en": "Omit if shellfish allergy",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "虾仁",
+      "category": null,
+      "taboo_tags": [
+        "allergy"
+      ]
+    },
+    {
+      "id": "sesame",
+      "zh": "黑芝麻",
+      "en": "Black sesame",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "黑芝麻",
+      "category": null,
+      "taboo_tags": [
+        "allergy",
+        "diarrhea",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "daikon",
+      "zh": "白萝卜",
+      "en": "Daikon radish",
+      "universal": true,
+      "local": {},
+      "note_zh": "亚洲超市或主流超市都常见",
+      "note_en": "Common in Asian and mainstream stores",
+      "whitelist": "proposed_in",
+      "whitelist_hit": "白萝卜",
+      "category": null,
+      "taboo_tags": [
+        "diabetes"
+      ]
+    },
+    {
+      "id": "celery",
+      "zh": "芹菜",
+      "en": "Celery",
+      "universal": true,
+      "local": {},
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "hypertension",
+        "diarrhea",
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "nori",
+      "zh": "紫菜",
+      "en": "Nori seaweed",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "紫菜",
+      "category": null,
+      "taboo_tags": [
+        "gout"
+      ]
+    },
+    {
+      "id": "tofu",
+      "zh": "嫩豆腐",
+      "en": "Silken tofu",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "豆腐",
+      "category": null,
+      "taboo_tags": [
+        "anticoagulant",
+        "gout"
+      ]
+    },
+    {
+      "id": "spinach",
+      "zh": "菠菜",
+      "en": "Spinach",
+      "universal": true,
+      "local": {},
+      "whitelist": "proposed_in",
+      "whitelist_hit": "菠菜",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "rose",
+      "zh": "干玫瑰花",
+      "en": "Dried rose buds",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市花草茶区、或中东超市的 edible rose buds",
+          "alt_en": "Asian tea aisle or edible rose buds at Middle Eastern grocers",
+          "store_zh": "H Mart / 中东超市",
+          "store_en": "H Mart / Middle Eastern grocer"
+        },
+        "eu": {
+          "alt_zh": "土耳其或中东超市的 edible rose buds（伊朗产常见）",
+          "alt_en": "Edible rose buds at Turkish or Middle Eastern grocers",
+          "store_zh": "Turkish grocer",
+          "store_en": "Turkish/Middle Eastern grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市花茶区；港式药材铺也有",
+          "alt_en": "Asian tea aisle; Chinese herb shops too",
+          "store_zh": "亚洲超市/药材铺",
+          "store_en": "Asian grocer / herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の乾燥バラ",
+          "alt_en": "Dried rose buds at Chinese grocers",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "中东超市香料区最常见",
+          "alt_en": "Common in Middle Eastern spice aisles",
+          "store_zh": "中东超市",
+          "store_en": "Middle Eastern grocer"
+        },
+        "generic": {
+          "alt_zh": "花草茶店或网购；买不到可省略",
+          "alt_en": "Tea shops or online; omit if unavailable",
+          "store_zh": "花草茶店",
+          "store_en": "Tea shop"
+        }
+      },
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "menstruation",
+        "insomnia",
+        "anticoagulant"
+      ]
+    },
+    {
+      "id": "bergamot",
+      "zh": "佛手（干品）",
+      "en": "Dried finger citron",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺或亚洲超市的干佛手片；没有就用新鲜柠檬皮 1 小片代替",
+          "alt_en": "Dried bergamot at herb shops; use a small strip of fresh lemon peel instead",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺；替代用柠檬皮",
+          "alt_en": "Herb shops; substitute lemon peel",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "中药行/凉茶铺常见",
+          "alt_en": "Common at Chinese herb shops",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店；なければレモンの皮で代用",
+          "alt_en": "Chinese grocer; otherwise lemon peel",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "不易买，直接用柠檬皮代替",
+          "alt_en": "Rarely stocked; use lemon peel",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "买不到用柠檬皮少量代替",
+          "alt_en": "Use a little lemon peel instead",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "佛手",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "malt",
+      "zh": "炒麦芽",
+      "en": "Toasted malt",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺或亚洲超市的炒麦芽；替代用麦茶包",
+          "alt_en": "Roasted malt at herb shops; barley tea bags work",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺；替代用大麦茶",
+          "alt_en": "Herb shops; barley tea as substitute",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "中药行或杂货店",
+          "alt_en": "Chinese herb shops or grocers",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店；代替は麦茶",
+          "alt_en": "Chinese grocer; barley tea instead",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "不易买，可省略",
+          "alt_en": "Hard to find; can omit",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "买不到就省略",
+          "alt_en": "Omit if unavailable",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "麦芽",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "plumflower",
+      "zh": "梅花（干）",
+      "en": "Dried plum blossom",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺或花草茶店；买不到直接用玫瑰花代替",
+          "alt_en": "TCM shop or herbal tea store; dried rose buds work instead",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": []
+    },
+    {
+      "id": "poria",
+      "zh": "茯苓",
+      "en": "Poria",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺的茯苓片；替代用山药 + 薏米",
+          "alt_en": "Poria slices at herb shops; yam plus job's tears as substitute",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺；替代用薏米",
+          "alt_en": "Herb shops; job's tears as substitute",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "中药行常见",
+          "alt_en": "Common at Chinese herb shops",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店；代替はハトムギ",
+          "alt_en": "Chinese grocer; job's tears instead",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "不易买，省略即可",
+          "alt_en": "Rarely stocked; omit",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "省略，用薏米代替",
+          "alt_en": "Omit and use job's tears",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "茯苓",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "diarrhea",
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "mulberry",
+      "zh": "干桑椹",
+      "en": "Dried mulberries",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中东超市或健康食品店的 dried mulberry",
+          "alt_en": "Dried mulberry at Middle Eastern grocers or health-food stores",
+          "store_zh": "中东超市/健康食品店",
+          "store_en": "Middle Eastern grocer"
+        },
+        "eu": {
+          "alt_zh": "土耳其超市的 dried mulberry（dut）",
+          "alt_en": "Dried mulberry (dut) at Turkish grocers",
+          "store_zh": "Turkish grocer",
+          "store_en": "Turkish grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市干货区",
+          "alt_en": "Asian dried-goods aisle",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の乾燥桑の実",
+          "alt_en": "Dried mulberry at Chinese grocers",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "中东超市很常见",
+          "alt_en": "Very common in Middle Eastern shops",
+          "store_zh": "中东超市",
+          "store_en": "Middle Eastern grocer"
+        },
+        "generic": {
+          "alt_zh": "替代用葡萄干（偏甜，量减半）",
+          "alt_en": "Use raisins instead, half the amount",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "桑椹",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "diabetes",
+        "allergy",
+        "diarrhea",
+        "anticoagulant"
+      ]
+    },
+    {
+      "id": "porkliver",
+      "zh": "猪肝",
+      "en": "Pork liver",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市或拉美超市的 pork liver",
+          "alt_en": "Pork liver at Asian or Latin grocers",
+          "store_zh": "亚洲/拉美超市",
+          "store_en": "Asian or Latin grocer"
+        },
+        "eu": {
+          "alt_zh": "肉铺 butcher 直接要 pig's liver（肝）",
+          "alt_en": "Ask the butcher for pig's liver",
+          "store_zh": "肉铺",
+          "store_en": "Butcher"
+        },
+        "apac": {
+          "alt_zh": "菜市场或超市肉柜",
+          "alt_en": "Wet market or supermarket counter",
+          "store_zh": "菜市场",
+          "store_en": "Wet market"
+        },
+        "jp": {
+          "alt_zh": "スーパーのレバーで可",
+          "alt_en": "Supermarket liver is fine",
+          "store_zh": "スーパー",
+          "store_en": "Supermarket"
+        },
+        "me": {
+          "alt_zh": "不易买；换鸡肝",
+          "alt_en": "Hard to find; use chicken liver",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "换鸡肝，做法一样",
+          "alt_en": "Use chicken liver the same way",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "猪肝",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "bamboo",
+      "zh": "淡竹茹",
+      "en": "Bamboo shavings (dan zhu ru)",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；买不到就省略，用百合 + 莲子走同一方向",
+          "alt_en": "TCM shop; if unavailable skip it and use lily bulb plus lotus seed",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_out",
+      "whitelist_hit": "淡竹茹",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "albizia",
+      "zh": "合欢花",
+      "en": "Albizia flower",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；买不到用玫瑰花 + 百合代替",
+          "alt_en": "TCM shop; substitute rose buds plus lily bulb",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_out",
+      "whitelist_hit": "合欢花",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "gardenia",
+      "zh": "栀子",
+      "en": "Gardenia fruit",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；买不到就省略，用绿豆 + 莲子心清热",
+          "alt_en": "TCM shop; if missing skip it and use mung bean plus lotus plumule",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "栀子",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "lotusplumule",
+      "zh": "莲子心",
+      "en": "Lotus plumule",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺或整颗莲子掰开取心；怕苦就减量",
+          "alt_en": "TCM shop, or crack whole lotus seeds and keep the green core; use less if bitter",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_out",
+      "whitelist_hit": "莲子心",
+      "category": null,
+      "taboo_tags": [
+        "hypertension"
+      ]
+    },
+    {
+      "id": "ophiopogon",
+      "zh": "麦冬",
+      "en": "Ophiopogon root",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；买不到用玉竹或干百合代替",
+          "alt_en": "TCM shop; substitute Solomon's seal or dried lily bulb",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_out",
+      "whitelist_hit": "麦冬",
+      "category": null,
+      "taboo_tags": [
+        "hypertension",
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "codonopsis",
+      "zh": "党参",
+      "en": "Codonopsis root",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺的党参；买不到用山药 + 红枣补甘味",
+          "alt_en": "Codonopsis at herb shops; yam plus dates as substitute",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺；替代用山药",
+          "alt_en": "Herb shops; yam as substitute",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "中药行/汤料档常见",
+          "alt_en": "Common at Chinese herb shops",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店；代替は山芋とナツメ",
+          "alt_en": "Chinese grocer; yam and dates instead",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "不易买，可省略",
+          "alt_en": "Rarely stocked; omit",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "省略，用山药红枣代替",
+          "alt_en": "Omit; use yam and dates",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "党参",
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "hypertension"
+      ]
+    },
+    {
+      "id": "taizishen",
+      "zh": "太子参",
+      "en": "Pseudostellaria root",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；买不到直接用党参或黄芪，减量一点",
+          "alt_en": "TCM shop; use codonopsis or astragalus at a smaller amount",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "fever",
+        "hypertension",
+        "insomnia"
+      ]
+    },
+    {
+      "id": "polygonatum",
+      "zh": "玉竹",
+      "en": "Solomon's seal",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺的玉竹片；替代用百合 + 雪梨",
+          "alt_en": "Polygonatum at herb shops; lily bulb plus pear instead",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺；替代用百合",
+          "alt_en": "Herb shops; lily bulb as substitute",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "中药行/汤料档",
+          "alt_en": "Chinese herb shops",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店；代替はユリ根",
+          "alt_en": "Chinese grocer; lily bulb instead",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "不易买，可省略",
+          "alt_en": "Rarely stocked; omit",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "省略，用百合代替",
+          "alt_en": "Omit; use lily bulb",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "玉竹",
+      "category": null,
+      "taboo_tags": [
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "dendrobium",
+      "zh": "石斛",
+      "en": "Dendrobium stem",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；价格偏高，买不到就用麦冬 + 玉竹",
+          "alt_en": "TCM shop (pricey); if not worth it, use ophiopogon plus Solomon's seal",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "石斛",
+      "category": null,
+      "taboo_tags": [
+        "diarrhea"
+      ]
+    },
+    {
+      "id": "purslane",
+      "zh": "干马齿苋",
+      "en": "Dried purslane",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中东超市的 dried purslane（与 mouloukhieh 同类）",
+          "alt_en": "Dried purslane at Middle Eastern grocers",
+          "store_zh": "中东超市",
+          "store_en": "Middle Eastern grocer"
+        },
+        "eu": {
+          "alt_zh": "土耳其/中东超市的 dried purslane",
+          "alt_en": "Dried purslane at Turkish or Middle Eastern grocers",
+          "store_zh": "土耳其超市",
+          "store_en": "Turkish grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市干货区的马齿苋干",
+          "alt_en": "Dried purslane in Asian dried-goods aisles",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の干しスベリヒユ",
+          "alt_en": "Dried purslane at Chinese grocers",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "中东超市常见",
+          "alt_en": "Common in Middle Eastern shops",
+          "store_zh": "中东超市",
+          "store_en": "Middle Eastern grocer"
+        },
+        "generic": {
+          "alt_zh": "买不到可省略",
+          "alt_en": "Omit if unavailable",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "马齿苋",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "luffa",
+      "zh": "丝瓜",
+      "en": "Luffa (sponge gourd)",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市的 luffa / 丝瓜；替代用西葫芦",
+          "alt_en": "Luffa at Asian grocers; courgette as substitute",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 luffa；替代用 courgette",
+          "alt_en": "Luffa at Asian grocers; courgette instead",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "菜市场很常见",
+          "alt_en": "Common in wet markets",
+          "store_zh": "菜市场",
+          "store_en": "Wet market"
+        },
+        "jp": {
+          "alt_zh": "スーパーのヘチマ（沖縄系）；代替はズッキーニ",
+          "alt_en": "Okinawan loofah; courgette instead",
+          "store_zh": "スーパー",
+          "store_en": "Supermarket"
+        },
+        "me": {
+          "alt_zh": "替代用西葫芦，口感接近",
+          "alt_en": "Use courgette; texture is close",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "用西葫芦代替",
+          "alt_en": "Use courgette",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": null,
+      "whitelist_hit": null,
+      "category": null,
+      "taboo_tags": [
+        "menstruation"
+      ]
+    },
+    {
+      "id": "couchgrass",
+      "zh": "白茅根",
+      "en": "Couch grass root",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺的白茅根；替代用玉米须 + 薏米",
+          "alt_en": "Couch grass root at herb shops; corn silk plus job's tears instead",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺；替代用薏米",
+          "alt_en": "Herb shops; job's tears instead",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "中药行或凉茶铺常见",
+          "alt_en": "Chinese herb shops or herbal tea shops",
+          "store_zh": "中药行",
+          "store_en": "Chinese herb shop"
+        },
+        "jp": {
+          "alt_zh": "中華食材店；代替はハトムギ",
+          "alt_en": "Chinese grocer; job's tears instead",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "不易买，可省略",
+          "alt_en": "Hard to find; omit",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "省略，用薏米代替",
+          "alt_en": "Omit; use job's tears",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "白茅根",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "hypertension"
+      ]
+    },
+    {
+      "id": "salvia",
+      "zh": "丹参",
+      "en": "Salvia root",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；买不到用山楂 + 玫瑰花（活血方向不变，但不要替代抗凝药）",
+          "alt_en": "TCM shop; substitute hawthorn plus rose buds — never a replacement for prescribed blood thinners",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_out",
+      "whitelist_hit": "丹参",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "anticoagulant",
+        "menstruation"
+      ]
+    },
+    {
+      "id": "hawthorn",
+      "zh": "山楂片",
+      "en": "Dried hawthorn slices",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "中药铺或亚洲超市的 dried hawthorn slices",
+          "alt_en": "Dried hawthorn slices at herb shops or Asian grocers",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "eu": {
+          "alt_zh": "中药铺/亚洲超市",
+          "alt_en": "Herb shops or Asian grocers",
+          "store_zh": "中药铺",
+          "store_en": "Herb shop"
+        },
+        "apac": {
+          "alt_zh": "超市干货区或中药行",
+          "alt_en": "Dried-goods aisle or Chinese herb shops",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店の干しサンザシ",
+          "alt_en": "Dried hawthorn at Chinese grocers",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "较少见，可省略",
+          "alt_en": "Rare; omit",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "买不到可省略",
+          "alt_en": "Omit if unavailable",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "山楂",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "anticoagulant",
+        "menstruation"
+      ]
+    },
+    {
+      "id": "woodear",
+      "zh": "黑木耳",
+      "en": "Wood ear mushroom",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市干货区的 wood ear / black fungus",
+          "alt_en": "Wood ear in the Asian dried-goods aisle",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市或中东超市干货区",
+          "alt_en": "Asian or Middle Eastern grocers",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "亚洲超市或杂货店常见",
+          "alt_en": "Asian grocers or general stores",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "jp": {
+          "alt_zh": "中華食材店のきくらげ",
+          "alt_en": "Dried wood ear at Chinese grocers",
+          "store_zh": "中華食材店",
+          "store_en": "Chinese grocer"
+        },
+        "me": {
+          "alt_zh": "亚洲超市干货区",
+          "alt_en": "Asian dried-goods aisle",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "generic": {
+          "alt_zh": "亚洲超市干货区，或网购",
+          "alt_en": "Asian grocers or online",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "木耳",
+      "category": null,
+      "taboo_tags": [
+        "anticoagulant",
+        "menstruation"
+      ]
+    },
+    {
+      "id": "peachkernel",
+      "zh": "桃仁",
+      "en": "Peach kernel",
+      "universal": false,
+      "local": {
+        "generic": {
+          "alt_zh": "中药铺；孕期与经量过多者不用；买不到就省略",
+          "alt_en": "TCM shop; avoid in pregnancy or heavy periods; skip if unavailable",
+          "store_zh": "中药铺",
+          "store_en": "TCM shop"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "桃仁",
+      "category": null,
+      "taboo_tags": [
+        "pregnancy",
+        "anticoagulant",
+        "menstruation"
+      ]
+    },
+    {
+      "id": "kumquat",
+      "zh": "金橘",
+      "en": "Kumquat",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲或拉美超市的 kumquat（冬季常见）",
+          "alt_en": "Kumquats at Asian or Latin grocers in season",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "eu": {
+          "alt_zh": "大型超市冬季有；替代用橙皮",
+          "alt_en": "Large supermarkets in season; orange zest instead",
+          "store_zh": "大型超市",
+          "store_en": "Supermarket"
+        },
+        "apac": {
+          "alt_zh": "菜市场很常见",
+          "alt_en": "Common in wet markets",
+          "store_zh": "菜市场",
+          "store_en": "Wet market"
+        },
+        "jp": {
+          "alt_zh": "スーパーのキンカン（冬）",
+          "alt_en": "Kumquats in winter",
+          "store_zh": "スーパー",
+          "store_en": "Supermarket"
+        },
+        "me": {
+          "alt_zh": "较少见，用橙皮少量代替",
+          "alt_en": "Rare; use a little orange zest",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "用橙皮少量代替",
+          "alt_en": "Use a little orange zest",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "金橘",
+      "category": null,
+      "taboo_tags": []
+    },
+    {
+      "id": "garland",
+      "zh": "茼蒿",
+      "en": "Garland chrysanthemum",
+      "universal": false,
+      "local": {
+        "na": {
+          "alt_zh": "亚洲超市的 tong ho（茼蒿）",
+          "alt_en": "Tong ho at Asian grocers",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "eu": {
+          "alt_zh": "亚洲超市的 garland chrysanthemum",
+          "alt_en": "Garland chrysanthemum at Asian grocers",
+          "store_zh": "亚洲超市",
+          "store_en": "Asian grocer"
+        },
+        "apac": {
+          "alt_zh": "菜市场很常见",
+          "alt_en": "Common in wet markets",
+          "store_zh": "菜市场",
+          "store_en": "Wet market"
+        },
+        "jp": {
+          "alt_zh": "スーパーの春菊でそのまま代用可",
+          "alt_en": "Spring chrysanthemum works directly",
+          "store_zh": "スーパー",
+          "store_en": "Supermarket"
+        },
+        "me": {
+          "alt_zh": "较少见，用菠菜代替",
+          "alt_en": "Rare; use spinach",
+          "store_zh": "—",
+          "store_en": "—"
+        },
+        "generic": {
+          "alt_zh": "用菠菜代替",
+          "alt_en": "Use spinach",
+          "store_zh": "—",
+          "store_en": "—"
+        }
+      },
+      "whitelist": "proposed_in",
+      "whitelist_hit": "茼蒿",
+      "category": null,
+      "taboo_tags": [
+        "anticoagulant"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ai_audited_at": "2026-12-01T04:33:19.158Z",
+  "model": "zhida-fast-1p5",
+  "id": "kumquat_peel_water",
+  "score": 72,
+  "verdict": "review",
+  "items": {
+    "cite": "warn",
+    "compliance": "pass",
+    "duplicate": "pass",
+    "safety": "warn",
+    "credibility": "pass"
+  },
+  "issues": [
+    {
+      "type": "cite",
+      "detail": "原帖讲抑郁营养，与金橘理气无关",
+      "fix": "换用有金橘或陈皮消食理气的来源"
+    },
+    {
+      "type": "safety",
+      "detail": "未写胃酸多、反酸者不喝的情况",
+      "fix": "注意补上胃酸多、反酸者别喝"
+    }
+  ],
+  "summary": "细节可执行，但原帖与理气不对应，安全提醒不全"
+}
