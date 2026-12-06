@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知味 ZhiWei · 中医食疗跨文化适配助手</title>
+<meta name="description" content="知味 ZhiWei：把知乎上的中医食疗经验，转化成外国人能看懂、能操作、买得到食材的本地化调理方案。">
+<link rel="stylesheet" href="assets/styles.css?v=1796550005">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03e27'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23fff8ee' font-family='serif'%3E味%3C/text%3E%3C/svg%3E">
+</head>
+<body data-lang="zh">
+
+<!-- ======================= 顶栏 ======================= -->
+<header class="topbar">
+  <a class="brand" href="#" id="brand-home">
+    <span class="seal">味</span>
+    <span class="brand-txt">
+      <b data-i18n="brand">知味</b>
+      <i>ZhiWei</i>
+    </span>
+  </a>
+  <div class="topbar-right">
+    <span class="demo-badge" data-i18n="demo_badge">演示版 · 预置语料</span>
+    <div class="lang-switch" role="group" aria-label="language">
+      <button type="button" data-lang-btn="zh" class="on">中文</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= 首页：输入 ======================= -->
+  <section id="view-input" class="view">
+    <div class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">知乎黑客松 S3 · 湾区共创季 · AI 出海赛道</p>
+      <h1 data-i18n-html="hero_title">不用等到生病，<br>才想起<em>好好吃饭</em>。</h1>
+      <p class="lede" data-i18n-html="hero_lede">说一句你现在的不舒服——或者只说「最近状态不对」——再选你所在的国家。<b>知味把知乎上真实的食疗经验，换成当地超市买得到、厨房做得出的做法。</b>每一条结论都能点回原帖。</p>
+    </div>
+
+    <form class="ask-card" id="ask-form" autocomplete="off">
+      <div class="field">
+        <label for="query" data-i18n-html="q_label">你最近感觉如何？<span>用大白话就行，不用懂中医</span></label>
+        <textarea id="query" rows="3" maxlength="160"
+          data-i18n-placeholder="q_placeholder"
+          placeholder="例如：一到冬天手脚冰凉，晚上钻进被窝半小时还是冷的。"></textarea>
+        <div class="examples" id="examples">
+          <span class="ex-label" data-i18n="ex_label">试试：</span>
+        </div>
+      </div>
+
+      <div class="field two-col">
+        <div>
+          <label data-i18n-html="c_label">你现在住在哪里？<span>决定我们给你找什么替代食材</span></label>
+          <div class="country-grid" id="country-grid" role="group" aria-label="country"></div>
+        </div>
+        <div>
+          <label data-i18n-html="d_label">饮食偏好 / 禁忌<span>可多选</span></label>
+          <div class="diet-list" id="diet-list" role="group" aria-label="diet"></div>
+        </div>
+      </div>
+
+      <div class="field submit-row">
+        <button class="btn primary" type="submit" id="btn-submit" data-i18n="cta">生成我的食疗方向</button>
+        <span class="hint" data-i18n="cta_hint">无需注册 · 几秒出结果 · 附原帖溯源</span>
+      </div>
+    </form>
+
+    <ol class="pipeline" id="pipeline-home" aria-hidden="true"></ol>
+
+    <!-- 没有不舒服也能用：直接去看榜单 -->
+    <div class="wellness-entry">
+      <button type="button" class="wellness-btn" id="btn-rank">
+        <span class="wb-ico">🍲</span>
+        <span class="wb-main">
+          <b data-i18n="rank_entry">没什么不舒服？看看大家最近在吃什么</b>
+          <i data-i18n="rank_entry_sub">按地区看热榜 · 每道都标了适合谁、谁要慎用</i>
+        </span>
+        <span class="wb-arrow">→</span>
+      </button>
+    </div>
+    <p class="tiny" data-i18n-html="corpus_note"></p>
+  </section>
+
+  <!-- ======================= 热榜（无状态也能逛） ======================= -->
+  <section id="view-rank" class="view" hidden>
+    <div class="result-top">
+      <button class="btn ghost" id="btn-rank-back" type="button">← 回到输入</button>
+      <div class="query-echo">
+        <span class="qe-label" data-i18n="rank_label">大家都在吃</span>
+        <span class="qe-text" data-i18n="rank_title">本周食疗热榜</span>
+      </div>
+    </div>
+
+    <div class="rank-note" id="rank-note"></div>
+    <div class="rank-switch" id="rank-switch"></div>
+    <div class="rank-list" id="rank-list"></div>
+
+    <div class="disclaimer-box" style="margin-top:18px">
+      <span class="di">!</span>
+      <p>榜单只是「别人在吃什么」，不是推荐你吃。<b>每道方子都对应某一类体质或状态</b>，点进去能看到它适合谁、什么人要慎用。有明确不适、正在服药、怀孕或哺乳的，请先问医生。</p>
+    </div>
+  </section>
+
+  <!-- ======================= 结果页 ======================= -->
+  <section id="view-result" class="view" hidden>
+    <div class="result-top">
+      <button class="btn ghost" id="btn-back" type="button" data-i18n="back">← 换一个描述</button>
+      <div class="query-echo">
+        <span class="qe-label" data-i18n="qe_label">你的描述</span>
+        <span class="qe-text" id="qe-text"></span>
+        <span class="qe-where" id="qe-where"></span>
+      </div>
+      <button class="btn ghost" id="btn-print" type="button" data-i18n="print">打印 / 存为 PDF</button>
+      <div class="print-meta" id="print-meta"></div>
+    </div>
+
+    <ol class="pipeline" id="pipeline-result"></ol>
+
+    <div class="read-card" id="read-card"></div>
+
+    <div class="result-grid">
+      <div class="col-main">
+        <div class="col-title">
+          <h2 data-i18n="plan_title">为你生成的食疗方向</h2>
+          <span class="ct-sub" id="plan-sub"></span>
+        </div>
+        <div id="plan-col"></div>
+      </div>
+      <aside class="col-side" id="side-col"></aside>
+    </div>
+
+    <div class="disclaimer-box">
+      <span class="di">!</span>
+      <p data-i18n-html="disclaimer_box"></p>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <span data-i18n="colophon_left">知味 ZhiWei · 队名：五味 · 知乎黑客松 S3 湾区共创季（澳门高校站）</span>
+    <span data-i18n="colophon_right">预置语料为示例摘要 + 原帖链接，遵循合理引用原则</span>
+    <span title="内容治理后台需在演示机本地运行（含 AI 抽取与人工复检）" style="color:var(--muted);border-bottom:1px dashed var(--line);cursor:help">内容后台（路演现场演示）</span>
+  </div>
+</main>
+
+<!-- ======================= 固定免责声明 ======================= -->
+<div class="disclaimer-bar" role="note">
+  <div class="inner">
+    <span class="tag" data-i18n="bar_tag">免责声明</span>
+    <span data-i18n="bar_text">本内容为健康科普与饮食文化参考，不构成医疗诊断、治疗或用药建议。如有不适请咨询专业医师。</span>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/data-extra.js"></script>
+<script src="assets/data-admin.js"></script>
+<!-- 生产库（人工签字通过的内容）。由 tools/build-web-data.js 生成；加载后会覆盖 data.js -->
+<script src="assets/data-prod.js"></script>
+<script src="assets/lexicon.js?v=1796550005"></script>
+    <script src="assets/app.js?v=1796550005"></script>
+
+  <!-- 打不开时自己说原因：样式或脚本没加载，直接告诉用户该怎么做 -->
+  <div id="boot-guard" style="display:none;margin:24px auto;max-width:720px;padding:18px 20px;
+       border:2px solid #c8452a;border-radius:12px;background:#fff5f1;color:#7a2a18;
+       font:14px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+    <b style="font-size:15px;display:block;margin-bottom:6px">页面没加载完整</b>
+    <div id="boot-guard-why"></div>
+  </div>
+  <script>
+  (function () {
+    function show(why) {
+      var box = document.getElementById("boot-guard");
+      var t = document.getElementById("boot-guard-why");
+      if (!box || !t) return;
+      t.innerHTML = why;
+      box.style.display = "block";
+      var head = document.querySelector(".topbar");
+      if (head && head.parentNode) head.parentNode.insertBefore(box, head.nextSibling);
+      else document.body.insertBefore(box, document.body.firstChild);
+    }
+    function check() {
+      var cssOk = false;
+      try { cssOk = document.styleSheets && document.styleSheets.length > 0; } catch (e) { }
+      var dataOk = !!(window.ZW && window.ZW.conditions && window.ZW.conditions.length);
+      if (cssOk && dataOk) return;
+
+      var inZip = /\.zip[\\/]/i.test(location.pathname) || /Temp\d*_/i.test(location.pathname);
+      if (inZip) {
+        show("<b>你是在压缩包里直接双击打开的。</b>压缩包里的文件是「只读临时解压」，" +
+             "样式和脚本取不到，所以页面是白底裸字。<br><br>" +
+             "正确做法：<br>① 右键压缩包 → <b>全部解压缩</b>（解压到普通文件夹）<br>" +
+             "② 进文件夹，双击 <b>启动前台.bat</b>");
+        return;
+      }
+      if (!cssOk && !dataOk) {
+        show("<b>assets 目录没跟着页面一起。</b>请确认解压后的文件夹里，" +
+             "index.html 和 assets 文件夹在同一层。<br><br>" +
+             "最稳的方式：回到上级目录，双击 <b>启动前台.bat</b>。");
+        return;
+      }
+      if (!dataOk) {
+        show("<b>数据文件没加载。</b>assets/data-prod.js 可能缺失或损坏。<br><br>" +
+             "建议重新解压一次压缩包，或双击 <b>启动前台.bat</b>。");
+      }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check);
+    else check();
+  })();
+  </script>
+</body>
+</html>
