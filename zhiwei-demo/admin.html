@@ -1425,5 +1425,241 @@
 })();
 </script>
 
+
+
+
+
+
+
+
+<!-- ================= 人视角简化 ================= -->
+<style>
+  /* —— 列表：一行一个，别让人读小作文 —— */
+  .rv-list { gap: 6px !important; }
+  .rv-item {
+    padding: 9px 12px 9px 13px !important;
+    border-left: 3px solid #e6dcc9 !important;
+    border-radius: 10px !important;
+    position: relative;
+  }
+  .rv-item[data-risk="high"] { border-left-color: #b03e27 !important; }
+  .rv-item[data-risk="mid"]  { border-left-color: #a97a22 !important; }
+  .rv-item[data-risk="low"]  { border-left-color: #3d6b57 !important; }
+  .rv-item .t { font-size: 13px !important; line-height: 1.45 !important; }
+  .rv-item .m { margin-top: 4px !important; gap: 5px !important; }
+  .rv-item .rv-badge { font-size: 10.5px !important; padding: 1px 7px !important; }
+  /* 「点击展开 / 展开中 / 涉及 N 项」这类徽章是噪音，只保留前两个 */
+  .rv-item:not(.on) .m .rv-badge:nth-child(n+3) { display: none !important; }
+  .rv-item.on .m .rv-badge:nth-child(n+4) { display: none !important; }
+
+  /* —— 展开区：标题小、行距紧、标签左对齐 —— */
+  .rv-item.on { padding-bottom: 10px !important; }
+  .rv-item.on .blk {
+    padding: 9px 11px !important; margin-bottom: 7px !important;
+    background: #fffdf8 !important; border-radius: 9px !important;
+  }
+  .rv-item.on .blk h5 {
+    font-size: 12.5px !important; margin: 0 0 5px !important;
+    color: #8f2f1d !important; letter-spacing: .02em;
+  }
+  .rv-item.on .blk .kv {
+    display: flex; gap: 8px; align-items: baseline;
+    font-size: 12.5px !important; line-height: 1.65 !important; margin: 2px 0 !important;
+  }
+  .rv-item.on .blk .kv > b {
+    flex: 0 0 58px; color: #8a7f70; font-weight: 600; font-size: 11.5px;
+  }
+  .rv-item.on .blk .kv > span { flex: 1; min-width: 0; }
+  .rv-item.on ul.iss { margin: 4px 0 0 0 !important; padding-left: 16px !important; font-size: 12.5px !important; }
+  .rv-item.on ul.iss li { margin: 3px 0; line-height: 1.6; }
+
+  /* —— 长文字折叠 —— */
+  details.zwx-fold { margin: 3px 0; }
+  details.zwx-fold > summary {
+    cursor: pointer; list-style: none; color: #8a7f70; font-size: 11.5px;
+    padding: 1px 0; user-select: none;
+  }
+  details.zwx-fold > summary::-webkit-details-marker { display: none; }
+  details.zwx-fold > summary::before { content: "▸ "; }
+  details.zwx-fold[open] > summary::before { content: "▾ "; }
+  details.zwx-fold > summary:hover { color: #b03e27; }
+
+  /* —— 操作区吸附到底部 —— */
+  .zwx-act {
+    position: sticky; bottom: 0; z-index: 3;
+    margin-top: 6px; padding: 10px 0 2px;
+    background: linear-gradient(rgba(255,253,248,0), #fffdf8 35%);
+    border-top: 1px dashed #e6dcc9;
+  }
+  .zwx-act input { font-size: 13px !important; }
+  .zwx-act .btn, .zwx-act button { font-size: 13px !important; }
+
+  /* —— 顶部说明：收起来 —— */
+  details.zwx-help { margin: 8px 0 12px; }
+  details.zwx-help > summary {
+    cursor: pointer; font-size: 12px; color: #8a7f70; list-style: none;
+    display: inline-block; padding: 3px 10px; border: 1px solid #e6dcc9; border-radius: 999px; background: #fffdf8;
+  }
+  details.zwx-help > summary::-webkit-details-marker { display: none; }
+  details.zwx-help[open] > summary { color: #b03e27; border-color: #e0c6b8; }
+  details.zwx-help > div { margin-top: 8px; font-size: 12.5px; color: #6f6558; line-height: 1.8; }
+
+  /* —— 抽检明细：长结论折叠成一行 —— */
+  .zwx-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+<script>
+(function () {
+  "use strict";
+  if (window.__ZWX_SIMPLE__) return;
+  window.__ZWX_SIMPLE__ = true;
+
+  var FOLD_OVER = 40;   /* 超过这么多字就折叠，只留一句预览 */
+
+  function shortText(s, n) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n) + "…" : s;
+  }
+
+  /* 把长文本塞进 details */
+  function foldNode(node) {
+    if (!node || node.__zwxFolded) return;
+    var text = (node.textContent || "").trim();
+    if (text.length <= FOLD_OVER) return;
+    node.__zwxFolded = true;
+    var d = document.createElement("details");
+    d.className = "zwx-fold";
+    var sum = document.createElement("summary");
+    sum.textContent = shortText(text, FOLD_OVER) + " （展开原文）";
+    var body = document.createElement("div");
+    body.style.marginTop = "4px";
+    body.style.color = "#4a4238";
+    while (node.firstChild) body.appendChild(node.firstChild);
+    d.appendChild(sum);
+    d.appendChild(body);
+    node.appendChild(d);
+  }
+
+  function simplifyItem(item) {
+    if (!item || item.__zwxSimp) return;
+    item.__zwxSimp = true;
+
+    /* 风险色条 */
+    var badges = item.querySelectorAll(".rv-badge");
+    var risk = "";
+    for (var i = 0; i < badges.length; i++) {
+      var t = (badges[i].textContent || "").trim();
+      if (t === "高风险") risk = "high";
+      else if (t === "中风险") risk = "mid";
+      else if (t === "低风险") risk = "low";
+    }
+    item.setAttribute("data-risk", risk || "low");
+
+    /* 折叠每个区块里的长值 */
+    var kvs = item.querySelectorAll(".kv");
+    Array.prototype.forEach.call(kvs, function (kv) {
+      var kids = kv.children || [];
+      for (var j = kids.length - 1; j >= 0; j--) {
+        if (kids[j].tagName && kids[j].tagName.toLowerCase() === "span") { foldNode(kids[j]); break; }
+      }
+    });
+
+    /* ④ 依据链接：整块默认收起 */
+    var h5s = item.querySelectorAll("h5");
+    Array.prototype.forEach.call(h5s, function (h) {
+      var label = (h.textContent || "");
+      if (label.indexOf("依据") < 0) return;
+      var blk = h.parentNode;
+      if (blk.__zwxFolded) return;
+      blk.__zwxFolded = true;
+      var d = document.createElement("details");
+      d.className = "zwx-fold";
+      var sum = document.createElement("summary");
+      sum.textContent = "依据与链接（要核对再点开）";
+      var body = document.createElement("div");
+      body.style.marginTop = "6px";
+      Array.prototype.slice.call(blk.childNodes).forEach(function (n) {
+        if (n !== h) body.appendChild(n);
+      });
+      h.style.display = "none";
+      d.appendChild(sum);
+      d.appendChild(body);
+      blk.appendChild(d);
+      blk.style.background = "#f7f4ec";
+    });
+
+    /* 操作块吸附 */
+    var ops = item.querySelectorAll(".blk");
+    if (ops.length) {
+      var last = ops[ops.length - 1];
+      if (/你的操作|操作/.test((last.textContent || "").slice(0, 20))) last.classList.add("zwx-act");
+    }
+  }
+
+  function run() {
+    /* 顶部说明折叠 */
+    var pane = document.getElementById("paneReview");
+    if (pane && !pane.__zwxHelp) {
+      var subs = [];
+      Array.prototype.forEach.call(pane.getElementsByTagName("p"), function (p) {
+        var c = " " + (p.className || "") + " ";
+        if (c.indexOf(" p-sub ") >= 0 || c.indexOf(" rv-sub ") >= 0) subs.push(p);
+      });
+      if (subs.length) {
+        var d = document.createElement("details");
+        d.className = "zwx-help";
+        var s = document.createElement("summary");
+        s.textContent = "ⓘ 这个页面怎么用";
+        var body = document.createElement("div");
+        Array.prototype.slice.call(subs).forEach(function (p) {
+          body.appendChild(p.cloneNode(true));
+          p.style.display = "none";
+        });
+        d.appendChild(s);
+        d.appendChild(body);
+        subs[0].parentNode.insertBefore(d, subs[0]);
+        pane.__zwxHelp = true;
+      }
+    }
+
+    /* 队列项 */
+    var list = document.getElementById("rvList");
+    if (list) {
+      Array.prototype.forEach.call(list.querySelectorAll(".rv-item"), simplifyItem);
+    }
+
+    /* 最近裁决：整块收起，免得抢视线 */
+    var audit = document.getElementById("rvAudit");
+    if (audit && !audit.__zwxFolded && audit.parentNode) {
+      audit.__zwxFolded = true;
+      var wrap = document.createElement("details");
+      wrap.className = "zwx-fold";
+      var sm = document.createElement("summary");
+      sm.textContent = "最近裁决记录（只读）";
+      var b = document.createElement("div");
+      b.style.marginTop = "6px";
+      audit.parentNode.insertBefore(wrap, audit);
+      wrap.appendChild(sm);
+      wrap.appendChild(b);
+      b.appendChild(audit);
+    }
+  }
+
+  /* 盯着渲染变化反复应用 */
+  function watch() {
+    ["rvList", "rvAudit"].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (!n || n.__zwxWatch) return;
+      n.__zwxWatch = true;
+      if (typeof MutationObserver !== "function") return;
+      try { new MutationObserver(function () { setTimeout(run, 0); }).observe(n, { childList: true, subtree: true }); } catch (e) { }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(function () { watch(); run(); }, 300); });
+  setTimeout(function () { watch(); run(); }, 900);
+  setTimeout(function () { watch(); run(); }, 2000);
+  setTimeout(function () { watch(); run(); }, 3500);
+})();
+</script>
+
 </body>
 </html>
