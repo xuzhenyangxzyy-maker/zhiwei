@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>知味 ZhiWei · 中医食疗跨文化适配助手</title>
 <meta name="description" content="知味 ZhiWei：把知乎上的中医食疗经验，转化成外国人能看懂、能操作、买得到食材的本地化调理方案。">
-<link rel="stylesheet" href="assets/styles.css?v=1797069143">
+<link rel="stylesheet" href="assets/styles.css?v=1797070258">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03e27'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23fff8ee' font-family='serif'%3E味%3C/text%3E%3C/svg%3E">
 </head>
 <body data-lang="zh">
@@ -68,6 +68,7 @@
     <ol class="pipeline" id="pipeline-home" aria-hidden="true"></ol>
 
     <!-- 没有不舒服也能用：直接去看榜单 -->
+    <div class="browse-entry" style="margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="browse.html" style="font-size:13.5px;color:var(--vermilion);text-decoration:none;border-bottom:1px dashed var(--line)">不知道怎么说？按身体状态浏览全部 29 个方向 →</a><span style="font-size:12px;color:var(--muted)">64 条已上刊方案 · 53 条可溯源来源 · 8 个地区适配</span></div>
     <div class="wellness-entry">
       <button type="button" class="wellness-btn" id="btn-rank">
         <span class="wb-ico">🍲</span>
@@ -150,14 +151,14 @@
   </div>
 </div>
 
-<script src="assets/data.js?v=1797069143"></script>
-<script src="assets/data-extra.js?v=1797069143"></script>
-<script src="assets/data-admin.js?v=1797069143"></script>
+<script src="assets/data.js?v=1797070258"></script>
+<script src="assets/data-extra.js?v=1797070258"></script>
+<script src="assets/data-admin.js?v=1797070258"></script>
 <!-- 生产库（人工签字通过的内容）。由 tools/build-web-data.js 生成；加载后会覆盖 data.js -->
-<script src="assets/data-prod.js?v=1797069143"></script>
-<script src="assets/lexicon.js?v=1797069143"></script>
-    <script src="assets/social-seed.js?v=1797069143"></script>
-  <script src="assets/app.js?v=1797069143"></script>
+<script src="assets/data-prod.js?v=1797070258"></script>
+<script src="assets/lexicon.js?v=1797070258"></script>
+    <script src="assets/social-seed.js?v=1797070258"></script>
+  <script src="assets/app.js?v=1797070258"></script>
 
   <!-- 打不开时自己说原因：样式或脚本没加载，直接告诉用户该怎么做 -->
   <div id="boot-guard" style="display:none;margin:24px auto;max-width:720px;padding:18px 20px;
@@ -199,7 +200,7 @@
         return;
       }
       if (!dataOk) {
-        show("<b>数据文件没加载。</b>assets/data-prod.js?v=1797069143 可能缺失或损坏。<br><br>" +
+        show("<b>数据文件没加载。</b>assets/data-prod.js?v=1797070258 可能缺失或损坏。<br><br>" +
              "建议重新解压一次压缩包，或双击 <b>启动前台.bat</b>。");
       }
     }
