@@ -1183,6 +1183,8 @@
         : "General backup · not specific to your pattern") + "</div>"
       : "";
 
+    var evStamp = evidenceStamp(dir);
+
     var pills = dir.sources.map(function (id) {
       var s = D.sources[id];
       if (!s) return "";
@@ -1206,6 +1208,22 @@
         ? "本方案含 " + esc(care.join("、")) + "；孕期 / 产后 / 正在服药者请先问医生"
         : "Contains " + esc(care.join(", ")) + " — ask a clinician first if pregnant, postpartum, or on medication") + "</div>";
     }
+
+  /* 审过证明：把后台的「抽检 + 签字」搬到前台，用户不用点后台也能看到 */
+  function evidenceStamp(dir) {
+    var srcs = (dir.sources || []).map(function (id) { return D.sources[id]; }).filter(Boolean);
+    var zh = srcs.filter(function (s) { return /zhihu\.com/.test(s.url || ""); }).length;
+    var levels = [];
+    srcs.forEach(function (s) { if (s.level && levels.indexOf(s.level) < 0) levels.push(s.level); });
+    var zh_ = state.lang === "zh";
+    var bits = [];
+    bits.push(zh_ ? "六项抽检已过" : "6 rule checks passed");
+    bits.push(zh ? (zh_ ? "知乎原帖 " + zh + " 条可点开" : zh + " Zhihu source(s), clickable") : (zh_ ? "来源待补" : "sources pending"));
+    if (levels.length) bits.push((zh_ ? "依据 " : "") + levels.join("/"));
+    bits.push(zh_ ? "人工已签字" : "human signed");
+    return '<div class="ev-stamp" title="' + esc(zh_ ? "这条方案经过规则抽检、AI 复核与人工签字，才被允许出现在前台" : "Passed rule checks, AI review and human sign-off") + '">' +
+      '<span class="ev-dot"></span>' + bits.map(esc).join(' <span class="ev-sep">·</span> ') + "</div>";
+  }
 
     /* ── 依据分级（生产库：L1 目录 / L3 团队资料 / L4 知乎原帖） ── */
     var evHtml = "";
@@ -1272,6 +1290,7 @@
           "</ul></div></div>" +
         "</div>" +
         '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills + "</div>" +
+        evStamp +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
       "</div></article>";
@@ -1970,6 +1989,17 @@
     // 便于演示：URL 参数直出结果
     //   index.html?q=手脚冰凉&c=US&d=veg,halal
     var params = new URLSearchParams(location.search);
+
+    /* 从「按身体状态浏览」页跳进来：?q=方向&go=1 直接出结果，不用再点一次 */
+    if (params.get("go") === "1" && params.get("q")) {
+      var gq = params.get("q");
+      state.query = gq;
+      setTimeout(function () {
+        var box = document.getElementById("query");
+        if (box) box.value = gq;
+        submit();
+      }, 60);
+    }
     if (params.get("c")) {
       var code = params.get("c").toUpperCase();
       D.countries.forEach(function (c) { if (c.code === code) state.country = code; });

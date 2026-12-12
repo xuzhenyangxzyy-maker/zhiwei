@@ -1003,3 +1003,19 @@ textarea#query:focus {
   .soc-btn, .cn-chip, .diet-chip, .wellness-btn { min-height: 40px; }
   body { padding-bottom: 116px; }
 }
+
+/* ================= 证据条：一条方案凭什么出现在这里 ================= */
+.ev-stamp {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin: 9px 0 2px; padding: 7px 11px;
+  background: #f2f7f3; border: 1px solid #d6e5da; border-radius: 9px;
+  font-size: 11.5px; color: #2f5445; line-height: 1.5;
+}
+.ev-stamp .ev-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #3d6b57; flex: 0 0 7px;
+  box-shadow: 0 0 0 3px rgba(61,107,87,.12);
+}
+.ev-stamp .ev-sep { color: #a9c3b3; }
+@media (max-width: 560px) {
+  .ev-stamp { font-size: 11px; padding: 6px 9px; gap: 4px; }
+}
