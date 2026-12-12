@@ -1290,7 +1290,6 @@
           "</ul></div></div>" +
         "</div>" +
         '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills + "</div>" +
-        evStamp +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
       "</div></article>";
