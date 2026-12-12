@@ -1530,6 +1530,7 @@
     if (!found) return;
     state.query = found.c.zh;
     state.report = buildReport(found.c.zh, found.c);   /* 指定证型，别再猜一次 */
+    state.report.fromRank = true;                      /* 从榜单进来：不假装用户描述过症状 */
     /* 保证点的那条排在最前 */
     state.report.directions = state.report.directions.sort(function (a, b) {
       return (a.id === id ? -1 : 0) - (b.id === id ? -1 : 0);
@@ -1643,6 +1644,29 @@
           esc(fmt(t("secondary"), { p: state.lang === "zh" ? r.secondary.zh : r.secondary.en })) + "</div>" : "") +
         dietNote +
       "</div>";
+
+    /* 从热榜点进来：用户没有描述过症状，所以不能摆出「你的描述」「匹配了几个关键词」。
+       改成第三人称：说明这道方子适合哪一类状态，而不是替用户下判断。 */
+    if (r.fromRank) {
+      var rankCond = L(cond, "pattern") || cond.zh;
+      $("#qe-text").textContent = (state.lang === "zh" ? "来自热榜 · " : "From the ranking · ") + rankCond;
+      $("#qe-where").textContent = state.lang === "zh"
+        ? "下面说明的是这一类状态，不是你的个人情况；想按自己的感受找，点左上角「换一个描述」"
+        : "This describes the pattern in general, not you personally. Use “New description” to search by your own words.";
+      var rcBox = $("#read-card");
+      if (rcBox) {
+        var cvBox = rcBox.querySelector(".convert");
+        if (cvBox) cvBox.parentNode.removeChild(cvBox);
+        var kwBox = rcBox.querySelector(".kw");
+        if (kwBox) kwBox.parentNode.removeChild(kwBox);
+        var popBox = rcBox.querySelector(".pop-banner");
+        if (popBox) popBox.parentNode.removeChild(popBox);
+        var lab = rcBox.querySelector(".rl-label");
+        if (lab) lab.textContent = state.lang === "zh" ? "这道方子适合的状态" : "Pattern this dish suits";
+        var sub2 = rcBox.querySelector(".rl-sub");
+        if (sub2) sub2.textContent = "";
+      }
+    }
 
     if (r.redFlag) {
       var note = document.getElementById("redflag-note");
