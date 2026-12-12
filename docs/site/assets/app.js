@@ -834,7 +834,7 @@
      · 通过 http 打开 → 走后端接口，数据存 data/social.json
      · 双击 file:// 打开 → 退回 localStorage（同一浏览器可见）
      ================================================================== */
-  var SOCIAL = { likes: {}, comments: {}, shares: {}, liked: {}, ready: false, online: false };
+  var SOCIAL = { likes: {}, comments: {}, shares: {}, liked: {}, like_country: {}, share_country: {}, ready: false, online: false };
 
   function visitorId() {
     var k = "zw_visitor";
@@ -862,6 +862,7 @@
       });
     });
     ["like_country", "share_country"].forEach(function (k) {
+      SOCIAL[k] = SOCIAL[k] || {};
       Object.keys(S[k] || {}).forEach(function (id) {
         SOCIAL[k][id] = SOCIAL[k][id] || {};
         Object.keys(S[k][id]).forEach(function (c) {
@@ -881,13 +882,19 @@
   }
 
   function loadSocial(cb) {
+    applySocialSeed();
     SOCIAL.online = socialOnline();
     if (!SOCIAL.online) {
-      /* 离线：读本地 */
+      /* 离线：读本地（seed 已经在上面铺过底，这里只叠加用户自己的操作） */
       try {
-        SOCIAL.likes = JSON.parse(localStorage.getItem("zw_likes") || "{}");
-        SOCIAL.comments = JSON.parse(localStorage.getItem("zw_comments") || "{}");
-        SOCIAL.shares = JSON.parse(localStorage.getItem("zw_shares") || "{}");
+        var ll = JSON.parse(localStorage.getItem("zw_likes") || "{}");
+        var lc = JSON.parse(localStorage.getItem("zw_comments") || "{}");
+        var ls = JSON.parse(localStorage.getItem("zw_shares") || "{}");
+        Object.keys(ll).forEach(function (k) { SOCIAL.likes[k] = Math.max(SOCIAL.likes[k] || 0, ll[k] || 0); });
+        Object.keys(ls).forEach(function (k) { SOCIAL.shares[k] = Math.max(SOCIAL.shares[k] || 0, ls[k] || 0); });
+        Object.keys(lc).forEach(function (k) {
+          if (!SOCIAL.comments[k] || !SOCIAL.comments[k].length) SOCIAL.comments[k] = lc[k];
+        });
         SOCIAL.liked = JSON.parse(localStorage.getItem("zw_liked_" + visitorId()) || "{}");
       } catch (e) { }
       SOCIAL.ready = true;
@@ -895,10 +902,25 @@
       return;
     }
     fetch(apiUrl("/api/social")).then(function (r) { return r.json(); }).then(function (r) {
+      /* 合并而不是覆盖：服务端返回空也不该把 seed 清掉，否则榜单会突然全是 0 */
       if (r && r.ok) {
-        SOCIAL.likes = r.likes || {};
-        SOCIAL.comments = r.comments || {};
-        SOCIAL.shares = r.shares || {};
+        ["likes", "shares"].forEach(function (k) {
+          Object.keys(r[k] || {}).forEach(function (id) {
+            SOCIAL[k][id] = Math.max(SOCIAL[k][id] || 0, r[k][id] || 0);
+          });
+        });
+        ["like_country", "share_country"].forEach(function (k) {
+          SOCIAL[k] = SOCIAL[k] || {};
+          Object.keys(r[k] || {}).forEach(function (id) {
+            SOCIAL[k][id] = SOCIAL[k][id] || {};
+            Object.keys(r[k][id] || {}).forEach(function (c) {
+              SOCIAL[k][id][c] = Math.max(SOCIAL[k][id][c] || 0, r[k][id][c] || 0);
+            });
+          });
+        });
+        Object.keys(r.comments || {}).forEach(function (id) {
+          if ((r.comments[id] || []).length) SOCIAL.comments[id] = r.comments[id];
+        });
       }
       try { SOCIAL.liked = JSON.parse(localStorage.getItem("zw_liked_" + visitorId()) || "{}"); } catch (e) { SOCIAL.liked = {}; }
       SOCIAL.ready = true;
@@ -1328,8 +1350,32 @@
   /* 药材名单：含这些的方子不进榜（浏览模式风险最高） */
   var HERB_WORDS = /当归|黄芪|党参|太子参|丹参|桃仁|麦冬|石斛|玉竹|酸枣仁|栀子|合欢|竹茹|莲子心|白茅根|马齿苋|山楂|茯苓|炒麦芽|佛手/;
 
+  /* 榜单和方案卡必须读同一份互动数据。
+     服务端返回的 __ZW_SOCIAL__ 优先（含真实点赞），没有就用本地 SOCIAL（含 demo seed）。 */
+  function mergedSocial() {
+    var out = { likes: {}, shares: {}, comments: {}, like_country: {}, share_country: {} };
+    function take(src) {
+      if (!src) return;
+      ["likes", "shares"].forEach(function (k) {
+        Object.keys(src[k] || {}).forEach(function (id) { out[k][id] = src[k][id]; });
+      });
+      ["like_country", "share_country"].forEach(function (k) {
+        Object.keys(src[k] || {}).forEach(function (id) {
+          out[k][id] = out[k][id] || {};
+          Object.keys(src[k][id] || {}).forEach(function (c) { out[k][id][c] = src[k][id][c]; });
+        });
+      });
+      Object.keys(src.comments || {}).forEach(function (id) {
+        out.comments[id] = (src.comments[id] || []).slice();
+      });
+    }
+    take(SOCIAL);                    /* demo seed + 用户本地操作 */
+    take(window.__ZW_SOCIAL__);      /* 服务端真实值覆盖 */
+    return out;
+  }
+
   function rankPlans(countryCode) {
-    var social = window.__ZW_SOCIAL__ || { likes: {}, shares: {}, comments: {}, like_country: {}, share_country: {} };
+    var social = mergedSocial();
     var all = [];
     D.conditions.forEach(function (c) {
       (c.directions || []).forEach(function (d) {
@@ -1654,13 +1700,12 @@
         ? "下面说明的是这一类状态，不是你的个人情况；想按自己的感受找，点左上角「换一个描述」"
         : "This describes the pattern in general, not you personally. Use “New description” to search by your own words.";
       var rcBox = $("#read-card");
-      if (rcBox) {
-        var cvBox = rcBox.querySelector(".convert");
-        if (cvBox) cvBox.parentNode.removeChild(cvBox);
-        var kwBox = rcBox.querySelector(".kw");
-        if (kwBox) kwBox.parentNode.removeChild(kwBox);
-        var popBox = rcBox.querySelector(".pop-banner");
-        if (popBox) popBox.parentNode.removeChild(popBox);
+      if (rcBox && rcBox.querySelector) {
+        [".convert", ".kw", ".pop-banner"].forEach(function (sel) {
+          var el = rcBox.querySelector(sel);
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+          else if (el && el.remove) el.remove();
+        });
         var lab = rcBox.querySelector(".rl-label");
         if (lab) lab.textContent = state.lang === "zh" ? "这道方子适合的状态" : "Pattern this dish suits";
         var sub2 = rcBox.querySelector(".rl-sub");
@@ -1782,6 +1827,16 @@
     showRank: function () { try { showRank(); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     openFromRank: function (id) { try { openFromRank(id); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     conditions: function () { return D.conditions.map(function (c) { return c.id + ":" + c.zh + "(" + c.directions.length + ")"; }); },
+    socialState: function () {
+      return {
+        seedLoaded: !!(window.ZW_SOCIAL_SEED && window.ZW_SOCIAL_SEED.likes),
+        seedKeys: window.ZW_SOCIAL_SEED && window.ZW_SOCIAL_SEED.likes ? Object.keys(window.ZW_SOCIAL_SEED.likes).length : 0,
+        socialKeys: Object.keys(SOCIAL.likes || {}).length,
+        online: SOCIAL.online,
+        sample: Object.keys(SOCIAL.likes || {}).slice(0, 3).map(function (k) { return k + "=" + SOCIAL.likes[k]; })
+      };
+    },
+    rank: function (code) { try { return rankPlans(code || "US"); } catch (e) { return []; } },
     plans: function (cid) {
       var c = D.conditions.filter(function (x) { return x.id === cid; })[0];
       return c ? c.directions.map(function (d) { return d.id + ":" + d.title_zh; }) : [];
