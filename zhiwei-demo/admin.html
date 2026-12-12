@@ -236,16 +236,43 @@
 
   <!-- 三个 tab：AI 抽取（主路径） / 人工检查（AI 抽查后的人签） / 抽检明细 -->
   <div class="tabs">
-    <button class="tab on" data-tab="import">AI 抽取</button>
+    <button class="tab on" data-tab="import">AI 抽检</button>
     <button class="tab" data-tab="review">人工检查 <span class="tab-badge" id="pendingBadge">0</span></button>
     <button class="tab" data-tab="audit">抽检明细</button>
   </div>
 
   <div id="paneImport">
 
+  <!-- ============ 抽样核查（主路径：从我们自己的库里抽） ============ -->
+  <section class="panel" id="samplePanel">
+    <h2>从库里抽样核查</h2>
+    <p class="p-sub">
+      我们的库是「很多病状 + 对应食疗方案」。库会腐烂：原帖会被删、法规会变。
+      所以点下面这个按钮，<b>从库里随机抽几条，实测两件事</b>：
+      写的是否合规、原帖是否还在。
+    </p>
+
+    <div class="row" style="margin-top:0;align-items:flex-end;gap:10px;flex-wrap:wrap">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)">
+        抽几条
+        <select id="smN" style="padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:#fff">
+          <option value="3">3 条</option>
+          <option value="5" selected>5 条</option>
+          <option value="8">8 条</option>
+        </select>
+      </label>
+      <button class="btn primary" id="btnSampling">开始抽检（约 15–30 秒）</button>
+      <span class="hint" id="smHint">抽完会逐条去知乎核原帖还在不在</span>
+    </div>
+
+    <div id="smMsg" class="msg"></div>
+    <div id="smResult"></div>
+  </section>
+
+
   <!-- ============ AI 抽取（主路径） ============ -->
   <section class="panel">
-    <h2>AI 抽取</h2>
+    <h2>新增内容（去知乎找新的）</h2>
     <p class="p-sub">
       填一个主题 → 系统去知乎检索素材 → 用直答抽成结构化候选 → **自动修正一遍** → 存进候选区。<br>
       抽出来的内容<b>不会直接上线</b>：要跑 <code>node tools/pipeline.js --by "你的名字"</code> 过六项抽检并签字，才会进生产库。
@@ -1223,5 +1250,97 @@
   });
 })();
 </script>
+
+<script>
+(function () {
+  "use strict";
+  var btn = document.getElementById("btnSampling");
+  if (!btn) return;
+  var msg = document.getElementById("smMsg");
+  var out = document.getElementById("smResult");
+  var hint = document.getElementById("smHint");
+
+  function say(t, kind) { if (msg) { msg.className = "msg " + (kind || ""); msg.textContent = t || ""; } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var STATE_CN = { ok: "原帖还在", dead: "原帖已删", unverifiable: "无法核验", "no-url": "无链接（团队资料）", external: "外部链接", "no-secret": "缺密钥", error: "核验失败", unknown: "未知" };
+  var VERDICT_CN = { pass: "通过", review: "待看", fail: "不通过" };
+
+  btn.addEventListener("click", function () {
+    var n = document.getElementById("smN").value;
+    btn.disabled = true;
+    out.innerHTML = "";
+    say("正在从库里抽样…");
+    if (hint) hint.textContent = "";
+    var seed = "s" + Date.now();
+
+    fetch("/api/audit/sample?n=" + n + "&seed=" + seed)
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) { say((res && res.error) || "抽样失败", "bad"); btn.disabled = false; return; }
+        say("已从 " + res.total + " 条里抽出 " + res.picked + " 条，开始逐条核来源…");
+        render(res.items);
+        /* 逐条实测来源存活 */
+        var i = 0;
+        function next() {
+          if (i >= res.items.length) { say("核查完成。来源实测结果已列在上面。", "ok"); btn.disabled = false; return; }
+          var it = res.items[i];
+          say("正在核第 " + (i + 1) + "/" + res.items.length + " 条：" + it.title);
+          fetch("/api/audit/live", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: it.id })
+          }).then(function (r) { return r.json(); }).then(function (live) {
+            update(live);
+            i++; setTimeout(next, 200);
+          }).catch(function () { i++; setTimeout(next, 200); });
+        }
+        next();
+      })
+      .catch(function (e) { say("请求失败：" + e.message, "bad"); btn.disabled = false; });
+  });
+
+  function render(items) {
+    out.innerHTML = '<div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0">' +
+      '<span class="pill">规则抽检</span><span class="pill">AI 复核</span><span class="pill">来源实测</span>' +
+      "</div>" + items.map(function (it, i) {
+      var r = it.rule && it.rule.verdict, a = it.ai && it.ai.verdict;
+      var rc = r === "pass" ? "pass" : (r === "fail" ? "fail" : "warn");
+      var ac = a === "pass" ? "pass" : (a === "fail" ? "fail" : "warn");
+      return '<div class="rv-item" id="sm-' + esc(it.id) + '" style="cursor:default">' +
+        '<div class="t">' + (i + 1) + ". " + esc(it.title) + "</div>" +
+        '<div class="m">' +
+        '<span class="rv-badge ' + rc + '">规则 ' + esc(VERDICT_CN[r] || r || "—") + "</span>" +
+        '<span class="rv-badge ' + ac + '">AI ' + esc(VERDICT_CN[a] || a || "—") + "</span>" +
+        '<span class="rv-badge" data-live="' + esc(it.id) + '">来源核验中…</span>' +
+        (it.ai && it.ai.summary ? '<span class="rv-badge">' + esc(String(it.ai.summary).slice(0, 26)) + "…</span>" : "") +
+        "</div>" +
+        '<div class="live-detail" style="display:none;margin-top:8px;font-size:12px;color:#6f6558"></div>' +
+        "</div>";
+    }).join("");
+  }
+
+  function update(live) {
+    if (!live || !live.ok) return;
+    var card = document.getElementById("sm-" + live.id);
+    if (!card) return;
+    var badge = card.querySelector('[data-live="' + live.id + '"]');
+    if (badge) {
+      badge.textContent = "来源：" + live.alive + " 活 / " + live.dead + " 死";
+      badge.className = "rv-badge " + (live.dead > 0 ? "fail" : (live.alive > 0 ? "pass" : "warn"));
+    }
+    var det = card.querySelector(".live-detail");
+    if (det) {
+      det.style.display = "block";
+      det.innerHTML = (live.sources || []).map(function (s) {
+        return '<div style="margin:2px 0">' +
+          '<b>' + esc(STATE_CN[s.state] || s.state) + "</b> · " + esc(String(s.title).slice(0, 28)) +
+          (s.note ? ' <span style="color:#8a7f70">' + esc(s.note) + "</span>" : "") +
+          "</div>";
+      }).join("") || "<div>没有来源</div>";
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
