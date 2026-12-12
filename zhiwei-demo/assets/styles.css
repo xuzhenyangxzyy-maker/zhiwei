@@ -997,3 +997,9 @@ textarea#query:focus {
 }
 .rk-cmtn { color: #a99a8a; margin-left: 6px; font-size: 10.5px; }
 @media print { .rk-cmt { background: #fafafa !important; } }
+/* 移动端修正 */
+@media (max-width: 620px) {
+  textarea#query, input, select { font-size: 16px !important; }
+  .soc-btn, .cn-chip, .diet-chip, .wellness-btn { min-height: 40px; }
+  body { padding-bottom: 116px; }
+}

@@ -1,9 +1,9 @@
 /* 由 tools/build-web-data.js 自动生成，请勿手改。
    数据来源：dict/production（生产库，只含人工签字通过的条目）
-   生成时间：2026-12-01T07:02:22.197Z */
+   生成时间：2026-12-12T08:51:02.422Z */
 window.ZW = {
  "_schema": "prod-v1",
- "_built_at": "2026-12-01T07:02:22.197Z",
+ "_built_at": "2026-12-12T08:51:02.422Z",
  "_source": {
   "promoted_at": "2026-12-01T04:33:19.266Z",
   "promoted_by": "团队手工补地区数据（代签）",
@@ -2568,6 +2568,206 @@ window.ZW = {
     "燕麦"
    ],
    "url": "https://zhuanlan.zhihu.com/p/2010449029264328106?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "zh-astragalus_codonopsis_porridge": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "黄芪怎么吃？",
+   "title_en": "黄芪怎么吃？",
+   "author": "心若白莲",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "黄芪的吃法与搭配，对应粥里的主料",
+   "excerpt_en": "黄芪的吃法与搭配，对应粥里的主料",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/21546825"
+  },
+  "zh-yam_lotus_chicken": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "气虚体质在中药、食疗和生活方式上该如何调理?有哪些禁忌? - 知乎",
+   "title_en": "气虚体质在中药、食疗和生活方式上该如何调理?有哪些禁忌? - 知乎",
+   "author": "徐灿耀医生",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "这条原帖是该方案的社区依据，点开可核对原文与配伍逻辑。",
+   "excerpt_en": "The community thread behind this plan — open to check the original reasoning.",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/2077775761897952509/answer/2077782902826348861?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "zh-jobtears_adzuki_soup": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "帮忙推荐一个靠谱的中医帮忙调理身体,好吗? - 知乎",
+   "title_en": "帮忙推荐一个靠谱的中医帮忙调理身体,好吗? - 知乎",
+   "author": "大黄黄连",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "这条原帖是该方案的社区依据，点开可核对原文与配伍逻辑。",
+   "excerpt_en": "The community thread behind this plan — open to check the original reasoning.",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/13440212859/answer/2055053299699672783?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "zh-wintermelon_peel_soup": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "怎么样可以调理痰湿体质? - 知乎",
+   "title_en": "怎么样可以调理痰湿体质? - 知乎",
+   "author": "食养事务所",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "这条原帖是该方案的社区依据，点开可核对原文与配伍逻辑。",
+   "excerpt_en": "The community thread behind this plan — open to check the original reasoning.",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/394866555/answer/1933680841608921745?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "zh-spinach_tofu_soup": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "便秘应该怎么缓解?吃什么好? - 知乎",
+   "title_en": "便秘应该怎么缓解?吃什么好? - 知乎",
+   "author": "好药师",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "这条原帖是该方案的社区依据，点开可核对原文与配伍逻辑。",
+   "excerpt_en": "The community thread behind this plan — open to check the original reasoning.",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/430497305/answer/1589941082?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "zh-peel_hawthorn_drink": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "新会陈皮可以泡水喝吗？泡水喝有什么好处？",
+   "title_en": "新会陈皮可以泡水喝吗？泡水喝有什么好处？",
+   "author": "貓太年",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "陈皮怎么泡、和什么搭，回答里有实操",
+   "excerpt_en": "陈皮怎么泡、和什么搭，回答里有实操",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/639528245"
+  },
+  "zh-sesame_paste": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "黑芝麻比白芝麻贵，是不是营养也比白芝麻丰富？",
+   "title_en": "黑芝麻比白芝麻贵，是不是营养也比白芝麻丰富？",
+   "author": "专亻",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "问的是芝麻本身的差别，做法与用量在回答里",
+   "excerpt_en": "问的是芝麻本身的差别，做法与用量在回答里",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/2025342467059331467"
+  },
+  "zh-mulberry_goji_tea": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "清甜解渴的枸杞桑葚茶如何冲泡？",
+   "title_en": "清甜解渴的枸杞桑葚茶如何冲泡？",
+   "author": "哄哄",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "直接对应这道茶的做法",
+   "excerpt_en": "直接对应这道茶的做法",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/636515323"
+  },
+  "zh-roasted_rice_porridge": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "脾胃虚寒如何调理? - 知乎",
+   "title_en": "脾胃虚寒如何调理? - 知乎",
+   "author": "部落小率",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "这条原帖是该方案的社区依据，点开可核对原文与配伍逻辑。",
+   "excerpt_en": "The community thread behind this plan — open to check the original reasoning.",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/44480324/answer/1892675934190031577?utm_medium=openapi_platform&utm_source=b38f6831b176"
+  },
+  "zh-yam_lotus_porridge": {
+   "kind": "zhihu",
+   "level": "L4",
+   "title_zh": "怎么调理肠胃呀,就是那种肚子里进寒气的那种? - 知乎",
+   "title_en": "怎么调理肠胃呀,就是那种肚子里进寒气的那种? - 知乎",
+   "author": "中国反流",
+   "meta_zh": "知乎 · 社区经验",
+   "meta_en": "Zhihu · community thread",
+   "excerpt_zh": "这条原帖是该方案的社区依据，点开可核对原文与配伍逻辑。",
+   "excerpt_en": "The community thread behind this plan — open to check the original reasoning.",
+   "tags_zh": [
+    "知乎原帖",
+    "社区经验"
+   ],
+   "tags_en": [
+    "Zhihu",
+    "community"
+   ],
+   "url": "https://www.zhihu.com/question/1972078192136288239/answer/2111832885804132162?utm_medium=openapi_platform&utm_source=b38f6831b176"
   }
  },
  "conditions": [
@@ -4276,7 +4476,8 @@ window.ZW = {
      "sources": [
       "t1",
       "lz-011",
-      "lz-012"
+      "lz-012",
+      "zh-yam_lotus_porridge"
      ],
      "evidence": [
       {
@@ -4310,6 +4511,14 @@ window.ZW = {
        "title": "药食同源目录 ×4：山药、莲子、小米、红枣",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-yam_lotus_porridge",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "怎么调理肠胃呀,就是那种肚子里进寒气的那种? - 知乎",
+       "url": "https://www.zhihu.com/question/1972078192136288239/answer/2111832885804132162?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -5136,7 +5345,8 @@ window.ZW = {
      ],
      "sources": [
       "t2",
-      "lz-020"
+      "lz-020",
+      "zh-mulberry_goji_tea"
      ],
      "evidence": [
       {
@@ -5162,6 +5372,14 @@ window.ZW = {
        "title": "药食同源目录 ×3：干桑椹、枸杞、桂圆（龙眼干）",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-mulberry_goji_tea",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "清甜解渴的枸杞桑葚茶如何冲泡？",
+       "url": "https://www.zhihu.com/question/636515323",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -6144,7 +6362,8 @@ window.ZW = {
       "If cold and fever persist, blood pressure is clearly abnormal, or other obvious discomfort occurs, see a doctor promptly."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-astragalus_codonopsis_porridge"
      ],
      "evidence": [
       {
@@ -6162,6 +6381,14 @@ window.ZW = {
        "title": "药食同源目录 ×4：黄芪、党参、红枣、粳米（短粒米）",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-astragalus_codonopsis_porridge",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "黄芪怎么吃？",
+       "url": "https://www.zhihu.com/question/21546825",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -6234,7 +6461,8 @@ window.ZW = {
       "If fever persists, clear discomfort occurs after eating, or allergy-like symptoms appear, see a doctor promptly."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-yam_lotus_chicken"
      ],
      "evidence": [
       {
@@ -6252,6 +6480,14 @@ window.ZW = {
        "title": "药食同源目录 ×4：鸡肉、山药、莲子、生姜",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-yam_lotus_chicken",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "气虚体质在中药、食疗和生活方式上该如何调理?有哪些禁忌? - 知乎",
+       "url": "https://www.zhihu.com/question/2077775761897952509/answer/2077782902826348861?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -6829,7 +7065,8 @@ window.ZW = {
       "See a doctor promptly for marked swelling or reduced urine output."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-jobtears_adzuki_soup"
      ],
      "evidence": [
       {
@@ -6847,6 +7084,14 @@ window.ZW = {
        "title": "药食同源目录 ×3：薏米、赤小豆、陈皮",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-jobtears_adzuki_soup",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "帮忙推荐一个靠谱的中医帮忙调理身体,好吗? - 知乎",
+       "url": "https://www.zhihu.com/question/13440212859/answer/2055053299699672783?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -6915,7 +7160,8 @@ window.ZW = {
       "See a doctor at once for swelling with breathlessness or waking short of breath."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-wintermelon_peel_soup"
      ],
      "evidence": [
       {
@@ -6933,6 +7179,14 @@ window.ZW = {
        "title": "药食同源目录 ×3：冬瓜、陈皮、生姜",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-wintermelon_peel_soup",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "怎么样可以调理痰湿体质? - 知乎",
+       "url": "https://www.zhihu.com/question/394866555/answer/1933680841608921745?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -8363,7 +8617,8 @@ window.ZW = {
       "See a doctor for constipation with pain, bleeding or weight loss."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-spinach_tofu_soup"
      ],
      "evidence": [
       {
@@ -8381,6 +8636,14 @@ window.ZW = {
        "title": "药食同源目录 ×3：菠菜、嫩豆腐、黑芝麻",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-spinach_tofu_soup",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "便秘应该怎么缓解?吃什么好? - 知乎",
+       "url": "https://www.zhihu.com/question/430497305/answer/1589941082?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -8733,7 +8996,8 @@ window.ZW = {
       "See a doctor for ongoing poor appetite with weight loss."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-peel_hawthorn_drink"
      ],
      "evidence": [
       {
@@ -8751,6 +9015,14 @@ window.ZW = {
        "title": "药食同源目录 ×2：陈皮、山楂片",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-peel_hawthorn_drink",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "新会陈皮可以泡水喝吗？泡水喝有什么好处？",
+       "url": "https://www.zhihu.com/question/639528245",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -9293,7 +9565,8 @@ window.ZW = {
       "Skip the sugar entirely if you watch weight or blood sugar."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-sesame_paste"
      ],
      "evidence": [
       {
@@ -9311,6 +9584,14 @@ window.ZW = {
        "title": "药食同源目录 ×2：黑芝麻、粳米（短粒米）",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-sesame_paste",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "黑芝麻比白芝麻贵，是不是营养也比白芝麻丰富？",
+       "url": "https://www.zhihu.com/question/2025342467059331467",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -9376,7 +9657,8 @@ window.ZW = {
       "If you notice an obvious bleeding tendency (such as bleeding gums or bruising), an allergic reaction, or a fever that won't go away, stop drinking it and go to a hospital."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-mulberry_goji_tea"
      ],
      "evidence": [
       {
@@ -9394,6 +9676,14 @@ window.ZW = {
        "title": "药食同源目录 ×2：干桑椹、枸杞",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-mulberry_goji_tea",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "清甜解渴的枸杞桑葚茶如何冲泡？",
+       "url": "https://www.zhihu.com/question/636515323",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -9477,7 +9767,8 @@ window.ZW = {
       "Children and older adults dehydrate fast — do not rely on food alone."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-roasted_rice_porridge"
      ],
      "evidence": [
       {
@@ -9495,6 +9786,14 @@ window.ZW = {
        "title": "药食同源目录 ×2：粳米（短粒米）、生姜",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-roasted_rice_porridge",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "脾胃虚寒如何调理? - 知乎",
+       "url": "https://www.zhihu.com/question/44480324/answer/1892675934190031577?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
@@ -9564,7 +9863,8 @@ window.ZW = {
       "If you have a long-standing poor appetite, marked weight loss or persistent digestive discomfort, do not rely on this porridge alone—see a doctor."
      ],
      "sources": [
-      "t1"
+      "t1",
+      "zh-yam_lotus_porridge"
      ],
      "evidence": [
       {
@@ -9582,6 +9882,14 @@ window.ZW = {
        "title": "药食同源目录 ×3：山药、莲子、粳米（短粒米）",
        "url": null,
        "original": false
+      },
+      {
+       "id": "e-zh-yam_lotus_porridge",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "怎么调理肠胃呀,就是那种肚子里进寒气的那种? - 知乎",
+       "url": "https://www.zhihu.com/question/1972078192136288239/answer/2111832885804132162?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",

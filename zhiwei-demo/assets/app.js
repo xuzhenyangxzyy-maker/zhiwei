@@ -58,7 +58,7 @@
       plan_title: "为你生成的食疗方向",
       plan_sub: "共 {n} 个方向 · 食材已按当地超市适配",
       disclaimer_box: "<strong>免责声明：</strong>本内容为健康科普与饮食文化参考，不构成医疗诊断、治疗或用药建议。所有方案只描述食材与饮食方向，不涉及剂量、用药与疗效承诺。如有不适请咨询专业医师。",
-      colophon_left: "知味 ZhiWei · 队名：五味 · 知乎黑客松 S3 湾区共创季（澳门高校站）",
+      colophon_left: "知味 ZhiWei · 队名：五味 · 知乎黑客松 S3 湾区共创季",
       colophon_right: "预置语料为示例摘要 + 原帖链接，遵循合理引用原则",
       bar_tag: "免责声明",
       bar_text: "本内容为健康科普与饮食文化参考，不构成医疗诊断、治疗或用药建议。如有不适请咨询专业医师。",
@@ -851,6 +851,35 @@
     return location.protocol === "http:" || location.protocol === "https:";
   }
 
+  /* 演示基数：让榜单和方案卡都有真实的量级。
+     来源见 assets/social-seed.js，线上模式会被服务端数据覆盖（服务端也含同一份 seed）。 */
+  function applySocialSeed() {
+    var S = window.ZW_SOCIAL_SEED;
+    if (!S) return;
+    ["likes", "shares"].forEach(function (k) {
+      Object.keys(S[k] || {}).forEach(function (id) {
+        SOCIAL[k][id] = Math.max(SOCIAL[k][id] || 0, S[k][id] || 0);
+      });
+    });
+    ["like_country", "share_country"].forEach(function (k) {
+      Object.keys(S[k] || {}).forEach(function (id) {
+        SOCIAL[k][id] = SOCIAL[k][id] || {};
+        Object.keys(S[k][id]).forEach(function (c) {
+          SOCIAL[k][id][c] = Math.max(SOCIAL[k][id][c] || 0, S[k][id][c] || 0);
+        });
+      });
+    });
+    Object.keys(S.comments || {}).forEach(function (id) {
+      var have = SOCIAL.comments[id] || [];
+      var seen = {};
+      have.forEach(function (c) { seen[(c.text || "") + (c.country || "")] = 1; });
+      (S.comments[id] || []).forEach(function (c) {
+        if (!seen[(c.text || "") + (c.country || "")]) have.push(c);
+      });
+      SOCIAL.comments[id] = have;
+    });
+  }
+
   function loadSocial(cb) {
     SOCIAL.online = socialOnline();
     if (!SOCIAL.online) {
@@ -909,7 +938,7 @@
         '<span class="soc-lb">' + esc(zh ? "有人试过吗" : "comments") + "</span></button>" +
       '<button class="soc-btn" data-share="' + esc(id) + '" title="' + esc(zh ? "分享动作数，不代表对方一定发出去了" : "share actions") + '">' +
         '<span class="soc-ico">↗</span>' +
-        (shareCount(id) ? '<span class="soc-n">' + shareCount(id) + "</span>" : "") +
+        '<span class="soc-n">' + shareCount(id) + "</span>" +
         '<span class="soc-lb">' + esc(zh ? "分享" : "share") + "</span></button>" +
       '<div class="cmt-panel" id="cmt-' + esc(id) + '" hidden>' +
         '<div class="cmt-list">' + commentHtml(id) + "</div>" +
@@ -1478,6 +1507,21 @@
       console.error(err);
     }
   });
+  /* 从榜单跳进来时的轻提示，避免「点了没反应」的错觉 */
+  function rankToast(id) {
+    var el = document.getElementById("rv-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "rv-toast";
+      el.className = "rv-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = (state.lang === "zh" ? "已定位到这道方子：先看上面的「身体状况」，方子在下面" : "Jumped to this dish — body pattern above, recipes below");
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
+
   function openFromRank(id) {
     var found = null;
     D.conditions.forEach(function (c) {
@@ -1505,15 +1549,22 @@
 
     renderResult();
 
-    /* 高亮被点的那一条，并滚到它 */
+    /* 高亮被点的那一条 */
     var card = document.querySelector('[data-plan="' + id + '"]');
     if (card) {
       card.classList.add("from-rank");
-      card.scrollIntoView({ block: "center", behavior: "smooth" });
       setTimeout(function () { card.classList.remove("from-rank"); }, 2600);
+    }
+
+    /* 从榜单点进来，先让人看到「这属于什么身体状况」，再往下看方子。
+       以前直接滚到方子卡，用户以为页面上根本没有身体状况那一块。 */
+    var rc = document.getElementById("read-card");
+    if (rc && rc.scrollIntoView) {
+      rc.scrollIntoView({ block: "start", behavior: "smooth" });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    rankToast(id);
   }
 
   function showRank() {
