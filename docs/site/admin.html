@@ -3,173 +3,341 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>知味 · 内容治理后台（只读演示）</title>
+<title>知味 · 内容治理后台（演示）</title>
 <style>
-  :root{--paper:#f6f1e6;--card:#fffdf8;--card2:#fbf8f1;--ink:#1e1a15;--ink2:#4a4238;--muted:#8a7f70;
-        --line:#e6dcc9;--verm:#b03e27;--verm2:#8f2f1d;--jade:#3d6b57;--gold:#a97a22;--soft:#f6e6e0;--sj:#e6efe9}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);
-       font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-  .bar{background:#26211c;color:#f0e8da;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .bar b{font-size:17px}
-  .bar .tag{background:var(--verm);padding:3px 10px;border-radius:20px;font-size:12px}
-  .bar .sp{flex:1}
-  .bar a{color:#f0e8da;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4);font-size:13px}
-  .ro{background:#3a4a41;color:#dfeee6}
-  .wrap{max-width:1240px;margin:0 auto;padding:20px 22px 60px}
-  .lede{background:var(--sj);border:1px solid #cfe0d6;border-radius:12px;padding:14px 18px;margin:0 0 18px;font-size:13.5px;color:#2b4a3c}
-  .lede b{color:var(--jade)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-  .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .st .n{font-size:24px;font-family:"Songti SC","Noto Serif SC",serif;color:var(--verm)}
-  .st .l{font-size:12px;color:var(--muted);margin-top:2px}
-  .cols{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
-  @media(max-width:900px){.cols{grid-template-columns:1fr}}
-  .queue{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .queue h3{margin:0;padding:12px 16px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);font-weight:600}
-  .qi{padding:11px 14px;border-bottom:1px solid #f0e9dc;cursor:pointer}
-  .qi:hover{background:var(--card2)}
-  .qi.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--verm)}
-  .qi .t{font-weight:600;font-size:13.5px;line-height:1.5}
-  .qi .m{font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;gap:8px}
-  .lv{color:var(--verm)}
-  .detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-height:520px}
-  .detail h2{margin:0 0 4px;font-size:19px}
-  .sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
-  .blk{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px;background:var(--card2)}
-  .blk h4{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
-  .blk p{margin:0 0 6px;font-size:13px;color:var(--ink2)}
-  .kv{font-size:12.5px;color:var(--muted);margin-top:6px}
-  .iss{display:inline-block;background:#f7e7e1;color:#8f2f1d;border-radius:6px;padding:2px 8px;font-size:11.5px;margin:2px 6px 2px 0}
-  .ok{color:var(--jade)}
-  .op{border:2px dashed var(--line);background:#fff}
-  .op input[type=text]{width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
-  .btn{border:0;border-radius:8px;padding:9px 18px;font-size:13.5px;cursor:pointer;font-weight:600}
-  .btn.p{background:var(--jade);color:#fff}
-  .btn.d{background:#fff;color:#96321f;border:1.5px solid #96321f}
-  .btn:disabled{opacity:.55;cursor:not-allowed}
-  .note{margin-top:10px;font-size:12.5px;color:var(--verm)}
-  .foot{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}
+:root{--paper:#f6f1e6;--card:#fffdf8;--card2:#fbf8f1;--ink:#1e1a15;--ink2:#4a4238;--muted:#8a7f70;
+--line:#e6dcc9;--verm:#b03e27;--jade:#3d6b57;--gold:#a97a22;--soft:#f6e6e0;--sj:#e6efe9;--bad:#96321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.bar{background:#26211c;color:#f0e8da;padding:0 20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:56px}
+.bar b{font-size:16px;margin-right:10px}
+.tab{padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:13.5px;color:#c9bda9}
+.tab.on{background:var(--verm);color:#fff}
+.bar .sp{flex:1}
+.bar a{color:#f0e8da;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4);font-size:12.5px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.note{background:var(--sj);border:1px solid #cfe0d6;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#2b4a3c}
+.note b{color:var(--jade)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.st .n{font-size:22px;font-family:"Songti SC",serif;color:var(--verm);line-height:1.2}
+.st .l{font-size:11.5px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.queue{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:76vh;overflow-y:auto}
+.queue h3{margin:0;padding:11px 14px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.qi{padding:10px 13px;border-bottom:1px solid #f0e9dc;cursor:pointer}
+.qi:hover{background:var(--card2)}
+.qi.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--verm)}
+.qi .t{font-weight:600;font-size:13px;line-height:1.45}
+.qi .m{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:7px;flex-wrap:wrap}
+.done{opacity:.55}
+.badge{border-radius:20px;padding:1px 8px;font-size:10.5px}
+.b-pass{background:#e6efe9;color:#2f5445}
+.b-rej{background:#f7e2dc;color:#96321f}
+.b-def{background:#f7edd8;color:#8a6a1e}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:480px}
+.detail h2{margin:0 0 3px;font-size:18px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+.blk{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:10px;background:var(--card2)}
+.blk h4{margin:0 0 6px;font-size:13px}
+.blk p{margin:0 0 5px;font-size:12.5px;color:var(--ink2)}
+.kv{font-size:12px;color:var(--muted);margin-top:4px}
+.iss{display:inline-block;background:#f7e7e1;color:#8f2f1d;border-radius:6px;padding:1px 7px;font-size:11px;margin:2px 5px 2px 0}
+.op{border:2px dashed var(--line);background:#fff}
+.op input{width:170px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;margin:2px 8px 8px 0}
+.btn{border:0;border-radius:8px;padding:8px 15px;font-size:13px;cursor:pointer;font-weight:600;margin-right:6px}
+.btn.p{background:var(--jade);color:#fff}
+.btn.d{background:#fff;color:var(--bad);border:1.5px solid var(--bad)}
+.btn.g{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-size:12.5px;color:var(--verm);margin-top:8px;min-height:18px}
+.log{margin-top:14px;font-size:12px;color:var(--muted)}
+.log li{margin:3px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid #f0e9dc;text-align:left;vertical-align:top}
+.tbl th{background:var(--card2);color:var(--muted);font-weight:600;font-size:11.5px;position:sticky;top:0}
+.v-pass{color:#2f5445;font-weight:600}
+.v-review{color:#8a6a1e;font-weight:600}
+.v-fail{color:#96321f;font-weight:600}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.sample code{background:var(--card2);padding:2px 6px;border-radius:5px;font-size:12px}
+.foot{margin-top:18px;font-size:11.5px;color:var(--muted);text-align:center}
+.hidden{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#2b2620;color:#f4ecdd;
+padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.22s;z-index:99;pointer-events:none;max-width:80vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="bar">
   <b>知味 ZhiWei · 内容治理后台</b>
-  <span class="tag ro">只读演示</span>
+  <span class="tab on" data-tab="review">人工检查</span>
+  <span class="tab" data-tab="audit">抽检明细</span>
+  <span class="tab" data-tab="extract">AI 抽取</span>
   <span class="sp"></span>
   <a href="./index.html">← 回到产品</a>
 </div>
 
 <div class="wrap">
-  <div class="lede">
-    <b>这是只读快照。</b>数据取自 <span id="savedAt"></span> 的真实队列，页面结构与线上后台一致：
-    左侧待人工复检的条目，右侧是「现在什么样 / AI 发现了什么 / AI 改了什么 / 依据在哪」。
-    真实后台的写操作（通过、驳回、署名发布、AI 抽取）需要在本机运行，评审期间不开放写入，以免演示数据被改动。
+  <div class="note" id="banner">
+    <b>演示模式。</b>这里的操作会真实生效，但记录只存在你这台设备的浏览器里（localStorage），不会写服务器。
+    真实后台跑在本机 Node 服务上，数据落盘、可回溯；静态站没有后端，所以用这个方式让评审能点得动。
   </div>
 
   <div class="stats" id="stats"></div>
 
-  <div class="cols">
-    <div class="queue">
-      <h3 id="qhead">待人工复检</h3>
-      <div id="qlist"></div>
+  <!-- 人工检查 -->
+  <div id="panel-review">
+    <div class="cols">
+      <div class="queue">
+        <h3 id="qhead"></h3>
+        <div id="qlist"></div>
+      </div>
+      <div class="detail" id="detail"></div>
     </div>
-    <div class="detail" id="detail"></div>
+    <div class="log">
+      <b>本次操作记录</b>（刷新仍在）
+      <ul id="loglist"></ul>
+      <button class="btn g" id="resetBtn" style="margin-top:6px">重置演示数据</button>
+    </div>
   </div>
 
-  <div class="foot">知味 ZhiWei · 五味队 · 知乎黑客松 S3 湾区共创季 · 本页为静态快照，不含任何写入接口</div>
+  <!-- 抽检明细 -->
+  <div id="panel-audit" class="hidden">
+    <div class="note" style="background:var(--card2);border-color:var(--line);color:var(--ink2)">
+      规则抽检六项 + AI 复核五项，逐条可查。这些是已经跑完的结果（静态数据，不会改）。
+    </div>
+    <div style="max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px">
+      <table class="tbl" id="auditTbl"></table>
+    </div>
+  </div>
+
+  <!-- AI 抽取 -->
+  <div id="panel-extract" class="hidden">
+    <div class="sample">
+      <h3 style="margin:0 0 6px;font-size:15px">AI 抽取</h3>
+      <p class="kv">这一步要调知乎检索与直答模型，需要密钥和网络，只在本机服务里跑。
+      下面是一次真实运行留下的输出（主题：<code id="sampleTopic"></code>）。</p>
+      <div id="sampleBox" style="margin-top:12px"></div>
+      <p class="kv" style="margin-top:14px">流程：知乎站内检索取原帖 → 直答模型抽成结构化条目 → 官方接口核验原帖存活 → 入候选库 → 走四道闸门。</p>
+    </div>
+  </div>
+
+  <div class="foot">知味 ZhiWei · 五味队 · 知乎黑客松 S3 湾区共创季 · 演示模式，数据仅保存在本机浏览器</div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-var DATA = {"items":[{"qid":"dup-2","type":"疑似重复","level":"high","title":"山药莲子小米粥 ⟷ 山药莲子小米粥","detail":"标题完全相同（标题相似 1，食材重合 0.75）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"山药莲子小米粥","symptom":"fatigue"},{"title":"山药莲子小米粥","symptom":"special_constitution"}],"ai":{"verdict":"review","score":70,"summary":"细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。","issues":["duplicate","cite"]},"repair":{"at":"2026-11-30","model":"zhida-fast-1p5","issues":["cite","safety"],"why":"素食者容易在热量和蛋白质上吃不够，这碗粥负责「吃得下、扛得住」，再配一个水煮蛋或豆腐，就更接近完整的一餐。传统上认为山药、莲子、小米搭配比较平和好消化。","cautions":["坚果过敏就别加坚果，换南瓜籽或直接不加。","若长期食欲差、体重明显下降或持续胃肠不适，别只靠这碗粥，及时就医检查。"],"steps":["莲子泡 1 小时，小米洗净。","加水 800 ml 小火煮 20 分钟。","下山药块再煮 10 分钟，撒一把坚果碎更顶饱。"]}},{"qid":"dup-3","type":"疑似重复","level":"high","title":"姜枣茶 ⟷ 姜枣茶","detail":"标题完全相同（标题相似 1，食材重合 0.67）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"姜枣茶","symptom":"special_constitution"},{"title":"姜枣茶","symptom":"general"}],"ai":{"verdict":"review","score":75,"summary":"食材做法频次可执行，但同名重复且来源标题对不上","issues":["duplicate","cite"]},"repair":null},{"qid":"dup-4","type":"疑似重复","level":"high","title":"山药小米粥 ⟷ 山药小米粥","detail":"标题完全相同（标题相似 1，食材重合 0.75）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"山药小米粥","symptom":"general"},{"title":"山药小米粥","symptom":"poor_appetite"}],"ai":{"verdict":"fail","score":55,"summary":"与另一条山药小米粥重复，安全提醒也不够","issues":["duplicate","safety"]},"repair":null},{"qid":"dup-5","type":"疑似重复","level":"high","title":"陈皮蜂蜜水 ⟷ 陈皮蜂蜜水","detail":"标题完全相同（标题相似 1，食材重合 1）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":[{"title":"陈皮蜂蜜水","symptom":"constipation"},{"title":"陈皮蜂蜜水","symptom":"poor_appetite"}],"ai":{"verdict":"fail","score":52,"summary":"配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。","issues":["duplicate","cite"]},"repair":null},{"qid":"wl-2","type":"目录归属待定","level":"high","title":"淡竹茹（疑似仅药用）","detail":"涉及方案：淡竹茹合欢汤","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"淡竹茹合欢汤","symptom":"liver_fire_mind"}],"ai":{"verdict":"fail","score":20,"summary":"含仅药用食材，违反食疗定位，安全性不通过。","issues":["safety","cite"]},"repair":{"at":"2026-11-30","model":"zhida-fast-1p5","issues":["safety","cite"],"why":"合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。","cautions":["孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。","情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"],"steps":["材料冲净，加 600 ml 水煮 15 分钟。","关火焖 5 分钟，加冰糖调味。"]}},{"qid":"wl-3","type":"目录归属待定","level":"high","title":"合欢花（疑似仅药用）","detail":"涉及方案：淡竹茹合欢汤、合欢栀子百合饮","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"淡竹茹合欢汤","symptom":"liver_fire_mind"},{"title":"合欢栀子百合饮","symptom":"liver_fire_heart"}],"ai":{"verdict":"fail","score":20,"summary":"含仅药用食材，违反食疗定位，安全性不通过。","issues":["safety","cite"]},"repair":{"at":"2026-11-30","model":"zhida-fast-1p5","issues":["safety","cite"],"why":"合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。","cautions":["孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。","情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"],"steps":["材料冲净，加 600 ml 水煮 15 分钟。","关火焖 5 分钟，加冰糖调味。"]}},{"qid":"wl-4","type":"目录归属待定","level":"high","title":"莲子心（疑似仅药用）","detail":"涉及方案：莲心麦冬粥","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"莲心麦冬粥","symptom":"liver_fire_heart"}],"ai":{"verdict":"fail","score":20,"summary":"两味仅药用食材入方，细节虽足但安全性不符","issues":["safety"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety"],"why":"莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。","cautions":["低血压、手脚常年冰凉的人，请先别喝。","若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"],"steps":["麦冬加水煮 10 分钟，取汁去渣。","用药汁加米煮成粥（约 25 分钟）。","关火前放莲心焖 3 分钟，苦味刚好。"]}},{"qid":"wl-6","type":"目录归属待定","level":"high","title":"丹参（疑似仅药用）","detail":"涉及方案：丹参山楂红枣茶","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":[{"title":"丹参山楂红枣茶","symptom":"blood_stasis"}],"ai":{"verdict":"fail","score":25,"summary":"含仅药用丹参，按规则safety=fail。","issues":["safety"]},"repair":null},{"qid":"chk-longan_sweet","type":"抽检待看","level":"high","title":"抽检不通过：桂圆红枣莲子甜汤","detail":"规则：fail 12/14　|　AI：review 62 分　|　AI 结论：甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"桂圆红枣莲子甜汤","symptom":"sleep"}],"ai":{"verdict":"review","score":62,"summary":"甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。","issues":[]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety"],"why":"如果喝不惯没味道的粥，甜汤是更容易坚持的做法——能长期坚持的饮食习惯才有意义。传统上认为桂圆、红枣、莲子搭配偏温润，适合当作睡前的小点心。","cautions":["容易上火、长痘或正处在口腔溃疡、咽喉肿痛期间，先别喝。","血糖偏高者不加糖；若喝后出现明显不适或血糖波动，请及时到医院就诊，不要用这道甜汤代替就医。"],"steps":["莲子泡 1 小时，先煮 25 分钟。","放红枣、桂圆再煮 10 分钟。","冰糖关火后加，睡前 1 小时喝小半碗。"]}},{"qid":"chk-plumflower_yam","type":"抽检待看","level":"high","title":"抽检不通过：梅花山药饮","detail":"规则：fail 11/14（安全性）　|　AI：fail 45 分（compliance）　|　AI 结论：做法完整，但「理气不伤胃」属功效表述；需改中性描述。　|　建议：改为食物搭配描述，删去理气说法","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"梅花山药饮","symptom":"liver_stomach"}],"ai":{"verdict":"fail","score":45,"summary":"做法完整，但「理气不伤胃」属功效表述；需改中性描述。","issues":["compliance"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety","cite"],"why":"传统上认为梅花理气又不伤胃，山药给脾胃垫一层「底」，适合情绪一波动就吃不下、胀气的人，有人反馈喝着比较舒服。","cautions":["胀得厉害时少量多次，别一次一大碗；对山药黏液易过敏的人处理时戴手套。","持续胃痛、黑便、呕血或体重明显下降，应尽快到医院就诊，不要用这道饮品代替就医。"],"steps":["山药去皮切片（戴手套，黏液容易痒），加 500 ml 水煮 15 分钟。","关火后放梅花和陈皮，焖 3 分钟再喝。"]}},{"qid":"chk-lotus_ophiopogon","type":"抽检待看","level":"high","title":"抽检不通过：莲心麦冬粥","detail":"规则：fail 8/14（可信度）　|　AI：fail 20 分（safety）　|　AI 结论：两味仅药用食材入方，细节虽足但安全性不符　|　建议：移除两味药或改食材","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"莲心麦冬粥","symptom":"liver_fire_heart"}],"ai":{"verdict":"fail","score":20,"summary":"两味仅药用食材入方，细节虽足但安全性不符","issues":["safety"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["safety"],"why":"莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。","cautions":["低血压、手脚常年冰凉的人，请先别喝。","若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"],"steps":["麦冬加水煮 10 分钟，取汁去渣。","用药汁加米煮成粥（约 25 分钟）。","关火前放莲心焖 3 分钟，苦味刚好。"]}},{"qid":"chk-shenqi_tea","type":"抽检待看","level":"high","title":"抽检不通过：参芪茶","detail":"规则：review 11/14（可信度、重复）　|　AI：fail 40 分（duplicate）　|　AI 结论：与疑似重复条目实为同一道参芪茶，判重复。　|　建议：删除本条或与疑似条目合并","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":[{"title":"参芪茶","symptom":"qi_deficiency"}],"ai":{"verdict":"fail","score":40,"summary":"与疑似重复条目实为同一道参芪茶，判重复。","issues":["duplicate"]},"repair":{"at":"2026-12-01","model":"zhida-fast-1p5","issues":["duplicate","cite"],"why":"太子参比人参温和很多，配黄芪、红枣，传统上常被当作日常茶饮，有人反馈喝着顺口。可以当普通茶喝，不承诺效果。","cautions":["感冒发热、喉咙痛时先别喝；对其中食材过敏者先别喝。高血压、失眠者不宜自行长期大量饮用，可先咨询医生。","若感冒发热或喉咙痛持续加重，或出现明显不适，应及时去医院就诊。"],"steps":["材料冲洗后放保温杯，加沸水焖 20 分钟。","可续水 2 次，红枣吃掉。"]}}],"stat":{"plans":64,"symptoms":29,"sources":44,"pending":76,"rule":{"review":26,"pass":56,"fail":7},"ai":{"review":41,"pass":22,"fail":26},"repairs":27,"savedAt":"2026-12-06 10:53"}};
-var S = DATA.stat, ITEMS = DATA.items, cur = 0;
+var D = {"pending":[{"qid":"dup-2","type":"疑似重复","level":"high","title":"山药莲子小米粥 ⟷ 山药莲子小米粥","detail":"标题完全相同（标题相似 1，食材重合 0.75）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":["山药莲子小米粥","山药莲子小米粥"],"ai":{"verdict":"review","score":70,"summary":"细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。","issues":["duplicate","cite"]},"repair":{"at":"2026-11-30","why":"素食者容易在热量和蛋白质上吃不够，这碗粥负责「吃得下、扛得住」，再配一个水煮蛋或豆腐，就更接近完整的一餐。传统上认为山药、莲子、小米搭配比较平和好消化。","cautions":["坚果过敏就别加坚果，换南瓜籽或直接不加。","若长期食欲差、体重明显下降或持续胃肠不适，别只靠这碗粥，及时就医检查。"],"steps":["莲子泡 1 小时，小米洗净。","加水 800 ml 小火煮 20 分钟。","下山药块再煮 10 分钟，撒一把坚果碎更顶饱。"]}},{"qid":"dup-3","type":"疑似重复","level":"high","title":"姜枣茶 ⟷ 姜枣茶","detail":"标题完全相同（标题相似 1，食材重合 0.67）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":["姜枣茶","姜枣茶"],"ai":{"verdict":"review","score":75,"summary":"食材做法频次可执行，但同名重复且来源标题对不上","issues":["duplicate","cite"]},"repair":null},{"qid":"dup-4","type":"疑似重复","level":"high","title":"山药小米粥 ⟷ 山药小米粥","detail":"标题完全相同（标题相似 1，食材重合 0.75）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":["山药小米粥","山药小米粥"],"ai":{"verdict":"fail","score":55,"summary":"与另一条山药小米粥重复，安全提醒也不够","issues":["duplicate","safety"]},"repair":null},{"qid":"dup-5","type":"疑似重复","level":"high","title":"陈皮蜂蜜水 ⟷ 陈皮蜂蜜水","detail":"标题完全相同（标题相似 1，食材重合 1）","action":"合并为一条（保留较完整的那个，另一条改成引用）","created":"2026-12-01","refs":["陈皮蜂蜜水","陈皮蜂蜜水"],"ai":{"verdict":"fail","score":52,"summary":"配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。","issues":["duplicate","cite"]},"repair":null},{"qid":"dup-6","type":"疑似重复","level":"low","title":"小米桂圆酸枣仁粥 ⟷ 酸枣仁小米桂圆糊","detail":"食材组合高度重合（标题相似 0.71，食材重合 1）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["小米桂圆酸枣仁粥","酸枣仁小米桂圆糊"],"ai":{"verdict":"review","score":85,"summary":"配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复","issues":["cite","duplicate"]},"repair":null},{"qid":"dup-7","type":"疑似重复","level":"low","title":"山药红枣鸡汤 ⟷ 山药鸡汤","detail":"食材组合高度重合（标题相似 0.5，食材重合 1）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["山药红枣鸡汤","山药鸡汤"],"ai":{"verdict":"pass","score":88,"summary":"食材做法清晰，注明发热咽痛先停，来源对得上","issues":[]},"repair":null},{"qid":"dup-8","type":"疑似重复","level":"low","title":"山药小米粥 ⟷ 小米山药粥","detail":"食材组合高度重合（标题相似 0.5，食材重合 1）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["山药小米粥","小米山药粥"],"ai":{"verdict":"fail","score":55,"summary":"与另一条山药小米粥重复，安全提醒也不够","issues":["duplicate","safety"]},"repair":null},{"qid":"dup-9","type":"疑似重复","level":"low","title":"蜂蜜雪梨水 ⟷ 蜂蜜蒸雪梨","detail":"食材组合高度重合（标题相似 0.5，食材重合 1）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["蜂蜜雪梨水","蜂蜜蒸雪梨"],"ai":{"verdict":"fail","score":52,"summary":"配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。","issues":["duplicate","cite"]},"repair":null},{"qid":"dup-10","type":"疑似重复","level":"low","title":"参芪茶 ⟷ 参芪红枣茶","detail":"食材组合高度重合（标题相似 0.33，食材重合 1）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["参芪茶","参芪红枣茶"],"ai":{"verdict":"fail","score":40,"summary":"与疑似重复条目实为同一道参芪茶，判重复。","issues":["duplicate"]},"repair":{"at":"2026-12-01","why":"太子参比人参温和很多，配黄芪、红枣，传统上常被当作日常茶饮，有人反馈喝着顺口。可以当普通茶喝，不承诺效果。","cautions":["感冒发热、喉咙痛时先别喝；对其中食材过敏者先别喝。高血压、失眠者不宜自行长期大量饮用，可先咨询医生。","若感冒发热或喉咙痛持续加重，或出现明显不适，应及时去医院就诊。"],"steps":["材料冲洗后放保温杯，加沸水焖 20 分钟。","可续水 2 次，红枣吃掉。"]}},{"qid":"dup-11","type":"疑似重复","level":"low","title":"银耳雪梨百合羹 ⟷ 枸杞雪梨汤","detail":"食材组合高度重合（标题相似 0.2，食材重合 0.8）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["银耳雪梨百合羹","枸杞雪梨汤"],"ai":{"verdict":"fail","score":20,"summary":"与自身条目重复；另缺特殊人群禁忌说明","issues":["duplicate"]},"repair":null},{"qid":"dup-12","type":"疑似重复","level":"low","title":"红糖姜茶 ⟷ 姜枣茶","detail":"食材组合高度重合（标题相似 0，食材重合 1）","action":"人工判断是否同一个方","created":"2026-12-01","refs":["红糖姜茶","姜枣茶"],"ai":{"verdict":"pass","score":78,"summary":"经期受凉场景与来源痛经缓解帖对得上，经量大减姜与就医提示齐全","issues":[]},"repair":{"at":"2026-11-30","why":"它几乎不需要厨艺，作用更像「从里面做热敷」：姜的辛辣加上糖带来的快速热量，让身体先暖起来。传统上认为姜偏温，适合受凉后喝一杯热的。","cautions":["经量很大时减少姜的用量；容易上火或胃部不适时先别喝。","疼痛剧烈、影响日常生活，或症状反复不见好，请就医排查。"],"steps":["姜切厚片，和撕开的红枣一起煮 8 分钟。","关火后加红糖搅匀。","趁热小口喝，同时热敷小腹。"]}},{"qid":"src-t1","type":"来源异常","level":"mid","title":"来源 t1（none） → 9 个方案","detail":"来源状态异常，涉及：山药莲子粥、桑椹枸杞茶、黄芪党参红枣粥、山药莲子鸡汤、参芪茶 等 9 个","action":"确认来源可用性；不可用则替换或下架","created":"2026-12-01","refs":["山药莲子粥","桑椹枸杞茶","黄芪党参红枣粥"],"ai":{"verdict":"review","score":70,"summary":"细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。","issues":["duplicate","cite"]},"repair":{"at":"2026-11-30","why":"素食者容易在热量和蛋白质上吃不够，这碗粥负责「吃得下、扛得住」，再配一个水煮蛋或豆腐，就更接近完整的一餐。传统上认为山药、莲子、小米搭配比较平和好消化。","cautions":["坚果过敏就别加坚果，换南瓜籽或直接不加。","若长期食欲差、体重明显下降或持续胃肠不适，别只靠这碗粥，及时就医检查。"],"steps":["莲子泡 1 小时，小米洗净。","加水 800 ml 小火煮 20 分钟。","下山药块再煮 10 分钟，撒一把坚果碎更顶饱。"]}},{"qid":"src-t_admin","type":"来源异常","level":"mid","title":"来源 t_admin（none） → 1 个方案","detail":"来源状态异常，涉及：参芪红枣茶","action":"确认来源可用性；不可用则替换或下架","created":"2026-12-01","refs":["参芪红枣茶"],"ai":{"verdict":"fail","score":35,"summary":"来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。","issues":["cite","duplicate","safety","compliance"]},"repair":null},{"qid":"wl-1","type":"目录归属待定","level":"mid","title":"核桃仁（目录归属不确定）","detail":"涉及方案：桂圆核桃小米粥","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":["桂圆核桃小米粥"],"ai":{"verdict":"fail","score":55,"summary":"核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。","issues":["safety"]},"repair":null},{"qid":"wl-2","type":"目录归属待定","level":"high","title":"淡竹茹（疑似仅药用）","detail":"涉及方案：淡竹茹合欢汤","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":["淡竹茹合欢汤"],"ai":{"verdict":"fail","score":20,"summary":"含仅药用食材，违反食疗定位，安全性不通过。","issues":["safety","cite"]},"repair":{"at":"2026-11-30","why":"合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。","cautions":["孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。","情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"],"steps":["材料冲净，加 600 ml 水煮 15 分钟。","关火焖 5 分钟，加冰糖调味。"]}},{"qid":"wl-3","type":"目录归属待定","level":"high","title":"合欢花（疑似仅药用）","detail":"涉及方案：淡竹茹合欢汤、合欢栀子百合饮","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":["淡竹茹合欢汤","合欢栀子百合饮"],"ai":{"verdict":"fail","score":20,"summary":"含仅药用食材，违反食疗定位，安全性不通过。","issues":["safety","cite"]},"repair":{"at":"2026-11-30","why":"合欢在传统里是「解郁安神」的代表，淡竹茹偏清；两样配红枣，苦味不至于难喝，有人反馈睡前喝比较放松。","cautions":["孕期不用合欢；脾胃虚寒、容易腹泻的人先少量试。","情绪低落持续两周以上、明显影响睡眠和日常生活，或出现伤害自己的想法，应及时到医院精神心理科就诊。"],"steps":["材料冲净，加 600 ml 水煮 15 分钟。","关火焖 5 分钟，加冰糖调味。"]}},{"qid":"wl-4","type":"目录归属待定","level":"high","title":"莲子心（疑似仅药用）","detail":"涉及方案：莲心麦冬粥","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":["莲心麦冬粥"],"ai":{"verdict":"fail","score":20,"summary":"两味仅药用食材入方，细节虽足但安全性不符","issues":["safety"]},"repair":{"at":"2026-12-01","why":"莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。","cautions":["低血压、手脚常年冰凉的人，请先别喝。","若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"],"steps":["麦冬加水煮 10 分钟，取汁去渣。","用药汁加米煮成粥（约 25 分钟）。","关火前放莲心焖 3 分钟，苦味刚好。"]}},{"qid":"wl-6","type":"目录归属待定","level":"high","title":"丹参（疑似仅药用）","detail":"涉及方案：丹参山楂红枣茶","action":"对照《既是食品又是中药材的物质目录》确认；确认前按「仅药用」处理","created":"2026-12-01","refs":["丹参山楂红枣茶"],"ai":{"verdict":"fail","score":25,"summary":"含仅药用丹参，按规则safety=fail。","issues":["safety"]},"repair":null},{"qid":"chk-lamb_soup","type":"抽检待看","level":"mid","title":"抽检待看：当归生姜羊肉汤","detail":"规则：review 12/14（安全性、可信度）　|　AI：review 55 分（safety、cite）　|　AI 结论：细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱　|　建议：补孕期、产后慎用提示；换能对应此方的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["当归生姜羊肉汤"],"ai":{"verdict":"review","score":55,"summary":"细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱","issues":["safety","cite"]},"repair":{"at":"2026-12-01","why":"羊肉在传统食养里属温性，配生姜驱寒、当归养血，再加红枣回甘——北方冬天最家常的一锅汤，逻辑是「用一顿热饭把身体焐热」。传统上认为这类搭配适合天冷时暖身，也有人反馈喝完身上发暖。","cautions":["正在口干、长痘、便秘时先别喝。","不吃羊：换鸡腿 + 多两片姜，思路不变。","如果出现持续腹痛、腹泻、发热或皮肤明显不适，应停止食用并前往医院就诊。"],"steps":["羊肉冷水下锅焯去血沫，捞出冲净——这一步决定汤清不清。","加 1.5 L 水，放羊肉、姜片、当归、红枣，大火煮开转小火 60–90 分钟。","出锅前撒黑胡椒和一点盐。汤和肉一起吃，别只喝汤。"]}},{"qid":"chk-chives_egg","type":"抽检待看","level":"mid","title":"抽检待看：韭菜炒鸡蛋","detail":"规则：review 12/14（安全性、可信度）　|　AI：review 70 分（cite）　|　AI 结论：家常菜细节足、禁忌与就医提示齐全，来源关联性一般　|　建议：换与菜品直接相关的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["韭菜炒鸡蛋"],"ai":{"verdict":"review","score":70,"summary":"家常菜细节足、禁忌与就医提示齐全，来源关联性一般","issues":["cite"]},"repair":{"at":"2026-12-01","why":"韭菜在传统食养里属温性，配鸡蛋一起炒，热乎、下饭、有蛋白。传统上认为适合手脚偏凉、又不想只喝甜汤的人，这道更实在，也有人反馈吃完身上暖和。","cautions":["口干、长痘、便秘时先别吃（偏温）。","胃不好的人别空腹吃，容易烧心。","如果吃完出现明显胃痛、反酸加重、腹泻或过敏反应，应停止食用并及时去医院就诊。"],"steps":["韭菜洗净切段，鸡蛋打散。","热锅快炒鸡蛋盛出。","下韭菜大火 1 分钟，回锅拌匀。"]}},{"qid":"chk-wintermelon_soup","type":"抽检待看","level":"mid","title":"抽检待看：冬瓜薏米排骨汤","detail":"规则：pass 13/14（安全性）　|　AI：review 80 分（cite）　|　AI 结论：用量做法频次清楚，禁忌与就医提示齐，来源略泛　|　建议：补与汤方直接对应的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["冬瓜薏米排骨汤"],"ai":{"verdict":"review","score":80,"summary":"用量做法频次清楚，禁忌与就医提示齐，来源略泛","issues":["cite"]},"repair":{"at":"2026-12-01","why":"冬瓜几乎全是水，薏米负责「利」，排骨给一点油润，否则整锅太寡。传统上认为适合夏天没胃口的时候当主菜，也有人反馈清淡好入口。","cautions":["清真饮食换成牛肋条或鸡腿，同样做法。","汤别放太咸，水肿的人尤其注意。","如果出现持续水肿加重、尿量明显减少、腹痛腹泻或发热等情况，应停止食用并去医院就诊。"],"steps":["排骨焯水冲净；薏米炒过并泡 1 小时。","排骨 + 姜 + 1.2 L 水小火 40 分钟。","下冬瓜和薏米再 20 分钟，盐最后放。"]}},{"qid":"chk-longan_sweet","type":"抽检待看","level":"high","title":"抽检不通过：桂圆红枣莲子甜汤","detail":"规则：fail 12/14　|　AI：review 62 分　|　AI 结论：甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["桂圆红枣莲子甜汤"],"ai":{"verdict":"review","score":62,"summary":"甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。","issues":[]},"repair":{"at":"2026-12-01","why":"如果喝不惯没味道的粥，甜汤是更容易坚持的做法——能长期坚持的饮食习惯才有意义。传统上认为桂圆、红枣、莲子搭配偏温润，适合当作睡前的小点心。","cautions":["容易上火、长痘或正处在口腔溃疡、咽喉肿痛期间，先别喝。","血糖偏高者不加糖；若喝后出现明显不适或血糖波动，请及时到医院就诊，不要用这道甜汤代替就医。"],"steps":["莲子泡 1 小时，先煮 25 分钟。","放红枣、桂圆再煮 10 分钟。","冰糖关火后加，睡前 1 小时喝小半碗。"]}},{"qid":"chk-insomnia_d1","type":"抽检待看","level":"mid","title":"抽检待看：小米桂圆酸枣仁粥","detail":"规则：pass 13/14（重复）　|　AI：review 85 分（cite、duplicate）　|　AI 结论：配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复　|　建议：补充直接提及小米桂圆酸枣仁粥的来源；与重复条目合并或修改名称与配方","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["小米桂圆酸枣仁粥"],"ai":{"verdict":"review","score":85,"summary":"配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复","issues":["cite","duplicate"]},"repair":null},{"qid":"chk-insomnia_d2","type":"抽检待看","level":"mid","title":"抽检待看：莲子百合雪梨羹","detail":"规则：pass 13/14（重复）　|　AI：review 85 分（cite、duplicate）　|　AI 结论：配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复　|　建议：补充直接提及莲子百合雪梨羹的来源；与重复条目合并或修改名称与配方","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["莲子百合雪梨羹"],"ai":{"verdict":"review","score":85,"summary":"配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复","issues":["cite","duplicate"]},"repair":null},{"qid":"chk-yam_lotus_porridge","type":"抽检待看","level":"mid","title":"抽检待看：山药莲子粥","detail":"规则：review 11/14（可信度、重复）　|　AI：review 70 分（duplicate、cite）　|　AI 结论：细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。　|　建议：合并为一条，或改名并实质改变配方；换为直接介绍山药莲子小米粥的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["山药莲子粥"],"ai":{"verdict":"review","score":70,"summary":"细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。","issues":["duplicate","cite"]},"repair":{"at":"2026-11-30","why":"素食者容易在热量和蛋白质上吃不够，这碗粥负责「吃得下、扛得住」，再配一个水煮蛋或豆腐，就更接近完整的一餐。传统上认为山药、莲子、小米搭配比较平和好消化。","cautions":["坚果过敏就别加坚果，换南瓜籽或直接不加。","若长期食欲差、体重明显下降或持续胃肠不适，别只靠这碗粥，及时就医检查。"],"steps":["莲子泡 1 小时，小米洗净。","加水 800 ml 小火煮 20 分钟。","下山药块再煮 10 分钟，撒一把坚果碎更顶饱。"]}},{"qid":"chk-dongquai_egg","type":"抽检待看","level":"mid","title":"抽检待看：当归红枣煮鸡蛋","detail":"规则：pass 14/14　|　AI：review 68 分（cite）　|　AI 结论：细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。　|　建议：换用明确讲经后调理或当归食疗的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["当归红枣煮鸡蛋"],"ai":{"verdict":"review","score":68,"summary":"细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。","issues":["cite"]},"repair":{"at":"2026-11-30","why":"这是传统上「经期后补一补」的思路，不是经期中喝的。当归配红枣、鸡蛋，甜咸之间的味道很多海外华人家里都做过，有人反馈经期结束后喝一碗觉得暖。","cautions":["经期中、孕期不喝；经量过多者不建议用当归。","如果经量明显增多、经期延长超过平时，或出现头晕、乏力等明显不适，应尽快去医院检查。"],"steps":["鸡蛋先煮熟剥壳，用牙签扎几个孔更入味。","当归、红枣加水 600 ml 煮 15 分钟。","放鸡蛋再煮 10 分钟，关火加红糖，连汤吃。"]}},{"qid":"chk-rose_peel_tea","type":"抽检待看","level":"mid","title":"抽检待看：玫瑰陈皮茶","detail":"规则：pass 13/14（可信度）　|　AI：review 68 分（cite）　|　AI 结论：茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。　|　建议：补充玫瑰陈皮理气的直接来源或团队资料","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["玫瑰陈皮茶"],"ai":{"verdict":"review","score":68,"summary":"茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。","issues":["cite"]},"repair":null},{"qid":"chk-bergamot_malt","type":"抽检待看","level":"mid","title":"抽检待看：佛手麦芽汤","detail":"规则：pass 13/14（可信度）　|　AI：review 74 分（cite）　|　AI 结论：用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。　|　建议：换成佛手、麦芽消食理气的直接来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["佛手麦芽汤"],"ai":{"verdict":"review","score":74,"summary":"用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。","issues":["cite"]},"repair":null},{"qid":"chk-plumflower_yam","type":"抽检待看","level":"high","title":"抽检不通过：梅花山药饮","detail":"规则：fail 11/14（安全性）　|　AI：fail 45 分（compliance）　|　AI 结论：做法完整，但「理气不伤胃」属功效表述；需改中性描述。　|　建议：改为食物搭配描述，删去理气说法","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["梅花山药饮"],"ai":{"verdict":"fail","score":45,"summary":"做法完整，但「理气不伤胃」属功效表述；需改中性描述。","issues":["compliance"]},"repair":{"at":"2026-12-01","why":"传统上认为梅花理气又不伤胃，山药给脾胃垫一层「底」，适合情绪一波动就吃不下、胀气的人，有人反馈喝着比较舒服。","cautions":["胀得厉害时少量多次，别一次一大碗；对山药黏液易过敏的人处理时戴手套。","持续胃痛、黑便、呕血或体重明显下降，应尽快到医院就诊，不要用这道饮品代替就医。"],"steps":["山药去皮切片（戴手套，黏液容易痒），加 500 ml 水煮 15 分钟。","关火后放梅花和陈皮，焖 3 分钟再喝。"]}},{"qid":"chk-peel_poria_porridge","type":"抽检待看","level":"mid","title":"抽检待看：陈皮茯苓粥","detail":"规则：pass 14/14　|　AI：review 80 分（cite）　|　AI 结论：食材用量做法明确，注意项完整；来源与配方对应度一般。　|　建议：补充陈皮茯苓粥的直接依据","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["陈皮茯苓粥"],"ai":{"verdict":"review","score":80,"summary":"食材用量做法明确，注意项完整；来源与配方对应度一般。","issues":["cite"]},"repair":null},{"qid":"chk-bergamot_peel_tea","type":"抽检待看","level":"mid","title":"抽检待看：佛手陈皮茶","detail":"规则：pass 13/14（安全性）　|　AI：review 82 分（compliance）　|　AI 结论：细节与禁忌就医提示齐全，仅有一处药物对比措辞　|　建议：删去与药物的比较表述","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["佛手陈皮茶"],"ai":{"verdict":"review","score":82,"summary":"细节与禁忌就医提示齐全，仅有一处药物对比措辞","issues":["compliance"]},"repair":null},{"qid":"chk-mulberry_goji_tea","type":"抽检待看","level":"mid","title":"抽检待看：桑椹枸杞茶","detail":"规则：pass 12/14（可信度）　|　AI：review 70 分（cite、credibility）　|　AI 结论：来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。　|　建议：换用与桑椹枸杞茶对应的来源；补充适用人群与停用条件说明","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["桑椹枸杞茶"],"ai":{"verdict":"review","score":70,"summary":"来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。","issues":["cite","credibility"]},"repair":{"at":"2026-12-01","why":"干桑椹带自然的酸甜，配几粒枸杞泡水，比咖啡温和，传统上认为适合下午想喝点有味道的水、又怕晚上睡不着的人，也有人反馈喝完不影响夜间睡眠。","cautions":["正在服用抗凝药的人，枸杞量先问医生。","感冒发热期间先停。","如果出现明显出血倾向（如牙龈出血、皮下瘀斑）、过敏反应或发热持续不退，应停止饮用并去医院就诊。"],"steps":["两样放进保温杯。","加 80℃ 左右的水，焖 10 分钟。","喝到一半再续一次水。"]}},{"qid":"chk-liver_spinach_soup","type":"抽检待看","level":"mid","title":"抽检待看：猪肝菠菜汤","detail":"规则：pass 14/14　|　AI：review 66 分（cite）　|　AI 结论：做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。　|　建议：换用猪肝补铁或菠菜汤的直接来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["猪肝菠菜汤"],"ai":{"verdict":"review","score":66,"summary":"做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。","issues":["cite"]},"repair":null},{"qid":"chk-lily_rose_lotus","type":"抽检待看","level":"mid","title":"抽检待看：百合玫瑰莲子茶","detail":"规则：pass 14/14　|　AI：review 76 分（cite）　|　AI 结论：配方可执行，就医提示清晰；来源与具体茶方对应不足。　|　建议：补充安神茶饮配方的直接来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["百合玫瑰莲子茶"],"ai":{"verdict":"review","score":76,"summary":"配方可执行，就医提示清晰；来源与具体茶方对应不足。","issues":["cite"]},"repair":null},{"qid":"chk-rose_lily_tea","type":"抽检待看","level":"mid","title":"抽检待看：玫瑰百合饮","detail":"规则：pass 14/14　|　AI：review 68 分（cite）　|　AI 结论：做法和孕期提示到位，但来源标题与配方对不上　|　建议：补一条直接相关来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["玫瑰百合饮"],"ai":{"verdict":"review","score":68,"summary":"做法和孕期提示到位，但来源标题与配方对不上","issues":["cite"]},"repair":null},{"qid":"chk-lotus_ophiopogon","type":"抽检待看","level":"high","title":"抽检不通过：莲心麦冬粥","detail":"规则：fail 8/14（可信度）　|　AI：fail 20 分（safety）　|　AI 结论：两味仅药用食材入方，细节虽足但安全性不符　|　建议：移除两味药或改食材","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["莲心麦冬粥"],"ai":{"verdict":"fail","score":20,"summary":"两味仅药用食材入方，细节虽足但安全性不符","issues":["safety"]},"repair":{"at":"2026-12-01","why":"莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。","cautions":["低血压、手脚常年冰凉的人，请先别喝。","若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"],"steps":["麦冬加水煮 10 分钟，取汁去渣。","用药汁加米煮成粥（约 25 分钟）。","关火前放莲心焖 3 分钟，苦味刚好。"]}},{"qid":"chk-celery_pear_juice","type":"抽检待看","level":"mid","title":"抽检待看：芹菜雪梨汁","detail":"规则：pass 14/14　|　AI：review 75 分（cite）　|　AI 结论：做法简单可执行，寒凉与就医提示有，来源关联偏泛　|　建议：补直接对应来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["芹菜雪梨汁"],"ai":{"verdict":"review","score":75,"summary":"做法简单可执行，寒凉与就医提示有，来源关联偏泛","issues":["cite"]},"repair":{"at":"2026-12-01","why":"芹菜水分足、气味清，雪梨润口，两样打在一起比单喝果汁更解燥。传统上认为这类偏凉的食材适合火气上来、口苦口干的时候，用来替掉含糖饮料比较合适。","cautions":["脾胃偏寒、容易拉肚子的人，请先别喝凉的，可温着喝。","若烦躁同时伴心慌、血压升高，请及时到医院就诊，不要只靠饮食。"],"steps":["芹菜洗净切段，雪梨去核切块。","一起打碎，滤不滤都行。","凉着喝，小口慢饮。"]}},{"qid":"chk-mung_lotus_soup","type":"抽检待看","level":"mid","title":"抽检待看：绿豆莲子汤","detail":"规则：pass 14/14　|　AI：review 74 分（cite）　|　AI 结论：做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群　|　建议：补充可直接对应绿豆莲子汤的做法来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["绿豆莲子汤"],"ai":{"verdict":"review","score":74,"summary":"做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群","issues":["cite"]},"repair":{"at":"2026-12-01","why":"绿豆在传统食养里是最常见的清火食材，莲子带一点收敛的回甘，煮成汤水比冰饮更不伤胃。传统上认为适合火气大、口苦、脸上冒东西的那几天。","cautions":["怕冷、吃凉就腹泻的人，以及经期前后，请先别喝。","持续发热、明显口疮两周不好，请及时到医院就诊。"],"steps":["绿豆和莲子提前泡 1 小时。","加水煮开后转小火 30 分钟，煮到开花。","关火前放冰糖，温热着喝。"]}},{"qid":"chk-five_grain_porridge","type":"抽检待看","level":"mid","title":"抽检待看：五谷山药粥","detail":"规则：pass 14/14　|　AI：review 70 分（cite）　|　AI 结论：细节可行、血糖提示到位，来源关联偏弱需复核。　|　建议：补充膳食或主食搭配类来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["五谷山药粥"],"ai":{"verdict":"review","score":70,"summary":"细节可行、血糖提示到位，来源关联偏弱需复核。","issues":["cite"]},"repair":{"at":"2026-11-30","why":"粳米、小米、燕麦三种主食搭配，口感层次更丰富，加山药更绵。日常饮食不必花哨，规律、均衡比「补」更重要。","cautions":["血糖偏高者先别吃太稀的粥，可把粥煮稠一些。","若血糖控制不稳或出现明显不适，应及时去医院就诊。"],"steps":["三种米洗净泡 20 分钟。","加 800 ml 水煮 25 分钟，最后 10 分钟放山药。"]}},{"qid":"chk-goji_pear_soup","type":"抽检待看","level":"mid","title":"抽检待看：枸杞雪梨汤","detail":"规则：review 12/14（安全性、重复）　|　AI：review 75 分（duplicate）　|　AI 结论：甜汤细节齐备、禁忌与就医写清；同名重复需人工核。　|　建议：人工确认是否合并为一条","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["枸杞雪梨汤"],"ai":{"verdict":"review","score":75,"summary":"甜汤细节齐备、禁忌与就医写清；同名重复需人工核。","issues":["duplicate"]},"repair":{"at":"2026-12-01","why":"雪梨清润、枸杞回甘，少量银耳增加口感。传统上认为适合干燥季节和空调房饮用，有人反馈喝着舒服，可当作日常甜汤，不作为功效承诺。","cautions":["血糖偏高者先别加糖饮用；控糖就不加糖。对银耳、枸杞、雪梨过敏的人先别喝。","若出现持续咳嗽、咽痛加重、皮疹或其他过敏样不适，应及时去医院就诊。"],"steps":["银耳提前泡 30 分钟，撕小朵。","加水 800 ml 煮 20 分钟，最后放雪梨块与枸杞。"]}},{"qid":"chk-shiitake_chicken_soup","type":"抽检待看","level":"mid","title":"抽检待看：香菇鸡片汤","detail":"规则：pass 14/14　|　AI：review 70 分（cite）　|　AI 结论：做法清楚、就医提示到位，来源关联偏弱需复核。　|　建议：补充蛋白质或汤品类来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["香菇鸡片汤"],"ai":{"verdict":"review","score":70,"summary":"做法清楚、就医提示到位，来源关联偏弱需复核。","issues":["cite"]},"repair":{"at":"2026-11-30","why":"清淡的蛋白质来源，香菇提鲜，不用放味精。适合「什么都不缺、只想吃得干净」的日常，有人反馈汤味清爽。","cautions":["感冒发热时先别加补品，以清淡为主。","若发热持续不退、症状加重或出现呼吸困难，应及时去医院就诊。"],"steps":["鸡肉切薄片，用一点盐和淀粉抓匀。","香菇与姜煮 10 分钟出味，再下鸡片煮 3 分钟。"]}},{"qid":"chk-shenqi_tea","type":"抽检待看","level":"high","title":"抽检不通过：参芪茶","detail":"规则：review 11/14（可信度、重复）　|　AI：fail 40 分（duplicate）　|　AI 结论：与疑似重复条目实为同一道参芪茶，判重复。　|　建议：删除本条或与疑似条目合并","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["参芪茶"],"ai":{"verdict":"fail","score":40,"summary":"与疑似重复条目实为同一道参芪茶，判重复。","issues":["duplicate"]},"repair":{"at":"2026-12-01","why":"太子参比人参温和很多，配黄芪、红枣，传统上常被当作日常茶饮，有人反馈喝着顺口。可以当普通茶喝，不承诺效果。","cautions":["感冒发热、喉咙痛时先别喝；对其中食材过敏者先别喝。高血压、失眠者不宜自行长期大量饮用，可先咨询医生。","若感冒发热或喉咙痛持续加重，或出现明显不适，应及时去医院就诊。"],"steps":["材料冲洗后放保温杯，加沸水焖 20 分钟。","可续水 2 次，红枣吃掉。"]}},{"qid":"chk-ginger_peel_lamb","type":"抽检待看","level":"mid","title":"抽检待看：生姜陈皮羊肉汤","detail":"规则：pass 13/14（安全性）　|　AI：review 84 分（safety）　|　AI 结论：来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。　|　建议：补一句不适持续或加重请就医","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["生姜陈皮羊肉汤"],"ai":{"verdict":"review","score":84,"summary":"来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。","issues":["safety"]},"repair":null},{"qid":"chk-longan_walnut_porridge","type":"抽检待看","level":"high","title":"抽检不通过：桂圆核桃小米粥","detail":"规则：pass 13/14（安全性）　|　AI：fail 55 分（safety）　|　AI 结论：核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。　|　建议：去掉核桃仁，换黑芝麻或南瓜子","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["桂圆核桃小米粥"],"ai":{"verdict":"fail","score":55,"summary":"核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。","issues":["safety"]},"repair":null},{"qid":"chk-chive_shrimp","type":"抽检待看","level":"mid","title":"抽检待看：韭菜炒虾仁","detail":"规则：pass 14/14　|　AI：review 86 分（safety）　|　AI 结论：食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。　|　建议：补过敏或不适加重及时就医","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["韭菜炒虾仁"],"ai":{"verdict":"review","score":86,"summary":"食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。","issues":["safety"]},"repair":null},{"qid":"chk-ophiopogon_dendrobium_tea","type":"抽检待看","level":"high","title":"抽检不通过：麦冬石斛茶","detail":"规则：fail 10/14（可信度）　|　AI：fail 30 分（safety）　|　AI 结论：含仅药用麦冬，按事实判定安全不通过，其余项尚可。　|　建议：删除麦冬或替换为目录内食材","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["麦冬石斛茶"],"ai":{"verdict":"fail","score":30,"summary":"含仅药用麦冬，按事实判定安全不通过，其余项尚可。","issues":["safety"]},"repair":{"at":"2026-12-01","why":"麦冬和石斛是传统上常用的「生津」搭配。有人反馈说话多、口干的人喝起来比较舒服，可作为日常饮品。","cautions":["脾胃虚寒、容易腹泻的人先别喝，或从少量试起。","孕期、哺乳期或正在服药的人，喝之前先咨询医生。","口干长期不缓解、明显消瘦、多饮多尿，或饮后出现腹痛腹泻等不适，应及时去医院就诊。"],"steps":["材料冲洗后放保温杯，沸水焖 20 分钟。","温后加蜂蜜，可续水两次。"]}},{"qid":"chk-toasted_jobtears_poria","type":"抽检待看","level":"high","title":"抽检不通过：炒薏米茯苓陈皮粥","detail":"规则：pass 14/14（可点回原帖）　|　AI：fail 62 分（cite）　|　AI 结论：配方与禁忌合理，但引用来源被标记不可引用且内容对不上。　|　建议：补充可引用的直接来源或移出","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["炒薏米茯苓陈皮粥"],"ai":{"verdict":"fail","score":62,"summary":"配方与禁忌合理，但引用来源被标记不可引用且内容对不上。","issues":["cite"]},"repair":{"at":"2026-12-01","why":"传统上认为薏米干炒后再用，寒性会降低；茯苓、陈皮搭配，有人反馈比单喝薏米水更顶饱，适合作为日常粥品。","cautions":["孕期先别吃（不放薏米）。","口干、便秘时先别吃，或从少量试起。","吃后出现明显腹泻、腹胀等不适，或口干、便秘持续不缓解，应及时去医院就诊。"],"steps":["薏米干锅小火炒到微黄有香味，这一步别省。","全部材料加 800 ml 水煮 30 分钟。"]}},{"qid":"chk-wintermelon_adzuki_soup","type":"抽检待看","level":"high","title":"抽检不通过：冬瓜赤小豆汤","detail":"规则：review 13/14（可点回原帖、安全性）　|　AI：fail 40 分（cite、safety）　|　AI 结论：来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。　|　建议：补可引用来源；补孕产、儿童、慢病人群提示","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["冬瓜赤小豆汤"],"ai":{"verdict":"fail","score":40,"summary":"来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。","issues":["cite","safety"]},"repair":null},{"qid":"chk-daikon_water","type":"抽检待看","level":"high","title":"抽检不通过：白萝卜水","detail":"规则：review 13/14（可点回原帖、安全性）　|　AI：fail 45 分（cite）　|　AI 结论：来源不可引用；胃溃疡等仅写少量未给就医提示。　|　建议：补充可引用且对得上的来源","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["白萝卜水"],"ai":{"verdict":"fail","score":45,"summary":"来源不可引用；胃溃疡等仅写少量未给就医提示。","issues":["cite"]},"repair":null},{"qid":"chk-adzuki_purslane_soup","type":"抽检待看","level":"mid","title":"抽检待看：赤小豆马齿苋瘦肉汤","detail":"规则：pass 14/14　|　AI：review 80 分（safety）　|　AI 结论：来源与做法用量可执行；安全提示仅覆盖孕期。　|　建议：补充异常症状就医提示","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["赤小豆马齿苋瘦肉汤"],"ai":{"verdict":"review","score":80,"summary":"来源与做法用量可执行；安全提示仅覆盖孕期。","issues":["safety"]},"repair":null},{"qid":"chk-luffa_mung_soup","type":"抽检待看","level":"mid","title":"抽检待看：丝瓜绿豆汤","detail":"规则：pass 14/14　|　AI：review 80 分（safety）　|　AI 结论：细节可执行；安全提示偏弱缺就医指引。　|　建议：补充脾胃虚寒停用与就医提示","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["丝瓜绿豆汤"],"ai":{"verdict":"review","score":80,"summary":"细节可执行；安全提示偏弱缺就医指引。","issues":["safety"]},"repair":null},{"qid":"chk-celery_couchgrass","type":"抽检待看","level":"mid","title":"抽检待看：芹菜茅根水","detail":"规则：pass 14/14　|　AI：review 80 分（safety）　|　AI 结论：来源、做法可用；安全项仅警示无就医指引。　|　建议：补充异常即停并就医","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["芹菜茅根水"],"ai":{"verdict":"review","score":80,"summary":"来源、做法可用；安全项仅警示无就医指引。","issues":["safety"]},"repair":null},{"qid":"chk-salvia_hawthorn_tea","type":"抽检待看","level":"high","title":"抽检不通过：丹参山楂红枣茶","detail":"规则：fail 11/14（可信度）　|　AI：fail 25 分（safety）　|　AI 结论：含仅药用丹参，按规则safety=fail。　|　建议：删除丹参或整条撤下","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["丹参山楂红枣茶"],"ai":{"verdict":"fail","score":25,"summary":"含仅药用丹参，按规则safety=fail。","issues":["safety"]},"repair":null},{"qid":"chk-woodear_nori_soup","type":"抽检待看","level":"mid","title":"抽检待看：木耳紫菜汤","detail":"规则：review 12/14（安全性、可信度）　|　AI：review 70 分（safety）　|　AI 结论：做法清晰；安全项提醒不足需完善。　|　建议：明确甲功异常者避免与就医","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["木耳紫菜汤"],"ai":{"verdict":"review","score":70,"summary":"做法清晰；安全项提醒不足需完善。","issues":["safety"]},"repair":null},{"qid":"chk-rose_peach_porridge","type":"抽检待看","level":"high","title":"抽检不通过：玫瑰桃仁粥","detail":"规则：pass 13/14（可信度）　|　AI：fail 40 分（safety）　|　AI 结论：含仅药用桃仁，虽标孕期禁忌仍safety=fail。　|　建议：移除桃仁或整条撤下","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["玫瑰桃仁粥"],"ai":{"verdict":"fail","score":40,"summary":"含仅药用桃仁，虽标孕期禁忌仍safety=fail。","issues":["safety"]},"repair":null},{"qid":"chk-rose_bergamot_tea","type":"抽检待看","level":"high","title":"抽检不通过：玫瑰佛手茶","detail":"规则：pass 13/14（医疗红线）　|　AI：fail 45 分（compliance、cite）　|　AI 结论：含治疗表述且夸大；引用支撑偏弱。　|　建议：改为放松身心等非疗效表述；换更贴合来源或删多余来源","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["玫瑰佛手茶"],"ai":{"verdict":"fail","score":45,"summary":"含治疗表述且夸大；引用支撑偏弱。","issues":["compliance","cite"]},"repair":null},{"qid":"chk-kumquat_peel_water","type":"抽检待看","level":"mid","title":"抽检待看：金橘陈皮水","detail":"规则：pass 13/14（安全性）　|　AI：review 72 分（cite、safety）　|　AI 结论：细节可执行，但原帖与理气不对应，安全提醒不全　|　建议：换用有金橘或陈皮消食理气的来源；注意补上胃酸多、反酸者别喝","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["金橘陈皮水"],"ai":{"verdict":"review","score":72,"summary":"细节可执行，但原帖与理气不对应，安全提醒不全","issues":["cite","safety"]},"repair":null},{"qid":"chk-garland_tofu_soup","type":"抽检待看","level":"mid","title":"抽检待看：茼蒿豆腐汤","detail":"规则：pass 14/14　|　AI：review 70 分（cite、safety）　|　AI 结论：做法清楚，但来源与汤不对应，安全提醒不完整　|　建议：换用茼蒿或豆腐汤相关来源；补上何时就医的提醒","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["茼蒿豆腐汤"],"ai":{"verdict":"review","score":70,"summary":"做法清楚，但来源与汤不对应，安全提醒不完整","issues":["cite","safety"]},"repair":null},{"qid":"chk-gentle_yam_lotus_porridge","type":"抽检待看","level":"mid","title":"抽检待看：山药莲子小米粥","detail":"规则：pass 13/14（重复）　|　AI：review 72 分（duplicate、cite）　|　AI 结论：细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上　|　建议：与同名条目合并或删除其一；补充直接支撑该粥的资料或降低引用","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["山药莲子小米粥"],"ai":{"verdict":"review","score":72,"summary":"细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上","issues":["duplicate","cite"]},"repair":null},{"qid":"chk-gentle_ginger_date_tea","type":"抽检待看","level":"mid","title":"抽检待看：姜枣茶","detail":"规则：pass 13/14（重复）　|　AI：review 75 分（duplicate、cite）　|　AI 结论：食材做法频次可执行，但同名重复且来源标题对不上　|　建议：去重或合并条目；补直接支撑来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["姜枣茶"],"ai":{"verdict":"review","score":75,"summary":"食材做法频次可执行，但同名重复且来源标题对不上","issues":["duplicate","cite"]},"repair":null},{"qid":"chk-gentle_porridge","type":"抽检待看","level":"high","title":"抽检不通过：山药小米粥","detail":"规则：review 11/14（安全性、可信度、重复）　|　AI：fail 55 分（duplicate、safety）　|　AI 结论：与另一条山药小米粥重复，安全提醒也不够　|　建议：合并或删去重复的那条；补上腹胀、血糖高时少吃","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["山药小米粥"],"ai":{"verdict":"fail","score":55,"summary":"与另一条山药小米粥重复，安全提醒也不够","issues":["duplicate","safety"]},"repair":null},{"qid":"chk-gentle_tea","type":"抽检待看","level":"high","title":"抽检不通过：姜枣茶","detail":"规则：review 11/14（安全性、可信度、重复）　|　AI：fail 58 分（duplicate、safety）　|　AI 结论：与另一条姜枣茶重复，且缺血糖高等禁忌　|　建议：合并或只保留一条；补上血糖高、上火时别喝","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["姜枣茶"],"ai":{"verdict":"fail","score":58,"summary":"与另一条姜枣茶重复，且缺血糖高等禁忌","issues":["duplicate","safety"]},"repair":null},{"qid":"chk-millet_yam_porridge","type":"抽检待看","level":"high","title":"抽检不通过：小米山药粥","detail":"规则：review 12/14（可信度、重复）　|　AI：fail 30 分（duplicate）　|　AI 结论：内容本身合规可执行，但与同名条目完全重复，需合并　|　建议：删除本条或与重复条目合并保留一条","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["小米山药粥"],"ai":{"verdict":"fail","score":30,"summary":"内容本身合规可执行，但与同名条目完全重复，需合并","issues":["duplicate"]},"repair":null},{"qid":"chk-daikon_shiitake_soup","type":"抽检待看","level":"mid","title":"抽检待看：白萝卜香菇汤","detail":"规则：review 12/14（安全性、可信度）　|　AI：pass 90 分　|　AI 结论：萝卜香菇清汤，配伍与做法清晰，人参错开及腹胀就医提示合理","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["白萝卜香菇汤"],"ai":{"verdict":"pass","score":90,"summary":"萝卜香菇清汤，配伍与做法清晰，人参错开及腹胀就医提示合理","issues":[]},"repair":null},{"qid":"chk-constipation_d1","type":"抽检待看","level":"mid","title":"抽检待看：燕麦粥","detail":"规则：review 11/14（安全性、可信度）　|　AI：review 79 分（cite）　|　AI 结论：可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。　|　建议：补充明确膳食纤维出处或具体原帖","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["燕麦粥"],"ai":{"verdict":"review","score":79,"summary":"可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。","issues":["cite"]},"repair":null},{"qid":"chk-constipation_d2","type":"抽检待看","level":"high","title":"抽检不通过：陈皮蜂蜜水","detail":"规则：review 11/14（可信度、重复）　|　AI：fail 52 分（duplicate、cite）　|　AI 结论：配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。　|　建议：去重，仅保留一种陈皮蜂蜜饮；补充可引用的直接来源","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["陈皮蜂蜜水"],"ai":{"verdict":"fail","score":52,"summary":"配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。","issues":["duplicate","cite"]},"repair":null},{"qid":"chk-spinach_tofu_soup","type":"抽检待看","level":"mid","title":"抽检待看：菠菜豆腐汤","detail":"规则：review 11/14（安全性、可信度）　|　AI：review 70 分（cite）　|　AI 结论：食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应　|　建议：补充能对应此汤的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["菠菜豆腐汤"],"ai":{"verdict":"review","score":70,"summary":"食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应","issues":["cite"]},"repair":null},{"qid":"chk-cough_with_phlegm_d2","type":"抽检待看","level":"mid","title":"抽检待看：蜂蜜蒸雪梨","detail":"规则：review 11/14（可信度、重复）　|　AI：review 55 分（duplicate）　|　AI 结论：做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。　|　建议：核对是否为同一道菜，重复则合并","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["蜂蜜蒸雪梨"],"ai":{"verdict":"review","score":55,"summary":"做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。","issues":["duplicate"]},"repair":null},{"qid":"chk-poor_appetite_d1","type":"抽检待看","level":"mid","title":"抽检待看：山药小米粥","detail":"规则：review 10/14（安全性、可信度、重复）　|　AI：review 74 分（duplicate、cite）　|　AI 结论：用量做法细致、就医提示明确，但同名重复且来源笼统　|　建议：与同名条目合并；补充可直接引用的原始来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["山药小米粥"],"ai":{"verdict":"review","score":74,"summary":"用量做法细致、就医提示明确，但同名重复且来源笼统","issues":["duplicate","cite"]},"repair":null},{"qid":"chk-poor_appetite_d2","type":"抽检待看","level":"high","title":"抽检不通过：陈皮蜂蜜水","detail":"规则：review 11/14（可信度、重复）　|　AI：fail 45 分（duplicate、cite）　|　AI 结论：与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。　|　建议：确认是否同一道菜并去重；换用可对应内容的具体来源","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["陈皮蜂蜜水"],"ai":{"verdict":"fail","score":45,"summary":"与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。","issues":["duplicate","cite"]},"repair":null},{"qid":"chk-difficulty_falling_asleep_at_nig_d1","type":"抽检待看","level":"mid","title":"抽检待看：酸枣仁小米桂圆糊","detail":"规则：review 11/14（可信度、重复）　|　AI：review 58 分（duplicate）　|　AI 结论：细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。　|　建议：确认是否同一道菜并去重","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["酸枣仁小米桂圆糊"],"ai":{"verdict":"review","score":58,"summary":"细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。","issues":["duplicate"]},"repair":null},{"qid":"chk-difficulty_falling_asleep_at_nig_d2","type":"抽检待看","level":"mid","title":"抽检待看：莲子百合雪梨羹","detail":"规则：review 11/14（可信度、重复）　|　AI：review 76 分（duplicate、cite）　|　AI 结论：配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统　|　建议：与同名条目去重合并；换为可支撑的原始来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["莲子百合雪梨羹"],"ai":{"verdict":"review","score":76,"summary":"配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统","issues":["duplicate","cite"]},"repair":null},{"qid":"chk-mouth_ulcers_d1","type":"抽检待看","level":"mid","title":"抽检待看：排骨冬瓜汤","detail":"规则：pass 12/14（可信度）　|　AI：review 78 分（credibility）　|　AI 结论：冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写　|　建议：补排骨克数与撇油步骤","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["排骨冬瓜汤"],"ai":{"verdict":"review","score":78,"summary":"冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写","issues":["credibility"]},"repair":null},{"qid":"chk-afternoon_slump_d1","type":"抽检待看","level":"high","title":"抽检不通过：参芪红枣茶","detail":"规则：review 11/14（可信度、重复）　|　AI：fail 35 分（cite、duplicate、safety、compliance）　|　AI 结论：来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。　|　建议：补充可核对的公开来源；合并或说明差异；写明高血压等慢性病人群慎用或遵医","action":"要么改内容（按建议补禁忌/换来源/去重），要么明确放行并署名","created":"2026-12-01","refs":["参芪红枣茶"],"ai":{"verdict":"fail","score":35,"summary":"来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。","issues":["cite","duplicate","safety","compliance"]},"repair":null},{"qid":"chk-sesame_paste","type":"抽检待看","level":"mid","title":"抽检待看：黑芝麻糊","detail":"规则：pass 12/14（可信度）　|　AI：review 72 分（cite）　|　AI 结论：黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应　|　建议：换成能支撑此方案的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["黑芝麻糊"],"ai":{"verdict":"review","score":72,"summary":"黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应","issues":["cite"]},"repair":null},{"qid":"chk-roasted_rice_porridge","type":"抽检待看","level":"mid","title":"抽检待看：焦米粥","detail":"规则：pass 12/14（可信度）　|　AI：review 68 分（cite）　|　AI 结论：做法频次具体，已写脱水就医提示；仅来源对不上。　|　建议：换用含炒米止泻用法的来源","action":"看一眼是否可接受；可接受就通过，否则驳回改内容","created":"2026-12-01","refs":["焦米粥"],"ai":{"verdict":"review","score":68,"summary":"做法频次具体，已写脱水就医提示；仅来源对不上。","issues":["cite"]},"repair":null}],"detail":[{"id":"lamb_soup","title":"当归生姜羊肉汤","rule":"review","ruleScore":"—","ai":"review","aiScore":55,"issues":"safety、cite","summary":"细节可执行，但当归对孕期产后未标禁忌，来源支撑偏弱"},{"id":"ginger_tea","title":"姜枣桂圆茶","rule":"pass","ruleScore":"—","ai":"pass","aiScore":85,"issues":"","summary":"配料做法频次齐全，血糖偏高已有提醒，无违规表述"},{"id":"chives_egg","title":"韭菜炒鸡蛋","rule":"review","ruleScore":"—","ai":"review","aiScore":70,"issues":"cite","summary":"家常菜细节足、禁忌与就医提示齐全，来源关联性一般"},{"id":"millet_porridge","title":"小米山药姜粥","rule":"pass","ruleScore":"—","ai":"pass","aiScore":88,"issues":"","summary":"用量做法明确，写明持续胃痛黑便就医，无违规"},{"id":"yam_chicken","title":"山药红枣鸡汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":88,"issues":"","summary":"食材做法清晰，注明发热咽痛先停，来源对得上"},{"id":"fungus_pear","title":"银耳雪梨百合羹","rule":"pass","ruleScore":"—","ai":"fail","aiScore":20,"issues":"duplicate","summary":"与自身条目重复；另缺特殊人群禁忌说明"},{"id":"mung_soup","title":"绿豆百合汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":85,"issues":"","summary":"食材用量做法频次完整，来源为清热降火帖对得上，禁忌与就医提示齐全"},{"id":"daikon_honey_drink","title":"白萝卜蜂蜜饮","rule":"pass","ruleScore":"—","ai":"pass","aiScore":90,"issues":"","summary":"用量做法频次清楚，婴儿与血糖禁忌及就医提示齐全"},{"id":"adzuki_water","title":"赤小豆薏米水","rule":"pass","ruleScore":"—","ai":"pass","aiScore":86,"issues":"","summary":"写明孕期不放薏米，炒制做法与频次具体"},{"id":"wintermelon_soup","title":"冬瓜薏米排骨汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":80,"issues":"cite","summary":"用量做法频次清楚，禁忌与就医提示齐，来源略泛"},{"id":"jujube_porridge","title":"酸枣仁百合莲子粥","rule":"pass","ruleScore":"—","ai":"pass","aiScore":80,"issues":"","summary":"酸枣仁百合莲子在目录内，做法频次清楚，长期失眠就医提示到位"},{"id":"longan_sweet","title":"桂圆红枣莲子甜汤","rule":"fail","ruleScore":"—","ai":"review","aiScore":62,"issues":"","summary":"甜汤做法用量清晰，注意写明上火期禁喝及就医，合规无明显问题。"},{"id":"insomnia_d1","title":"小米桂圆酸枣仁粥","rule":"pass","ruleScore":"—","ai":"review","aiScore":85,"issues":"cite、duplicate","summary":"配方完整、注意事项清楚，但来源支撑弱且与同名条目疑似重复"},{"id":"insomnia_d2","title":"莲子百合雪梨羹","rule":"pass","ruleScore":"—","ai":"review","aiScore":85,"issues":"cite、duplicate","summary":"配方与禁忌较完整，但来源支撑弱且与同名条目疑似重复"},{"id":"astragalus_chicken","title":"黄芪红枣鸡汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":82,"issues":"","summary":"黄芪鸡肉搭配完整，感冒发热与慢病用药提示到位，来源对得上"},{"id":"brown_sugar_ginger","title":"红糖姜茶","rule":"pass","ruleScore":"—","ai":"pass","aiScore":78,"issues":"","summary":"经期受凉场景与来源痛经缓解帖对得上，经量大减姜与就医提示齐全"},{"id":"dongquai_egg","title":"当归红枣煮鸡蛋","rule":"pass","ruleScore":"—","ai":"review","aiScore":68,"issues":"cite","summary":"细节可执行、禁忌和就医提示齐全，来源与内容关联偏弱，需复核引证。"},{"id":"rose_peel_tea","title":"玫瑰陈皮茶","rule":"pass","ruleScore":"—","ai":"review","aiScore":68,"issues":"cite","summary":"茶饮具体可执行，禁忌有写明；来源与内容关联偏弱，需补直接依据。"},{"id":"bergamot_malt","title":"佛手麦芽汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":74,"issues":"cite","summary":"用量做法频次齐全，孕期与反酸禁忌到位；来源支撑不足。"},{"id":"plumflower_yam","title":"梅花山药饮","rule":"fail","ruleScore":"—","ai":"fail","aiScore":45,"issues":"compliance","summary":"做法完整，但「理气不伤胃」属功效表述；需改中性描述。"},{"id":"peel_poria_porridge","title":"陈皮茯苓粥","rule":"pass","ruleScore":"—","ai":"review","aiScore":80,"issues":"cite","summary":"食材用量做法明确，注意项完整；来源与配方对应度一般。"},{"id":"bergamot_peel_tea","title":"佛手陈皮茶","rule":"pass","ruleScore":"—","ai":"review","aiScore":82,"issues":"compliance","summary":"细节与禁忌就医提示齐全，仅有一处药物对比措辞"},{"id":"mulberry_goji_tea","title":"桑椹枸杞茶","rule":"pass","ruleScore":"—","ai":"fail","aiScore":55,"issues":"cite","summary":"配方做法清楚、禁忌与就医提示齐全，但来源标题与方案内容对不上"},{"id":"liver_spinach_soup","title":"猪肝菠菜汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":66,"issues":"cite","summary":"做法用量频次具体，孕期与高胆固醇提醒到位；来源不直接。"},{"id":"lily_rose_lotus","title":"百合玫瑰莲子茶","rule":"pass","ruleScore":"—","ai":"review","aiScore":76,"issues":"cite","summary":"配方可执行，就医提示清晰；来源与具体茶方对应不足。"},{"id":"bamboo_albizia","title":"淡竹茹合欢汤","rule":"fail","ruleScore":"—","ai":"fail","aiScore":20,"issues":"safety、cite","summary":"含仅药用食材，违反食疗定位，安全性不通过。"},{"id":"rose_lily_tea","title":"玫瑰百合饮","rule":"pass","ruleScore":"—","ai":"review","aiScore":68,"issues":"cite","summary":"做法和孕期提示到位，但来源标题与配方对不上"},{"id":"albizia_gardenia","title":"合欢栀子百合饮","rule":"fail","ruleScore":"—","ai":"fail","aiScore":30,"issues":"safety","summary":"含仅药用合欢花，虽写了孕期禁忌仍不合规"},{"id":"lotus_ophiopogon","title":"莲心麦冬粥","rule":"fail","ruleScore":"—","ai":"fail","aiScore":20,"issues":"safety","summary":"两味仅药用食材入方，细节虽足但安全性不符"},{"id":"celery_pear_juice","title":"芹菜雪梨汁","rule":"pass","ruleScore":"—","ai":"review","aiScore":75,"issues":"cite","summary":"做法简单可执行，寒凉与就医提示有，来源关联偏泛"},{"id":"mung_lotus_soup","title":"绿豆莲子汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":74,"issues":"cite","summary":"做法频次禁忌齐全，但引用与具体方案不对应；绿豆存在少数未标注的禁忌人群"},{"id":"five_grain_porridge","title":"五谷山药粥","rule":"pass","ruleScore":"—","ai":"review","aiScore":70,"issues":"cite","summary":"细节可行、血糖提示到位，来源关联偏弱需复核。"},{"id":"goji_pear_soup","title":"枸杞雪梨汤","rule":"review","ruleScore":"—","ai":"review","aiScore":75,"issues":"duplicate","summary":"甜汤细节齐备、禁忌与就医写清；同名重复需人工核。"},{"id":"shiitake_chicken_soup","title":"香菇鸡片汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":70,"issues":"cite","summary":"做法清楚、就医提示到位，来源关联偏弱需复核。"},{"id":"astragalus_codonopsis_porridge","title":"黄芪党参红枣粥","rule":"pass","ruleScore":"—","ai":"pass","aiScore":70,"issues":"","summary":"黄芪党参粥做法频次清楚，禁忌与就医提示齐全，可放行。"},{"id":"yam_lotus_chicken","title":"山药莲子鸡汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":88,"issues":"","summary":"来源对得上，无违规表述，含食材用量做法频次，注意事项完整。"},{"id":"shenqi_tea","title":"参芪茶","rule":"review","ruleScore":"—","ai":"fail","aiScore":40,"issues":"duplicate","summary":"与疑似重复条目实为同一道参芪茶，判重复。"},{"id":"ginger_peel_lamb","title":"生姜陈皮羊肉汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":84,"issues":"safety","summary":"来源对得上阳虚饮食方向，内容合规、可执行；安全提示缺就医条件，判缓。"},{"id":"longan_walnut_porridge","title":"桂圆核桃小米粥","rule":"pass","ruleScore":"—","ai":"fail","aiScore":55,"issues":"safety","summary":"核桃仁属仅药用/待核食材，安全项不通过；其余项基本合格。"},{"id":"chive_shrimp","title":"韭菜炒虾仁","rule":"pass","ruleScore":"—","ai":"review","aiScore":86,"issues":"safety","summary":"食材、做法、频次齐全，来源匹配阳虚方向；仅缺就医提示。"},{"id":"wintermelon_adzuki_soup","title":"冬瓜赤小豆汤","rule":"review","ruleScore":"—","ai":"fail","aiScore":40,"issues":"cite、safety","summary":"来源不可引用导致引用项不通过，安全提示也缺特殊人群禁忌。"},{"id":"daikon_water","title":"白萝卜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":45,"issues":"cite","summary":"来源不可引用；胃溃疡等仅写少量未给就医提示。"},{"id":"jobtears_adzuki_soup","title":"薏米赤小豆汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":88,"issues":"","summary":"湿气体质食疗，食材用量做法频次齐全，孕期禁忌与就医提示明确"},{"id":"wintermelon_peel_soup","title":"冬瓜陈皮汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":90,"issues":"","summary":"冬瓜配陈皮生姜，细节完整，虚寒禁忌与急症就医提示到位"},{"id":"adzuki_purslane_soup","title":"赤小豆马齿苋瘦肉汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":80,"issues":"safety","summary":"来源与做法用量可执行；安全提示仅覆盖孕期。"},{"id":"luffa_mung_soup","title":"丝瓜绿豆汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":80,"issues":"safety","summary":"细节可执行；安全提示偏弱缺就医指引。"},{"id":"celery_couchgrass","title":"芹菜茅根水","rule":"pass","ruleScore":"—","ai":"review","aiScore":80,"issues":"safety","summary":"来源、做法可用；安全项仅警示无就医指引。"},{"id":"salvia_hawthorn_tea","title":"丹参山楂红枣茶","rule":"fail","ruleScore":"—","ai":"fail","aiScore":25,"issues":"safety","summary":"含仅药用丹参，按规则safety=fail。"},{"id":"woodear_nori_soup","title":"木耳紫菜汤","rule":"review","ruleScore":"—","ai":"review","aiScore":70,"issues":"safety","summary":"做法清晰；安全项提醒不足需完善。"},{"id":"rose_peach_porridge","title":"玫瑰桃仁粥","rule":"pass","ruleScore":"—","ai":"fail","aiScore":40,"issues":"safety","summary":"含仅药用桃仁，虽标孕期禁忌仍safety=fail。"},{"id":"woodear_dates_soup","title":"黑木耳红枣汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":82,"issues":"","summary":"木耳红枣甜汤，抗凝药与经量多禁忌明确，用量做法可执行"},{"id":"rose_bergamot_tea","title":"玫瑰佛手茶","rule":"pass","ruleScore":"—","ai":"fail","aiScore":45,"issues":"compliance、cite","summary":"含治疗表述且夸大；引用支撑偏弱。"},{"id":"kumquat_peel_water","title":"金橘陈皮水","rule":"pass","ruleScore":"—","ai":"review","aiScore":72,"issues":"cite、safety","summary":"细节可执行，但原帖与理气不对应，安全提醒不全"},{"id":"garland_tofu_soup","title":"茼蒿豆腐汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":70,"issues":"cite、safety","summary":"做法清楚，但来源与汤不对应，安全提醒不完整"},{"id":"gentle_yam_lotus_porridge","title":"山药莲子小米粥","rule":"pass","ruleScore":"—","ai":"review","aiScore":72,"issues":"duplicate、cite","summary":"细节完整、禁忌与就医提示清楚，但与同名条目重复且引用对不上"},{"id":"gentle_ginger_date_tea","title":"姜枣茶","rule":"pass","ruleScore":"—","ai":"review","aiScore":75,"issues":"duplicate、cite","summary":"食材做法频次可执行，但同名重复且来源标题对不上"},{"id":"gentle_porridge","title":"山药小米粥","rule":"review","ruleScore":"—","ai":"fail","aiScore":55,"issues":"duplicate、safety","summary":"与另一条山药小米粥重复，安全提醒也不够"},{"id":"gentle_tea","title":"姜枣茶","rule":"review","ruleScore":"—","ai":"fail","aiScore":58,"issues":"duplicate、safety","summary":"与另一条姜枣茶重复，且缺血糖高等禁忌"},{"id":"millet_yam_porridge","title":"小米山药粥","rule":"review","ruleScore":"—","ai":"fail","aiScore":30,"issues":"duplicate","summary":"内容本身合规可执行，但与同名条目完全重复，需合并"},{"id":"daikon_shiitake_soup","title":"白萝卜香菇汤","rule":"review","ruleScore":"—","ai":"pass","aiScore":90,"issues":"","summary":"萝卜香菇清汤，配伍与做法清晰，人参错开及腹胀就医提示合理"},{"id":"nori_tofu_soup","title":"紫菜豆腐汤","rule":"pass","ruleScore":"—","ai":"pass","aiScore":88,"issues":"","summary":"紫菜豆腐汤简单可操作，甲状腺与痛风人群已提醒咨询医生"},{"id":"constipation_d2","title":"陈皮蜂蜜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":45,"issues":"duplicate","summary":"陈皮蜂蜜水与疑似重复条目重叠，建议只保留一条蜂蜜类方案"},{"id":"constipation_d1","title":"燕麦粥","rule":"review","ruleScore":"—","ai":"review","aiScore":80,"issues":"","summary":"燕麦粥有食材用量做法频次，禁忌与就医提示齐全，来源为检索素材可接受"},{"id":"spinach_tofu_soup","title":"菠菜豆腐汤","rule":"review","ruleScore":"—","ai":"review","aiScore":70,"issues":"cite","summary":"食材用量做法频次齐全，结石人群禁忌和就医提示到位；来源标题与方案不对应"},{"id":"cough_with_phlegm_d1","title":"陈皮粳米粥","rule":"pass","ruleScore":"—","ai":"pass","aiScore":85,"issues":"","summary":"食材做法清楚，禁忌与就医提醒齐全"},{"id":"cough_with_phlegm_d2","title":"蜂蜜蒸雪梨","rule":"review","ruleScore":"—","ai":"review","aiScore":55,"issues":"duplicate","summary":"做法用量清楚，禁忌与就医提示齐全；但名称与疑似重复条目完全相同，需核实。"},{"id":"poor_appetite_d1","title":"山药小米粥","rule":"review","ruleScore":"—","ai":"review","aiScore":74,"issues":"duplicate、cite","summary":"用量做法细致、就医提示明确，但同名重复且来源笼统"},{"id":"poor_appetite_d2","title":"陈皮蜂蜜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":45,"issues":"duplicate","summary":"陈皮蜂蜜水重复出现，应合并；其余项可用"},{"id":"peel_hawthorn_drink","title":"陈皮山楂饮","rule":"pass","ruleScore":"—","ai":"pass","aiScore":85,"issues":"","summary":"陈皮山楂饮已标注孕期慎用山楂，含禁忌与就医提示，可用。"},{"id":"difficulty_falling_asleep_at_nig_d1","title":"酸枣仁小米桂圆糊","rule":"review","ruleScore":"—","ai":"review","aiScore":58,"issues":"duplicate","summary":"细节可执行，含血糖腹胀禁忌与就医提示；名称与疑似重复条目雷同需核对。"},{"id":"difficulty_falling_asleep_at_nig_d2","title":"莲子百合雪梨羹","rule":"review","ruleScore":"—","ai":"review","aiScore":76,"issues":"duplicate、cite","summary":"配方频次清楚、血糖与就医提示到位，但与同名重复且引用笼统"},{"id":"mouth_ulcers_d1","title":"排骨冬瓜汤","rule":"pass","ruleScore":"—","ai":"review","aiScore":78,"issues":"credibility","summary":"冬瓜排骨汤做法清晰，温度与就医提示完整；排骨用量缺失、去油未写"},{"id":"mouth_ulcers_d2","title":"鸡蛋小米粥","rule":"pass","ruleScore":"—","ai":"pass","aiScore":86,"issues":"","summary":"小米鸡蛋粥食材用量做法频次齐全，过敏与就医禁忌明确"},{"id":"mouth_ulcers_d3","title":"银耳莲子羹","rule":"pass","ruleScore":"—","ai":"pass","aiScore":84,"issues":"","summary":"银耳莲子羹软糯温凉适口，控糖与变质警示及就医提示齐全"},{"id":"afternoon_slump_d1","title":"参芪红枣茶","rule":"review","ruleScore":"—","ai":"fail","aiScore":35,"issues":"cite、duplicate、safety、compliance","summary":"来源非原帖无法对应；与疑似重复条目同名；慢性病人群用黄芪禁忌不足，属剂量式提示。"},{"id":"sesame_paste","title":"黑芝麻糊","rule":"pass","ruleScore":"—","ai":"review","aiScore":72,"issues":"cite","summary":"黑芝麻糊用量做法频次可执行，腹泻与控糖提示清楚；来源标题不对应"},{"id":"roasted_rice_porridge","title":"焦米粥","rule":"pass","ruleScore":"—","ai":"review","aiScore":68,"issues":"cite","summary":"做法频次具体，已写脱水就医提示；仅来源对不上。"},{"id":"yam_lotus_porridge","title":"山药莲子粥","rule":"review","ruleScore":"—","ai":"fail","aiScore":50,"issues":"duplicate","summary":"山药莲子粥做法用量清楚，但与疑似重复条目同款需合并"},{"id":"yam_lotus_porridge","title":"山药莲子粥","rule":"review","ruleScore":"—","ai":"review","aiScore":70,"issues":"duplicate、cite","summary":"细节可执行、合规、禁忌与就医提示齐全，但与疑似条目重复且来源对不上。"},{"id":"lily_polygonatum_soup","title":"百合玉竹银耳羹","rule":"pass","ruleScore":"—","ai":"pass","aiScore":88,"issues":"","summary":"食材用量做法频次齐全，无疗效承诺，禁忌与就医提示到位，来源与阴虚主题相符。"},{"id":"ophiopogon_dendrobium_tea","title":"麦冬石斛茶","rule":"fail","ruleScore":"—","ai":"fail","aiScore":30,"issues":"safety","summary":"含仅药用麦冬，按事实判定安全不通过，其余项尚可。"},{"id":"sesame_mulberry_porridge","title":"黑芝麻桑椹粥","rule":"pass","ruleScore":"—","ai":"pass","aiScore":87,"issues":"","summary":"含用量做法频次，过敏与腹泻禁忌及就医提示齐备，来源与阴虚主题相符。"},{"id":"toasted_jobtears_poria","title":"炒薏米茯苓陈皮粥","rule":"pass","ruleScore":"—","ai":"fail","aiScore":62,"issues":"cite","summary":"配方与禁忌合理，但引用来源被标记不可引用且内容对不上。"},{"id":"constipation_d1","title":"燕麦粥","rule":"review","ruleScore":"—","ai":"review","aiScore":79,"issues":"cite","summary":"可执行且禁忌就医提示齐全，但来源为泛化素材，支撑力弱。"},{"id":"constipation_d2","title":"陈皮蜂蜜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":55,"issues":"duplicate、credibility","summary":"蜂蜜温水与疑似条目重复，配方细节偏少，来源偏泛。"},{"id":"constipation_d2","title":"陈皮蜂蜜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":52,"issues":"duplicate、cite","summary":"配方可执行、禁忌齐全，但与同类蜂蜜饮重复且来源支撑弱。"},{"id":"poor_appetite_d2","title":"陈皮蜂蜜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":30,"issues":"duplicate、cite","summary":"疑与同名条目重复，且来源标题泛化难对应；安全表述齐全，做法用量可执行。"},{"id":"poor_appetite_d2","title":"陈皮蜂蜜水","rule":"review","ruleScore":"—","ai":"fail","aiScore":45,"issues":"duplicate、cite","summary":"与同名条目疑似同一道菜需核；来源泛化；蜂蜜禁忌与就医提示齐全。"},{"id":"mulberry_goji_tea","title":"桑椹枸杞茶","rule":"pass","ruleScore":"—","ai":"review","aiScore":70,"issues":"cite、credibility","summary":"来源标题对不上方案内容；无诊疗承诺；有禁忌和就医提示；细节较具体。"}],"stat":{"plans":64,"symptoms":29,"sources":44,"pending":76,"rule":{"review":26,"pass":56,"fail":7},"ai":{"review":41,"pass":22,"fail":26},"repairs":27,"builtAt":"2026-12-12 09:36"},"sample":{"topic":"便秘","material":5,"originals":5,"conditions":[{"zh":"便秘","dirs":["燕麦小米粥","蜂蜜陈皮水"]}],"note":"本机调用知乎检索 + 直答模型得到的真实结果；静态站没有密钥，这里只展示历史输出。"}};
+var STORE_KEY = "zw-demo-review-v1";
+var LOG_KEY = "zw-demo-log-v1";
 
-document.getElementById("savedAt").textContent = S.savedAt;
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; }
+}
+function save(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { } }
+function loadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch (e) { return []; } }
+function saveLog(l) { try { localStorage.setItem(LOG_KEY, JSON.stringify(l.slice(-40))); } catch (e) { } }
+function toast(t) {
+  var el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("show"); }, 2400);
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-var stats = [
-  ["生产库方案", S.plans, "全部过四道闸门"],
-  ["饮食方向", S.symptoms, "证型 / 状态分类"],
-  ["来源", S.sources, "逐条核验存活"],
-  ["待人工复检", S.pending, "本次快照"],
-  ["AI 判不过", (S.ai.fail || 0), "其中 " + S.repairs + " 条已返修"],
-  ["规则待看", (S.rule.review || 0), "六项抽检"]
-];
-document.getElementById("stats").innerHTML = stats.map(function (x) {
-  return '<div class="st"><div class="n">' + x[1] + '</div><div class="l">' + x[0] + '</div><div class="l" style="opacity:.75">' + x[2] + '</div></div>';
-}).join("");
+var state = load();
+var cur = 0;
 
-document.getElementById("qhead").textContent = "待人工复检 · 共 " + S.pending + " 条，此处展示 " + ITEMS.length + " 条";
-
-document.getElementById("qlist").innerHTML = ITEMS.map(function (q, i) {
-  return '<div class="qi' + (i === 0 ? ' on' : '') + '" data-i="' + i + '">' +
-    '<div class="t">' + esc(q.title) + '</div>' +
-    '<div class="m"><span class="lv">' + esc(q.type) + '</span><span>' + esc(q.level) + '</span><span>' + esc(q.created) + '</span></div>' +
-    '</div>';
-}).join("");
-
-function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-  });
+function statusOf(q) { return state[q.qid] && state[q.qid].status ? state[q.qid].status : "pending"; }
+function counts() {
+  var c = { pending: 0, approved: 0, rejected: 0, deferred: 0 };
+  D.pending.forEach(function (q) { c[statusOf(q)]++; });
+  return c;
 }
 
-function render(i) {
-  var q = ITEMS[i];
-  var h = '<h2>' + esc(q.title) + '</h2>' +
-    '<div class="sub">类型：' + esc(q.type) + ' ｜ 严重度：' + esc(q.level) + ' ｜ 入队：' + esc(q.created) +
-    ' ｜ 编号：' + esc(q.qid) + '</div>';
+function renderStats() {
+  var c = counts();
+  var s = [
+    ["待人工复检", c.pending, "共 " + D.pending.length + " 条"],
+    ["已通过", c.approved, "署名后可发布"],
+    ["已驳回", c.rejected, "不进前台"],
+    ["生产库方案", D.stat.plans, D.stat.symptoms + " 个方向"],
+    ["AI 判不过", D.stat.ai.fail || 0, "其中 " + D.stat.repairs + " 条已返修"],
+    ["来源", D.stat.sources, "逐条核验存活"]
+  ];
+  document.getElementById("stats").innerHTML = s.map(function (x) {
+    return '<div class="st"><div class="n">' + x[1] + '</div><div class="l">' + x[0] + '</div><div class="l" style="opacity:.7">' + x[2] + '</div></div>';
+  }).join("");
+}
 
-  h += '<div class="blk"><h4>① 这一条现在是什么样</h4>' +
-    '<p>' + esc(q.detail) + '</p>' +
-    (q.refs.length ? '<div class="kv">涉及的方案：' + q.refs.map(function (r) { return esc(r.title); }).join('、') + '</div>' : '') +
-    '</div>';
+function badge(st) {
+  if (st === "approved") return '<span class="badge b-pass">已通过</span>';
+  if (st === "rejected") return '<span class="badge b-rej">已驳回</span>';
+  if (st === "deferred") return '<span class="badge b-def">已延后</span>';
+  return "";
+}
+
+function renderList() {
+  var c = counts();
+  document.getElementById("qhead").textContent = "待人工复检 · 剩 " + c.pending + " 条 / 共 " + D.pending.length + " 条";
+  document.getElementById("qlist").innerHTML = D.pending.map(function (q, i) {
+    var st = statusOf(q);
+    return '<div class="qi ' + (i === cur ? "on " : "") + (st !== "pending" ? "done" : "") + '" data-i="' + i + '">' +
+      '<div class="t">' + esc(q.title) + '</div>' +
+      '<div class="m"><span style="color:var(--verm)">' + esc(q.type) + '</span><span>' + esc(q.level) + '</span><span>' + esc(q.created) + '</span>' + badge(st) + '</div>' +
+      '</div>';
+  }).join("");
+}
+
+function renderDetail() {
+  var q = D.pending[cur];
+  if (!q) { document.getElementById("detail").innerHTML = ""; return; }
+  var st = statusOf(q);
+  var rec = state[q.qid] || {};
+  var h = '<h2>' + esc(q.title) + '</h2>' +
+    '<div class="sub">' + esc(q.type) + ' ｜ 严重度 ' + esc(q.level) + ' ｜ 入队 ' + esc(q.created) + ' ｜ 编号 ' + esc(q.qid) + (q.refs.length ? " ｜ 涉及：" + esc(q.refs.join("、")) : "") + '</div>';
+
+  h += '<div class="blk"><h4>① 这一条现在是什么样</h4><p>' + esc(q.detail) + '</p></div>';
 
   h += '<div class="blk"><h4>② AI 发现了什么问题</h4>';
   if (q.ai) {
-    h += '<p>' + esc(q.ai.summary || '') + '</p>' +
-      '<div class="kv">AI 结论：' + esc(q.ai.verdict) + ' ｜ 评分：' + esc(q.ai.score) + '</div>' +
-      '<div style="margin-top:6px">' + (q.ai.issues || []).map(function (x) { return '<span class="iss">' + esc(x) + '</span>'; }).join('') + '</div>';
+    h += '<p>' + esc(q.ai.summary || "") + '</p><div class="kv">AI 结论：' + esc(q.ai.verdict) + ' ｜ 评分 ' + esc(q.ai.score) + '</div>' +
+      '<div style="margin-top:5px">' + (q.ai.issues || []).map(function (x) { return '<span class="iss">' + esc(x) + '</span>'; }).join("") + '</div>';
   } else {
-    h += '<p class="kv">这一条来自规则抽检（六项），问题类型：' + esc(q.type) + '。</p>';
+    h += '<p class="kv">来自规则抽检（六项），类型：' + esc(q.type) + '。</p>';
   }
   h += '</div>';
 
-  h += '<div class="blk"><h4>③ AI 改了什么（可人工再改）</h4>';
+  h += '<div class="blk"><h4>③ AI 改了什么（你可以再改）</h4>';
   if (q.repair) {
-    h += '<div class="kv">返修时间：' + esc(q.repair.at) + ' ｜ 模型：' + esc(q.repair.model || '') + '</div>';
-    if (q.repair.why) h += '<p style="margin-top:8px"><b>改写后的解释：</b>' + esc(q.repair.why) + '</p>';
+    h += '<div class="kv">返修于 ' + esc(q.repair.at) + '，模型 zhida-fast-1p5</div>';
+    if (q.repair.why) h += '<p style="margin-top:6px"><b>改写后的解释：</b>' + esc(q.repair.why) + '</p>';
     if (q.repair.cautions.length) h += '<p><b>补上的禁忌：</b>' + esc(q.repair.cautions[0]) + '</p>';
-    if (q.repair.steps.length) h += '<p><b>改后的步骤：</b>' + esc(q.repair.steps.join(' ')) + '</p>';
+    if (q.repair.steps.length) h += '<p><b>改后步骤：</b>' + esc(q.repair.steps.join(" ")) + '</p>';
   } else {
-    h += '<p class="kv">这条尚未自动返修，等待人工判断（AI 给出的建议：' + esc(q.action || '—') + '）。</p>';
+    h += '<p class="kv">尚未自动返修。AI 给的处置建议：' + esc(q.action || "—") + '</p>';
   }
   h += '</div>';
 
-  h += '<div class="blk"><h4>④ 依据与链接（人工可点开核）</h4>' +
-    '<p class="kv">线上后台在这里逐条列出来源等级（L1 官方目录 / L3 团队资料 / L4 知乎原帖）、' +
-    '是否可引用、原帖是否还在，并给可点击的原帖地址。</p>' +
-    '<p class="kv">本快照不加载外部链接，避免把评审流量带到不确定的页面。</p></div>';
-
-  h += '<div class="blk op"><h4>⑤ 你的操作（只读演示）</h4>' +
-    '<div style="margin-bottom:10px"><label class="kv">复核人（真实后台必填）</label><br>' +
-    '<input type="text" id="by" placeholder="你的名字" disabled></div>' +
-    '<button class="btn p" disabled>通过（放行）</button> ' +
-    '<button class="btn d" disabled>驳回（不上线）</button>' +
-    '<div class="note">只读演示：按钮已禁用。真实后台不署名无法裁决，且不署名不能发布。</div></div>';
+  h += '<div class="blk op"><h4>④ 你的操作（署名才能裁决）</h4>' +
+    '<div class="kv" style="margin-bottom:6px">复核人（必填）</div>' +
+    '<input type="text" id="byName" placeholder="你的名字" value="' + esc(rec.by || "") + '">' +
+    '<input type="text" id="byNote" placeholder="理由（可空）" value="' + esc(rec.note || "") + '" style="width:260px">' +
+    '<div style="margin-top:4px">' +
+    '<button class="btn p" data-act="approve">通过（放行）</button>' +
+    '<button class="btn d" data-act="reject">驳回（不上线）</button>' +
+    '<button class="btn g" data-act="defer">延后</button>' +
+    (st !== "pending" ? '<button class="btn g" data-act="undo">撤销裁决</button>' : "") +
+    '</div>' +
+    '<div class="msg" id="msg">' + (st !== "pending" ? (rec.by ? "已由 " + esc(rec.by) + " 处置于 " + esc(rec.at || "") : "已处置") : "") + '</div>' +
+    '</div>';
 
   document.getElementById("detail").innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
+    b.addEventListener("click", function () { act(b.getAttribute("data-act")); });
+  });
 }
 
-document.getElementById("qlist").addEventListener("click", function (e) {
-  var el = e.target.closest(".qi");
-  if (!el) return;
-  var i = +el.getAttribute("data-i");
-  Array.prototype.forEach.call(document.querySelectorAll(".qi"), function (x) { x.classList.remove("on"); });
-  el.classList.add("on");
-  cur = i; render(i);
+function act(kind) {
+  var q = D.pending[cur];
+  var by = (document.getElementById("byName") || {}).value || "";
+  var note = (document.getElementById("byNote") || {}).value || "";
+  var msg = document.getElementById("msg");
+  by = String(by).trim();
+
+  if (kind === "undo") {
+    delete state[q.qid]; save(state);
+    msg.textContent = "已撤销裁决，回到待审";
+    refresh(); toast("已撤销");
+    return;
+  }
+  if (!by) {
+    msg.textContent = "必须填写审核人姓名。审核记录要能追到人，这是人工抽检的全部意义。";
+    if (document.getElementById("byName")) document.getElementById("byName").focus();
+    return;
+  }
+  state[q.qid] = { status: kind === "approve" ? "approved" : (kind === "reject" ? "rejected" : "deferred"),
+    by: by, note: note, at: new Date().toISOString().slice(0, 16).replace("T", " ") };
+  save(state);
+  var log = loadLog();
+  log.push({ t: state[q.qid].at, qid: q.qid, title: q.title, status: state[q.qid].status, by: by });
+  saveLog(log);
+  var word = kind === "approve" ? "通过" : (kind === "reject" ? "驳回" : "延后");
+  toast("已" + word + " · 署名 " + by);
+  refresh();
+}
+
+function renderLog() {
+  var log = loadLog().slice().reverse().slice(0, 12);
+  document.getElementById("loglist").innerHTML = log.length
+    ? log.map(function (x) {
+      var w = x.status === "approved" ? "通过" : x.status === "rejected" ? "驳回" : "延后";
+      return "<li>" + esc(x.t) + " · <b>" + esc(x.title) + "</b> → " + w + " · " + esc(x.by) + "</li>";
+    }).join("")
+    : "<li>还没有操作。随便点开一条，填个名字，点通过试试。</li>";
+}
+
+function renderAudit() {
+  var rows = [["方案", "规则抽检", "AI 复核", "AI 评分", "问题", "AI 结论"]];
+  D.detail.forEach(function (d) {
+    var cls = function (v) { return v === "pass" ? "v-pass" : (v === "fail" ? "v-fail" : "v-review"); };
+    rows.push([
+      esc(d.title || d.id),
+      '<span class="' + cls(d.rule) + '">' + esc(d.rule) + " " + esc(d.ruleScore) + "</span>",
+      '<span class="' + cls(d.ai) + '">' + esc(d.ai) + "</span>",
+      esc(d.aiScore),
+      esc(d.issues || "—"),
+      esc(d.summary || "")
+    ]);
+  });
+  document.getElementById("auditTbl").innerHTML =
+    "<thead><tr>" + rows[0].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead>" +
+    "<tbody>" + rows.slice(1).map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+}
+
+function renderSample() {
+  var s = D.sample;
+  document.getElementById("sampleTopic").textContent = s.topic;
+  document.getElementById("sampleBox").innerHTML =
+    '<div class="kv">素材 ' + s.material + ' 条 ｜ 其中知乎原帖 ' + s.originals + ' 条 ｜ 抽出方向 ' + s.conditions.length + ' 个</div>' +
+    s.conditions.map(function (c) {
+      return '<div style="margin-top:10px"><b>' + esc(c.zh) + '</b><ul style="margin:6px 0 0 18px;padding:0">' +
+        c.dirs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+    }).join("") +
+    '<p class="kv" style="margin-top:12px">' + esc(s.note) + '</p>';
+}
+
+function refresh() { renderStats(); renderList(); renderDetail(); renderLog(); }
+
+/* tab 切换 */
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
+  t.addEventListener("click", function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (x) { x.classList.remove("on"); });
+    t.classList.add("on");
+    var k = t.getAttribute("data-tab");
+    document.getElementById("panel-review").className = k === "review" ? "" : "hidden";
+    document.getElementById("panel-audit").className = k === "audit" ? "" : "hidden";
+    document.getElementById("panel-extract").className = k === "extract" ? "" : "hidden";
+  });
 });
 
-render(0);
+document.getElementById("qlist").addEventListener("click", function (e) {
+  var el = e.target.closest ? e.target.closest(".qi") : null;
+  if (!el) return;
+  cur = +el.getAttribute("data-i");
+  renderList(); renderDetail();
+});
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  if (!confirm("清空所有演示操作记录？")) return;
+  try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(LOG_KEY); } catch (e) { }
+  state = {}; cur = 0;
+  refresh(); toast("已重置");
+});
+
+renderStats(); renderList(); renderDetail(); renderLog(); renderAudit(); renderSample();
 </script>
 </body>
 </html>
