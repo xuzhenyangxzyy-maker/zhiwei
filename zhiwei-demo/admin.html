@@ -215,6 +215,15 @@
 .eng-n { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .eng-b { display: flex; gap: 5px; flex-wrap: wrap; }
 </style>
+
+<style>
+  .pipe-st{background:var(--paper-2,#fbf8f1);border:1px solid var(--line-2,#e6dcc9);border-radius:11px;padding:11px 12px;cursor:pointer;transition:.15s}
+  .pipe-st:hover{border-color:#d8bfae;transform:translateY(-1px)}
+  .pipe-n{font-family:"Songti SC",serif;font-size:26px;color:var(--vermilion,#b03e27);line-height:1.1}
+  .pipe-t{font-size:13px;font-weight:600;margin-top:3px}
+  .pipe-s{font-size:11px;color:var(--muted,#8a7f70);line-height:1.5;margin-top:2px}
+  @media(max-width:900px){#pipeBar{grid-template-columns:repeat(2,1fr)!important}}
+</style>
 </head>
 <body>
 
@@ -235,7 +244,42 @@
   <div id="banner"></div>
 
   <!-- 三个 tab：AI 抽取（主路径） / 人工检查（AI 抽查后的人签） / 抽检明细 -->
-  <div class="tabs">
+  
+  <!-- ============ 数据流水线（五步） ============ -->
+  <section class="panel" id="pipePanel" style="padding-bottom:10px">
+    <h2 style="margin-bottom:2px">数据流水线</h2>
+    <p class="p-sub" style="margin-bottom:12px">从原始素材到大库，每一步都能点开看。库里每条内容都要走完这五步才能被用户看到。</p>
+    <div id="pipeBar" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+      <div class="pipe-st" data-go="import">
+        <div class="pipe-n" id="pn0">—</div>
+        <div class="pipe-t">① 原始素材</div>
+        <div class="pipe-s">汇编 + 知乎抽取</div>
+      </div>
+      <div class="pipe-st" data-go="import">
+        <div class="pipe-n" id="pn1">—</div>
+        <div class="pipe-t">② 规整字典</div>
+        <div class="pipe-s">病状 / 方案 / 食材 / 来源</div>
+      </div>
+      <div class="pipe-st" data-go="import">
+        <div class="pipe-n" id="pn2">—</div>
+        <div class="pipe-t">③ AI 抽检</div>
+        <div class="pipe-s">六类问题 + 自动修正</div>
+      </div>
+      <div class="pipe-st" data-go="review">
+        <div class="pipe-n" id="pn3">—</div>
+        <div class="pipe-t">④ 人工审查</div>
+        <div class="pipe-s">署名通过 / 驳回</div>
+      </div>
+      <div class="pipe-st" data-go="audit">
+        <div class="pipe-n" id="pn4">—</div>
+        <div class="pipe-t">⑤ 回流大库</div>
+        <div class="pipe-s">前台可取用</div>
+      </div>
+    </div>
+    <div id="pipeNote" style="margin-top:10px;font-size:12px;color:var(--muted)"></div>
+  </section>
+
+   <div class="tabs">
     <button class="tab on" data-tab="import">AI 抽检</button>
     <button class="tab" data-tab="review">人工检查 <span class="tab-badge" id="pendingBadge">0</span></button>
     <button class="tab" data-tab="audit">抽检明细</button>
@@ -1339,6 +1383,61 @@
       }).join("") || "<div>没有来源</div>";
     }
   }
+})();
+</script>
+
+
+<script>
+(function () {
+  "use strict";
+  var done = false;
+  function $(s) { return document.querySelector(s); }
+  function set(i, v) { var n = document.getElementById("pn" + i); if (n) n.textContent = v; }
+
+  function load() {
+    if (done) return;
+    done = true;
+    var d = fetch("/api/audit/detail").then(function (r) { return r.json(); }).catch(function () { return null; });
+    var q = fetch("/api/review/queue").then(function (r) { return r.json(); }).catch(function () { return null; });
+    Promise.all([d, q]).then(function (arr) {
+      var detail = arr[0], queue = arr[1];
+      var counts = (detail && detail.counts) || {};
+      var items = (detail && detail.items) || [];
+      var pending = (queue && (queue.pending != null ? queue.pending : (queue.items || []).filter(function (x) { return x.status === "pending"; }).length)) || 0;
+
+      set(0, (queue && (queue.items || []).length) || "—");
+      set(1, counts.total || items.length || "—");
+      var okN = 0, reviewN = 0, failN = 0;
+      items.forEach(function (it) {
+        var a = it.ai && it.ai.verdict;
+        if (a === "pass") okN++; else if (a === "fail") failN++; else reviewN++;
+      });
+      set(2, okN + "/" + items.length);
+      set(3, pending);
+      set(4, counts.published || "—");
+
+      var note = document.getElementById("pipeNote");
+      if (note) {
+        note.innerHTML = "AI 抽检当前结果：<b style='color:#3d6b57'>通过 " + okN + "</b> · " +
+          "<b style='color:#a97a22'>待看 " + reviewN + "</b> · " +
+          "<b style='color:#96321f'>不通过 " + failN + "</b> ｜ " +
+          "库内共 " + (counts.total || items.length) + " 条，其中已上刊 " + (counts.published || 0) + " 条" +
+          (counts.repaired ? "，AI 已返修 " + counts.repaired + " 条" : "");
+      }
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".pipe-st"), function (el) {
+    el.addEventListener("click", function () {
+      var tab = el.getAttribute("data-go");
+      var btn = document.querySelector('.tab[data-tab="' + tab + '"]');
+      if (btn) btn.click();
+    });
+  });
+  setTimeout(load, 700);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 100);
+  });
 })();
 </script>
 
