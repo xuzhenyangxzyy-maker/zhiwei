@@ -1037,44 +1037,81 @@
     var title = dir ? L(dir, "title") : "知味";
     var text = (state.lang === "zh" ? "这个食疗方向：" : "This food direction: ") + title;
     var url = location.href.split("#")[0] + "#" + id + "&from=share";
+    var zh = state.lang === "zh";
+
+    /* 把按钮上的数字刷成最新值。找不到元素就整块重建，避免「点了没反应」。 */
+    function paint(n) {
+      var btn = document.querySelector('[data-share="' + id + '"]');
+      if (!btn) return;
+      var nEl = btn.querySelector(".soc-n");
+      if (!nEl) {
+        btn.innerHTML = '<span class="soc-ico">↗</span><span class="soc-n">' + n +
+          '</span><span class="soc-lb">' + (zh ? "分享" : "share") + "</span>";
+        return;
+      }
+      nEl.textContent = n;
+      btn.classList.add("on");
+    }
 
     /* 记为一次「分享动作」。只能知道你点了分享，不能保证对方真的发出去了，
        所以按钮上的数字叫分享动作数，不叫传播量。 */
     function record(method) {
-      SOCIAL.shares[id] = shareCount(id) + 1;
-      var btn = document.querySelector('[data-share="' + id + '"]');
-      if (btn) {
-        var nEl = btn.querySelector(".soc-n");
-        if (!nEl) {
-          nEl = document.createElement("span");
-          nEl.className = "soc-n";
-          btn.insertBefore(nEl, btn.querySelector(".soc-lb"));
-        }
-        nEl.textContent = SOCIAL.shares[id];
-      }
+      var n = (SOCIAL.shares[id] || 0) + 1;
+      SOCIAL.shares[id] = n;
+      paint(n);
+      toast(zh ? "已记一次分享 · 这道方子共 " + n + " 次" : "Shared once · " + n + " total");
       if (!SOCIAL.online) { saveLocal(); return; }
       fetch(apiUrl("/api/share"), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ planId: id, visitor: visitorId(), method: method, country: state.country })
       }).then(function (r) { return r.json(); }).then(function (r) {
-        if (r && r.ok) { SOCIAL.shares[id] = r.shares; }
+        if (r && r.ok && typeof r.shares === "number") {
+          SOCIAL.shares[id] = Math.max(SOCIAL.shares[id] || 0, r.shares);
+          paint(SOCIAL.shares[id]);
+        }
       }).catch(function () { });
+    }
+
+    /* 兜底复制：老浏览器 / 微信内不支持 clipboard API 时用 */
+    function copyFallback(str, done) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
     }
 
     if (navigator.share) {
       navigator.share({ title: title, text: text, url: url }).then(function () {
-        record("native");                    /* 用户确认后才计；取消不计 */
-      }).catch(function () { });
+        record("native");
+      }).catch(function (err) {
+        /* 用户取消（AbortError）不算分享，但要给反馈，别让人以为按钮坏了 */
+        if (err && (err.name === "AbortError" || /cancel/i.test(err.message || ""))) {
+          toast(zh ? "已取消分享，未计入" : "Share cancelled");
+        } else {
+          copyFallback(title + " " + url, function (ok) {
+            if (ok) record("copy-fallback");
+            else { record("manual"); }
+          });
+        }
+      });
       return;
     }
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(title + " " + url).then(function () {
-        toast(state.lang === "zh" ? "链接已复制，已记一次分享" : "Link copied");
         record("copy");
-      }).catch(function () { toast(url); });
+      }).catch(function () {
+        copyFallback(title + " " + url, function (ok) { record(ok ? "copy-fallback" : "manual"); });
+      });
     } else {
-      toast(url);
-      record("manual");
+      copyFallback(title + " " + url, function (ok) { record(ok ? "copy-fallback" : "manual"); });
     }
   }
 
@@ -1836,6 +1873,7 @@
         sample: Object.keys(SOCIAL.likes || {}).slice(0, 3).map(function (k) { return k + "=" + SOCIAL.likes[k]; })
       };
     },
+    share: function (id) { try { doShare(id); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     rank: function (code) { try { return rankPlans(code || "US"); } catch (e) { return []; } },
     plans: function (cid) {
       var c = D.conditions.filter(function (x) { return x.id === cid; })[0];
