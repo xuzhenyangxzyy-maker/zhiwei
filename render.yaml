@@ -1,0 +1,29 @@
+# Render 部署配置（把后台服务放到公网，评委可以自己点 AI 抽取）
+# 用法：Render → New → Blueprint → 选这个仓库 → Apply
+services:
+  - type: web
+    name: zhiwei-admin
+    runtime: node
+    plan: free
+    region: singapore
+    branch: master
+    rootDir: .
+    buildCommand: "node --version"
+    startCommand: "node zhiwei-demo/server.js"
+    healthCheckPath: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # 演示口令：后台入口需要带 ?k=口令（自己改成你的）
+      - key: DEMO_PASS
+        value: wuweiteam
+      # 知乎凭证：在 Render 控制台里填真实值，不要写进仓库
+      - key: ZHIHU_ACCESS_SECRET
+        sync: false
+      - key: ZHIDA_MODEL
+        value: zhida-fast-1p5
+      # AI 抽取限额（保护直答额度）
+      - key: EXTRACT_PER_VISITOR
+        value: "2"
+      - key: EXTRACT_PER_DAY
+        value: "20"

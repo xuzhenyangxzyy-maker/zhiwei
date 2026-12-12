@@ -34,6 +34,35 @@ const DEMO_PASS = (function () {
   } catch (e) { return ""; }
 })();
 
+/* ---------------------------------------------------------------------------
+   AI 抽取限额（公网演示用）
+   知乎直答日额度只有百次量级；后台开放给评委点，必须限流，否则一次演示就烧完。
+   --------------------------------------------------------------------------- */
+const EXTRACT_LIMIT = {
+  perVisitor: Number(process.env.EXTRACT_PER_VISITOR || 2),
+  perDay: Number(process.env.EXTRACT_PER_DAY || 20),
+  windowMs: 3600 * 1000
+};
+const extractLog = { visitors: Object.create(null), day: "", dayCount: 0 };
+
+function extractAllowed(visitor) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (extractLog.day !== today) {
+    extractLog.day = today; extractLog.dayCount = 0; extractLog.visitors = Object.create(null);
+  }
+  if (extractLog.dayCount >= EXTRACT_LIMIT.perDay) {
+    return { ok: false, error: "今天的演示抽取额度用完了（每天 " + EXTRACT_LIMIT.perDay + " 次）。后台里能看到历史抽取结果。" };
+  }
+  const now = Date.now();
+  const rec = extractLog.visitors[visitor] || { n: 0, at: now };
+  if (now - rec.at > EXTRACT_LIMIT.windowMs) { rec.n = 0; rec.at = now; }
+  if (rec.n >= EXTRACT_LIMIT.perVisitor) {
+    const mins = Math.ceil((EXTRACT_LIMIT.windowMs - (now - rec.at)) / 60000);
+    return { ok: false, error: "同一个人每小时最多抽 " + EXTRACT_LIMIT.perVisitor + " 次，请 " + mins + " 分钟后再试。" };
+  }
+  return { ok: true, commit: function () { rec.n++; extractLog.visitors[visitor] = rec; extractLog.dayCount++; } };
+}
+
 /* 需要口令的范围：只保护后台，前台自由访问 */
 const ADMIN_API_PREFIX = [
   "/api/review",        /* 审查队列、抽检明细、裁决 */
@@ -1047,7 +1076,13 @@ const server = http.createServer(async (req, res) => {
         if (urlPath === "/api/reset") return sendJson(res, 200, apiReset());
         if (urlPath === "/api/delete") return sendJson(res, 200, apiDelete(payload.id));
         if (urlPath === "/api/review/decide") return sendJson(res, 200, apiReviewDecide(payload));
-        if (urlPath === "/api/ai-extract") return sendJson(res, 200, await apiAiExtract(payload));
+        if (urlPath === "/api/ai-extract") {
+          var _vis = String(payload.visitor || req.socket.remoteAddress || "anon");
+          var _al = extractAllowed(_vis);
+          if (!_al.ok) return sendJson(res, 200, { ok: false, limited: true, error: _al.error });
+          _al.commit();
+          return sendJson(res, 200, await apiAiExtract(payload));
+        }
         if (urlPath === "/api/review/edit") return sendJson(res, 200, apiReviewEdit(payload));
         if (urlPath === "/api/like") return sendJson(res, 200, apiLike(payload));
         if (urlPath === "/api/comment") return sendJson(res, 200, apiComment(payload));
