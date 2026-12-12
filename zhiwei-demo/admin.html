@@ -1232,5 +1232,198 @@
   });
 })();
 </script>
+
+<!-- ================= 分类与筛选增强 ================= -->
+<style>
+  .zwx-bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0 12px; }
+  .zwx-chip { border:1px solid var(--line-2,#e6dcc9); background:#fffdf8; color:#4a4238; border-radius:999px;
+    padding:5px 12px; font-size:12.5px; cursor:pointer; line-height:1.6; }
+  .zwx-chip:hover { border-color:#d8bfae; }
+  .zwx-chip.on { background:#b03e27; border-color:#b03e27; color:#fff; font-weight:600; }
+  .zwx-chip .c { opacity:.75; margin-left:5px; font-variant-numeric:tabular-nums; }
+  .zwx-search { flex:1; min-width:150px; max-width:280px; padding:6px 11px; border:1px solid var(--line-2,#e6dcc9);
+    border-radius:8px; font-size:12.5px; background:#fff; }
+  .zwx-grp { position:sticky; top:0; z-index:2; background:linear-gradient(#fbf8f1,#fbf8f1 70%,rgba(251,248,241,.85));
+    padding:8px 2px 6px; font-size:11.5px; letter-spacing:.04em; color:#8a7f70; font-weight:600;
+    border-bottom:1px dashed var(--line-2,#e6dcc9); margin-top:10px; }
+  .zwx-grp:first-child { margin-top:0; }
+  .zwx-grp .c { font-weight:400; margin-left:6px; }
+  .zwx-hide { display:none !important; }
+  .zwx-empty { padding:16px; color:#8a7f70; font-size:13px; }
+</style>
+<script>
+(function () {
+  "use strict";
+  if (window.__ZWX_READY__) return;
+  window.__ZWX_READY__ = true;
+
+  var TYPE_ORDER = ["逐条复检", "AI 抽查", "重复", "溯源", "药食同源", "根因"];
+  var state = { rvType: "all", rvQ: "", rvHigh: false, auV: "all", auQ: "" };
+
+  function el(tag, cls, html) { var d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
+  function txt(n) { return (n && n.textContent || "").trim(); }
+
+  /* ---------- 人工检查 ---------- */
+  function rvTypeOf(item) {
+    var badges = item.querySelectorAll(".rv-badge");
+    for (var i = 0; i < badges.length; i++) {
+      var t = txt(badges[i]);
+      if (t === "高风险" || t === "中风险" || t === "低风险" || !t || t.indexOf("涉及") === 0 || t.indexOf("展开") >= 0 || t.indexOf("点击") >= 0) continue;
+      return t;
+    }
+    return "其他";
+  }
+
+  function buildBar(host, chips, onChange) {
+    var bar = host.querySelector(".zwx-bar");
+    if (bar) bar.parentNode.removeChild(bar);
+    bar = el("div", "zwx-bar");
+    chips.forEach(function (c) {
+      var b = el("button", "zwx-chip" + (c.on ? " on" : ""), c.label + (c.count != null ? '<span class="c">' + c.count + "</span>" : ""));
+      b.type = "button";
+      b.addEventListener("click", function () { onChange(c.key); });
+      bar.appendChild(b);
+    });
+    return bar;
+  }
+
+  function enhanceReview() {
+    var list = document.getElementById("rvList");
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.querySelectorAll(".rv-item"));
+    if (!items.length) return;
+
+    /* 清掉上次加的分组头与空态 */
+    Array.prototype.slice.call(list.querySelectorAll(".zwx-grp,.zwx-empty")).forEach(function (n) { n.parentNode.removeChild(n); });
+
+    /* 每个条目的类型与标题 */
+    items.forEach(function (it) {
+      it.__type = rvTypeOf(it);
+      it.__title = txt(it.querySelector(".t")) + " " + txt(it.querySelector(".m"));
+      it.__high = /高风险/.test(it.__title);
+    });
+
+    /* 计数 */
+    var count = {};
+    items.forEach(function (it) { count[it.__type] = (count[it.__type] || 0) + 1; });
+    var types = Object.keys(count).sort(function (a, b) {
+      var ia = TYPE_ORDER.indexOf(a), ib = TYPE_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+
+    /* 筛选条 */
+    var chips = [{ key: "all", label: "全部", count: items.length, on: state.rvType === "all" }];
+    types.forEach(function (t) { chips.push({ key: t, label: t, count: count[t], on: state.rvType === t }); });
+    chips.push({ key: "__high", label: "只看高风险", on: state.rvHigh });
+    var bar = buildBar(list.parentNode, chips, function (k) {
+      if (k === "__high") { state.rvHigh = !state.rvHigh; }
+      else { state.rvType = k; }
+      enhanceReview();
+    });
+    var search = el("input", "zwx-search");
+    search.placeholder = "搜索标题 / 关键词…";
+    search.value = state.rvQ;
+    search.addEventListener("input", function () { state.rvQ = search.value; applyReview(); });
+    bar.appendChild(search);
+    list.parentNode.insertBefore(bar, list);
+
+    /* 分组 + 过滤 */
+    function applyReview() {
+      var q = state.rvQ.trim();
+      var lastType = null, shownTotal = 0;
+      items.forEach(function (it) {
+        var okType = state.rvType === "all" || it.__type === state.rvType;
+        var okHigh = !state.rvHigh || it.__high;
+        var okQ = !q || it.__title.indexOf(q) >= 0;
+        var show = okType && okHigh && okQ;
+        it.classList.toggle("zwx-hide", !show);
+        if (!show) return;
+        shownTotal++;
+        if (it.__type !== lastType) {
+          lastType = it.__type;
+          var head = el("div", "zwx-grp", it.__type + '<span class="c">' + count[it.__type] + " 条</span>");
+          list.insertBefore(head, it);
+        }
+      });
+      /* 重排：把分组头挪到其组内首个可见条目之前 */
+      var heads = Array.prototype.slice.call(list.querySelectorAll(".zwx-grp"));
+      heads.forEach(function (h) { h.parentNode.removeChild(h); });
+      lastType = null;
+      items.forEach(function (it) {
+        if (it.classList.contains("zwx-hide")) return;
+        if (it.__type !== lastType) {
+          lastType = it.__type;
+          list.insertBefore(el("div", "zwx-grp", it.__type + '<span class="c">' + count[it.__type] + " 条</span>"), it);
+        }
+      });
+      var empty = list.querySelector(".zwx-empty");
+      if (!shownTotal) {
+        if (!empty) list.appendChild(el("div", "zwx-empty", "没有符合条件的条目，换个筛选或清空搜索试试。"));
+      } else if (empty) empty.parentNode.removeChild(empty);
+    }
+    applyReview();
+  }
+
+  /* ---------- 抽检明细 ---------- */
+  function enhanceAudit() {
+    var list = document.getElementById("auList");
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.children);
+    if (!rows.length) return;
+
+    rows.forEach(function (r) {
+      r.__txt = txt(r);
+      var t = r.__txt;
+      r.__v = /不通过|fail/.test(t) ? "fail" : (/待看|review/.test(t) ? "review" : "pass");
+    });
+
+    var c = { all: rows.length, pass: 0, review: 0, fail: 0 };
+    rows.forEach(function (r) { c[r.__v]++; });
+
+    var chips = [
+      { key: "all", label: "全部", count: c.all, on: state.auV === "all" },
+      { key: "pass", label: "通过", count: c.pass, on: state.auV === "pass" },
+      { key: "review", label: "待看", count: c.review, on: state.auV === "review" },
+      { key: "fail", label: "不通过", count: c.fail, on: state.auV === "fail" }
+    ];
+    var bar = buildBar(list.parentNode, chips, function (k) { state.auV = k; enhanceAudit(); });
+    var search = el("input", "zwx-search");
+    search.placeholder = "搜索方案名…";
+    search.value = state.auQ;
+    search.addEventListener("input", function () { state.auQ = search.value; applyAudit(); });
+    bar.appendChild(search);
+    list.parentNode.insertBefore(bar, list);
+
+    function applyAudit() {
+      var q = state.auQ.trim();
+      rows.forEach(function (r) {
+        var ok = (state.auV === "all" || r.__v === state.auV) && (!q || r.__txt.indexOf(q) >= 0);
+        r.classList.toggle("zwx-hide", !ok);
+      });
+    }
+    applyAudit();
+  }
+
+  function run() {
+    try { enhanceReview(); } catch (e) { }
+    try { enhanceAudit(); } catch (e) { }
+  }
+
+  /* 原页面每次渲染都会重写 innerHTML，所以用观察器盯着 */
+  function watch() {
+    ["rvList", "auList"].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (!n || n.__zwx) return;
+      n.__zwx = true;
+      var mo = new MutationObserver(function () { setTimeout(run, 0); });
+      mo.observe(n, { childList: true });
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(function () { watch(); run(); }, 400); });
+  setTimeout(function () { watch(); run(); }, 1200);
+  setTimeout(function () { watch(); run(); }, 2600);
+})();
+</script>
+
 </body>
 </html>
