@@ -226,6 +226,23 @@
 </style>
 </head>
 <body>
+<div class="zw-topbar">
+  <div class="zw-tb-left"><span class="zw-tb-seal">味</span><span class="zw-tb-title">知味 · 内容后台</span></div>
+  <a class="zw-tb-btn" href="./index.html" target="_blank" rel="noopener">前台预览 ↗</a>
+</div>
+<style>
+.zw-topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 22px;margin:0 0 6px;background:rgba(251,248,241,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2,#e6dcc9)}
+.zw-tb-left{display:flex;align-items:center;gap:10px}
+.zw-tb-seal{width:30px;height:30px;border-radius:7px;background:#b03e27;color:#fbf8f1;text-align:center;line-height:30px;
+  font-family:"Songti SC",serif;font-size:18px}
+.zw-tb-title{font-family:"Songti SC",serif;font-size:20px;color:#1e1a15;letter-spacing:.01em}
+.zw-tb-btn{font-size:15px;font-weight:600;color:#1e1a15;text-decoration:none;padding:9px 22px;border-radius:10px;
+  border:2px solid #1e1a15;background:#fffdf8;white-space:nowrap;transition:.15s}
+.zw-tb-btn:hover{background:#1e1a15;color:#fbf8f1}
+@media(max-width:600px){.zw-tb-title{font-size:16px}.zw-tb-btn{font-size:13px;padding:7px 14px;border-width:1.5px}}
+</style>
+
 
 <div class="admin-wrap">
   <div class="admin-top">
