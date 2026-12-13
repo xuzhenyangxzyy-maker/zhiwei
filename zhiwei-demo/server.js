@@ -393,6 +393,104 @@ function promoteOne(planId, by) {
   return { ok: true, promoted: !existed, already: existed, rebuilt: rebuilt, planId: planId };
 }
 
+
+/* --------------------------------------------------------------------------
+   AI 抽检（真跑）：规则六项 + AI 五项 + 自动返修 → 输出本轮新字典
+   -------------------------------------------------------------------------- */
+async function apiAuditRun(payload) {
+  const n = Math.max(1, Math.min(6, Number(payload.n || 3)));
+  const seed = String(payload.seed || Date.now());
+  const detail = apiAuditDetail();
+  const all = (detail.items || []);
+  if (!all.length) return { ok: false, error: "库里没有条目" };
+
+  /* 抽样：确定性打乱 */
+  const rand = (function (str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+  })(seed);
+  const pool = all.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  const picked = pool.slice(0, n);
+
+  const precheck = require(path.join(REPO, "lib", "precheck.js"));
+  const llm = require(path.join(REPO, "lib", "llm.js"));
+  const outDir = path.join(REPO, "data", "audit-run");
+  try { fs.mkdirSync(outDir, { recursive: true }); } catch (e) { }
+
+  const results = [];
+  for (const it of picked) {
+    const rec = { id: it.id, title: it.title, rule: null, ai: null, repair: null, verdict: "pass" };
+
+    /* ① 六项规则：把方案还原成 precheck 需要的形状 */
+    try {
+      const dir = {
+        id: it.id, title_zh: it.title, why_zh: it.why || it.whyFull || "",
+        items: (it.foods || []).map(function (x) { return { id: String(x).split(" ")[0] }; }),
+        steps_zh: it.steps || [], cautions_zh: it.cautions || [],
+        freq_zh: it.freq || "", sources: (it.sources || []).map(function (x) { return x.id; })
+      };
+      const r = precheck.checkDirection(dir, { thread: { state: (it.sources || []).some(function (x) { return x.live === "ok"; }) ? "ok" : "" }, material: (it.sources || []).map(function (x) { return { url: x.url }; }) });
+      rec.rule = { verdict: r.verdict || (r.ok ? "pass" : "review"), score: r.score || null, fails: (r.checks || []).filter(function (c) { return c.verdict && c.verdict !== "pass"; }).map(function (c) { return (c.name || c.k) + "：" + (c.why || ""); }) };
+    } catch (e) { rec.rule = { verdict: "review", error: String(e.message).slice(0, 60) }; }
+
+    /* ② AI 五项 */
+    try {
+      const prompt = [
+        "你是食疗内容审核员。只输出 JSON，不要解释。",
+        "对下面这条食疗方案做五项判断：引用是否对得上、是否涉及医疗红线、是否与其他条目重复、禁忌是否足够、整体是否可信。",
+        "输出格式：{\"verdict\":\"pass|review|fail\",\"score\":0-100,\"summary\":\"一句话\",\"issues\":[\"问题1\"]}",
+        "方案：" + JSON.stringify({
+          title: it.title, why: rec_why(it), foods: it.foods, steps: it.steps,
+          cautions: it.cautions, freq: it.freq,
+          sources: (it.sources || []).map(function (x) { return { title: x.title, live: x.live }; })
+        })
+      ];
+      const raw = await llm.chat([{ role: "user", content: prompt[0] + "\n" + prompt[1] + "\n" + prompt[2] + "\n" + prompt[3] }], { timeoutMs: 90000 });
+      const j = llm.parseJson(String(raw).replace(/```json|```/g, ""));
+      rec.ai = { verdict: j.verdict || "review", score: j.score || null, summary: j.summary || "", issues: j.issues || [] };
+    } catch (e) { rec.ai = { verdict: "review", error: String(e.message).slice(0, 60) }; }
+
+    /* ③ 判不过 → 自动返修一版 */
+    const bad = (rec.rule && rec.rule.verdict === "fail") || (rec.ai && rec.ai.verdict === "fail");
+    if (bad) {
+      try {
+        const rp = "你是食疗内容编辑。按下面的审核意见修改这条方案，只输出 JSON：" +
+          "{\"why\":\"改后的为什么吃\",\"cautions\":[\"注意1\"],\"steps\":[\"步骤1\"]}。不要增加疗效承诺。" +
+          "\n原文：" + JSON.stringify({ title: it.title, why: rec_why(it), cautions: it.cautions, steps: it.steps }) +
+          "\n审核意见：" + JSON.stringify([].concat(rec.rule && rec.rule.fails || [], rec.ai && rec.ai.issues || []));
+        const raw2 = await llm.chat([{ role: "user", content: rp }], { timeoutMs: 90000 });
+        const j2 = llm.parseJson(String(raw2).replace(/```json|```/g, ""));
+        rec.repair = { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [] };
+        try { fs.writeFileSync(path.join(REPO, "data", "repairs", it.id + ".json"), JSON.stringify(rec, null, 2), "utf8"); } catch (e) { }
+      } catch (e) { rec.repair = { error: String(e.message).slice(0, 60) }; }
+    }
+
+    rec.verdict = (rec.ai && rec.ai.verdict === "fail") || (rec.rule && rec.rule.verdict === "fail")
+      ? "fail" : ((rec.ai && rec.ai.verdict === "review") || (rec.rule && rec.rule.verdict === "review") ? "review" : "pass");
+    results.push(rec);
+  }
+
+  /* ④ 本轮新字典快照 */
+  const snapshot = {
+    run_at: new Date().toISOString().slice(0, 16).replace("T", " "),
+    seed: seed, count: picked.length,
+    pass: results.filter(function (x) { return x.verdict === "pass"; }).length,
+    review: results.filter(function (x) { return x.verdict === "review"; }).length,
+    fail: results.filter(function (x) { return x.verdict === "fail"; }).length,
+    repaired: results.filter(function (x) { return x.repair && !x.repair.error; }).length,
+    items: results
+  };
+  try {
+    fs.writeFileSync(path.join(outDir, "run-" + snapshot.run_at.replace(/[: ]/g, "-") + ".json"), JSON.stringify(snapshot, null, 2), "utf8");
+  } catch (e) { }
+
+  return { ok: true, snapshot: snapshot };
+}
+
+function rec_why(it) { return (it && (it.whyFull || it.why)) || ""; }
+
 function apiAuditSample(payload) {
   const n = Math.max(1, Math.min(10, Number(payload.n || 5)));
   const seed = String(payload.seed || "");
@@ -1279,6 +1377,7 @@ const server = http.createServer(async (req, res) => {
         if (urlPath === "/api/review/decide") return sendJson(res, 200, apiReviewDecide(payload));
         if (urlPath === "/api/audit/live") return sendJson(res, 200, await apiAuditLive(payload));
         if (urlPath === "/api/audit/enqueue") return sendJson(res, 200, apiAuditEnqueue(payload));
+        if (urlPath === "/api/audit/run") return sendJson(res, 200, await apiAuditRun(payload));
         if (urlPath === "/api/ai-extract") {
           var _vis = String(payload.visitor || req.socket.remoteAddress || "anon");
           var _al = extractAllowed(_vis);

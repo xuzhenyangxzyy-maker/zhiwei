@@ -1332,14 +1332,22 @@
     var n = document.getElementById("smN").value;
     btn.disabled = true;
     out.innerHTML = "";
-    say("正在从库里抽样…");
+    say("正在抽检：规则六项 → AI 五项 → 自动返修（约 30–60 秒）…");
     if (hint) hint.textContent = "";
     var seed = "s" + Date.now();
 
-    fetch("/api/audit/sample?n=" + n + "&seed=" + seed)
+    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed }) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res || !res.ok) { say((res && res.error) || "抽样失败", "bad"); btn.disabled = false; return; }
+        if (!res || !res.ok) { say((res && res.error) || "抽检失败", "bad"); btn.disabled = false; return; }
+        if (res.snapshot) {
+          var sn = res.snapshot;
+          say("本轮抽检 " + sn.count + " 条 → 通过 " + sn.pass + " / 待改 " + sn.review + " / 应删 " + sn.fail + "，其中 " + sn.repaired + " 条已自动返修。", sn.fail ? "warn" : "ok");
+          res.items = (sn.items || []).map(function (x) {
+            return { id: x.id, title: x.title, rule: x.rule, ai: x.ai, published: false, sources: [] };
+          });
+          res.total = res.items.length; res.picked = res.items.length;
+        }
         say("已从 " + res.total + " 条里抽出 " + res.picked + " 条，开始逐条核来源…");
         render(res.items);
         /* 逐条实测来源存活 */
