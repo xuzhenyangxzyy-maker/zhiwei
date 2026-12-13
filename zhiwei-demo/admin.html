@@ -1656,5 +1656,45 @@
   setInterval(function () { if (!document.hidden) apply(); }, 2000);
 })();
 </script>
+
+<!-- 互动回流：默认只显示前 10 条 -->
+<script>
+(function () {
+  var LIMIT = 10;
+  function rows() { return Array.prototype.slice.call(document.querySelectorAll('[data-eng-row]')); }
+  function apply() {
+    var all = rows();
+    if (!all.length) return;
+    var expanded = !!window.__ENG_ALL__;
+    all.forEach(function (r, i) {
+      if (r.style.display === "none" && window.__ENG_Q__) return;   /* 搜索已隐藏的不动 */
+      r.style.display = (!expanded && i >= LIMIT) ? "none" : "";
+    });
+    var bar = document.getElementById("engMore");
+    if (!bar) {
+      var list = document.getElementById("engList");
+      if (!list || !list.parentNode) return;
+      bar = document.createElement("div");
+      bar.id = "engMore";
+      bar.style.cssText = "margin:8px 0 2px";
+      list.parentNode.insertBefore(bar, list.nextSibling);
+    }
+    if (all.length > LIMIT) {
+      bar.innerHTML = expanded
+        ? '<button type="button" id="engLess" style="font-size:12px;padding:5px 12px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:7px;cursor:pointer">收起，只看前 10 条</button>'
+        : '<button type="button" id="engMoreBtn" style="font-size:12px;padding:5px 12px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:7px;cursor:pointer">展开全部（共 ' + all.length + ' 条）</button>';
+      var b1 = document.getElementById("engMoreBtn");
+      if (b1) b1.onclick = function () { window.__ENG_ALL__ = true; apply(); };
+      var b2 = document.getElementById("engLess");
+      if (b2) b2.onclick = function () { window.__ENG_ALL__ = false; apply(); };
+    } else { bar.innerHTML = ""; }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  setTimeout(apply, 800);
+  setTimeout(apply, 1700);
+  setInterval(function () { if (!document.hidden) apply(); }, 2200);
+})();
+</script>
+
 </body>
 </html>
