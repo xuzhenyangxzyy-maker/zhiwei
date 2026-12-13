@@ -1610,6 +1610,16 @@
       esc(out.join("、")) + "</div>";
   }
 
+
+  /* 依据分级重编号（对外只有两级）：
+       团队汇编资料 → L1     知乎原帖 → L2
+     内部仍沿用 L1–L4 历史值，只在展示时映射，避免动数据。 */
+  function lvShow(l) {
+    if (l === "L3" || l === "L1" || l === "L2") return "L1";
+    if (l === "L4") return "L2";
+    return "L1";
+  }
+
   function planCard(dir, i, report) {
     /* 通用备选：不属于用户这个证型，是从最温和的类别里补的。
        必须标出来，不能假装是给你开的。 */
@@ -1669,7 +1679,11 @@
       ev.forEach(function (e) { if (levels.indexOf(e.level) === -1) levels.push(e.level); });
       var rank = { L1: 0, L2: 1, L3: 2, L4: 3 };
       levels.sort(function (a, b) { return (rank[a] || 9) - (rank[b] || 9); });
-      var lvChips = levels.map(function (l) { return '<span class="ev-lv ' + esc(l) + '">' + esc(l) + "</span>"; }).join("");
+      var lvChips = (function () {
+        var seen = {}, out = [];
+        levels.forEach(function (l) { var s = lvShow(l); if (!seen[s]) { seen[s] = 1; out.push(s); } });
+        return out.map(function (s) { return '<span class="ev-lv ' + esc(s) + '">' + esc(s) + "</span>"; }).join("");
+      })();
       var rows = ev.slice(0, 5).map(function (e) {
         var body = e.url
           ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.title) + " ↗</a>"
@@ -1677,8 +1691,8 @@
         var tag = e.kind === "catalog"
           ? '<i class="ev-tag cat">' + (state.lang === "zh" ? "官方目录" : "catalog") + "</i>"
           : (e.original ? '<i class="ev-tag ok">' + (state.lang === "zh" ? "原帖" : "thread") + "</i>"
-            : '<i class="ev-tag">' + (e.kind === "team" ? (state.lang === "zh" ? "团队资料" : "team doc") : (state.lang === "zh" ? "检索页" : "search")) + "</i>");
-        return '<li><span class="ev-lv ' + esc(e.level) + '">' + esc(e.level) + "</span>" + body + tag + "</li>";
+            : '<i class="ev-tag">' + (e.kind === "team" ? (state.lang === "zh" ? "团队汇编" : "team doc") : (state.lang === "zh" ? "检索页" : "search")) + "</i>");
+        return '<li><span class="ev-lv ' + esc(lvShow(e.level)) + '">' + esc(lvShow(e.level)) + "</span>" + body + tag + "</li>";
       }).join("");
       evHtml = '<div class="ev-block">' +
         '<div class="ev-head"><b>' + esc(state.lang === "zh" ? "依据" : "Evidence") + "</b>" + lvChips +
@@ -1728,8 +1742,8 @@
         '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills +
          '<span class="lv-hint" title="' +
          esc(state.lang === "zh"
-           ? "依据分级：\nL3 团队整理的汇编资料\nL4 知乎原帖（点开可核对原文）"
-           : "Source levels:\nL3 our compiled docs\nL4 Zhihu posts (click to verify)") +
+           ? "依据分级：\nL1 团队汇编资料\nL2 知乎原帖（点开可核对原文）"
+           : "Source levels:\nL1 our compiled docs\nL2 Zhihu posts (click to verify)") +
          '">L1–L4 是什么？</span>' +
          "</div>" +
         trustLine(dir) +
