@@ -1413,8 +1413,7 @@
   function set(i, v) { var n = document.getElementById("pn" + i); if (n) n.textContent = v; }
 
   function load() {
-    if (done) return;
-    done = true;
+    /* 可重复调用：每次进来都重新取一遍数字，避免显示过期 */
     var d = fetch("/api/audit/detail").then(function (r) { return r.json(); }).catch(function () { return null; });
     var q = fetch("/api/review/queue").then(function (r) { return r.json(); }).catch(function () { return null; });
     Promise.all([d, q]).then(function (arr) {
@@ -1423,7 +1422,7 @@
       var items = (detail && detail.items) || [];
       var pending = (queue && (queue.pending != null ? queue.pending : (queue.items || []).filter(function (x) { return x.status === "pending"; }).length)) || 0;
 
-      set(0, (queue && (queue.items || []).length) || "—");
+      set(0, (window.__ZW_IMPORTS__ != null ? window.__ZW_IMPORTS__ : ((queue && (queue.items || []).length) || "—")));
       set(1, counts.total || items.length || "—");
       var okN = 0, reviewN = 0, failN = 0;
       items.forEach(function (it) {
@@ -1453,6 +1452,9 @@
       if (btn) btn.click();
     });
   });
+  window.zwRefreshPipeline = load;
+  /* 每 3 秒自动刷新一次数字：抽检/送审/通过后不用手动刷新页面 */
+  setInterval(function () { if (!document.hidden) load(); }, 3000);
   setTimeout(load, 700);
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 100);

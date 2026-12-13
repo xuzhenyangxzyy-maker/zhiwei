@@ -839,13 +839,19 @@ function apiAuditDetail() {
 
   const counts = {
     total: items.length,
-    published: items.filter((x) => x.published).length,
+    published: (_prodCount != null ? _prodCount : items.filter((x) => x.published).length),
     rule: items.reduce((a, x) => { if (x.rule) a[x.rule.verdict] = (a[x.rule.verdict] || 0) + 1; return a; }, {}),
     ai: items.reduce((a, x) => { if (x.ai) a[x.ai.verdict] = (a[x.ai.verdict] || 0) + 1; return a; }, {}),
     repaired: items.filter((x) => x.repair).length,
     sources: { total: (srcIdx && srcIdx.total) || 0, citable: citable.size, blocked: notCitable.size }
   };
 
+  /* 已上刊数一律以生产库文件为准，避免和前台/接口对不上 */
+  let _prodCount = null;
+  try {
+    const _p = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "production", "plans.json"), "utf8"));
+    _prodCount = (_p.items || []).filter((x) => !x.alias_of).length;
+  } catch (e) { }
   const _idxFile = path.join(REPO, "data", "audit", "index.json");
   let _checkedAt = "";
   try { _checkedAt = new Date(fs.statSync(_idxFile).mtimeMs).toISOString().slice(0, 16).replace("T", " "); } catch (e) { }
