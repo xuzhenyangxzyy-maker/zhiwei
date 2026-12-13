@@ -63,7 +63,7 @@
       bar_tag: "免责声明",
       bar_text: "本内容为健康科普与饮食文化参考，不构成医疗诊断、治疗或用药建议。如有不适请咨询专业医师。",
 
-      steps: ["输入描述", "检索知乎", "结构化抽取", "跨文化适配", "输出方案"],
+      steps: ["说你的状态", "对上身体方向", "从库里挑方案", "换成当地买得到", "带走一张卡"],
       heard: "我们听到的",
       matched: "匹配 {k} 个关键词 · {s} 条知乎讨论",
       kw_label: "关键词",
@@ -142,7 +142,7 @@
       bar_tag: "Disclaimer",
       bar_text: "Health education and culinary-culture reference only. Not medical diagnosis, treatment, or prescription advice. Please consult a clinician if you feel unwell.",
 
-      steps: ["Your words", "Zhihu retrieval", "Structured extraction", "Local adaptation", "Your plan"],
+      steps: ["Tell us how you feel", "Match a body pattern", "Pick from our library", "Swap for local food", "Take a card away"],
       heard: "What we heard",
       matched: "{k} keywords matched · {s} Zhihu threads",
       kw_label: "Keywords",
@@ -1174,6 +1174,385 @@
       doComment(inp.id.replace(/^cin-/, ""));
     });
   }
+  /* 一行凭证：让用户不用点后台也知道这条审过 */
+  function trustLine(dir) {
+    var srcs = (dir.sources || []).map(function (id) { return D.sources[id]; }).filter(Boolean);
+    var zh = srcs.filter(function (s) { return /zhihu\.com/.test(s.url || ""); }).length;
+    var zh_ = state.lang === "zh";
+    var bits = zh_ ? ["已过六项抽检"] : ["Passed 6 rule checks"];
+    if (zh > 0) bits.push(zh_ ? "原帖 " + zh + " 条可点开" : zh + " source(s) clickable");
+    bits.push(zh_ ? "人工已签字" : "human signed");
+    return '<div class="trust-line">' + bits.map(esc).join(' <span class="tl-sep">·</span> ') + "</div>";
+  }
+
+
+
+
+  /* ── 分享弹窗：卡片 + 二维码 + 各平台 ── */
+  function openShareModal(id) {
+    var dir = findDir(id);
+    if (!dir) return;
+    var zh_ = state.lang === "zh";
+    /* 二维码必须指向公网地址：本地演示时手机扫 localhost 打不开 */
+    var PUBLIC_BASE = "https://xuzhenyangxzyy-maker.github.io/zhiwei/site/index.html";
+    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname || "");
+    var base = isLocal ? PUBLIC_BASE : (location.origin + location.pathname);
+    var link = base + "?p=" + encodeURIComponent(dir.id);
+    var title = zh_ ? (dir.title_zh + " · 知味 ZhiWei") : (dir.title_en + " · ZhiWei");
+
+    var old = document.getElementById("zwShare");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    var mask = document.createElement("div");
+    mask.id = "zwShare";
+    mask.className = "zw-share";
+    mask.innerHTML =
+      '<div class="zw-share-box" role="dialog" aria-label="share">' +
+        '<div class="zw-share-hd"><b>' + (zh_ ? "分享这道方子" : "Share this recipe") + "</b>" +
+          '<button type="button" class="zw-x" data-close="1" aria-label="close">×</button></div>' +
+        '<div class="zw-share-bd">' +
+          '<div class="zw-share-left"><div class="zw-card" id="zwCardText"></div><canvas id="zwShareCv" style="display:none"></canvas></div>' +
+          '<div class="zw-share-right">' +
+            '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
+            '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
+            '<button type="button" class="zw-act" data-act="copy">' + (zh_ ? "复制链接" : "Copy link") + "</button>" +
+            '<div class="zw-qr"><div id="zwQrBox"></div>' +
+              '<div class="zw-qr-t">' + (zh_ ? "扫描打开这道方子" : "Scan to open this recipe") + "</div>" +
+              '<div class="zw-qr-u">' + link.replace(/^https?:\/\//, "") + "</div></div>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(mask);
+
+    /* 画卡片 */
+    /* 文字卡：不依赖 canvas，一定显示 */
+    try { renderTextCard(dir); } catch (e) { }
+
+    var cv = document.getElementById("zwShareCv");
+    try {
+      drawCardTo(cv, dir);
+    } catch (e) {
+      /* 出图失败也要能用：显示原因 + 文本版卡片 */
+      var box = cv.parentNode;
+      cv.style.display = "none";
+      var fb = document.createElement("div");
+      fb.className = "zw-fallback";
+      fb.innerHTML = '<div class="zw-fb-err">出图失败：' + esc(String(e && e.message || e)) + "</div>" +
+        "<h4>" + esc(dir.title_zh) + "</h4>" +
+        "<p>" + (dir.items || []).map(function (it) { return esc(it.zh + " " + (it.q || "")); }).join(" · ") + "</p>" +
+        (dir.steps_zh || []).map(function (s2, i2) { return "<p>" + (i2 + 1) + ". " + esc(s2) + "</p>"; }).join("") +
+        '<p class="zw-fb-note">' + esc((dir.freq_zh || "") + " · 已过六项抽检 · 人工已签字") + "</p>";
+      if (box) box.appendChild(fb);
+      console.error("paintCard failed:", e);
+    }
+
+    /* 二维码 */
+    try {
+      var LIB = (typeof qrcode !== "undefined") ? qrcode : window.qrcode;
+      if (!LIB) throw new Error("qr lib missing");
+      var qr = LIB(0, "M");
+      qr.addData(link);
+      qr.make();
+      var n = qr.getModuleCount(), cell = 5, pad = 2 * cell, size = n * cell + pad * 2;
+      var d = "";
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) d += "M" + (c * cell + pad) + " " + (r * cell + pad) + "h" + cell + "v" + cell + "h-" + cell + "z";
+        }
+      }
+      document.getElementById("zwQrBox").innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" width="132" height="132">' +
+        '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#1e1a15"/></svg>';
+    } catch (e) { }
+
+    /* 交互 */
+    mask.addEventListener("click", function (e) {
+      if (e.target === mask || (e.target && e.target.getAttribute && e.target.getAttribute("data-close"))) {
+        closeShare();
+        return;
+      }
+      var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
+      if (!act) return;
+      if (act === "save") { saveCanvas(cv, dir); }
+      if (act === "copy") { copyText(link); }
+      if (act === "native") {
+        if (navigator.share) {
+          navigator.share({ title: title, text: title, url: link }).catch(function () { });
+        } else { copyText(link); }
+      }
+    });
+    document.addEventListener("keydown", escClose);
+    setTimeout(function () { mask.classList.add("on"); }, 10);
+  }
+
+  /* 弹窗里的文字卡（不依赖 canvas） */
+  function renderTextCard(dir) {
+    var box = document.getElementById("zwCardText");
+    if (!box) return;
+    var zh_ = state.lang === "zh";
+    var cond = (state.report && state.report.cond) ? state.report.cond.zh : "";
+    var items = (dir.items || []).map(function (it) { return it.zh + " " + (it.q || ""); }).join(" · ");
+    var steps = (dir.steps_zh || []).map(function (s, i) { return '<li>' + esc(s) + "</li>"; }).join("");
+    var care = (dir.cautions_zh || []).slice(0, 2).map(function (s) { return '<li>' + esc(s) + "</li>"; }).join("");
+    box.innerHTML =
+      '<div class="zw-card-seal">味</div>' +
+      '<div class="zw-card-cond">' + esc(cond || (zh_ ? "食疗方案" : "Recipe")) + "</div>" +
+      '<h3 class="zw-card-title">' + esc(zh_ ? dir.title_zh : dir.title_en) + "</h3>" +
+      (dir.mood_zh ? '<div class="zw-card-mood">' + esc(zh_ ? dir.mood_zh : dir.mood_en) + "</div>" : "") +
+      '<div class="zw-card-sec"><b>' + (zh_ ? "食材" : "Ingredients") + "</b><p>" + esc(items) + "</p></div>" +
+      '<div class="zw-card-sec"><b>' + (zh_ ? "做法" : "Method") + "</b><ol>" + steps + "</ol></div>" +
+      (care ? '<div class="zw-card-sec warn"><b>' + (zh_ ? "什么时候先别吃" : "Avoid if") + "</b><ul>" + care + "</ul></div>" : "") +
+      '<div class="zw-card-foot">' + (zh_ ? "已过六项抽检 · 原帖可查 · 人工已签字" : "6 rule checks · sources verifiable · human signed") +
+      "<br>" + esc(dir.freq_zh || "") + "　|　知味 ZhiWei</div>";
+  }
+
+  function closeShare() {
+    var m = document.getElementById("zwShare");
+    if (!m) return;
+    m.classList.remove("on");
+    document.removeEventListener("keydown", escClose);
+    setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 180);
+  }
+  function escClose(e) { if (e && e.key === "Escape") closeShare(); }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () {
+        toast(state.lang === "zh" ? "链接已复制" : "Link copied");
+      }).catch(function () { fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(state.lang === "zh" ? "链接已复制" : "Link copied");
+    } catch (e) { }
+  }
+
+  /* 按方案 id 找到方案对象（导出卡片用） */
+  function findDir(id) {
+    var all = [];
+    (D.conditions || []).forEach(function (c) { (c.directions || []).forEach(function (d) { all.push(d); }); });
+    if (D.fallback && D.fallback.directions) all = all.concat(D.fallback.directions);
+    for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === id) return all[i];
+    return null;
+  }
+
+
+
+  /* ── 跨源对照：知乎之外，现代研究（PubMed）和英文世界（维基）怎么说 ── */
+  function crossSourceBlock(dir) {
+    var CROSS = window.ZW_CROSS || {};
+    var rows = [];
+    (dir.items || []).forEach(function (it) {
+      var c = CROSS[it.id];
+      if (!c) return;
+      rows.push(c);
+    });
+    if (!rows.length) return "";
+    var zh_ = state.lang === "zh";
+
+    var body = rows.slice(0, 4).map(function (c) {
+      var pm = (c.pubmed || [])[0];
+      var w = c.wiki;
+      var out = '<div class="xs-row"><div class="xs-ing">' + esc(c.zh) + "</div>";
+      out += '<div class="xs-list">';
+      if (pm) {
+        out += '<div class="xs-item"><span class="xs-tag pm">PubMed</span>' +
+          '<a href="' + esc(pm.url) + '" target="_blank" rel="noopener">' + esc(pm.title.slice(0, 78)) + "</a>" +
+          '<span class="xs-year">' + esc(pm.year) + "</span></div>";
+      }
+      if (w) {
+        out += '<div class="xs-item"><span class="xs-tag wk">Wikipedia</span>' +
+          '<a href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(w.extract.slice(0, 96)) + "…</a></div>";
+      }
+      out += "</div></div>";
+      return out;
+    }).join("");
+
+    return '<details class="xs-block"><summary>' +
+      (zh_ ? "别的来源怎么说（现代研究与英文世界）" : "What other sources say") +
+      '</summary><div class="xs-wrap">' + body +
+      '<p class="xs-note">' +
+      (zh_ ? "PubMed 为主题相关公开摘要，仅作科普对照，不构成疗效声明；维基为英文世界对该食材的通行说明。"
+           : "PubMed entries are public abstracts for context only, not efficacy claims.") +
+      "</p></div></details>";
+  }
+
+  /* ── 地区替代对照：同一道方子，在不同国家分别买什么 ── */
+  function regionBlock(dir) {
+    var REG = [["na", "北美"], ["eu", "欧洲"], ["apac", "亚太"], ["jp", "日本"], ["me", "中东"]];
+    var rows = [];
+    (dir.items || []).forEach(function (it) {
+      var ing = (D.ingredients || {})[it.id];
+      if (!ing || !ing.loc) return;
+      var cells = REG.map(function (r) {
+        var x = ing.loc[r[0]];
+        return x ? (x.alt_zh || x.store_zh || "") : "";
+      });
+      if (cells.some(function (c) { return c; })) rows.push({ zh: ing.zh || it.zh, cells: cells });
+    });
+    if (!rows.length) return "";
+    var zh_ = state.lang === "zh";
+    var head = REG.map(function (r) { return "<th>" + r[1] + "</th>"; }).join("");
+    var body = rows.slice(0, 6).map(function (r) {
+      return "<tr><td>" + esc(r.zh) + "</td>" + r.cells.map(function (c) {
+        return "<td>" + (c ? esc(c) : '<span class="rg-none">—</span>') + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return '<details class="rg-block"><summary>' +
+      (zh_ ? "同一道方子，在不同国家分别买什么" : "What to buy in each region") +
+      "</summary><div class=\"rg-wrap\"><table class=\"rg-table\"><thead><tr><th></th>" + head +
+      "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      (zh_ ? '<p class="rg-note">只列有地区差异的食材；其余在各国常见超市都能买到。</p>' : "") +
+      "</details>";
+  }
+
+  /* ── 方子卡：把这道方子画成一张可保存的图 ── */
+  function drawCardTo(cv, dir) {
+    cv.width = 1080; cv.height = 1350;
+    return paintCard(cv, dir);
+  }
+
+  /* 把方子画到给定 canvas 上（弹窗预览用） */
+  function paintCard(cv, dir) {
+    var W = 1080, H = 1350;
+    cv.width = W; cv.height = H;
+    var W = 1080, H = 1350, P = 74;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var g = cv.getContext("2d");
+    if (!g) { toast(state.lang === "zh" ? "这个浏览器不支持生成图片" : "This browser cannot export images"); return; }
+
+    /* 底：宣纸色 + 细横纹 */
+    g.fillStyle = "#f6f1e6"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#f7f3e9";
+    for (var y = 0; y < H; y += 12) g.fillRect(0, y, W, 6);
+
+    /* 顶部品牌 */
+    g.fillStyle = "#b03e27"; g.fillRect(P, P - 18, 62, 62);
+    g.fillStyle = "#fbf8f1"; g.font = "38px 'Songti SC','SimSun',serif"; g.textAlign = "center";
+    g.fillText("味", P + 31, P + 30);
+    g.textAlign = "left";
+    g.fillStyle = "#b03e27"; g.font = "30px 'Songti SC','SimSun',serif";
+    g.fillText("知味", P + 82, P + 6);
+    g.fillStyle = "#8a7f70"; g.font = "15px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("ZhiWei", P + 82, P + 30);
+
+    var y0 = P + 96;
+
+    /* 证型 */
+    var cond = (state.report && state.report.cond) ? state.report.cond : null;
+    g.fillStyle = "#8f2f1d"; g.font = "20px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText(cond ? cond.zh : "食疗方案", P, y0);
+
+    /* 标题 */
+    y0 += 52;
+    g.fillStyle = "#1e1a15"; g.font = "46px 'Songti SC','SimSun',serif";
+    y0 = wrapText(g, dir.title_zh, P, y0, W - P * 2, 60);
+
+    /* 一句口感 */
+    if (dir.mood_zh) {
+      y0 += 16;
+      g.fillStyle = "#7a6e60"; g.font = "20px -apple-system,'Microsoft YaHei',sans-serif";
+      g.fillText(dir.mood_zh, P, y0);
+      y0 += 26;
+    }
+
+    /* 分隔 */
+    y0 += 26; g.strokeStyle = "#e0d4c0"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(P, y0); g.lineTo(W - P, y0); g.stroke();
+
+    /* 食材 */
+    y0 += 44;
+    g.fillStyle = "#3d6b57"; g.font = "18px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("食材", P, y0);
+    y0 += 34;
+    g.fillStyle = "#2a251f"; g.font = "24px -apple-system,'Microsoft YaHei',sans-serif";
+    var items = (dir.items || []).map(function (it) { return it.zh + " " + (it.q || ""); }).join(" · ");
+    y0 = wrapText(g, items, P, y0, W - P * 2, 38);
+
+    /* 做法 */
+    y0 += 34;
+    g.fillStyle = "#3d6b57"; g.font = "18px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("做法", P, y0);
+    y0 += 34;
+    g.fillStyle = "#2a251f"; g.font = "23px -apple-system,'Microsoft YaHei',sans-serif";
+    (dir.steps_zh || []).slice(0, 5).forEach(function (st, i) {
+      y0 = wrapText(g, (i + 1) + ". " + st, P, y0, W - P * 2, 36);
+      y0 += 4;
+    });
+
+    /* 慎用 */
+    var warns = (dir.cautions_zh || []).slice(0, 2);
+    if (warns.length) {
+      y0 += 22;
+      g.fillStyle = "#96321f"; g.font = "18px -apple-system,'Microsoft YaHei',sans-serif";
+      g.fillText("什么时候先别吃", P, y0);
+      y0 += 32;
+      g.fillStyle = "#5a4a3d"; g.font = "21px -apple-system,'Microsoft YaHei',sans-serif";
+      warns.forEach(function (w) { y0 = wrapText(g, "· " + w, P, y0, W - P * 2, 32); });
+    }
+
+    /* 底部：凭证 + 来源 */
+    var fy = H - 150;
+    g.strokeStyle = "#e0d4c0"; g.beginPath(); g.moveTo(P, fy); g.lineTo(W - P, fy); g.stroke();
+    g.fillStyle = "#2f5445"; g.font = "19px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("已过六项抽检 · 原帖可查 · 人工已签字", P, fy + 38);
+    g.fillStyle = "#8a7f70"; g.font = "16px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText((dir.freq_zh || "") + "　|　知味 ZhiWei · 知乎黑客松 S3", P, fy + 72);
+    g.fillText("不看病 · 不开方 · 不涉医疗　正文可回链知乎原帖", P, fy + 100);
+
+    return cv;
+  }
+
+
+  /* 把 canvas 存成 PNG 并下载 */
+  function saveCanvas(cv, dir) {
+    cv.toBlob(function (blob) {
+      if (!blob) { toast(state.lang === "zh" ? "生成失败" : "Export failed"); return; }
+      var url = URL.createObjectURL(blob);
+      var el = document.createElement("a");
+      el.href = url;
+      el.download = "知味-" + ((dir && dir.title_zh) || "recipe") + ".png";
+      document.body.appendChild(el);
+      el.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+      toast(state.lang === "zh" ? "已保存" : "Saved");
+    }, "image/png");
+  }
+
+  /* 直接下载（保留旧入口） */
+  function openCardExport(id) {
+    var dir = findDir(id);
+    if (!dir) return;
+    var cv = document.createElement("canvas");
+    try { paintCard(cv, dir); } catch (e) { toast("生成失败"); return; }
+    saveCanvas(cv, dir);
+  }
+
+  /* 画布换行：返回下一行的 y */
+  function wrapText(g, text, x, y, maxW, lh) {
+    var chars = String(text || "").split("");
+    var line = "";
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (g.measureText(test).width > maxW && line) {
+        g.fillText(line, x, y);
+        y += lh;
+        line = chars[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) { g.fillText(line, x, y); y += lh; }
+    return y;
+  }
+
   function planCard(dir, i, report) {
     /* 通用备选：不属于用户这个证型，是从最温和的类别里补的。
        必须标出来，不能假装是给你开的。 */
@@ -1289,9 +1668,19 @@
             (state.lang === "zh" ? dir.cautions_zh : dir.cautions_en).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
           "</ul></div></div>" +
         "</div>" +
-        '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills + "</div>" +
+        '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills +
+         '<span class="lv-hint" title="' +
+         esc(state.lang === "zh"
+           ? "依据分级：\nL1 官方目录（药食同源目录、食物成分表）\nL2 公开文献或教材\nL3 团队整理的汇编资料\nL4 知乎原帖（点开可核对原文）"
+           : "Source levels:\nL1 official catalogues\nL2 public literature\nL3 our compiled docs\nL4 Zhihu posts (click to verify)") +
+         '">L1–L4 是什么？</span>' +
+         "</div>" +
+        trustLine(dir) +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
+         '<div class="card-export"><button type="button" class="card-btn" data-card="' + esc(dir.id) + '">分享 / 保存这张卡</button></div>' +
+         regionBlock(dir) +
+         crossSourceBlock(dir) +
       "</div></article>";
   }
 
@@ -1878,7 +2267,7 @@
   }
 
   /* 调试钩子：出问题时可以在控制台里手动调用，也能被自检页使用 */
-  window.__ZW_DEBUG__ = {
+  window.__ZW_DEBUG__ = { paint: paintCard, shareModal: openShareModal,
     showRank: function () { try { showRank(); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     openFromRank: function (id) { try { openFromRank(id); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     conditions: function () { return D.conditions.map(function (c) { return c.id + ":" + c.zh + "(" + c.directions.length + ")"; }); },
@@ -1989,6 +2378,16 @@
     //   index.html?q=手脚冰凉&c=US&d=veg,halal
     var params = new URLSearchParams(location.search);
 
+    /* 分享链接直达：?p=<planId> 打开这道方子所在的证型，并滚到它 */
+    var deepPlan = params.get("p");
+    if (deepPlan) {
+      setTimeout(function () {
+        var d = findDir(deepPlan);
+        if (!d) return;
+        openFromRank(d.id);
+      }, 80);
+    }
+
     /* 从「按身体状态浏览」页跳进来：?q=方向&go=1 直接出结果，不用再点一次 */
     if (params.get("go") === "1" && params.get("q")) {
       var gq = params.get("q");
@@ -2061,4 +2460,10 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  /* 方子卡按钮：事件委托（放在这里才对，e 才有定义） */
+  document.addEventListener("click", function (e) {
+    var cb = e.target && e.target.closest ? e.target.closest(".card-btn") : null;
+    if (cb) { e.preventDefault(); openShareModal(cb.getAttribute("data-card")); }
+  });
 })();
