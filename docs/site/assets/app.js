@@ -1208,7 +1208,7 @@
         '<div class="zw-share-hd"><b>' + (zh_ ? "分享这道方子" : "Share this recipe") + "</b>" +
           '<button type="button" class="zw-x" data-close="1" aria-label="close">×</button></div>' +
         '<div class="zw-share-bd">' +
-          '<div class="zw-share-left"><canvas id="zwShareCv"></canvas></div>' +
+          '<div class="zw-share-left"><div class="zw-card" id="zwCardText"></div><canvas id="zwShareCv" style="display:none"></canvas></div>' +
           '<div class="zw-share-right">' +
             '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
             '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
@@ -1229,6 +1229,9 @@
     document.body.appendChild(mask);
 
     /* 画卡片 */
+    /* 文字卡：不依赖 canvas，一定显示 */
+    try { renderTextCard(dir); } catch (e) { }
+
     var cv = document.getElementById("zwShareCv");
     try {
       drawCardTo(cv, dir);
@@ -1284,6 +1287,27 @@
     });
     document.addEventListener("keydown", escClose);
     setTimeout(function () { mask.classList.add("on"); }, 10);
+  }
+
+  /* 弹窗里的文字卡（不依赖 canvas） */
+  function renderTextCard(dir) {
+    var box = document.getElementById("zwCardText");
+    if (!box) return;
+    var zh_ = state.lang === "zh";
+    var cond = (state.report && state.report.cond) ? state.report.cond.zh : "";
+    var items = (dir.items || []).map(function (it) { return it.zh + " " + (it.q || ""); }).join(" · ");
+    var steps = (dir.steps_zh || []).map(function (s, i) { return '<li>' + esc(s) + "</li>"; }).join("");
+    var care = (dir.cautions_zh || []).slice(0, 2).map(function (s) { return '<li>' + esc(s) + "</li>"; }).join("");
+    box.innerHTML =
+      '<div class="zw-card-seal">味</div>' +
+      '<div class="zw-card-cond">' + esc(cond || (zh_ ? "食疗方案" : "Recipe")) + "</div>" +
+      '<h3 class="zw-card-title">' + esc(zh_ ? dir.title_zh : dir.title_en) + "</h3>" +
+      (dir.mood_zh ? '<div class="zw-card-mood">' + esc(zh_ ? dir.mood_zh : dir.mood_en) + "</div>" : "") +
+      '<div class="zw-card-sec"><b>' + (zh_ ? "食材" : "Ingredients") + "</b><p>" + esc(items) + "</p></div>" +
+      '<div class="zw-card-sec"><b>' + (zh_ ? "做法" : "Method") + "</b><ol>" + steps + "</ol></div>" +
+      (care ? '<div class="zw-card-sec warn"><b>' + (zh_ ? "什么时候先别吃" : "Avoid if") + "</b><ul>" + care + "</ul></div>" : "") +
+      '<div class="zw-card-foot">' + (zh_ ? "已过六项抽检 · 原帖可查 · 人工已签字" : "6 rule checks · sources verifiable · human signed") +
+      "<br>" + esc(dir.freq_zh || "") + "　|　知味 ZhiWei</div>";
   }
 
   function closeShare() {
