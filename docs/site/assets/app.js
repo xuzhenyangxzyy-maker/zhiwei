@@ -1187,6 +1187,108 @@
 
 
 
+
+  /* ── 分享弹窗：卡片 + 二维码 + 各平台 ── */
+  function openShareModal(id) {
+    var dir = findDir(id);
+    if (!dir) return;
+    var zh_ = state.lang === "zh";
+    var base = location.origin + location.pathname;
+    var link = base + "?p=" + encodeURIComponent(dir.id);
+    var title = zh_ ? (dir.title_zh + " · 知味 ZhiWei") : (dir.title_en + " · ZhiWei");
+
+    var old = document.getElementById("zwShare");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    var mask = document.createElement("div");
+    mask.id = "zwShare";
+    mask.className = "zw-share";
+    mask.innerHTML =
+      '<div class="zw-share-box" role="dialog" aria-label="share">' +
+        '<div class="zw-share-hd"><b>' + (zh_ ? "分享这道方子" : "Share this recipe") + "</b>" +
+          '<button type="button" class="zw-x" data-close="1" aria-label="close">×</button></div>' +
+        '<div class="zw-share-bd">' +
+          '<div class="zw-share-left"><canvas id="zwShareCv"></canvas></div>' +
+          '<div class="zw-share-right">' +
+            '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
+            '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
+            '<button type="button" class="zw-act" data-act="copy">' + (zh_ ? "复制链接" : "Copy link") + "</button>" +
+            '<div class="zw-apps">' +
+              '<a data-app="x" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + "&url=" + encodeURIComponent(link) + '" target="_blank" rel="noopener">X</a>' +
+              '<a data-app="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '" target="_blank" rel="noopener">Facebook</a>' +
+              '<a data-app="wa" href="https://wa.me/?text=' + encodeURIComponent(title + " " + link) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+              '<a data-app="wb" href="https://service.weibo.com/share/share.php?url=' + encodeURIComponent(link) + "&title=" + encodeURIComponent(title) + '" target="_blank" rel="noopener">微博</a>' +
+              '<a data-app="wc" href="javascript:void 0">微信（扫码）</a>' +
+            "</div>" +
+            '<div class="zw-qr"><div id="zwQrBox"></div>' +
+              '<div class="zw-qr-t">' + (zh_ ? "扫描打开这道方子" : "Scan to open this recipe") + "</div>" +
+              '<div class="zw-qr-u">' + link.replace(/^https?:\/\//, "") + "</div></div>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(mask);
+
+    /* 画卡片 */
+    try {
+      var cv = document.getElementById("zwShareCv");
+      drawCardTo(cv, dir);
+    } catch (e) { }
+
+    /* 二维码 */
+    try {
+      var qr = qrcode(0, "M");
+      qr.addData(link);
+      qr.make();
+      document.getElementById("zwQrBox").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+    } catch (e) { }
+
+    /* 交互 */
+    mask.addEventListener("click", function (e) {
+      if (e.target === mask || (e.target && e.target.getAttribute && e.target.getAttribute("data-close"))) {
+        closeShare();
+        return;
+      }
+      var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
+      if (!act) return;
+      if (act === "save") { saveCanvas(cv, dir); }
+      if (act === "copy") { copyText(link); }
+      if (act === "native") {
+        if (navigator.share) {
+          navigator.share({ title: title, text: title, url: link }).catch(function () { });
+        } else { copyText(link); }
+      }
+    });
+    document.addEventListener("keydown", escClose);
+    setTimeout(function () { mask.classList.add("on"); }, 10);
+  }
+
+  function closeShare() {
+    var m = document.getElementById("zwShare");
+    if (!m) return;
+    m.classList.remove("on");
+    document.removeEventListener("keydown", escClose);
+    setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 180);
+  }
+  function escClose(e) { if (e && e.key === "Escape") closeShare(); }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () {
+        toast(state.lang === "zh" ? "链接已复制" : "Link copied");
+      }).catch(function () { fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(state.lang === "zh" ? "链接已复制" : "Link copied");
+    } catch (e) { }
+  }
+
   /* 按方案 id 找到方案对象（导出卡片用） */
   function findDir(id) {
     var all = [];
@@ -1267,9 +1369,15 @@
   }
 
   /* ── 方子卡：把这道方子画成一张可保存的图 ── */
-  function openCardExport(id) {
-    var dir = findDir(id);
-    if (!dir) { toast(state.lang === "zh" ? "没找到这道方子，刷新页面再试" : "Recipe not found, please refresh"); return; }
+  function drawCardTo(cv, dir) {
+    cv.width = 1080; cv.height = 1350;
+    return paintCard(cv, dir);
+  }
+
+  /* 把方子画到给定 canvas 上（弹窗预览用） */
+  function paintCard(cv, dir) {
+    var W = 1080, H = 1350;
+    cv.width = W; cv.height = H;
     var W = 1080, H = 1350, P = 74;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
@@ -1355,18 +1463,32 @@
     g.fillText((dir.freq_zh || "") + "　|　知味 ZhiWei · 知乎黑客松 S3", P, fy + 72);
     g.fillText("不看病 · 不开方 · 不涉医疗　正文可回链知乎原帖", P, fy + 100);
 
-    /* 导出 */
+    return cv;
+  }
+
+
+  /* 把 canvas 存成 PNG 并下载 */
+  function saveCanvas(cv, dir) {
     cv.toBlob(function (blob) {
-      if (!blob) { toast(state.lang === "zh" ? "生成失败，换个浏览器试试" : "Export failed"); return; }
+      if (!blob) { toast(state.lang === "zh" ? "生成失败" : "Export failed"); return; }
       var url = URL.createObjectURL(blob);
       var el = document.createElement("a");
       el.href = url;
-      el.download = "知味-" + (dir.title_zh || dir.id) + ".png";
+      el.download = "知味-" + ((dir && dir.title_zh) || "recipe") + ".png";
       document.body.appendChild(el);
       el.click();
-      setTimeout(function () { URL.revokeObjectURL(url); if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
-      toast(state.lang === "zh" ? "方子卡已保存" : "Card saved");
+      setTimeout(function () { URL.revokeObjectURL(url); if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+      toast(state.lang === "zh" ? "已保存" : "Saved");
     }, "image/png");
+  }
+
+  /* 直接下载（保留旧入口） */
+  function openCardExport(id) {
+    var dir = findDir(id);
+    if (!dir) return;
+    var cv = document.createElement("canvas");
+    try { paintCard(cv, dir); } catch (e) { toast("生成失败"); return; }
+    saveCanvas(cv, dir);
   }
 
   /* 画布换行：返回下一行的 y */
@@ -1512,7 +1634,7 @@
         trustLine(dir) +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
-         '<div class="card-export"><button type="button" class="card-btn" data-card="' + esc(dir.id) + '">保存方子卡（图片）</button></div>' +
+         '<div class="card-export"><button type="button" class="card-btn" data-card="' + esc(dir.id) + '">分享 / 保存这张卡</button></div>' +
          regionBlock(dir) +
          crossSourceBlock(dir) +
       "</div></article>";
@@ -2212,6 +2334,16 @@
     //   index.html?q=手脚冰凉&c=US&d=veg,halal
     var params = new URLSearchParams(location.search);
 
+    /* 分享链接直达：?p=<planId> 打开这道方子所在的证型，并滚到它 */
+    var deepPlan = params.get("p");
+    if (deepPlan) {
+      setTimeout(function () {
+        var d = findDir(deepPlan);
+        if (!d) return;
+        openFromRank(d.id);
+      }, 80);
+    }
+
     /* 从「按身体状态浏览」页跳进来：?q=方向&go=1 直接出结果，不用再点一次 */
     if (params.get("go") === "1" && params.get("q")) {
       var gq = params.get("q");
@@ -2288,6 +2420,6 @@
   /* 方子卡按钮：事件委托（放在这里才对，e 才有定义） */
   document.addEventListener("click", function (e) {
     var cb = e.target && e.target.closest ? e.target.closest(".card-btn") : null;
-    if (cb) { e.preventDefault(); openCardExport(cb.getAttribute("data-card")); }
+    if (cb) { e.preventDefault(); openShareModal(cb.getAttribute("data-card")); }
   });
 })();

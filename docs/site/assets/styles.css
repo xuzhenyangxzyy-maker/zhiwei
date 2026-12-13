@@ -1058,3 +1058,32 @@ textarea#query:focus {
 .xs-tag.wk { background: #6b6b6b; }
 .xs-year { color: #a99d8b; margin-left: 6px; font-size: 10.5px; }
 .xs-note { font-size: 10.5px; color: #8a7f70; margin: 6px 0 0; line-height: 1.6; }
+
+/* ================= 分享弹窗 ================= */
+.zw-share { position: fixed; inset: 0; background: rgba(30,26,21,.55); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; z-index: 999; opacity: 0; transition: opacity .18s; }
+.zw-share.on { opacity: 1; }
+.zw-share-box { width: min(880px, 94vw); max-height: 92vh; overflow: auto; background: var(--paper-2, #fbf8f1);
+  border-radius: 16px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.5); transform: translateY(10px) scale(.98); transition: transform .2s; }
+.zw-share.on .zw-share-box { transform: none; }
+.zw-share-hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line-2, #e6dcc9); }
+.zw-share-hd b { font-family: "Songti SC", serif; font-size: 16px; color: var(--ink, #1e1a15); }
+.zw-x { border: 0; background: transparent; font-size: 22px; line-height: 1; color: #8a7f70; cursor: pointer; padding: 0 4px; }
+.zw-share-bd { display: grid; grid-template-columns: 1fr 300px; gap: 18px; padding: 18px; }
+.zw-share-left { display: flex; justify-content: center; align-items: flex-start; }
+.zw-share-left canvas { width: 100%; max-width: 340px; height: auto; border-radius: 10px; box-shadow: 0 12px 30px -18px rgba(60,40,20,.5); }
+.zw-act { display: block; width: 100%; margin-bottom: 8px; padding: 10px 12px; font: inherit; font-size: 13.5px;
+  border: 1px solid var(--line-2, #e6dcc9); background: #fffdf8; color: #4a4238; border-radius: 9px; cursor: pointer; text-align: center; }
+.zw-act.primary { background: var(--vermilion, #b03e27); border-color: var(--vermilion, #b03e27); color: #fff; font-weight: 600; }
+.zw-apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.zw-apps a { flex: 1 1 auto; text-align: center; font-size: 12px; padding: 7px 8px; border-radius: 7px;
+  border: 1px solid var(--line-2, #e6dcc9); color: #6b5a45; text-decoration: none; background: #fffdf8; }
+.zw-apps a:hover { border-color: #b03e27; color: #b03e27; }
+.zw-qr { text-align: center; padding-top: 8px; border-top: 1px dashed var(--line-2, #e6dcc9); }
+.zw-qr svg { width: 132px; height: 132px; }
+.zw-qr-t { font-size: 12px; color: #4a4238; margin-top: 6px; }
+.zw-qr-u { font-size: 10.5px; color: #a99d8b; margin-top: 2px; word-break: break-all; }
+@media (max-width: 760px) {
+  .zw-share-bd { grid-template-columns: 1fr; }
+  .zw-share-left canvas { max-width: 260px; }
+}
