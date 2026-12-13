@@ -1229,12 +1229,12 @@
   /* ── 方子卡：把这道方子画成一张可保存的图 ── */
   function openCardExport(id) {
     var dir = findDir(id);
-    if (!dir) return;
+    if (!dir) { toast(state.lang === "zh" ? "没找到这道方子，刷新页面再试" : "Recipe not found, please refresh"); return; }
     var W = 1080, H = 1350, P = 74;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var g = cv.getContext("2d");
-    if (!g) return;
+    if (!g) { toast(state.lang === "zh" ? "这个浏览器不支持生成图片" : "This browser cannot export images"); return; }
 
     /* 底：宣纸色 + 细横纹 */
     g.fillStyle = "#f6f1e6"; g.fillRect(0, 0, W, H);
@@ -1317,7 +1317,7 @@
 
     /* 导出 */
     cv.toBlob(function (blob) {
-      if (!blob) return;
+      if (!blob) { toast(state.lang === "zh" ? "生成失败，换个浏览器试试" : "Export failed"); return; }
       var url = URL.createObjectURL(blob);
       var el = document.createElement("a");
       el.href = url;
@@ -2243,4 +2243,10 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  /* 方子卡按钮：事件委托（放在这里才对，e 才有定义） */
+  document.addEventListener("click", function (e) {
+    var cb = e.target && e.target.closest ? e.target.closest(".card-btn") : null;
+    if (cb) { e.preventDefault(); openCardExport(cb.getAttribute("data-card")); }
+  });
 })();
