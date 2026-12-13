@@ -1175,7 +1175,9 @@ function serveStatic(res, urlPath, url) {
       "<p>在链接后面加上 <code>?k=口令</code> 再打开，例如：</p>",
       "<pre style=\"background:#f6f1e8;padding:10px 12px;border-radius:8px\">",
       "http://你的地址/index.html?k=口令</pre>",
-      "<p style=\"color:#8a7d6f;font-size:13px\">口令由演示者提供；没有口令时接口一律拒绝。</p></div>"
+      "<p style=\"color:#8a7d6f;font-size:13px\">口令由演示者提供；没有口令时接口一律拒绝。</p>" +
+      "<p style=\"margin-top:22px\"><a href=\"/admin.html?k=" + encodeURIComponent(DEMO_PASS) + "\" style=\"display:inline-block;padding:12px 26px;border-radius:10px;background:#b03e27;color:#fff;text-decoration:none;font-weight:600;font-size:15px\">评委一键进入 →</a></p>" +
+      "<p style=\"color:#a99d8b;font-size:12px;margin-top:14px\">（这是演示口令页，点上面的按钮直接进，不用输入）</p></div>"
     ].join("");
     res.writeHead(401, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     res.end(body);
