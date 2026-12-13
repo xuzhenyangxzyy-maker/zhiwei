@@ -1462,12 +1462,13 @@
 
       var note = document.getElementById("pipeNote");
       if (note) {
-        note.innerHTML = "AI 抽检当前结果：<b style='color:#3d6b57'>通过 " + okN + "</b> · " +
+        note.innerHTML =
+          "AI 判定：<b style='color:#3d6b57'>通过 " + okN + "</b> · " +
           "<b style='color:#a97a22'>待看 " + reviewN + "</b> · " +
-          "<b style='color:#96321f'>不通过 " + failN + "</b> ｜ " +
-          "库内共 " + (counts.total || items.length) + " 条，其中已上刊 " + (counts.published || 0) + " 条" +
-          "（上一轮 64 → 本轮 " + (counts.total || items.length) + "，新增 4 个病状 11 条方案）" +
-          (counts.repaired ? "，AI 已返修 " + counts.repaired + " 条" : "");
+          "<b style='color:#96321f'>不通过 " + failN + "</b>（合计 " + items.length + "）" +
+          " ｜ 字典 <b>" + (counts.total || items.length) + "</b> 条，已上刊 <b>" + (counts.published || 0) + "</b> 条" +
+          "，还有 <b>" + Math.max(0, (counts.total || 0) - (counts.published || 0)) + "</b> 条待上刊" +
+          (counts.repaired ? "，本轮累计返修 " + counts.repaired + " 条" : "") + "。";
       }
     });
   }
