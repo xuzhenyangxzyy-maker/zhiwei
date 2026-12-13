@@ -1176,8 +1176,11 @@ function serveStatic(res, urlPath, url) {
       "<pre style=\"background:#f6f1e8;padding:10px 12px;border-radius:8px\">",
       "http://你的地址/index.html?k=口令</pre>",
       "<p style=\"color:#8a7d6f;font-size:13px\">口令由演示者提供；没有口令时接口一律拒绝。</p>" +
-      "<p style=\"margin-top:22px\"><a href=\"/admin.html?k=" + encodeURIComponent(DEMO_PASS) + "\" style=\"display:inline-block;padding:12px 26px;border-radius:10px;background:#b03e27;color:#fff;text-decoration:none;font-weight:600;font-size:15px\">评委一键进入 →</a></p>" +
-      "<p style=\"color:#a99d8b;font-size:12px;margin-top:14px\">（这是演示口令页，点上面的按钮直接进，不用输入）</p></div>"
+      "<form style=\"margin-top:22px\" onsubmit=\"location.href='/admin.html?k='+encodeURIComponent(this.k.value);return false\">" +
+      "<input name=\"k\" type=\"password\" placeholder=\"请输入演示口令\" autofocus style=\"padding:11px 14px;border:1px solid #d8cbb6;border-radius:9px;font-size:15px;width:220px;background:#fffdf8\">" +
+      "<button type=\"submit\" style=\"margin-left:8px;padding:12px 24px;border:0;border-radius:10px;background:#b03e27;color:#fff;font-weight:600;font-size:15px;cursor:pointer\">进 入</button>" +
+      "</form>" +
+      "<p style=\"color:#a99d8b;font-size:12px;margin-top:14px\">口令由演示者提供。进入后本浏览器会记住，刷新不用再输。</p></div>"
     ].join("");
     res.writeHead(401, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     res.end(body);
