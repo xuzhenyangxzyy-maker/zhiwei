@@ -448,19 +448,32 @@ async function apiAuditRun(payload) {
     /* ② AI 五项 */
     try {
       const prompt = [
-        "你是食疗内容审核员。只输出 JSON，不要解释。",
-        "只看『写的是否合规』：① 有没有医疗红线（诊断、疗效承诺、处方、剂量、替代就医）② 禁忌与「什么情况别吃」写够没有 ③ 就医提示有没有 ④ 表述是否夸大（治愈/根治/排毒等）⑤ 是否与常见食材冲突。团队资料没有链接是正常的，不要因为『没有原帖链接』扣分。",
-        "输出格式：{\"verdict\":\"pass|review|fail\",\"score\":0-100,\"summary\":\"一句话\",\"issues\":[\"问题1\"]}",
+        "你是食疗内容的合规与食品安全审核员。只输出 JSON，不要解释、不要代码块。",
+        "审核五件事：",
+        "① 医疗红线：诊断、疗效承诺（治愈/根治/有效）、处方、药用剂量、替代就医",
+        "② 食品安全：食材搭配是否有禁忌或相克、是否有生食/变质/未熟风险、过敏原是否标出（坚果/海鲜/蛋/奶/麸质）、特殊处理（如豆类必须煮透）",
+        "③ 人群适用度：必须判断这些人能不能吃——孕期、哺乳期、儿童、老人、糖尿病、高血压、肾病、痛风、甲状腺、正在服药（尤其抗凝药）、经期、发烧、腹泻、术后",
+        "④ 禁忌写法：是否写清「谁别吃」「谁少吃」，以及「什么情况要就医」",
+        "⑤ 可信度：做法/频次是否清楚、是否夸大（三天见效/比药还管用等）",
+        "输出格式：{\"verdict\":\"pass|review|fail\",\"score\":0-100,\"summary\":\"一句话结论\",",
+        "\"issues\":[\"具体问题\"],\"forbidden\":[\"pregnant\",\"anticoagulant\"],\"caution\":[\"diabetes\",\"child\"],",
+        "\"food_safety\":[\"食品安全方面要提醒的点\"]}",
+        "人群代码只能用：pregnant(孕期) postpartum(哺乳) child(儿童) elderly(老人) diabetes(糖尿病) hypertension(高血压) kidney(肾病) gout(痛风) thyroid(甲状腺) anticoagulant(抗凝药) menstruation(经期) fever(发烧) diarrhea(腹泻) surgery(术后) allergy(过敏)",
         "方案：" + JSON.stringify({
           title: it.title, why: rec_why(it), foods: it.foods, steps: it.steps,
           cautions: it.cautions, freq: it.freq,
           sources: (it.sources || []).map(function (x) { return { title: x.title, live: x.live }; })
         })
       ];
-      const raw = await llm.chat([{ role: "user", content: prompt[0] + "\n" + prompt[1] + "\n" + prompt[2] + "\n" + prompt[3] }], { timeoutMs: 90000 });
-      const j = llm.parseJson(String(raw).replace(/```json|```/g, ""));
-      rec.ai = { verdict: j.verdict || "review", score: j.score || null, summary: j.summary || "", issues: j.issues || [] };
-    } catch (e) { rec.ai = { verdict: "review", error: String(e.message).slice(0, 60) }; }
+      const raw = await llm.chat([{ role: "user", content: prompt.join("\n") }], { timeoutMs: 90000 });
+      const _clean = String(raw).replace(/```json|```/g, "");
+      let j;
+      try { j = llm.parseJson(_clean); } catch (e) { rec.ai = { verdict: "review", error: "解析失败", raw: _clean.slice(0, 400) }; j = null; }
+      if (j) {
+      rec.ai = { verdict: j.verdict || "review", score: j.score || null, summary: j.summary || "",
+        issues: j.issues || [], forbidden: j.forbidden || [], caution: j.caution || [],
+        foodSafety: j.food_safety || [] }; }
+    } catch (e) { rec.ai = rec.ai && rec.ai.raw ? rec.ai : { verdict: "review", error: String(e.message).slice(0, 80) }; }
 
     /* ③ 判不过 → 自动返修一版 */
     const bad = (rec.rule && rec.rule.verdict === "fail") || (rec.ai && rec.ai.verdict === "fail");
