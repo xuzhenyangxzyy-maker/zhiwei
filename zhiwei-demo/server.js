@@ -301,6 +301,159 @@ function socialHeat() {
   }).sort((a, b) => b.heat - a.heat);
 }
 
+
+/* --------------------------------------------------------------------------
+   抽样核查：从库里随机抽 n 条，实测来源存活 + 复核合规
+   为什么这么做：库里条目会随时间腐烂（原帖被删、法规更新），
+                所以要定期抽样实测，而不是相信上一次的结论。
+   -------------------------------------------------------------------------- */
+
+/* 把抽检到的条目推进「人工检查」队列 */
+function apiAuditEnqueue(payload) {
+  const ids = (payload.ids || []).map(String).filter(Boolean);
+  if (!ids.length) return { ok: false, error: "没有要送审的条目" };
+  let q;
+  try { q = JSON.parse(fs.readFileSync(D.queue, "utf8")); } catch (e) { q = { items: [] }; }
+  q.items = q.items || [];
+  const have = {};
+  q.items.forEach((x) => { have[x.qid] = true; });
+
+  /* 取条目信息 */
+  let detail;
+  try { detail = apiAuditDetail(); } catch (e) { detail = { items: [] }; }
+  const byId = {};
+  (detail.items || []).forEach((x) => { byId[x.id] = x; });
+
+  let added = 0;
+  ids.forEach((id) => {
+    const it = byId[id];
+    /* qid 必须是 ai-<方案id>：apiReviewQueue 靠这个前缀去关联方案全文 */
+    const qid = "ai-" + id;
+    if (have[qid]) return;
+    const ai = (it && it.ai) || {};
+    q.items.push({
+      qid: qid,
+      type: "check",
+      level: ai.verdict === "fail" ? "high" : (ai.verdict === "review" ? "mid" : "low"),
+      title: "AI 抽检：" + ((it && it.title) || id),
+      detail: ai.summary || "AI 抽检抽样命中，等待人工复检",
+      refs: [{ id: id, title: (it && it.title) || id }],
+      action_suggest: ai.verdict === "fail" ? "建议驳回或按意见修改后重审" : "核对来源与禁忌后放行",
+      status: "pending",
+      created_at: new Date().toISOString(),
+      /* 关键：把方案全文一起带上，人工检查页才能显示「现在什么样 / AI 发现什么 / 怎么改」 */
+      plan: it ? {
+        symptom: it.symptom, foods: it.foods, why: it.why, whyFull: it.whyFull,
+        cautions: it.cautions || [], steps: it.steps || [], freq: it.freq,
+        sources: it.sources || [], ai: it.ai || null, rule: it.rule || null,
+        repair: it.repair || null
+      } : null
+    });
+    added++;
+  });
+  fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8");
+  const pending = q.items.filter((x) => x.status === "pending").length;
+  return { ok: true, added: added, pending: pending };
+}
+
+
+/* --------------------------------------------------------------------------
+   通过即上刊：把候选方案写进生产库，并就地重编译前台数据
+   为什么：人工签字通过之后，用户应该立刻能在前台看到，而不是等下一次跑 CLI。
+   -------------------------------------------------------------------------- */
+function promoteOne(planId, by) {
+  const plansPath = path.join(REPO, "dict", "plans.json");
+  const prodPath = path.join(REPO, "dict", "production", "plans.json");
+  if (!planId) return { ok: false, error: "没有方案 id" };
+  if (!fs.existsSync(plansPath) || !fs.existsSync(prodPath)) return { ok: false, error: "找不到字典文件" };
+
+  const cand = JSON.parse(fs.readFileSync(plansPath, "utf8"));
+  const prod = JSON.parse(fs.readFileSync(prodPath, "utf8"));
+  const plan = (cand.items || []).filter((x) => x.id === planId)[0];
+  if (!plan) return { ok: false, error: "候选里没有 " + planId };
+
+  prod.items = prod.items || [];
+  const existed = prod.items.some((x) => x.id === planId);
+  if (!existed) {
+    plan.promoted_by = by || "人工签字";
+    plan.promoted_at = new Date().toISOString();
+    prod.items.push(plan);
+    fs.writeFileSync(prodPath, JSON.stringify(prod, null, 2), "utf8");
+  }
+
+  /* 就地重编译前台数据（require 会执行脚本；先清缓存保证重跑） */
+  let rebuilt = false;
+  try {
+    const bwd = path.join(REPO, "tools", "build-web-data.js");
+    delete require.cache[require.resolve(bwd)];
+    require(bwd);
+    rebuilt = true;
+  } catch (e) { /* 重建失败不影响上刊，只是前台要等下次编译 */ }
+
+  return { ok: true, promoted: !existed, already: existed, rebuilt: rebuilt, planId: planId };
+}
+
+function apiAuditSample(payload) {
+  const n = Math.max(1, Math.min(10, Number(payload.n || 5)));
+  const seed = String(payload.seed || "");
+
+  /* 取库里已上刊的方案 */
+  let detail;
+  try { detail = apiAuditDetail(); } catch (e) { return { ok: false, error: "读不到库" }; }
+  /* 抽样范围 = 整个字典（已上刊 + 候选）。候选被抽中并通过后，会真的回流进大库 */
+  const items = (detail.items || []);
+  if (!items.length) return { ok: false, error: "库里没有已上刊条目" };
+
+  /* 确定性打乱（同一个 seed 抽同一批，方便复现） */
+  const rand = (function (str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+  })(seed || String(Date.now()));
+  const pool = items.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  const picked = pool.slice(0, n);
+  return { ok: true, picked: picked.length, total: items.length, seed: seed || "(时间)", items: picked };
+}
+
+
+/* 实测某条方案的所有来源是否还活着 */
+async function apiAuditLive(payload) {
+  const id = String(payload.id || "");
+  let detail;
+  try { detail = apiAuditDetail(); } catch (e) { return { ok: false, error: "读不到库" }; }
+  const item = (detail.items || []).filter((x) => x.id === id)[0];
+  if (!item) return { ok: false, error: "没有这条" };
+
+  const secret = loadSecret();
+  const lc = require(path.join(REPO, "lib", "linkcheck.js"));
+  const out = [];
+  for (const src of (item.sources || [])) {
+    const url = String(src.url || "");
+    if (!url) { out.push({ title: src.title, url: "", state: "no-url", note: "没有链接（团队资料）" }); continue; }
+    if (!/zhihu\.com/.test(url)) { out.push({ title: src.title, url, state: "external", note: "外部链接，未核验" }); continue; }
+    if (!secret) { out.push({ title: src.title, url, state: "no-secret", note: "没有密钥，无法核验" }); continue; }
+    try {
+      const r = await lc.probe(url, secret);
+      out.push({ title: src.title, url, state: (r && r.state) || "unknown", note: (r && r.note) || "" });
+    } catch (e) {
+      out.push({ title: src.title, url, state: "error", note: String((e && e.message) || e).slice(0, 80) });
+    }
+  }
+  const dead = out.filter((x) => x.state === "dead").length;
+  const okCount = out.filter((x) => x.state === "ok").length;
+  return {
+    ok: true, id, title: item.title,
+    sources: out,
+    alive: okCount, dead: dead,
+    verdict: dead > 0 ? "dead-source" : (okCount > 0 ? "alive" : "unverifiable"),
+    checkedAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+  };
+}
+
 function apiSocialStats() {
   const heat = socialHeat();
   const detail = (() => { try { return apiAuditDetail(); } catch (e) { return { items: [] }; } })();
@@ -693,7 +846,11 @@ function apiAuditDetail() {
     sources: { total: (srcIdx && srcIdx.total) || 0, citable: citable.size, blocked: notCitable.size }
   };
 
+  const _idxFile = path.join(REPO, "data", "audit", "index.json");
+  let _checkedAt = "";
+  try { _checkedAt = new Date(fs.statSync(_idxFile).mtimeMs).toISOString().slice(0, 16).replace("T", " "); } catch (e) { }
   return {
+    checked_at: _checkedAt,
     ok: true,
     counts,
     legend: {
@@ -949,7 +1106,15 @@ function apiReviewDecide(payload) {
   appendAudit({ job: "review", qid, decision: item.status, by, note, title: item.title, prev: old.status });
 
   const pending = (q.items || []).filter((x) => x.status === "pending").length;
-  return { ok: true, pending, item: { qid: item.qid, status: item.status, by, at: item.decided_at } };
+
+  /* 通过 → 立刻回流大库（qid 形如 ai-<方案id>） */
+  let promo = null;
+  const m = String(qid).match(/^ai-(.+)$/);
+  if (decision === "approve" && m) {
+    try { promo = promoteOne(m[1], by); } catch (e) { promo = { ok: false, error: String(e && e.message) }; }
+  }
+
+  return { ok: true, pending, promo: promo, item: { qid: item.qid, status: item.status, by, at: item.decided_at } };
 }
 
 function apiReviewAudit() {
@@ -1059,6 +1224,12 @@ const server = http.createServer(async (req, res) => {
       if (req.method === "GET" && urlPath === "/api/review/audit") return sendJson(res, 200, apiReviewAudit());
       /* 抽检明细 */
       if (req.method === "GET" && urlPath === "/api/audit/detail") return sendJson(res, 200, apiAuditDetail());
+      if (req.method === "GET" && urlPath === "/api/audit/sample") {
+        return sendJson(res, 200, apiAuditSample({
+          n: new URL(req.url, "http://x").searchParams.get("n"),
+          seed: new URL(req.url, "http://x").searchParams.get("seed")
+        }));
+      }
       if (req.method === "GET" && urlPath === "/api/social") return sendJson(res, 200, apiSocial());
       if (req.method === "GET" && urlPath === "/api/client-log") {
         let txt = "";
@@ -1076,6 +1247,8 @@ const server = http.createServer(async (req, res) => {
         if (urlPath === "/api/reset") return sendJson(res, 200, apiReset());
         if (urlPath === "/api/delete") return sendJson(res, 200, apiDelete(payload.id));
         if (urlPath === "/api/review/decide") return sendJson(res, 200, apiReviewDecide(payload));
+        if (urlPath === "/api/audit/live") return sendJson(res, 200, await apiAuditLive(payload));
+        if (urlPath === "/api/audit/enqueue") return sendJson(res, 200, apiAuditEnqueue(payload));
         if (urlPath === "/api/ai-extract") {
           var _vis = String(payload.visitor || req.socket.remoteAddress || "anon");
           var _al = extractAllowed(_vis);
