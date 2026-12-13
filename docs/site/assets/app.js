@@ -1193,7 +1193,10 @@
     var dir = findDir(id);
     if (!dir) return;
     var zh_ = state.lang === "zh";
-    var base = location.origin + location.pathname;
+    /* 二维码必须指向公网地址：本地演示时手机扫 localhost 打不开 */
+    var PUBLIC_BASE = "https://xuzhenyangxzyy-maker.github.io/zhiwei/site/index.html";
+    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname || "");
+    var base = isLocal ? PUBLIC_BASE : (location.origin + location.pathname);
     var link = base + "?p=" + encodeURIComponent(dir.id);
     var title = zh_ ? (dir.title_zh + " · 知味 ZhiWei") : (dir.title_en + " · ZhiWei");
 
@@ -1213,13 +1216,6 @@
             '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
             '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
             '<button type="button" class="zw-act" data-act="copy">' + (zh_ ? "复制链接" : "Copy link") + "</button>" +
-            '<div class="zw-apps">' +
-              '<a data-app="x" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + "&url=" + encodeURIComponent(link) + '" target="_blank" rel="noopener">X</a>' +
-              '<a data-app="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '" target="_blank" rel="noopener">Facebook</a>' +
-              '<a data-app="wa" href="https://wa.me/?text=' + encodeURIComponent(title + " " + link) + '" target="_blank" rel="noopener">WhatsApp</a>' +
-              '<a data-app="wb" href="https://service.weibo.com/share/share.php?url=' + encodeURIComponent(link) + "&title=" + encodeURIComponent(title) + '" target="_blank" rel="noopener">微博</a>' +
-              '<a data-app="wc" href="javascript:void 0">微信（扫码）</a>' +
-            "</div>" +
             '<div class="zw-qr"><div id="zwQrBox"></div>' +
               '<div class="zw-qr-t">' + (zh_ ? "扫描打开这道方子" : "Scan to open this recipe") + "</div>" +
               '<div class="zw-qr-u">' + link.replace(/^https?:\/\//, "") + "</div></div>" +
