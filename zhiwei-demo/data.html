@@ -42,6 +42,66 @@ li{margin:4px 0}
   <div id="ai" style="margin-top:12px"></div>
 </div>
 
+
+<h2>字典长什么样（真实样本）</h2>
+<div class="card">
+  <p style="color:#4a4238;font-size:13px;margin:0 0 10px">
+    这不是示意图，是从生产库里直接取出的一条。每条方案都是这个结构：
+    证型 + 食材克数 + 做法 + 频次 + 禁忌人群 + 来源（带分级与存活状态）。
+  </p>
+  <pre style="margin:0;padding:12px 14px;background:#fbf8f1;border:1px solid #e6dcc9;border-radius:9px;
+    font-size:11.5px;line-height:1.6;color:#2a251f;overflow:auto;max-height:420px">{
+  "id": "lamb_soup",
+  "symptom": "手脚冰凉、怕冷",
+  "判定": "偏阳虚、寒象",
+  "title": "当归生姜羊肉汤",
+  "foods": [
+    "羊肉 300 g",
+    "生姜 15 g",
+    "当归 6 g",
+    "红枣 4 pcs",
+    "黑胡椒 a pinch"
+  ],
+  "steps": [
+    "羊肉冷水下锅焯去血沫，捞出冲净——这一步决定汤清不清。",
+    "加 1.5 L 水，放羊肉、姜片、当归、红枣，大火煮开转小火 60–90 分钟。",
+    "出锅前撒黑胡椒和一点盐。汤和肉一起吃，别只喝汤。"
+  ],
+  "cautions": [
+    "正在口干、长痘、便秘时先别喝。",
+    "不吃羊：换鸡腿 + 多两片姜，思路不变。"
+  ],
+  "freq": "每周 1–2 次；降温天、经期前后更合适。",
+  "taboo_tags": [],
+  "sources": [
+    {
+      "level": "L3",
+      "title": "九种体质速查：症状与饮食方向",
+      "url": "",
+      "live": ""
+    },
+    {
+      "level": "L4",
+      "title": "《天气渐寒,秋冬科学养生饮食指南》 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/21010354037",
+      "live": ""
+    },
+    {
+      "level": "L4",
+      "title": "今日小雪,牢记 “吃 3 样、忌 2 样”,火力",
+      "url": "https://zhuanlan.zhihu.com/p/21078589698",
+      "live": ""
+    }
+  ],
+  "audited": true,
+  "promoted_by": "团队手工补地区数据（代签）"
+}</pre>
+  <p style="color:#8a7f70;font-size:11.5px;margin:10px 0 0">
+    字段说明：<b>taboo_tags</b> 决定前台那句「这些人先别吃」；<b>sources.level</b> 是依据分级（L1 团队汇编 / L2 知乎原帖）；
+    <b>audited</b> 表示它过了抽检；<b>promoted_by</b> 是谁签字放行的。
+  </p>
+</div>
+
 <h2>三条硬规则</h2>
 <div class="card"><ul>
   <li>没有来源的不上刊；来源失效的降级为「待补」，不删方案。</li>
