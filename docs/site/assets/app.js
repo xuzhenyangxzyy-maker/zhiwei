@@ -1594,6 +1594,22 @@
     return y;
   }
 
+
+  /* 人群提示：谁别吃 / 谁慎用（来自字典的 taboo_tags） */
+  function crowdLine(dir) {
+    var MAP = { pregnant:"孕期", postpartum:"哺乳期", child:"儿童", elderly:"老人", diabetes:"糖尿病",
+      hypertension:"高血压", kidney:"肾病", gout:"痛风", thyroid:"甲状腺问题", anticoagulant:"抗凝药",
+      menstruation:"经期", fever:"发烧", diarrhea:"腹泻", surgery:"术后", allergy:"过敏", chronic:"慢性病" };
+    var tags = (dir.taboo_tags || []).concat(dir.population_flags || []);
+    var seen = {}, out = [];
+    tags.forEach(function (t) { if (MAP[t] && !seen[t]) { seen[t] = 1; out.push(MAP[t]); } });
+    if (!out.length) return "";
+    var zh_ = state.lang === "zh";
+    return '<div class="crowd-line">' +
+      (zh_ ? "这些人先别吃或先问医生：" : "Not for / ask a doctor first: ") +
+      esc(out.join("、")) + "</div>";
+  }
+
   function planCard(dir, i, report) {
     /* 通用备选：不属于用户这个证型，是从最温和的类别里补的。
        必须标出来，不能假装是给你开的。 */

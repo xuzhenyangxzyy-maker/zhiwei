@@ -1,9 +1,9 @@
 /* 由 tools/build-web-data.js 自动生成，请勿手改。
    数据来源：dict/production（生产库，只含人工签字通过的条目）
-   生成时间：2026-12-13T15:35:49.775Z */
+   生成时间：2026-12-13T16:11:09.073Z */
 window.ZW = {
  "_schema": "prod-v1",
- "_built_at": "2026-12-13T15:35:49.775Z",
+ "_built_at": "2026-12-13T16:11:09.073Z",
  "_source": {
   "promoted_at": "2026-12-01T04:33:19.266Z",
   "promoted_by": "团队手工补地区数据（代签）",
@@ -2809,6 +2809,8 @@ window.ZW = {
      "title_en": "Dong Quai, Ginger & Lamb Broth",
      "mood_zh": "温阳散寒 · 一锅热汤",
      "mood_en": "Warming · one pot of broth",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [
       "meat"
      ],
@@ -2916,7 +2918,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "羊肉（偏温）",
       "当归（活血）"
@@ -2928,6 +2929,13 @@ window.ZW = {
      "title_en": "Ginger, Date & Longan Tea",
      "mood_zh": "随手可做 · 办公室版",
      "mood_en": "Desk-friendly · 10 minutes",
+     "taboo_tags": [
+      "diabetes",
+      "insomnia"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [
       "vegan",
       "meat"
@@ -3029,9 +3037,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": [
       "桂圆（偏温）"
      ]
@@ -3042,6 +3047,8 @@ window.ZW = {
      "title_en": "Chive Scrambled Eggs",
      "mood_zh": "下饭 · 10 分钟",
      "mood_en": "With rice · 10 minutes",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -3137,7 +3144,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -3185,6 +3191,8 @@ window.ZW = {
      "title_en": "Millet, Yam & Ginger Porridge",
      "mood_zh": "早餐 · 最温和的一碗",
      "mood_en": "Breakfast · the gentlest bowl",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [
       "vegan",
       "meat"
@@ -3286,7 +3294,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -3295,6 +3302,10 @@ window.ZW = {
      "title_en": "Yam & Date Chicken Soup",
      "mood_zh": "一周一锅 · 全家份",
      "mood_en": "One pot a week · feeds the household",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [
       "meat"
      ],
@@ -3400,7 +3411,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -3452,6 +3462,10 @@ window.ZW = {
      "title_en": "Mung Bean & Lily Soup",
      "mood_zh": "夏天 · 大锅煮一锅",
      "mood_en": "Summer · a big pot",
+     "taboo_tags": [
+      "menstruation"
+     ],
+     "population_flags": [],
      "diet": [
       "vegan",
       "meat"
@@ -3541,7 +3555,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -3550,6 +3563,13 @@ window.ZW = {
      "title_en": "Daikon Honey Drink",
      "mood_zh": "简单 · 睡前",
      "mood_en": "Simple · before bed",
+     "taboo_tags": [
+      "diabetes"
+     ],
+     "population_flags": [
+      "child",
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -3629,10 +3649,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "child",
-      "chronic"
-     ],
      "care_foods": []
     }
    ]
@@ -3675,6 +3691,12 @@ window.ZW = {
      "title_en": "Adzuki & Job's Tears Water",
      "mood_zh": "只喝水 · 装瓶带走",
      "mood_en": "Drink only · bottle it",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [
       "vegan",
       "meat"
@@ -3776,9 +3798,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     },
     {
@@ -3787,6 +3806,8 @@ window.ZW = {
      "title_en": "Winter Melon, Job's Tears & Rib Soup",
      "mood_zh": "晚餐 · 一锅清爽",
      "mood_en": "Dinner · a clean-tasting pot",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [
       "meat",
       "pork"
@@ -3890,7 +3911,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -3935,6 +3955,10 @@ window.ZW = {
      "title_en": "Sour Jujube, Lily & Lotus Porridge",
      "mood_zh": "睡前 1 小时 · 小半碗",
      "mood_en": "One hour before bed · a small bowl",
+     "taboo_tags": [
+      "insomnia"
+     ],
+     "population_flags": [],
      "diet": [
       "vegan",
       "meat"
@@ -4038,7 +4062,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -4047,6 +4070,11 @@ window.ZW = {
      "title_en": "Millet Porridge with Longan and Spine Date Seed",
      "mood_zh": "睡前温热的谷物粥",
      "mood_en": "Warm grain porridge for the evening",
+     "taboo_tags": [
+      "allergy",
+      "insomnia"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -4138,7 +4166,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "桂圆（偏温）"
      ]
@@ -4149,6 +4176,12 @@ window.ZW = {
      "title_en": "Lotus Seed, Lily Bulb and Pear Soup",
      "mood_zh": "清润的晚间甜羹",
      "mood_en": "Light and moist evening sweet soup",
+     "taboo_tags": [
+      "allergy",
+      "insomnia",
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -4245,7 +4278,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -4298,6 +4330,10 @@ window.ZW = {
      "title_en": "Astragalus & Date Chicken Soup",
      "mood_zh": "周末炖一锅 · 分三天吃",
      "mood_en": "Weekend pot · lasts three days",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [
       "meat"
      ],
@@ -4403,7 +4439,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "黄芪"
      ]
@@ -4414,6 +4449,10 @@ window.ZW = {
      "title_en": "Yam, Lotus & Millet Porridge",
      "mood_zh": "素食版 · 早餐 20 分钟",
      "mood_en": "Vegan · 20-minute breakfast",
+     "taboo_tags": [
+      "allergy"
+     ],
+     "population_flags": [],
      "diet": [
       "vegan",
       "meat"
@@ -4524,7 +4563,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -4560,6 +4598,10 @@ window.ZW = {
      "title_en": "Brown Sugar Ginger Tea",
      "mood_zh": "最省事 · 5 分钟",
      "mood_en": "Easiest · 5 minutes",
+     "taboo_tags": [
+      "menstruation"
+     ],
+     "population_flags": [],
      "diet": [
       "vegan",
       "meat"
@@ -4656,7 +4698,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -4665,6 +4706,13 @@ window.ZW = {
      "title_en": "Dong Quai & Date Simmered Eggs",
      "mood_zh": "经期结束后 · 连吃 3 天",
      "mood_en": "After your period · 3 days",
+     "taboo_tags": [
+      "pregnancy",
+      "menstruation"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [
       "meat",
       "egg"
@@ -4766,9 +4814,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": [
       "当归（活血）"
      ]
@@ -4809,6 +4854,13 @@ window.ZW = {
      "title_en": "Rose & Tangerine Peel Tea",
      "mood_zh": "一杯香气 · 5 分钟",
      "mood_en": "Aromatic · 5 minutes",
+     "taboo_tags": [
+      "pregnancy",
+      "menstruation"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -4902,9 +4954,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     },
     {
@@ -4913,6 +4962,12 @@ window.ZW = {
      "title_en": "Finger Citron & Malt Decoction",
      "mood_zh": "饭后顺气 · 15 分钟",
      "mood_en": "After meals · 15 minutes",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5009,9 +5064,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     }
    ]
@@ -5050,6 +5102,11 @@ window.ZW = {
      "title_en": "Tangerine Peel & Poria Porridge",
      "mood_zh": "早餐 · 30 分钟",
      "mood_en": "Breakfast · 30 minutes",
+     "taboo_tags": [
+      "fever",
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5146,7 +5203,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -5155,6 +5211,8 @@ window.ZW = {
      "title_en": "Bergamot Peel Tea",
      "mood_zh": "办公室 · 饭前",
      "mood_en": "Desk · before meals",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5243,7 +5301,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -5290,6 +5347,13 @@ window.ZW = {
      "title_en": "Mulberry, Goji & Longan Tea",
      "mood_zh": "下午一杯 · 泡着就行",
      "mood_en": "Afternoon cup · just steep",
+     "taboo_tags": [
+      "fever",
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5385,9 +5449,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": [
       "桂圆（偏温）"
      ]
@@ -5398,6 +5459,12 @@ window.ZW = {
      "title_en": "Pork Liver & Spinach Soup",
      "mood_zh": "一周一次 · 10 分钟",
      "mood_en": "Once a week · 10 minutes",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -5487,9 +5554,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     }
    ]
@@ -5526,6 +5590,12 @@ window.ZW = {
      "title_en": "Lily, Rose & Lotus Tea",
      "mood_zh": "睡前一杯 · 20 分钟",
      "mood_en": "Bedtime cup · 20 minutes",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5617,9 +5687,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     },
     {
@@ -5628,6 +5695,13 @@ window.ZW = {
      "title_en": "Rose and Lily Drink",
      "mood_zh": "睡前 · 气味舒缓",
      "mood_en": "Bedtime · soothing aroma",
+     "taboo_tags": [
+      "pregnancy",
+      "insomnia"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5721,9 +5795,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     }
    ]
@@ -5760,6 +5831,11 @@ window.ZW = {
      "title_en": "Celery Pear Juice",
      "mood_zh": "最省事 · 不用开火",
      "mood_en": "Quick · no cooking",
+     "taboo_tags": [
+      "hypertension",
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5844,7 +5920,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -5853,6 +5928,12 @@ window.ZW = {
      "title_en": "Mung Bean Lotus Soup",
      "mood_zh": "温和 · 一锅煮好",
      "mood_en": "Gentle · one pot",
+     "taboo_tags": [
+      "fever",
+      "menstruation",
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -5937,7 +6018,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -5946,6 +6026,10 @@ window.ZW = {
      "title_en": "Lotus Plumule & Ophiopogon Porridge",
      "mood_zh": "睡前 2 小时 · 30 分钟",
      "mood_en": "2 hours before bed · 30 minutes",
+     "taboo_tags": [
+      "hypertension"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -6035,7 +6119,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "莲子心",
       "麦冬"
@@ -6070,6 +6153,12 @@ window.ZW = {
      "title_en": "Five-Grain & Yam Porridge",
      "mood_zh": "早餐 · 一锅到底",
      "mood_en": "Breakfast · one pot",
+     "taboo_tags": [
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -6166,9 +6255,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     },
     {
@@ -6177,6 +6263,8 @@ window.ZW = {
      "title_en": "Goji & Pear Soup",
      "mood_zh": "当甜品 · 20 分钟",
      "mood_en": "Dessert · 20 minutes",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -6273,7 +6361,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -6282,6 +6369,10 @@ window.ZW = {
      "title_en": "Shiitake & Chicken Soup",
      "mood_zh": "晚餐 · 20 分钟",
      "mood_en": "Dinner · 20 minutes",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -6373,7 +6464,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -6408,6 +6498,11 @@ window.ZW = {
      "title_en": "Astragalus, Codonopsis & Date Porridge",
      "mood_zh": "早餐 · 药材先煮",
      "mood_en": "Breakfast · decoct first",
+     "taboo_tags": [
+      "fever",
+      "hypertension"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -6495,7 +6590,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "黄芪",
       "党参"
@@ -6507,6 +6601,10 @@ window.ZW = {
      "title_en": "Yam, Lotus & Chicken Soup",
      "mood_zh": "周末炖 · 分两天",
      "mood_en": "Weekend pot · two days",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -6594,7 +6692,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -6632,6 +6729,8 @@ window.ZW = {
      "title_en": "Ginger, Peel & Lamb Soup",
      "mood_zh": "一锅热汤 · 90 分钟",
      "mood_en": "Hot pot · 90 minutes",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -6730,7 +6829,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "羊肉（偏温）"
      ]
@@ -6741,6 +6839,10 @@ window.ZW = {
      "title_en": "Garlic Chives with Shrimp",
      "mood_zh": "10 分钟 · 一道菜",
      "mood_en": "10 minutes · one dish",
+     "taboo_tags": [
+      "allergy"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -6834,7 +6936,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -6871,6 +6972,10 @@ window.ZW = {
      "title_en": "Lily, Solomon's Seal & Snow Fungus",
      "mood_zh": "甜品 · 40 分钟",
      "mood_en": "Dessert · 40 minutes",
+     "taboo_tags": [
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -6969,7 +7074,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -6978,6 +7082,11 @@ window.ZW = {
      "title_en": "Black Sesame & Mulberry Porridge",
      "mood_zh": "早餐 · 25 分钟",
      "mood_en": "Breakfast · 25 minutes",
+     "taboo_tags": [
+      "allergy",
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7071,7 +7180,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -7080,6 +7188,10 @@ window.ZW = {
      "title_en": "Ophiopogon & Dendrobium Tea",
      "mood_zh": "保温杯 · 焖 20 分钟",
      "mood_en": "Thermos · 20 minutes",
+     "taboo_tags": [
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7165,7 +7277,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": [
       "麦冬"
      ]
@@ -7210,6 +7321,12 @@ window.ZW = {
      "title_en": "Job's Tears with Adzuki",
      "mood_zh": "经典 · 常备",
      "mood_en": "Classic · make ahead",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7294,9 +7411,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     },
     {
@@ -7305,6 +7419,10 @@ window.ZW = {
      "title_en": "Winter Melon Peel Soup",
      "mood_zh": "清淡 · 晚饭刚好",
      "mood_en": "Light · good for dinner",
+     "taboo_tags": [
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7389,7 +7507,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -7425,6 +7542,12 @@ window.ZW = {
      "title_en": "Adzuki, Purslane & Lean Pork Soup",
      "mood_zh": "清热一锅 · 60 分钟",
      "mood_en": "Cooling pot · 60 minutes",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -7512,9 +7635,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     },
     {
@@ -7523,6 +7643,10 @@ window.ZW = {
      "title_en": "Luffa & Mung Bean Soup",
      "mood_zh": "夏天 · 30 分钟",
      "mood_en": "Summer · 30 minutes",
+     "taboo_tags": [
+      "menstruation"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7605,7 +7729,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -7614,6 +7737,13 @@ window.ZW = {
      "title_en": "Celery & Couch Grass Water",
      "mood_zh": "煮一壶 · 20 分钟",
      "mood_en": "A pot · 20 minutes",
+     "taboo_tags": [
+      "pregnancy",
+      "hypertension"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7691,9 +7821,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": []
     }
    ]
@@ -7733,6 +7860,8 @@ window.ZW = {
      "title_en": "Wood Ear & Nori Soup",
      "mood_zh": "10 分钟 · 一碗汤",
      "mood_en": "10 minutes · one bowl",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7815,7 +7944,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -7824,6 +7952,13 @@ window.ZW = {
      "title_en": "Wood Ear and Date Soup",
      "mood_zh": "温和 · 常备",
      "mood_en": "Gentle · make ahead",
+     "taboo_tags": [
+      "anticoagulant",
+      "menstruation"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -7908,9 +8043,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     },
     {
@@ -7919,6 +8051,15 @@ window.ZW = {
      "title_en": "Salvia, Hawthorn & Date Tea",
      "mood_zh": "饭后一杯 · 泡就行",
      "mood_en": "After meals · just steep",
+     "taboo_tags": [
+      "pregnancy",
+      "anticoagulant",
+      "menstruation"
+     ],
+     "population_flags": [
+      "pregnant",
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8003,10 +8144,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant",
-      "chronic"
-     ],
      "care_foods": [
       "丹参（活血）",
       "山楂（活血/促宫缩）"
@@ -8049,6 +8186,8 @@ window.ZW = {
      "title_en": "Kumquat & Peel Water",
      "mood_zh": "10 分钟 · 一壶",
      "mood_en": "10 minutes · a pot",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8135,7 +8274,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -8144,6 +8282,12 @@ window.ZW = {
      "title_en": "Garland Chrysanthemum & Tofu Soup",
      "mood_zh": "10 分钟 · 清淡",
      "mood_en": "10 minutes · light",
+     "taboo_tags": [
+      "anticoagulant"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8235,9 +8379,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     }
    ]
@@ -8279,6 +8420,10 @@ window.ZW = {
      "title_en": "Yam, Lotus & Millet Porridge",
      "mood_zh": "最不容易出错的一碗",
      "mood_en": "The hardest bowl to get wrong",
+     "taboo_tags": [
+      "allergy"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8361,7 +8506,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -8370,6 +8514,10 @@ window.ZW = {
      "title_en": "Ginger & Date Tea",
      "mood_zh": "换季时 · 5 分钟",
      "mood_en": "Season change · 5 minutes",
+     "taboo_tags": [
+      "allergy"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8447,7 +8595,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -8475,6 +8622,8 @@ window.ZW = {
      "title_en": "Daikon Mushroom Soup",
      "mood_zh": "清淡 · 解腻",
      "mood_en": "Light · cuts richness",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8568,7 +8717,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -8577,6 +8725,12 @@ window.ZW = {
      "title_en": "Seaweed Tofu Soup",
      "mood_zh": "5 分钟 · 有汤有蛋白",
      "mood_en": "5 minutes · broth with protein",
+     "taboo_tags": [
+      "gout"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -8670,9 +8824,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     },
     {
@@ -8681,6 +8832,12 @@ window.ZW = {
      "title_en": "Millet Yam Porridge",
      "mood_zh": "最稳 · 早餐常备",
      "mood_en": "Steady · breakfast staple",
+     "taboo_tags": [
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8774,9 +8931,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     }
    ]
@@ -8811,6 +8965,8 @@ window.ZW = {
      "title_en": "Oat and Millet Porridge",
      "mood_zh": "全谷物替代精制主食",
      "mood_en": "Whole grains replacing refined staples",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8879,7 +9035,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -8888,6 +9043,8 @@ window.ZW = {
      "title_en": "Oatmeal Porridge",
      "mood_zh": "全谷物主食",
      "mood_en": "Whole-grain staple",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -8956,7 +9113,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -8965,6 +9121,8 @@ window.ZW = {
      "title_en": "Spinach Tofu Soup",
      "mood_zh": "清淡 · 晚饭",
      "mood_en": "Light · dinner",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9049,7 +9207,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -9058,6 +9215,13 @@ window.ZW = {
      "title_en": "Warm Honey Water",
      "mood_zh": "温和补充水分的日常饮品",
      "mood_en": "A gentle daily drink for fluid intake",
+     "taboo_tags": [
+      "diabetes"
+     ],
+     "population_flags": [
+      "child",
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9113,10 +9277,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "child",
-      "chronic"
-     ],
      "care_foods": []
     }
    ]
@@ -9142,6 +9302,10 @@ window.ZW = {
      "title_en": "Tangerine Peel and Short-Grain Rice Porridge",
      "mood_zh": "清淡易消化的日常粥品",
      "mood_en": "Light and Easy-to-Digest Porridge",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9210,7 +9374,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -9219,6 +9382,12 @@ window.ZW = {
      "title_en": "Steamed Pear with Honey",
      "mood_zh": "温润清甜的蒸制果品",
      "mood_en": "Warm, Mild Steamed Fruit",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [
+      "child"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9289,9 +9458,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "child"
-     ],
      "care_foods": []
     }
    ]
@@ -9323,6 +9489,8 @@ window.ZW = {
      "title_en": "Yam and Millet Porridge",
      "mood_zh": "温和易消化的早餐粥",
      "mood_en": "Gentle, easy-to-digest breakfast porridge",
+     "taboo_tags": [],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9402,7 +9570,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -9411,6 +9578,12 @@ window.ZW = {
      "title_en": "Tangerine Peel Hawthorn Drink",
      "mood_zh": "饭前 · 3 分钟",
      "mood_en": "Before meals · 3 minutes",
+     "taboo_tags": [
+      "pregnancy"
+     ],
+     "population_flags": [
+      "pregnant"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9495,9 +9668,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "pregnant"
-     ],
      "care_foods": [
       "山楂（活血/促宫缩）"
      ]
@@ -9508,6 +9678,11 @@ window.ZW = {
      "title_en": "Yam and Pork Rib Soup",
      "mood_zh": "清淡不油腻的家常汤",
      "mood_en": "Light, non-greasy home-style soup",
+     "taboo_tags": [
+      "fever",
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -9586,7 +9761,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -9613,6 +9787,12 @@ window.ZW = {
      "title_en": "Wild Jujube Seed Millet Longan Porridge",
      "mood_zh": "晚餐或睡前温饮的谷物糊",
      "mood_en": "Warm grain porridge for dinner or pre-bed",
+     "taboo_tags": [
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9686,9 +9866,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": [
       "桂圆（偏温）"
      ]
@@ -9699,6 +9876,12 @@ window.ZW = {
      "title_en": "Lotus Seed Lily and Pear Soup",
      "mood_zh": "清润型晚间甜羹",
      "mood_en": "Light, moistening evening sweet soup",
+     "taboo_tags": [
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -9777,9 +9960,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     }
    ]
@@ -9805,6 +9985,10 @@ window.ZW = {
      "title_en": "Pork Rib and Winter Melon Soup",
      "mood_zh": "清淡软烂的汤菜",
      "mood_en": "Light, soft soup dish",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -9873,7 +10057,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -9882,6 +10065,10 @@ window.ZW = {
      "title_en": "Egg and Millet Porridge",
      "mood_zh": "温凉软糯的主食",
      "mood_en": "Warm-cool, soft staple",
+     "taboo_tags": [
+      "allergy"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": false,
@@ -9950,7 +10137,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     },
     {
@@ -9959,6 +10145,13 @@ window.ZW = {
      "title_en": "Snow Fungus and Lotus Seed Sweet Soup",
      "mood_zh": "温凉软滑的甜品饮",
      "mood_en": "Warm-cool, soft dessert soup",
+     "taboo_tags": [
+      "fever",
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10034,9 +10227,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     }
    ]
@@ -10067,6 +10257,13 @@ window.ZW = {
      "title_en": "Black Sesame Paste",
      "mood_zh": "顶饿 · 下午三点",
      "mood_en": "Filling · 3 pm",
+     "taboo_tags": [
+      "diabetes",
+      "diarrhea"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10151,9 +10348,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     },
     {
@@ -10162,6 +10356,13 @@ window.ZW = {
      "title_en": "Mulberry Goji Tea",
      "mood_zh": "办公室 · 保温杯",
      "mood_en": "Desk · thermos",
+     "taboo_tags": [
+      "anticoagulant",
+      "fever"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10243,9 +10444,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     },
     {
@@ -10254,6 +10452,14 @@ window.ZW = {
      "title_en": "Pseudostellaria & Date Tea",
      "mood_zh": "办公室 · 保温杯",
      "mood_en": "Desk · thermos",
+     "taboo_tags": [
+      "fever",
+      "hypertension",
+      "insomnia"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10317,9 +10523,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": [
       "黄芪"
      ]
@@ -10350,6 +10553,16 @@ window.ZW = {
      "title_en": "Toasted Rice Porridge",
      "mood_zh": "最稳 · 拉肚子时",
      "mood_en": "Steadiest · during loose stools",
+     "taboo_tags": [
+      "fever",
+      "child",
+      "elderly",
+      "diarrhea"
+     ],
+     "population_flags": [
+      "child",
+      "elderly"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10429,10 +10642,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "child",
-      "elderly"
-     ],
      "care_foods": []
     },
     {
@@ -10441,6 +10650,10 @@ window.ZW = {
      "title_en": "Yam Lotus Porridge",
      "mood_zh": "温和 · 恢复期",
      "mood_en": "Gentle · recovery",
+     "taboo_tags": [
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10525,7 +10738,6 @@ window.ZW = {
      "promoted_by": "团队手工补地区数据（代签）",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -10555,6 +10767,10 @@ window.ZW = {
      "title_en": "Tangerine peel and honey water",
      "mood_zh": "温和润燥饮品",
      "mood_en": "A gentle moistening drink",
+     "taboo_tags": [
+      "diarrhea"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10613,7 +10829,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -10640,6 +10855,13 @@ window.ZW = {
      "title_en": "Rock Sugar Pear and Brown Sugar Drink",
      "mood_zh": "温润清甜的日常饮",
      "mood_en": "Warm, mildly sweet everyday drink",
+     "taboo_tags": [
+      "fever",
+      "diabetes"
+     ],
+     "population_flags": [
+      "chronic"
+     ],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10704,9 +10926,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [
-      "chronic"
-     ],
      "care_foods": []
     },
     {
@@ -10715,6 +10934,10 @@ window.ZW = {
      "title_en": "White Fungus, Lily Bulb and Pear Soup",
      "mood_zh": "软糯易吞咽的温润甜羹",
      "mood_en": "Soft, easy-to-swallow sweet soup",
+     "taboo_tags": [
+      "fever"
+     ],
+     "population_flags": [],
      "diet": [],
      "diet_flags": {
       "vegan": true,
@@ -10788,7 +11011,6 @@ window.ZW = {
      "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
-     "population_flags": [],
      "care_foods": []
     }
    ]
@@ -10817,6 +11039,8 @@ window.ZW = {
     "title_en": "Daikon Mushroom Soup",
     "mood_zh": "清淡 · 解腻",
     "mood_en": "Light · cuts richness",
+    "taboo_tags": [],
+    "population_flags": [],
     "diet": [],
     "diet_flags": {
      "vegan": true,
@@ -10910,7 +11134,6 @@ window.ZW = {
     "promoted_by": "团队手工补地区数据（代签）",
     "audited": true,
     "alias_of": null,
-    "population_flags": [],
     "care_foods": []
    },
    {
@@ -10919,6 +11142,12 @@ window.ZW = {
     "title_en": "Seaweed Tofu Soup",
     "mood_zh": "5 分钟 · 有汤有蛋白",
     "mood_en": "5 minutes · broth with protein",
+    "taboo_tags": [
+     "gout"
+    ],
+    "population_flags": [
+     "chronic"
+    ],
     "diet": [],
     "diet_flags": {
      "vegan": false,
@@ -11012,9 +11241,6 @@ window.ZW = {
     "promoted_by": "团队手工补地区数据（代签）",
     "audited": true,
     "alias_of": null,
-    "population_flags": [
-     "chronic"
-    ],
     "care_foods": []
    },
    {
@@ -11023,6 +11249,12 @@ window.ZW = {
     "title_en": "Millet Yam Porridge",
     "mood_zh": "最稳 · 早餐常备",
     "mood_en": "Steady · breakfast staple",
+    "taboo_tags": [
+     "diabetes"
+    ],
+    "population_flags": [
+     "chronic"
+    ],
     "diet": [],
     "diet_flags": {
      "vegan": true,
@@ -11116,9 +11348,6 @@ window.ZW = {
     "promoted_by": "乐子",
     "audited": true,
     "alias_of": null,
-    "population_flags": [
-     "chronic"
-    ],
     "care_foods": []
    }
   ]
