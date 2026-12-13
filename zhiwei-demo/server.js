@@ -397,6 +397,27 @@ function promoteOne(planId, by) {
 /* --------------------------------------------------------------------------
    AI 抽检（真跑）：规则六项 + AI 五项 + 自动返修 → 输出本轮新字典
    -------------------------------------------------------------------------- */
+
+/* 跨源证据：维基百科 + PubMed 摘要（已缓存），用于核对食材说法 */
+function crossEvidenceFor(foodIds) {
+  try {
+    const f = path.join(REPO, "data", "cross-source.json");
+    if (!fs.existsSync(f)) return [];
+    const db = JSON.parse(fs.readFileSync(f, "utf8")).items || {};
+    const out = [];
+    (foodIds || []).forEach(function (raw) {
+      const id = String(raw).split(" ")[0];
+      const c = db[id];
+      if (!c) return;
+      const rec = { food: c.zh || id };
+      if (c.wiki && c.wiki.extract) rec.wikipedia = c.wiki.extract.slice(0, 160);
+      if (c.pubmed && c.pubmed.length) rec.pubmed = c.pubmed.slice(0, 2).map(function (x) { return x.title; });
+      if (rec.wikipedia || rec.pubmed) out.push(rec);
+    });
+    return out.slice(0, 4);
+  } catch (e) { return []; }
+}
+
 async function apiAuditRun(payload) {
   const n = Math.max(1, Math.min(6, Number(payload.n || 3)));
   const seed = String(payload.seed || Date.now());
@@ -459,6 +480,9 @@ async function apiAuditRun(payload) {
         "\"issues\":[\"具体问题\"],\"forbidden\":[\"pregnant\",\"anticoagulant\"],\"caution\":[\"diabetes\",\"child\"],",
         "\"food_safety\":[\"食品安全方面要提醒的点\"]}",
         "人群代码只能用：pregnant(孕期) postpartum(哺乳) child(儿童) elderly(老人) diabetes(糖尿病) hypertension(高血压) kidney(肾病) gout(痛风) thyroid(甲状腺) anticoagulant(抗凝药) menstruation(经期) fever(发烧) diarrhea(腹泻) surgery(术后) allergy(过敏)",
+        "下面是外部证据（维基百科 / PubMed 摘要，仅作事实核对，不得据此承诺疗效）：" +
+        JSON.stringify(crossEvidenceFor(it.foods)),
+        "若方案的说法与外部证据冲突（例如食材性质、适用人群），必须写进 issues。",
         "方案：" + JSON.stringify({
           title: it.title, why: rec_why(it), foods: it.foods, steps: it.steps,
           cautions: it.cautions, freq: it.freq,
