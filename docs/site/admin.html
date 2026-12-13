@@ -1443,7 +1443,9 @@
       var detail = arr[0], queue = arr[1];
       var counts = (detail && detail.counts) || {};
       var items = (detail && detail.items) || [];
-      var pending = (queue && (queue.pending != null ? queue.pending : (queue.items || []).filter(function (x) { return x.status === "pending"; }).length)) || 0;
+      var pending = (queue && queue.counts && queue.counts.pending != null)
+        ? queue.counts.pending
+        : ((queue && queue.items) ? queue.items.length : 0);
 
       set(0, (window.__ZW_IMPORTS__ != null ? window.__ZW_IMPORTS__ : ((queue && (queue.items || []).length) || "—")));
       set(1, counts.total || items.length || "—");
