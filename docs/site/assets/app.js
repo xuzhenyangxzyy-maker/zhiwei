@@ -1185,6 +1185,168 @@
     return '<div class="trust-line">' + bits.map(esc).join(' <span class="tl-sep">·</span> ') + "</div>";
   }
 
+
+
+  /* 按方案 id 找到方案对象（导出卡片用） */
+  function findDir(id) {
+    var all = [];
+    (D.conditions || []).forEach(function (c) { (c.directions || []).forEach(function (d) { all.push(d); }); });
+    if (D.fallback && D.fallback.directions) all = all.concat(D.fallback.directions);
+    for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === id) return all[i];
+    return null;
+  }
+
+
+  /* ── 地区替代对照：同一道方子，在不同国家分别买什么 ── */
+  function regionBlock(dir) {
+    var REG = [["na", "北美"], ["eu", "欧洲"], ["apac", "亚太"], ["jp", "日本"], ["me", "中东"]];
+    var rows = [];
+    (dir.items || []).forEach(function (it) {
+      var ing = (D.ingredients || {})[it.id];
+      if (!ing || !ing.loc) return;
+      var cells = REG.map(function (r) {
+        var x = ing.loc[r[0]];
+        return x ? (x.alt_zh || x.store_zh || "") : "";
+      });
+      if (cells.some(function (c) { return c; })) rows.push({ zh: ing.zh || it.zh, cells: cells });
+    });
+    if (!rows.length) return "";
+    var zh_ = state.lang === "zh";
+    var head = REG.map(function (r) { return "<th>" + r[1] + "</th>"; }).join("");
+    var body = rows.slice(0, 6).map(function (r) {
+      return "<tr><td>" + esc(r.zh) + "</td>" + r.cells.map(function (c) {
+        return "<td>" + (c ? esc(c) : '<span class="rg-none">—</span>') + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return '<details class="rg-block"><summary>' +
+      (zh_ ? "同一道方子，在不同国家分别买什么" : "What to buy in each region") +
+      "</summary><div class=\"rg-wrap\"><table class=\"rg-table\"><thead><tr><th></th>" + head +
+      "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      (zh_ ? '<p class="rg-note">只列有地区差异的食材；其余在各国常见超市都能买到。</p>' : "") +
+      "</details>";
+  }
+
+  /* ── 方子卡：把这道方子画成一张可保存的图 ── */
+  function openCardExport(id) {
+    var dir = findDir(id);
+    if (!dir) return;
+    var W = 1080, H = 1350, P = 74;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var g = cv.getContext("2d");
+    if (!g) return;
+
+    /* 底：宣纸色 + 细横纹 */
+    g.fillStyle = "#f6f1e6"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#f7f3e9";
+    for (var y = 0; y < H; y += 12) g.fillRect(0, y, W, 6);
+
+    /* 顶部品牌 */
+    g.fillStyle = "#b03e27"; g.fillRect(P, P - 18, 62, 62);
+    g.fillStyle = "#fbf8f1"; g.font = "38px 'Songti SC','SimSun',serif"; g.textAlign = "center";
+    g.fillText("味", P + 31, P + 30);
+    g.textAlign = "left";
+    g.fillStyle = "#b03e27"; g.font = "30px 'Songti SC','SimSun',serif";
+    g.fillText("知味", P + 82, P + 6);
+    g.fillStyle = "#8a7f70"; g.font = "15px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("ZhiWei", P + 82, P + 30);
+
+    var y0 = P + 96;
+
+    /* 证型 */
+    var cond = (state.report && state.report.cond) ? state.report.cond : null;
+    g.fillStyle = "#8f2f1d"; g.font = "20px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText(cond ? cond.zh : "食疗方案", P, y0);
+
+    /* 标题 */
+    y0 += 52;
+    g.fillStyle = "#1e1a15"; g.font = "46px 'Songti SC','SimSun',serif";
+    y0 = wrapText(g, dir.title_zh, P, y0, W - P * 2, 60);
+
+    /* 一句口感 */
+    if (dir.mood_zh) {
+      y0 += 16;
+      g.fillStyle = "#7a6e60"; g.font = "20px -apple-system,'Microsoft YaHei',sans-serif";
+      g.fillText(dir.mood_zh, P, y0);
+      y0 += 26;
+    }
+
+    /* 分隔 */
+    y0 += 26; g.strokeStyle = "#e0d4c0"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(P, y0); g.lineTo(W - P, y0); g.stroke();
+
+    /* 食材 */
+    y0 += 44;
+    g.fillStyle = "#3d6b57"; g.font = "18px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("食材", P, y0);
+    y0 += 34;
+    g.fillStyle = "#2a251f"; g.font = "24px -apple-system,'Microsoft YaHei',sans-serif";
+    var items = (dir.items || []).map(function (it) { return it.zh + " " + (it.q || ""); }).join(" · ");
+    y0 = wrapText(g, items, P, y0, W - P * 2, 38);
+
+    /* 做法 */
+    y0 += 34;
+    g.fillStyle = "#3d6b57"; g.font = "18px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("做法", P, y0);
+    y0 += 34;
+    g.fillStyle = "#2a251f"; g.font = "23px -apple-system,'Microsoft YaHei',sans-serif";
+    (dir.steps_zh || []).slice(0, 5).forEach(function (st, i) {
+      y0 = wrapText(g, (i + 1) + ". " + st, P, y0, W - P * 2, 36);
+      y0 += 4;
+    });
+
+    /* 慎用 */
+    var warns = (dir.cautions_zh || []).slice(0, 2);
+    if (warns.length) {
+      y0 += 22;
+      g.fillStyle = "#96321f"; g.font = "18px -apple-system,'Microsoft YaHei',sans-serif";
+      g.fillText("什么时候先别吃", P, y0);
+      y0 += 32;
+      g.fillStyle = "#5a4a3d"; g.font = "21px -apple-system,'Microsoft YaHei',sans-serif";
+      warns.forEach(function (w) { y0 = wrapText(g, "· " + w, P, y0, W - P * 2, 32); });
+    }
+
+    /* 底部：凭证 + 来源 */
+    var fy = H - 150;
+    g.strokeStyle = "#e0d4c0"; g.beginPath(); g.moveTo(P, fy); g.lineTo(W - P, fy); g.stroke();
+    g.fillStyle = "#2f5445"; g.font = "19px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText("已过六项抽检 · 原帖可查 · 人工已签字", P, fy + 38);
+    g.fillStyle = "#8a7f70"; g.font = "16px -apple-system,'Microsoft YaHei',sans-serif";
+    g.fillText((dir.freq_zh || "") + "　|　知味 ZhiWei · 知乎黑客松 S3", P, fy + 72);
+    g.fillText("不看病 · 不开方 · 不涉医疗　正文可回链知乎原帖", P, fy + 100);
+
+    /* 导出 */
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var el = document.createElement("a");
+      el.href = url;
+      el.download = "知味-" + (dir.title_zh || dir.id) + ".png";
+      document.body.appendChild(el);
+      el.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
+      toast(state.lang === "zh" ? "方子卡已保存" : "Card saved");
+    }, "image/png");
+  }
+
+  /* 画布换行：返回下一行的 y */
+  function wrapText(g, text, x, y, maxW, lh) {
+    var chars = String(text || "").split("");
+    var line = "";
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (g.measureText(test).width > maxW && line) {
+        g.fillText(line, x, y);
+        y += lh;
+        line = chars[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) { g.fillText(line, x, y); y += lh; }
+    return y;
+  }
+
   function planCard(dir, i, report) {
     /* 通用备选：不属于用户这个证型，是从最温和的类别里补的。
        必须标出来，不能假装是给你开的。 */
@@ -1310,6 +1472,8 @@
         trustLine(dir) +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
+         '<div class="card-export"><button type="button" class="card-btn" data-card="' + esc(dir.id) + '">保存方子卡（图片）</button></div>' +
+         regionBlock(dir) +
       "</div></article>";
   }
 

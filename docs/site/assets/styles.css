@@ -1021,3 +1021,24 @@ textarea#query:focus {
   border-bottom: 1px dashed #cfc4b2; cursor: help; white-space: nowrap;
 }
 .lv-hint:hover { color: #b03e27; border-color: #b03e27; }
+
+/* ================= 方子卡导出按钮 ================= */
+.card-export { margin: 10px 0 2px; }
+.card-btn {
+  font: inherit; font-size: 12.5px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid #d9c9b5; background: #fdfaf3; color: #6b5a45; border-radius: 8px;
+}
+.card-btn:hover { border-color: #b03e27; color: #b03e27; }
+
+/* ================= 地区替代对照 ================= */
+.rg-block { margin: 10px 0 2px; border: 1px solid #e6dcc9; border-radius: 9px; background: #fbf8f1; }
+.rg-block > summary { cursor: pointer; padding: 8px 12px; font-size: 12.5px; color: #4a4238; }
+.rg-block > summary:hover { color: #b03e27; }
+.rg-wrap { overflow-x: auto; padding: 0 12px 10px; }
+.rg-table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+.rg-table th, .rg-table td { border-bottom: 1px solid #eee4d2; padding: 6px 8px; text-align: left; vertical-align: top; }
+.rg-table th { color: #8a7f70; font-weight: 600; white-space: nowrap; }
+.rg-table td { color: #4a4238; }
+.rg-table td:first-child { font-weight: 600; white-space: nowrap; }
+.rg-none { color: #c9bda9; }
+.rg-note { font-size: 11px; color: #8a7f70; margin: 4px 12px 10px; }
