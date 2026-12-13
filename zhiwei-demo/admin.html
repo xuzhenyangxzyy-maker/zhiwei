@@ -418,9 +418,14 @@
 
   <!-- ================= 抽检明细 ================= -->
   <div id="paneAudit" hidden>
-    <p class="p-sub" style="margin:6px 0 10px">依据分级：<b>L1</b> 团队汇编资料 · <b>L2</b> 知乎原帖（点开可核对原文）</p>
-
-    <section class="panel">
+  <section class="panel">
+      <h2>逐条明细</h2>
+      <p class="p-sub">每条列出：规则六项 / AI 五项 / 返修记录 / <b>来源逐条事实（可引用 · 存活）</b>。</p>
+      <div class="status" id="auStatus"><span class="pill">加载中…</span></div>
+      <div class="row" id="auFilters" style="margin:0 0 12px"></div>
+      <div class="au-list" id="auList"></div>
+    </section>
+  <section class="panel">
       <h2>互动回流（有人用过 → 优先复核）</h2>
       <p class="p-sub">
         前台被点赞 / 分享 / 评论过的方案排在这里。<b>热度 = 点赞 + 分享×2 + 评论×3</b>；
@@ -430,8 +435,7 @@
       <div class="row" id="engActions" style="margin:0 0 10px"></div>
       <div class="eng-list" id="engList"></div>
     </section>
-
-    <section class="panel">
+  <section class="panel">
       <h2>抽检查了什么</h2>
       <p class="p-sub">三层判据。<b>原帖是否存在由知乎官方接口判、食材归属由白名单判</b>——这两项事实不交给模型猜。</p>
       <div class="legend" id="legendRules"></div>
@@ -439,13 +443,13 @@
       <div class="legend" id="legendSrc"></div>
     </section>
 
-    <section class="panel">
-      <h2>逐条明细</h2>
-      <p class="p-sub">每条列出：规则六项 / AI 五项 / 返修记录 / <b>来源逐条事实（可引用 · 存活）</b>。</p>
-      <div class="status" id="auStatus"><span class="pill">加载中…</span></div>
-      <div class="row" id="auFilters" style="margin:0 0 12px"></div>
-      <div class="au-list" id="auList"></div>
-    </section>
+    <p class="p-sub" style="margin:6px 0 10px">依据分级：<b>L1</b> 团队汇编资料 · <b>L2</b> 知乎原帖（点开可核对原文）</p>
+
+    
+
+    
+
+    
 
   </div><!-- /paneAudit -->
 
