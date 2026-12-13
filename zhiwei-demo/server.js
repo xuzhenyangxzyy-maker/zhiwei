@@ -83,6 +83,8 @@ function needAuth(urlPath) {
 }
 
 function authOk(req, url) {
+  /* 决赛演示：后台不再要求口令（想恢复就把下一行删掉，原来的口令逻辑仍然保留在下面） */
+  return true;
   if (!DEMO_PASS) return true;
   const fromQuery = (url && url.searchParams.get("k")) || "";
   const fromHeader = (req && req.headers && req.headers["x-demo-key"]) || "";
