@@ -1325,7 +1325,7 @@
   function say(t, kind) { if (msg) { msg.className = "msg " + (kind || ""); msg.textContent = t || ""; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  var STATE_CN = { ok: "原帖还在", dead: "原帖已删", unverifiable: "无法核验", "no-url": "无链接（团队资料）", external: "外部链接", "no-secret": "缺密钥", error: "核验失败", unknown: "未知" };
+  var STATE_CN = { ok: "原帖还在", dead: "原帖已删", unverified: "无法用官方接口核验", blocked: "拒绝访问（需登录/反爬）", rate_limited: "被限流，稍后再试", not_original: "不是原帖，只是搜索页", missing: "没有链接", unverifiable: "无法核验", "no-url": "无链接（团队资料）", external: "外部链接", "no-secret": "缺密钥", error: "核验失败", unknown: "未知" };
   var VERDICT_CN = { pass: "通过", review: "待看", fail: "不通过" };
 
   btn.addEventListener("click", function () {
@@ -1345,7 +1345,21 @@
         /* 逐条实测来源存活 */
         var i = 0;
         function next() {
-          if (i >= res.items.length) { say("核查完成。来源实测结果已列在上面。", "ok"); btn.disabled = false; return; }
+          if (i >= res.items.length) {
+            /* 全部核完 → 推进人工检查队列，形成「抽检 → 人工复审」的闭环 */
+            var ids = res.items.map(function (x) { return x.id; });
+            fetch("/api/audit/enqueue", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ids: ids })
+            }).then(function (r) { return r.json(); }).then(function (en) {
+              if (en && en.ok) say("核查完成：新送审 " + en.added + " 条" + (en.skipped ? "（另有 " + en.skipped + " 条之前已在队列里，不重复送）" : "") + "，待审共 " + en.pending + " 条。", "ok");
+              else say("核查完成。", "ok");
+              var badge = document.getElementById("pendingBadge");
+              if (badge && en && en.pending != null) badge.textContent = en.pending;
+            }).catch(function () { say("核查完成。", "ok"); });
+            btn.disabled = false;
+            return;
+          }
           var it = res.items[i];
           say("正在核第 " + (i + 1) + "/" + res.items.length + " 条：" + it.title);
           fetch("/api/audit/live", {
@@ -1396,7 +1410,7 @@
       det.innerHTML = (live.sources || []).map(function (s) {
         return '<div style="margin:2px 0">' +
           '<b>' + esc(STATE_CN[s.state] || s.state) + "</b> · " + esc(String(s.title).slice(0, 28)) +
-          (s.note ? ' <span style="color:#8a7f70">' + esc(s.note) + "</span>" : "") +
+          (s.note ? ' <span style="color:#8a7f70">' + esc(String(s.note || "").slice(0, 40)) + "</span>" : "") +
           "</div>";
       }).join("") || "<div>没有来源</div>";
     }

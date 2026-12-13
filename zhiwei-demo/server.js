@@ -324,12 +324,12 @@ function apiAuditEnqueue(payload) {
   const byId = {};
   (detail.items || []).forEach((x) => { byId[x.id] = x; });
 
-  let added = 0;
+  let added = 0, skipped = 0;
   ids.forEach((id) => {
     const it = byId[id];
     /* qid 必须是 ai-<方案id>：apiReviewQueue 靠这个前缀去关联方案全文 */
     const qid = "ai-" + id;
-    if (have[qid]) return;
+    if (have[qid]) { skipped++; return; }
     const ai = (it && it.ai) || {};
     q.items.push({
       qid: qid,
@@ -353,7 +353,7 @@ function apiAuditEnqueue(payload) {
   });
   fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8");
   const pending = q.items.filter((x) => x.status === "pending").length;
-  return { ok: true, added: added, pending: pending };
+  return { ok: true, added: added, skipped: skipped, pending: pending };
 }
 
 
@@ -437,8 +437,16 @@ async function apiAuditLive(payload) {
     if (!/zhihu\.com/.test(url)) { out.push({ title: src.title, url, state: "external", note: "外部链接，未核验" }); continue; }
     if (!secret) { out.push({ title: src.title, url, state: "no-secret", note: "没有密钥，无法核验" }); continue; }
     try {
-      const r = await lc.probe(url, secret);
-      out.push({ title: src.title, url, state: (r && r.state) || "unknown", note: (r && r.note) || "" });
+      /* 知乎链接优先走官方接口（能判断"原帖是否还在"）；其余只做可达性探测 */
+      let r;
+      if (/zhihu\.com/.test(url)) {
+        r = await lc.apiCheck(url, { secret: secret });
+      } else {
+        const pr = await lc.probe(url);
+        r = { state: pr && pr.ok ? "ok" : (pr && pr.status === 404 ? "dead" : "unverified"),
+              note: pr ? ("HTTP " + pr.status) : "" };
+      }
+      out.push({ title: src.title, url, state: (r && r.state) || "unverified", note: (r && r.note) || "" });
     } catch (e) {
       out.push({ title: src.title, url, state: "error", note: String((e && e.message) || e).slice(0, 80) });
     }
