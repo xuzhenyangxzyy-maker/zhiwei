@@ -448,6 +448,7 @@
       </p>
       <div class="status" id="engStatus"><span class="pill">加载中…</span></div>
       <div class="row" id="engActions" style="margin:0 0 10px"></div>
+      <div class="row" style="margin:0 0 8px"><input id="engQ" type="search" placeholder="搜菜名 / 证型，例如：湿气、失眠、红枣" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid #e6dcc9;border-radius:9px;background:#fffdf8;font-size:13px"><button class="btn ghost" id="engQClear" type="button" style="margin-left:8px">清空</button></div>
       <div class="eng-list" id="engList"></div>
     </section>
 </details>
@@ -1109,7 +1110,7 @@
         var ai = x.ai ? '<span class="vb ' + esc(x.ai) + '">AI ' + esc(x.ai) + "</span>" : '<span class="vb">AI 未判</span>';
         var rule = x.rule ? '<span class="vb ' + esc(x.rule) + '">规则 ' + esc(x.rule) + "</span>" : "";
         var need = x.needReview ? '<span class="vb fail">该复核</span>' : "";
-        return '<div class="eng-row">' +
+        return '<div class="eng-row" data-eng-row="1">' +
           '<div class="eng-t"><a href="./index.html?p=' + encodeURIComponent(x.planId || x.id) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed #d8cbb6">' + esc(x.title) + ' 查看 ↗</a><span class="eng-sym">' + esc(x.symptom) + "</span></div>" +
           '<div class="eng-n">♡ ' + x.likes + "　↗ " + x.shares + "　💬 " + x.comments + "</div>" +
           '<div class="eng-b">' + heat + pub + ai + rule + need + "</div>" +
@@ -1621,5 +1622,39 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  function apply() {
+    var q = (window.__ENG_Q__ || "").trim();
+    var rows = document.querySelectorAll('[data-eng-row]');
+    var shown = 0;
+    Array.prototype.forEach.call(rows, function (r) {
+      var txt = r.textContent || "";
+      var hit = !q || txt.indexOf(q) >= 0;
+      r.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    var st = document.getElementById("engQInfo");
+    if (st) st.textContent = q ? ("匹配 " + shown + " 条") : "";
+  }
+  function bind() {
+    var inp = document.getElementById("engQ");
+    if (!inp || inp.__b) { return; }
+    inp.__b = true;
+    inp.addEventListener("input", function () { window.__ENG_Q__ = inp.value; apply(); });
+    var c = document.getElementById("engQClear");
+    if (c) c.addEventListener("click", function () { inp.value = ""; window.__ENG_Q__ = ""; apply(); });
+    var info = document.createElement("span");
+    info.id = "engQInfo";
+    info.style.cssText = "font-size:12px;color:#8a7f70;margin-left:8px";
+    inp.parentNode.appendChild(info);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  setTimeout(bind, 700);
+  setTimeout(bind, 1600);
+  setInterval(function () { if (!document.hidden) apply(); }, 2000);
+})();
+</script>
 </body>
 </html>
