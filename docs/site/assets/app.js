@@ -63,7 +63,7 @@
       bar_tag: "免责声明",
       bar_text: "本内容为健康科普与饮食文化参考，不构成医疗诊断、治疗或用药建议。如有不适请咨询专业医师。",
 
-      steps: ["输入描述", "检索知乎", "结构化抽取", "跨文化适配", "输出方案"],
+      steps: ["说你的状态", "对上身体方向", "从库里挑方案", "换成当地买得到", "带走一张卡"],
       heard: "我们听到的",
       matched: "匹配 {k} 个关键词 · {s} 条知乎讨论",
       kw_label: "关键词",
@@ -142,7 +142,7 @@
       bar_tag: "Disclaimer",
       bar_text: "Health education and culinary-culture reference only. Not medical diagnosis, treatment, or prescription advice. Please consult a clinician if you feel unwell.",
 
-      steps: ["Your words", "Zhihu retrieval", "Structured extraction", "Local adaptation", "Your plan"],
+      steps: ["Tell us how you feel", "Match a body pattern", "Pick from our library", "Swap for local food", "Take a card away"],
       heard: "What we heard",
       matched: "{k} keywords matched · {s} Zhihu threads",
       kw_label: "Keywords",
