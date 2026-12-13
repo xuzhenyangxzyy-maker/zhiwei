@@ -443,8 +443,9 @@ async function apiAuditRun(payload) {
     if (pickedById.length) picked = pickedById;
   }
 
-  /* 违规样本小库：每轮固定抽 1 条，保证能演示"红线和 AI 都抓到" */
+  /* 违规样本小库：仅在"随机抽检"时混入；指定 ids 复核时不混 */
   try {
+    if (!(Array.isArray(payload.ids) && payload.ids.length)) {
     const df = path.join(REPO, "dict", "demo-violations.json");
     if (fs.existsSync(df)) {
       const dd = JSON.parse(fs.readFileSync(df, "utf8"));
@@ -462,6 +463,7 @@ async function apiAuditRun(payload) {
           sources: []
         };
       }
+    }
     }
   } catch (e) { }
 
