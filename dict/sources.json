@@ -8,61 +8,6 @@
   },
   "items": [
     {
-      "id": "l1-yaoshi",
-      "level": "L1",
-      "type": "目录",
-      "title": "既是食品又是中药材的物质目录（2002 / 2019 / 2023 三批）",
-      "issuer": "国家卫生健康委员会",
-      "url": "http://www.nhc.gov.cn/",
-      "license": "官方公开，可引用条目",
-      "usage": "食材白名单（R2 规则）",
-      "status": "todo"
-    },
-    {
-      "id": "l1-tizhi",
-      "level": "L1",
-      "type": "标准",
-      "title": "中医体质分类与判定 ZYYXH/T157-2009",
-      "issuer": "中华中医药学会",
-      "url": "",
-      "license": "行业标准，可引用条目",
-      "usage": "九种体质判定与命名",
-      "status": "todo"
-    },
-    {
-      "id": "l1-shanshi",
-      "level": "L1",
-      "type": "指南",
-      "title": "中国居民膳食指南（2022）",
-      "issuer": "中国营养学会",
-      "url": "",
-      "license": "可 paraphrse 引用，不整本搬运",
-      "usage": "膳食结构与份量原则",
-      "status": "todo"
-    },
-    {
-      "id": "l2-pubmed",
-      "level": "L2",
-      "type": "数据库",
-      "title": "PubMed E-utilities（esearch / efetch）",
-      "issuer": "NCBI / NIH",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
-      "license": "免费，无需 Key；摘要可引用",
-      "usage": "英文循证补强，异步调用",
-      "status": "todo"
-    },
-    {
-      "id": "l2-nccih",
-      "level": "L2",
-      "type": "科普",
-      "title": "NCCIH（美国国家补充与整合健康中心）草本科普",
-      "issuer": "NIH",
-      "url": "https://www.nccih.nih.gov/",
-      "license": "美国政府作品，可引用",
-      "usage": "面向海外用户的英文风险表述",
-      "status": "todo"
-    },
-    {
       "id": "l3-zenodo",
       "level": "L3",
       "type": "数据集",
@@ -296,6 +241,86 @@
       "title_zh": "知乎检索素材（AI 抽取依据）",
       "author": "冬至雪夜 / 一口食光 / 冬至雪夜",
       "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mx4pjbfv",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "多思味 / 市井觅食记 / 腾讯医典",
+      "url": "https://zhuanlan.zhihu.com/p/685805363?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkj4ump",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "知乎用户whh0ZU / 悦心古道 / 轻享时光",
+      "url": "https://zhuanlan.zhihu.com/p/462114748?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkj9dsf",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkj9ox9",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "维他 / 像不像三分样 / 注册营养师刘又姣",
+      "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkja4j2",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "甜心爱吃小笼包 / 食指大动 / 俗人美食家",
+      "url": "https://www.zhihu.com/question/24434590/answer/242840777?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxko0h8r",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "彩云之南 / 冬至雪夜 / 一口食光",
+      "url": "https://www.zhihu.com/question/1893279254529169080/answer/2110291117950485291?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkor9ap",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "知乎用户ZnOe5L / 环环美食营养师 / 清原",
+      "url": "https://zhuanlan.zhihu.com/p/2043750803387704427?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkork9y",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "叶卡捷琳娜 / 脱发植发医生老尹 / 舞池黑魔仙",
+      "url": "https://www.zhihu.com/question/24951166/answer/99029628?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkos1qk",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "仲景宛西制药 / 女子食养手记 / 美丽石岛MELLISH ISLAND",
+      "url": "https://www.zhihu.com/question/6979426541/answer/2071643123218961698?utm_medium=openapi_platform&utm_source=b38f6831b176"
+    },
+    {
+      "id": "ai-mxkosgzl",
+      "kind": "zhihu",
+      "level": "L4",
+      "title_zh": "知乎检索素材（AI 抽取依据）",
+      "author": "迈加智慧健康管理中心 / 电竞林品如 / zhiXBrEe2",
+      "url": "https://zhuanlan.zhihu.com/p/2011031872554148033?utm_medium=openapi_platform&utm_source=b38f6831b176"
     },
     {
       "id": "t_admin",
