@@ -1491,5 +1491,27 @@
 </script>
 
 <p style="max-width:1080px;margin:18px auto 40px;padding:0 20px;font-size:12px;color:#8a7f70">对外数据页：<a href="./data.html" style="color:#b03e27">知味的数据库长什么样 →</a></p>
+
+<!-- 上次抽检结果（现场不用等模型） -->
+<script>
+(function () {
+  function boot() {
+    fetch("/api/audit/detail").then(function (r) { return r.json(); }).then(function (d) {
+      var lr = d && d.last_run;
+      if (!lr) return;
+      var box = document.createElement("div");
+      box.style.cssText = "max-width:1080px;margin:12px auto 0;padding:9px 14px;border-radius:9px;background:#f3f8f4;color:#2f5445;font-size:12.5px";
+      box.innerHTML = "上次抽检 <b>" + lr.run_at + "</b> · 抽 " + lr.count + " 条 → 通过 " + lr.pass +
+        " / 待改 " + lr.review + " / 应删 " + lr.fail + "，自动返修 " + lr.repaired + " 条" +
+        '<span style="color:#8a7f70">（现场可直接用这个结果讲，不必等模型）</span>';
+      var main = document.querySelector("main") || document.body;
+      main.insertBefore(box, main.firstChild);
+    }).catch(function () { });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else setTimeout(boot, 600);
+})();
+</script>
+
 </body>
 </html>
