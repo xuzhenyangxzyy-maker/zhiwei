@@ -1106,7 +1106,7 @@
         var rule = x.rule ? '<span class="vb ' + esc(x.rule) + '">规则 ' + esc(x.rule) + "</span>" : "";
         var need = x.needReview ? '<span class="vb fail">该复核</span>' : "";
         return '<div class="eng-row">' +
-          '<div class="eng-t">' + esc(x.title) + '<span class="eng-sym">' + esc(x.symptom) + "</span></div>" +
+          '<div class="eng-t"><a href="./index.html?p=' + encodeURIComponent(x.id) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed #d8cbb6">' + esc(x.title) + ' 查看 ↗</a><span class="eng-sym">' + esc(x.symptom) + "</span></div>" +
           '<div class="eng-n">♡ ' + x.likes + "　↗ " + x.shares + "　💬 " + x.comments + "</div>" +
           '<div class="eng-b">' + heat + pub + ai + rule + need + "</div>" +
           "</div>";
@@ -1188,6 +1188,8 @@
       var aiBadge = x.ai ? '<span class="vb ' + esc(x.ai.verdict) + '">AI ' + esc(x.ai.verdict) + " " + x.ai.score + "分</span>" : '<span class="vb">AI 无</span>';
       var pubBadge = x.published ? '<span class="vb pub">已发布</span>' : '<span class="vb">未发布</span>';
       var repBadge = x.repair ? '<span class="vb warn">已返修</span>' : "";
+      var recheckBtn = '<button type="button" class="vb" data-live-check="' + esc(x.id) + '" style="cursor:pointer;border:1px solid #d8cbb6;background:#fffdf8">重新核验</button>' +
+        '<span class="au-live" id="live-' + esc(x.id) + '" style="margin-left:8px;font-size:11.5px;color:#8a7f70"></span>';
 
       var checks = x.rule ? x.rule.checks.map(function (c) {
         var why = (c.why || []).join("；");
@@ -1221,7 +1223,7 @@
         '<div class="au-h" data-au="' + i + '">' +
           '<span class="t">' + esc(x.title) + "</span>" +
           '<span class="sym">' + esc(x.symptom) + "</span>" +
-          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge + "</span>" +
+          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge + recheckBtn + "</span>" +
         "</div>" +
         '<div class="au-b" id="au-b-' + i + '" hidden>' +
           '<div class="au-sec"><h4>规则六项（脚本判）</h4><div class="au-checks">' + checks + "</div></div>" +
@@ -1495,6 +1497,26 @@
   setInterval(function () { if (!document.hidden) load(); }, 3000);
   setTimeout(load, 700);
   document.addEventListener("click", function (e) {
+    var lc = e.target.closest ? e.target.closest("[data-live-check]") : null;
+    if (lc) {
+      var pid = lc.getAttribute("data-live-check");
+      var slot = document.getElementById("live-" + pid);
+      if (slot) slot.textContent = "核验中…";
+      lc.disabled = true;
+      fetch("/api/audit/live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: pid }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (slot) {
+            if (!j || !j.ok) { slot.textContent = "核验失败"; return; }
+            var okN = j.alive + (j.sources || []).filter(function (x) { return x.state === "reachable"; }).length;
+            slot.innerHTML = "可核验 " + okN + " / 失效 " + j.dead + "（" + j.checkedAt + "）";
+            slot.style.color = j.dead ? "#96321f" : "#3d6b57";
+          }
+          lc.disabled = false;
+          lc.textContent = "重新核验";
+        }).catch(function () { if (slot) slot.textContent = "核验失败"; lc.disabled = false; });
+      return;
+    }
     if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 100);
   });
 })();
