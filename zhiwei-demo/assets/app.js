@@ -1289,7 +1289,13 @@
             (state.lang === "zh" ? dir.cautions_zh : dir.cautions_en).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
           "</ul></div></div>" +
         "</div>" +
-        '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills + "</div>" +
+        '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills +
+         '<span class="lv-hint" title="' +
+         esc(state.lang === "zh"
+           ? "依据分级：\nL1 官方目录（药食同源目录、食物成分表）\nL2 公开文献或教材\nL3 团队整理的汇编资料\nL4 知乎原帖（点开可核对原文）"
+           : "Source levels:\nL1 official catalogues\nL2 public literature\nL3 our compiled docs\nL4 Zhihu posts (click to verify)") +
+         '">L1–L4 是什么？</span>' +
+         "</div>" +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
       "</div></article>";
@@ -1989,6 +1995,16 @@
     //   index.html?q=手脚冰凉&c=US&d=veg,halal
     var params = new URLSearchParams(location.search);
 
+    /* 分享链接直达：?p=<planId> 打开这道方子所在的证型，并滚到它 */
+    var deepPlan = params.get("p");
+    if (deepPlan) {
+      setTimeout(function () {
+        var d = findDir(deepPlan);
+        if (!d) return;
+        DBG_openPlan(d.id);
+      }, 80);
+    }
+
     /* 从「按身体状态浏览」页跳进来：?q=方向&go=1 直接出结果，不用再点一次 */
     if (params.get("go") === "1" && params.get("q")) {
       var gq = params.get("q");
@@ -2062,3 +2078,145 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+  /* ── 跨源对照：知乎之外，现代研究（PubMed）和英文世界（维基）怎么说 ── */
+  function crossSourceBlock(dir) {
+    var CROSS = window.ZW_CROSS || {};
+    var rows = [];
+    (dir.items || []).forEach(function (it) {
+      var c = CROSS[it.id];
+      if (!c) return;
+      rows.push(c);
+    });
+    if (!rows.length) return "";
+    var zh_ = state.lang === "zh";
+
+    var body = rows.slice(0, 4).map(function (c) {
+      var pm = (c.pubmed || [])[0];
+      var w = c.wiki;
+      var out = '<div class="xs-row"><div class="xs-ing">' + esc(c.zh) + "</div>";
+      out += '<div class="xs-list">';
+      if (pm) {
+        out += '<div class="xs-item"><span class="xs-tag pm">PubMed</span>' +
+          '<a href="' + esc(pm.url) + '" target="_blank" rel="noopener">' + esc(pm.title.slice(0, 78)) + "</a>" +
+          '<span class="xs-year">' + esc(pm.year) + "</span></div>";
+      }
+      if (w) {
+        out += '<div class="xs-item"><span class="xs-tag wk">Wikipedia</span>' +
+          '<a href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(w.extract.slice(0, 96)) + "…</a></div>";
+      }
+      out += "</div></div>";
+      return out;
+    }).join("");
+
+    return '<details class="xs-block"><summary>' +
+      (zh_ ? "别的来源怎么说（现代研究与英文世界）" : "What other sources say") +
+      '</summary><div class="xs-wrap">' + body +
+      '<p class="xs-note">' +
+      (zh_ ? "PubMed 为主题相关公开摘要，仅作科普对照，不构成疗效声明；维基为英文世界对该食材的通行说明。"
+           : "PubMed entries are public abstracts for context only, not efficacy claims.") +
+      "</p></div></details>";
+  }
+
+
+  /* ── 分享弹窗：卡片 + 二维码 + 各平台 ── */
+  function openShareModal(id) {
+    var dir = findDir(id);
+    if (!dir) return;
+    var zh_ = state.lang === "zh";
+    var base = location.origin + location.pathname;
+    var link = base + "?p=" + encodeURIComponent(dir.id);
+    var title = zh_ ? (dir.title_zh + " · 知味 ZhiWei") : (dir.title_en + " · ZhiWei");
+
+    var old = document.getElementById("zwShare");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    var mask = document.createElement("div");
+    mask.id = "zwShare";
+    mask.className = "zw-share";
+    mask.innerHTML =
+      '<div class="zw-share-box" role="dialog" aria-label="share">' +
+        '<div class="zw-share-hd"><b>' + (zh_ ? "分享这道方子" : "Share this recipe") + "</b>" +
+          '<button type="button" class="zw-x" data-close="1" aria-label="close">×</button></div>' +
+        '<div class="zw-share-bd">' +
+          '<div class="zw-share-left"><canvas id="zwShareCv"></canvas></div>' +
+          '<div class="zw-share-right">' +
+            '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
+            '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
+            '<button type="button" class="zw-act" data-act="copy">' + (zh_ ? "复制链接" : "Copy link") + "</button>" +
+            '<div class="zw-apps">' +
+              '<a data-app="x" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + "&url=" + encodeURIComponent(link) + '" target="_blank" rel="noopener">X</a>' +
+              '<a data-app="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '" target="_blank" rel="noopener">Facebook</a>' +
+              '<a data-app="wa" href="https://wa.me/?text=' + encodeURIComponent(title + " " + link) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+              '<a data-app="wb" href="https://service.weibo.com/share/share.php?url=' + encodeURIComponent(link) + "&title=" + encodeURIComponent(title) + '" target="_blank" rel="noopener">微博</a>' +
+              '<a data-app="wc" href="javascript:void 0">微信（扫码）</a>' +
+            "</div>" +
+            '<div class="zw-qr"><div id="zwQrBox"></div>' +
+              '<div class="zw-qr-t">' + (zh_ ? "扫描打开这道方子" : "Scan to open this recipe") + "</div>" +
+              '<div class="zw-qr-u">' + link.replace(/^https?:\/\//, "") + "</div></div>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(mask);
+
+    /* 画卡片 */
+    try {
+      var cv = document.getElementById("zwShareCv");
+      drawCardTo(cv, dir);
+    } catch (e) { }
+
+    /* 二维码 */
+    try {
+      var qr = qrcode(0, "M");
+      qr.addData(link);
+      qr.make();
+      document.getElementById("zwQrBox").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+    } catch (e) { }
+
+    /* 交互 */
+    mask.addEventListener("click", function (e) {
+      if (e.target === mask || (e.target && e.target.getAttribute && e.target.getAttribute("data-close"))) {
+        closeShare();
+        return;
+      }
+      var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
+      if (!act) return;
+      if (act === "save") { saveCardPng(dir); }
+      if (act === "copy") { copyText(link); }
+      if (act === "native") {
+        if (navigator.share) {
+          navigator.share({ title: title, text: title, url: link }).catch(function () { });
+        } else { copyText(link); }
+      }
+    });
+    document.addEventListener("keydown", escClose);
+    setTimeout(function () { mask.classList.add("on"); }, 10);
+  }
+
+  function closeShare() {
+    var m = document.getElementById("zwShare");
+    if (!m) return;
+    m.classList.remove("on");
+    document.removeEventListener("keydown", escClose);
+    setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 180);
+  }
+  function escClose(e) { if (e && e.key === "Escape") closeShare(); }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () {
+        toast(state.lang === "zh" ? "链接已复制" : "Link copied");
+      }).catch(function () { fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(state.lang === "zh" ? "链接已复制" : "Link copied");
+    } catch (e) { }
+  }
+
+
