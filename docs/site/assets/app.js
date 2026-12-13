@@ -2407,14 +2407,38 @@
     //   index.html?q=手脚冰凉&c=US&d=veg,halal
     var params = new URLSearchParams(location.search);
 
-    /* 分享链接直达：?p=<planId> 打开这道方子所在的证型，并滚到它 */
+    /* 分享链接直达：?p=<planId> → 用它所属的证型走正常流程，再滚到那道方子 */
     var deepPlan = params.get("p");
     if (deepPlan) {
-      setTimeout(function () {
-        var d = findDir(deepPlan);
-        if (!d) return;
-        openFromRank(d.id);
-      }, 80);
+      var _dc = null;
+      (D.conditions || []).forEach(function (c) {
+        if (_dc) return;
+        if ((c.directions || []).some(function (x) { return x.id === deepPlan; })) _dc = c;
+      });
+      if (_dc) {
+        state.query = _dc.zh;
+        setTimeout(function () {
+          var box = document.getElementById("query");
+          if (box) box.value = _dc.zh;
+          /* 不依赖表单校验，直接构造报告并渲染 */
+          state.query = _dc.zh;
+          if (typeof buildReport === "function") {
+            state.report = buildReport(_dc.zh);
+            var vi = document.getElementById("view-input");
+            var vr = document.getElementById("view-result");
+            if (vi) vi.hidden = true;
+            if (vr) vr.hidden = false;
+            renderResult();
+            window.scrollTo({ top: 0 });
+          }
+          setTimeout(function () {
+            var hit = document.querySelector('[data-plan="' + deepPlan + '"]')
+              || document.querySelector(".plan-card");
+            if (hit && hit.scrollIntoView) hit.scrollIntoView({ behavior: "smooth", block: "center" });
+            toast(state.lang === "zh" ? "已定位到这道方子" : "Opened recipe");
+          }, 500);
+        }, 90);
+      }
     }
 
     /* 从「按身体状态浏览」页跳进来：?q=方向&go=1 直接出结果，不用再点一次 */
