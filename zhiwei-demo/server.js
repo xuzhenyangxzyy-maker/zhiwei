@@ -443,15 +443,27 @@ async function apiAuditRun(payload) {
     if (pickedById.length) picked = pickedById;
   }
 
-  /* 保证每次抽检都能命中红线样本：把其中一条换成 demo_bad_* */
-  (function () {
-    const bads = all.filter(function (x) { return /^demo_bad_/.test(String(x.id)); });
-    if (!bads.length) return;
-    const hasBad = picked.some(function (x) { return /^demo_bad_/.test(String(x.id)); });
-    if (hasBad) return;
-    const pick = bads[Math.floor(Math.random() * bads.length)];
-    picked[0] = pick;
-  })();
+  /* 违规样本小库：每轮固定抽 1 条，保证能演示"红线和 AI 都抓到" */
+  try {
+    const df = path.join(REPO, "dict", "demo-violations.json");
+    if (fs.existsSync(df)) {
+      const dd = JSON.parse(fs.readFileSync(df, "utf8"));
+      const items = (dd.items || []);
+      const one = items[Math.floor(Math.random() * items.length)];
+      if (one) {
+        picked[0] = {
+          id: one.id, title: one.title_zh || one.id, symptom: one.symptom_id || "",
+          published: false,
+          rule: null, ai: null, repair: null,
+          why: one.why_zh || "", whyFull: one.why_zh || "",
+          cautions: one.cautions_zh || [], steps: one.steps_zh || [],
+          freq: one.freq_zh || "",
+          foods: (one.items || []).map(function (i) { return (i.id || i) + " " + (i.q || ""); }),
+          sources: []
+        };
+      }
+    }
+  } catch (e) { }
 
   const precheck = require(path.join(REPO, "lib", "precheck.js"));
   const llm = require(path.join(REPO, "lib", "llm.js"));
