@@ -1110,3 +1110,11 @@ textarea#query:focus {
 .zw-card-sec.warn b { color:#96321f; }
 .zw-card-sec.warn li { color:#5a4a3d; }
 .zw-card-foot { border-top:1px dashed #e6dcc9; margin-top:12px; padding-top:9px; font-size:11px; color:#2f5445; line-height:1.7; }
+
+/* 方子卡下半部：文字 + 二维码并排 */
+.zw-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  border-top: 1px dashed #e6dcc9; margin-top: 12px; padding-top: 9px; }
+.zw-card-bottom .zw-card-foot { border: 0; margin: 0; padding: 0; flex: 1; }
+.zw-card-qr { flex: 0 0 auto; text-align: center; }
+.zw-card-qr svg { display: block; }
+.zw-card-qr-t { font-size: 9.5px; color: #8a7f70; margin-top: 3px; white-space: nowrap; }
