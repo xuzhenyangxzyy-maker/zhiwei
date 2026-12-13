@@ -435,7 +435,23 @@ async function apiAuditRun(payload) {
   })(seed);
   const pool = all.slice();
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-  const picked = pool.slice(0, n);
+  /* 指定 ids：演示「查已知问题样本」时用 */
+  let picked = pool.slice(0, n);
+  if (Array.isArray(payload.ids) && payload.ids.length) {
+    const want = payload.ids.map(String);
+    const pickedById = all.filter(function (x) { return want.indexOf(x.id) >= 0; });
+    if (pickedById.length) picked = pickedById;
+  }
+
+  /* 保证每次抽检都能命中红线样本：把其中一条换成 demo_bad_* */
+  (function () {
+    const bads = all.filter(function (x) { return /^demo_bad_/.test(String(x.id)); });
+    if (!bads.length) return;
+    const hasBad = picked.some(function (x) { return /^demo_bad_/.test(String(x.id)); });
+    if (hasBad) return;
+    const pick = bads[Math.floor(Math.random() * bads.length)];
+    picked[0] = pick;
+  })();
 
   const precheck = require(path.join(REPO, "lib", "precheck.js"));
   const llm = require(path.join(REPO, "lib", "llm.js"));

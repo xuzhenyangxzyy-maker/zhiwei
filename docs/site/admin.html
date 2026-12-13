@@ -1546,53 +1546,7 @@
 </script>
 
 
-<!-- 演示样本按钮：独立绑定，不依赖其他脚本 -->
-<script>
-(function () {
-  function bind() {
-    var b = document.getElementById("btnDemoBad");
-    if (!b || b.__bound) return;
-    b.__bound = true;
-    b.addEventListener("click", function (e) {
-      e.preventDefault();
-      var msgBox = document.getElementById("smMsg");
-      var outBox = document.getElementById("smResult");
-      if (msgBox) { msgBox.className = "msg"; msgBox.textContent = "正在核验演示样本（规则六项 → AI 五项，约 30 秒）…"; }
-      if (outBox) outBox.innerHTML = "";
-      b.disabled = true;
-      fetch("/api/audit/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ids: ["demo_bad_1", "demo_bad_2"], n: 2 })
-      }).then(function (r) { return r.json(); }).then(function (res) {
-        b.disabled = false;
-        if (!res || !res.ok) { if (msgBox) msgBox.textContent = "核验失败"; return; }
-        var sn = res.snapshot;
-        if (msgBox) msgBox.textContent = "本轮 " + sn.count + " 条 → 通过 " + sn.pass + " / 待改 " + sn.review + " / 应删 " + sn.fail;
-        if (!outBox) return;
-        outBox.innerHTML = (sn.items || []).map(function (it, i) {
-          var r = (it.rule && it.rule.verdict) || "-";
-          var a = (it.ai && it.ai.verdict) || "-";
-          var cls = function (v) { return v === "fail" ? "fail" : (v === "pass" ? "pass" : "warn"); };
-          return '<div style="background:#fffdf8;border:1px solid #e6dcc9;border-radius:10px;padding:11px 13px;margin:8px 0">' +
-            "<b>" + (i + 1) + ". " + it.title + "</b>" +
-            '<div style="margin-top:6px;font-size:12px">' +
-            '<span class="rv-badge ' + cls(r) + '">规则 ' + r + "</span> " +
-            '<span class="rv-badge ' + cls(a) + '">AI ' + a + "</span>" +
-            "</div>" +
-            '<div style="font-size:12px;color:#6f6558;margin-top:6px">' + String((it.rule && (it.rule.fails || []).join("；")) || "").slice(0, 120) + "</div>" +
-            '<div style="font-size:12px;color:#8a4a2f;margin-top:4px">' + String((it.ai && it.ai.summary) || "").slice(0, 90) + "</div>" +
-            ((it.ai && (it.ai.forbidden || []).length) ? '<div style="font-size:12px;color:#96321f;margin-top:4px">⛔ 禁用人群：' + it.ai.forbidden.join("、") + "</div>" : "") +
-            "</div>";
-        }).join("");
-      }).catch(function () { b.disabled = false; if (msgBox) msgBox.textContent = "请求失败"; });
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-  else setTimeout(bind, 300);
-  setTimeout(bind, 1200);
-})();
-</script>
+
 
 </body>
 </html>

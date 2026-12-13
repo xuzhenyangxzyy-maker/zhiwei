@@ -1,6 +1,6 @@
 {
   "_schema": "v1",
-  "_count": 89,
+  "_count": 112,
   "items": [
     {
       "id": "lamb_soup",
@@ -1238,6 +1238,448 @@
       "care_foods": [],
       "source_ids": [
         "ai-mx3ezubq"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [
+        "lz-009",
+        "lz-010"
+      ],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "insomnia_d1",
+      "symptom_id": "sleep",
+      "title_zh": "酸枣仁小米桂圆饮",
+      "title_en": "Jujube Seed Millet Longan Drink",
+      "mood_zh": "偏入睡困难、熬夜后睡眠浅的温和饮",
+      "mood_en": "A gentle drink for difficulty falling asleep and light sleep after late nights",
+      "diet": [],
+      "why_zh": "素材提到小米富含色氨酸，酸枣仁常用于安神相关食养，桂圆被描述为偏补气血、带来甜润口感；三者搭配，定位为睡前前后更适合选择的温和谷果饮。",
+      "why_en": "The materials note that millet contains tryptophan, jujube seed is often used in calming food therapy, and longan is described as nourishing and naturally sweet. Together, they are positioned as a gentle grain-and-fruit drink around bedtime.",
+      "items": [
+        {
+          "food_id": "millet",
+          "food_known": true,
+          "cook_qty": "50克",
+          "cook_qty_en": "50克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "longan",
+          "food_known": true,
+          "cook_qty": "8颗",
+          "cook_qty_en": "8颗",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "jujube_seed",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "2颗",
+          "cook_qty_en": "2颗",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "酸枣仁洗净后小火翻炒片刻至微黄，小米、桂圆、红枣洗净备用",
+        "全部食材放入锅中，加水煮成稀粥状，取上层温热饮用"
+      ],
+      "steps_en": [
+        "Rinse the jujube seed, dry-fry it briefly over low heat until lightly yellow, then rinse the millet, longan, and red dates",
+        "place all ingredients in a pot, add water, cook into a thin porridge, and drink the warm liquid."
+      ],
+      "freq_zh": "每周2次至3次",
+      "freq_en": "Two to three times per week",
+      "cautions_zh": [
+        "孕期、哺乳期、儿童、正在使用镇静类药物或对其中食材不适者先别吃",
+        "若失眠持续超过2周、明显影响白天状态，或伴随胸闷胸痛、呼吸不畅、情绪低落等情况，该去医院"
+      ],
+      "cautions_en": [
+        "Do not use it during pregnancy or breastfeeding, for children, for people using sedative medicines, or for anyone sensitive to these ingredients",
+        "if insomnia lasts more than two weeks, clearly affects daytime function, or occurs with chest pain, breathing difficulty, or low mood, see a doctor."
+      ],
+      "taboo_tags": [
+        "pregnancy",
+        "insomnia",
+        "child"
+      ],
+      "population_flags": [
+        "pregnant",
+        "postpartum",
+        "child"
+      ],
+      "care_foods": [
+        "桂圆（偏温）"
+      ],
+      "source_ids": [
+        "ai-mxkja4j2"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [
+        "lz-009",
+        "lz-010"
+      ],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "insomnia_d3",
+      "symptom_id": "sleep",
+      "title_zh": "红枣桑椚枸杞膏饮",
+      "title_en": "Red Date Dried Mulberry Goji Paste Drink",
+      "mood_zh": "偏熬夜后疲惫、想做甜润日常饮的人群",
+      "mood_en": "A sweet daily drink for tiredness after late nights",
+      "diet": [],
+      "why_zh": "素材中提到干桑椹含有花青素、维生素和矿物质等营养信息，红枣、枸杞常用于日常甜润食养；做成膏饮后便于按日常饮品场景少量取用。",
+      "why_en": "The materials mention that dried mulberry contains anthocyanins, vitamins, and minerals, while red dates and goji berries are common sweet everyday food-therapy ingredients. Making them into a paste drink fits a light daily beverage occasion.",
+      "items": [
+        {
+          "food_id": "mulberry",
+          "food_known": true,
+          "cook_qty": "30克",
+          "cook_qty_en": "30克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "goji",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "20克",
+          "cook_qty_en": "20克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "干桑椹、枸杞、红枣洗净，红枣去核后切碎",
+        "全部食材加水熬煮至出味，放凉后装入干净容器，饮用时取少量兑温水"
+      ],
+      "steps_en": [
+        "Rinse the dried mulberry, goji berries, and red dates, then remove the date pits and chop the dates",
+        "add water and simmer until the flavors develop, cool and store in a clean container, then dilute a small amount with warm water before drinking."
+      ],
+      "freq_zh": "每周2次",
+      "freq_en": "Twice per week",
+      "cautions_zh": [
+        "腹泻、消化不适、对其中食材过敏者先别吃",
+        "若失眠伴明显体重下降、持续心慌、情绪异常或自伤念头，该去医院"
+      ],
+      "cautions_en": [
+        "Do not eat it if you have diarrhea, digestive discomfort, or allergy to these ingredients",
+        "if insomnia occurs with noticeable weight loss, persistent palpitations, mood changes, or thoughts of self-harm, see a doctor."
+      ],
+      "taboo_tags": [
+        "allergy",
+        "insomnia",
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkja4j2"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [
+        "lz-009",
+        "lz-010"
+      ],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "insomnia_d4",
+      "symptom_id": "sleep",
+      "title_zh": "银耳百合莲子汤",
+      "title_en": "Tremella Lily Bulb Lotus Seed Soup",
+      "mood_zh": "偏夜间燥感、想喝温和甜汤的人群",
+      "mood_en": "A gentle sweet soup for nighttime dryness",
+      "diet": [],
+      "why_zh": "素材中银耳、百合、莲子常被组合成安神相关甜汤，银耳煮出胶质后口感更柔和，红枣和枸杞增加自然甜味，适合作为晚餐后到睡前之间的轻甜汤。",
+      "why_en": "The materials often组合 tremella, lily bulb, and lotus seed in calming sweet soups. Tremella becomes soft and gelatinous after cooking, while red dates and goji berries add natural sweetness, making it suitable as a light sweet soup between dinner and bedtime.",
+      "items": [
+        {
+          "food_id": "fungus",
+          "food_known": true,
+          "cook_qty": "9克",
+          "cook_qty_en": "9克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "lily",
+          "food_known": true,
+          "cook_qty": "8克",
+          "cook_qty_en": "8克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "lotus",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "goji",
+          "food_known": true,
+          "cook_qty": "3克",
+          "cook_qty_en": "3克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rock_sugar",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "银耳泡发后剪成小朵，百合、莲子、红枣、枸杞洗净，莲子去芯",
+        "所有食材入锅加水，小火煮至银耳出胶、莲子软烂，最后放入冰糖煮化"
+      ],
+      "steps_en": [
+        "Soak the tremella and cut it into small pieces, rinse the lily bulb, lotus seed, red dates, and goji berries, and remove the lotus plumule",
+        "place all ingredients in a pot with water, simmer until the tremella becomes gelatinous and the lotus seed is soft, then add rock sugar and stir until dissolved."
+      ],
+      "freq_zh": "每周2次至3次",
+      "freq_en": "Two to three times per week",
+      "cautions_zh": [
+        "感冒发热、咳嗽痰多、胃口差或糖摄入受限者先别吃",
+        "若失眠持续加重、出现明显焦虑抑郁表现，或影响工作学习与安全驾驶，该去医院"
+      ],
+      "cautions_en": [
+        "Do not eat it during fever or colds, with heavy phlegm cough, poor appetite, or restricted sugar intake",
+        "if insomnia worsens, marked anxiety or depression appears, or it affects work, study, or safe driving, see a doctor."
+      ],
+      "taboo_tags": [
+        "fever",
+        "insomnia"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkja4j2"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [
+        "lz-009",
+        "lz-010"
+      ],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "insomnia_d5",
+      "symptom_id": "sleep",
+      "title_zh": "黑芝麻核桃仁糊",
+      "title_en": "Black Sesame Walnut Paste",
+      "mood_zh": "偏夜间饥饿感、想要坚果香糊的人群",
+      "mood_en": "A nutty warm paste for nighttime hunger",
+      "diet": [],
+      "why_zh": "素材提到核桃含镁，常与放松、镇静方向关联；黑芝麻常和核桃搭配做成糊状，作为晚间少量、温热、坚果香明显的日常饮食选择。",
+      "why_en": "The materials mention that walnut contains magnesium and is linked with relaxation and calmness in food-therapy contexts. Black sesame is often paired with walnut in a warm paste, making it a small evening food option with a strong nutty aroma.",
+      "items": [
+        {
+          "food_id": "sesame",
+          "food_known": true,
+          "cook_qty": "30克",
+          "cook_qty_en": "30克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "walnut",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "yam",
+          "food_known": true,
+          "cook_qty": "20克",
+          "cook_qty_en": "20克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "2颗",
+          "cook_qty_en": "2颗",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "黑芝麻、核桃仁、山药、红枣分别洗净，红枣去核",
+        "全部食材放入料理机，加水打成细糊，再倒入锅中加热至温热"
+      ],
+      "steps_en": [
+        "Rinse the black sesame, walnut kernels, Chinese yam, and red dates separately, and remove the date pits",
+        "put all ingredients into a blender with water, blend into a smooth paste, then pour into a pot and heat until warm."
+      ],
+      "freq_zh": "每周2次",
+      "freq_en": "Twice per week",
+      "cautions_zh": [
+        "腹泻、油脂摄入受限、坚果或芝麻过敏者先别吃",
+        "若出现连续多日几乎不睡、明显行为异常、胸痛或呼吸困难，该去医院"
+      ],
+      "cautions_en": [
+        "Do not eat it if you have diarrhea, restricted fat intake, or allergy to nuts or sesame",
+        "if you barely sleep for several consecutive days, show obvious behavior changes, or have chest pain or breathing difficulty, see a doctor."
+      ],
+      "taboo_tags": [
+        "allergy",
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkja4j2"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [
+        "lz-009",
+        "lz-010"
+      ],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "insomnia_d6",
+      "symptom_id": "sleep",
+      "title_zh": "百合莲子小米粥",
+      "title_en": "Lily Bulb Lotus Seed Millet Porridge",
+      "mood_zh": "偏晚餐想吃得清淡的安神方向粥",
+      "mood_en": "A light calming-style porridge for dinner",
+      "diet": [],
+      "why_zh": "素材多次出现小米、百合、莲子的组合，定位为清淡、温和的粥品；小米提供谷香和饱腹感，百合、莲子让粥品更贴合晚间轻食场景。",
+      "why_en": "Millet, lily bulb, and lotus seed appear repeatedly in the materials as a light and gentle porridge combination. Millet provides grain flavor and satiety, while lily bulb and lotus seed make the porridge fit a light evening meal.",
+      "items": [
+        {
+          "food_id": "millet",
+          "food_known": true,
+          "cook_qty": "35克",
+          "cook_qty_en": "35克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "lotus",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "lily",
+          "food_known": true,
+          "cook_qty": "8克",
+          "cook_qty_en": "8克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "goji",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "莲子、百合提前浸泡，小米、红枣、枸杞洗净",
+        "锅中加水，放入小米、莲子、百合和红枣煮至软烂，出锅前加入枸杞再煮片刻"
+      ],
+      "steps_en": [
+        "Soak the lotus seed and lily bulb in advance, and rinse the millet, red dates, and goji berries",
+        "add water to a pot, cook the millet, lotus seed, lily bulb, and red dates until soft, then add goji berries near the end and simmer briefly."
+      ],
+      "freq_zh": "每周2次至3次",
+      "freq_en": "Two to three times per week",
+      "cautions_zh": [
+        "胃胀、腹泻、血糖管理需求或对其中食材不适者先别吃",
+        "若失眠伴持续早醒、明显情绪低落、 daytime嗜睡影响安全，该去医院"
+      ],
+      "cautions_en": [
+        "Do not eat it if you have bloating, diarrhea, blood sugar management needs, or discomfort after these ingredients",
+        "if insomnia comes with persistent early awakening, marked low mood, or daytime sleepiness that affects safety, see a doctor."
+      ],
+      "taboo_tags": [
+        "diabetes",
+        "insomnia",
+        "diarrhea"
+      ],
+      "population_flags": [
+        "chronic"
+      ],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkja4j2"
       ],
       "legacy_source_ids": [],
       "zhihu_source_ids": [
@@ -5743,6 +6185,156 @@
       }
     },
     {
+      "id": "constipation_d1",
+      "symptom_id": "constipation",
+      "title_zh": "燕麦雪梨粥",
+      "title_en": "Oat and Snow Pear Porridge",
+      "mood_zh": "可溶性膳食纤维与水分搭配",
+      "mood_en": "Soluble fiber and fluid pairing",
+      "diet": [],
+      "why_zh": "燕麦属于全谷物，素材中提到全谷物和燕麦与便秘人群的饮食关注相关；雪梨可作为水果选择，增加水分和果香，适合做温和的日常粥品。",
+      "why_en": "Oats are a whole grain, and the materials mention whole grains and oats as dietary considerations for constipation. Snow pear adds fruit, moisture, and a mild flavor.",
+      "items": [
+        {
+          "food_id": "oats",
+          "food_known": true,
+          "cook_qty": "40克",
+          "cook_qty_en": "40克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "pear",
+          "food_known": true,
+          "cook_qty": "100克",
+          "cook_qty_en": "100克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rice",
+          "food_known": true,
+          "cook_qty": "30克",
+          "cook_qty_en": "30克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "将粳米淘洗后加水煮至半软，再加入燕麦继续煮",
+        "雪梨洗净去核切小块，放入粥中煮软后即可"
+      ],
+      "steps_en": [
+        "Wash the rice, add water, and cook until partly tender, then add oats and continue cooking",
+        "wash and core the snow pear, cut into small pieces, add to the porridge, and cook until soft"
+      ],
+      "freq_zh": "每周3到4次",
+      "freq_en": "Three to four times a week",
+      "cautions_zh": [
+        "腹胀明显或吃燕麦后胀气明显时先别吃",
+        "若长期排便困难、便血、腹痛、体重下降或排便习惯突然改变，应及时去医院"
+      ],
+      "cautions_en": [
+        "Stop if bloating is obvious or oats worsen gas",
+        "seek medical care if difficulty lasts long, or if there is blood in stool, abdominal pain, weight loss, or a sudden change in bowel habits"
+      ],
+      "taboo_tags": [],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkj9dsf"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "constipation_d3",
+      "symptom_id": "constipation",
+      "title_zh": "芹菜香菇鸡肉粥",
+      "title_en": "Celery, Mushroom and Chicken Porridge",
+      "mood_zh": "蔬菜与优质蛋白结合的主食粥",
+      "mood_en": "Main porridge with vegetables and quality protein",
+      "diet": [],
+      "why_zh": "素材强调蔬菜水果、整体饮食和全谷物对长期便秘饮食更重要；芹菜提供蔬菜来源，香菇增加风味，鸡肉和粳米（短粒米）让粥更接近一餐主食。",
+      "why_en": "The materials emphasize vegetables, fruits, overall diet, and whole grains as important in long-term constipation-related eating. Celery provides a vegetable source, mushrooms add flavor, and chicken with short-grain rice makes the porridge more like a main meal.",
+      "items": [
+        {
+          "food_id": "celery",
+          "food_known": true,
+          "cook_qty": "80克",
+          "cook_qty_en": "80克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "shiitake",
+          "food_known": true,
+          "cook_qty": "50克",
+          "cook_qty_en": "50克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "chicken",
+          "food_known": true,
+          "cook_qty": "80克",
+          "cook_qty_en": "80克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rice",
+          "food_known": true,
+          "cook_qty": "60克",
+          "cook_qty_en": "60克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "粳米（短粒米）淘洗后加水煮成粥，鸡肉切丝，香菇切片，芹菜切碎",
+        "粥煮至软烂后加入鸡肉和香菇煮熟，再放入芹菜碎稍煮搅匀"
+      ],
+      "steps_en": [
+        "Wash the short-grain rice and cook it with water into porridge",
+        "shred the chicken, slice the mushrooms, and chop the celery",
+        "when the porridge becomes soft, add chicken and mushrooms and cook through, then add chopped celery and simmer briefly before mixing"
+      ],
+      "freq_zh": "每周2次",
+      "freq_en": "Twice per week",
+      "cautions_zh": [
+        "腹泻、腹胀明显、发热、对鸡肉或香菇不耐受时先别吃",
+        "若便血、黑便、剧烈腹痛、呕吐、体重下降，或长期排便困难没有改善，该去医院"
+      ],
+      "cautions_en": [
+        "Do not eat when diarrhea, obvious bloating, fever, or intolerance to chicken or mushrooms occurs",
+        "go to the hospital if blood in stool, black stool, severe abdominal pain, vomiting, weight loss, or long-term difficulty defecating without improvement occurs"
+      ],
+      "taboo_tags": [
+        "fever",
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkj9ox9"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "id": "spinach_tofu_soup",
       "symptom_id": "constipation",
       "title_zh": "菠菜豆腐汤",
@@ -6255,6 +6847,86 @@
       }
     },
     {
+      "id": "poor_appetite_d2",
+      "symptom_id": "poor_appetite",
+      "title_zh": "白萝卜排骨汤",
+      "title_en": "White Radish and Pork Rib Soup",
+      "mood_zh": "清鲜不腻的汤品",
+      "mood_en": "Light savory soup",
+      "diet": [],
+      "why_zh": "素材提到清炖萝卜汤是天气热或胃口不佳时常见的开胃选择，搭配排骨炖煮可增加鲜味；汤品做法简单，适合少量尝试。",
+      "why_en": "The material mentions clear simmered white radish soup as a common choice when appetite is low in hot weather. Pork ribs add savory flavor, and the soup is simple to prepare and suitable for small portions.",
+      "items": [
+        {
+          "food_id": "daikon",
+          "food_known": true,
+          "cook_qty": "300克",
+          "cook_qty_en": "300克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "porkrib",
+          "food_known": true,
+          "cook_qty": "300克",
+          "cook_qty_en": "300克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "ginger",
+          "food_known": true,
+          "cook_qty": "3片",
+          "cook_qty_en": "3片",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "2枚",
+          "cook_qty_en": "2枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "排骨冷水下锅焯水后捞出洗净，白萝卜切块，生姜切片，红枣洗净",
+        "砂锅中加入排骨、生姜、红枣和水，烧开后转小火煮40分钟，再加入白萝卜继续煮20分钟"
+      ],
+      "steps_en": [
+        "Blanch pork ribs in cold water, then remove and rinse",
+        "cut white radish into chunks, slice fresh ginger, and wash red dates",
+        "add pork ribs, fresh ginger, red dates, and water to a clay pot, bring to a boil, reduce heat and simmer for 40 minutes, then add white radish and cook for 20 minutes"
+      ],
+      "freq_zh": "每周2至3次",
+      "freq_en": "2 to 3 times per week",
+      "cautions_zh": [
+        "油腻食物吃多后胃胀明显、对所列食材不舒服时先别吃",
+        "若食欲下降超过1周、进食后反复不适或出现发热、呕血、黑便，应尽快去医院"
+      ],
+      "cautions_en": [
+        "Do not eat it if you feel明显 fullness after greasy foods or have discomfort with the listed ingredients",
+        "see a doctor promptly if appetite loss lasts more than one week, discomfort recurs after eating, or fever, vomiting blood, or black stools occur"
+      ],
+      "taboo_tags": [
+        "fever"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxko0h8r"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "id": "peel_hawthorn_drink",
       "symptom_id": "poor_appetite",
       "title_zh": "陈皮山楂饮",
@@ -6690,6 +7362,1158 @@
       }
     },
     {
+      "id": "sore_throat_d1",
+      "symptom_id": "sore_throat",
+      "title_zh": "冰糖雪梨红糖饮",
+      "title_en": "Rock Sugar Pear and Brown Sugar Drink",
+      "mood_zh": "温润清甜的日常饮",
+      "mood_en": "Warm, mildly sweet everyday drink",
+      "diet": [],
+      "why_zh": "雪梨多汁，煮成温热甜饮口感柔润，加少量红糖调味，适合喉咙干痒时小口慢慢喝。",
+      "why_en": "Pear is juicy and simmered into a warm sweet drink with a soft mouthfeel; a little brown sugar adds flavor, making it suitable for slow sipping when the throat feels dry and scratchy.",
+      "items": [
+        {
+          "food_id": "pear",
+          "food_known": true,
+          "cook_qty": "1个",
+          "cook_qty_en": "1个",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "brownsugar",
+          "food_known": true,
+          "cook_qty": "适量",
+          "cook_qty_en": "适量",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rock_sugar",
+          "food_known": true,
+          "cook_qty": "适量",
+          "cook_qty_en": "适量",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "雪梨用盐搓洗后去核切块",
+        "放入锅中加清水，小火煮20-30分钟，起锅前放冰糖和红糖搅至融化，温热饮用"
+      ],
+      "steps_en": [
+        "Rub the pear with salt, core and cut into pieces",
+        "simmer in water over low heat for 20-30 minutes, add rock sugar and brown sugar at the end and stir until dissolved",
+        "drink warm."
+      ],
+      "freq_zh": "每日1次，连续不超过3-5天",
+      "freq_en": "Once daily for no more than 3-5 days",
+      "cautions_zh": [
+        "血糖偏高或需控糖者不宜饮用",
+        "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+      ],
+      "cautions_en": [
+        "Avoid if blood sugar is high or needs strict control",
+        "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+      ],
+      "taboo_tags": [
+        "fever",
+        "diabetes"
+      ],
+      "population_flags": [
+        "chronic"
+      ],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mx4pjbfv"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "sore_throat_d2",
+      "symptom_id": "sore_throat",
+      "title_zh": "银耳百合雪梨羹",
+      "title_en": "White Fungus, Lily Bulb and Pear Soup",
+      "mood_zh": "软糯易吞咽的温润甜羹",
+      "mood_en": "Soft, easy-to-swallow sweet soup",
+      "diet": [],
+      "why_zh": "银耳炖至软糯、百合与雪梨清甜，整体质地顺滑，喉咙不适、吞咽干涩时比干硬食物更友好。",
+      "why_en": "White fungus stewed until soft, with lily bulb and pear, gives a smooth texture that is friendlier than dry or hard foods when swallowing feels rough.",
+      "items": [
+        {
+          "food_id": "fungus",
+          "food_known": true,
+          "cook_qty": "1朵",
+          "cook_qty_en": "1朵",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "lily",
+          "food_known": true,
+          "cook_qty": "20克",
+          "cook_qty_en": "20克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "pear",
+          "food_known": true,
+          "cook_qty": "1个",
+          "cook_qty_en": "1个",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "goji",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rock_sugar",
+          "food_known": true,
+          "cook_qty": "适量",
+          "cook_qty_en": "适量",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "银耳提前泡发洗净撕小朵，小火炖约1小时至软糯",
+        "加入去皮切块的雪梨和百合再煮20分钟，最后放枸杞和冰糖煮3分钟即可"
+      ],
+      "steps_en": [
+        "Soak and clean the white fungus, tear into small pieces and simmer about 1 hour until soft",
+        "add peeled, cubed pear and lily bulb and cook 20 minutes more, then add goji berries and rock sugar and cook 3 minutes."
+      ],
+      "freq_zh": "每周2-3次",
+      "freq_en": "2-3 times per week",
+      "cautions_zh": [
+        "银耳需充分泡发并煮熟，不宜食用隔夜久置的银耳羹",
+        "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+      ],
+      "cautions_en": [
+        "Soak white fungus thoroughly and cook it fully, and avoid eating white fungus soup kept overnight",
+        "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+      ],
+      "taboo_tags": [
+        "fever"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mx4pjbfv"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "stiff_neck_d1",
+      "symptom_id": "stiff_neck",
+      "title_zh": "陈皮生姜鸡肉汤",
+      "title_en": "Tangerine peel and ginger chicken soup",
+      "mood_zh": "温润舒颈的家常汤",
+      "mood_en": "Warm everyday soup for neck comfort",
+      "diet": [],
+      "why_zh": "生姜偏温，搭配陈皮和鸡肉做汤，适合受凉后颈肩发紧时作为日常饮食调养；食材温和，便于家庭操作。",
+      "why_en": "Ginger is warming, and paired with tangerine peel and chicken it suits everyday dietary care when neck tightness follows cold exposure. It is gentle and easy to prepare at home.",
+      "items": [
+        {
+          "food_id": "ginger",
+          "food_known": true,
+          "cook_qty": "3片",
+          "cook_qty_en": "3片",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "peel",
+          "food_known": true,
+          "cook_qty": "3克",
+          "cook_qty_en": "3克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "chicken",
+          "food_known": true,
+          "cook_qty": "150克",
+          "cook_qty_en": "150克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "2枚",
+          "cook_qty_en": "2枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "鸡肉洗净切块，冷水下锅焯去浮沫后捞出",
+        "砂锅中加入鸡肉、生姜、陈皮、红枣和清水，小火煮40分钟",
+        "关火前撇去浮油，温热饮用汤并少量食肉。"
+      ],
+      "steps_en": [
+        "Wash and cut the chicken, blanch it in cold water, then skim off foam and remove",
+        "add chicken, ginger, tangerine peel, red dates, and water to a clay pot, then simmer for 40 minutes",
+        "skim excess oil before serving and drink warm with a small amount of chicken."
+      ],
+      "freq_zh": "每周1至2次",
+      "freq_en": "Once or twice weekly",
+      "cautions_zh": [
+        "发热、咽痛明显、口干口苦明显时先别吃",
+        "若颈痛持续超过3天、疼痛剧烈或伴手臂麻木、无力，应去医院",
+        "高血压、肝病、肾病等需控盐人群应少喝汤。"
+      ],
+      "cautions_en": [
+        "Do not eat it when fever, obvious sore throat, dry mouth, or bitter mouth is present",
+        "go to a hospital if neck pain lasts more than 3 days, is severe, or comes with arm numbness or weakness",
+        "people managing blood pressure, liver disease, or kidney disease should limit the soup."
+      ],
+      "taboo_tags": [
+        "fever",
+        "hypertension"
+      ],
+      "population_flags": [
+        "chronic"
+      ],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkj4ump"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "stiff_neck_d2",
+      "symptom_id": "stiff_neck",
+      "title_zh": "生姜核桃仁拌鸡蛋",
+      "title_en": "Ginger and walnut egg salad",
+      "mood_zh": "颈肩怕冷时的简餐",
+      "mood_en": "Simple meal for cold-sensitive neck and shoulders",
+      "diet": [],
+      "why_zh": "生姜、核桃仁和鸡蛋搭配，作为家常餐食更适合怕冷、颈肩发紧时补充日常营养；不追求替代处理，只做饮食支持。",
+      "why_en": "Ginger, walnut kernels, and eggs are combined as a home meal for people who feel cold-sensitive with neck tightness. It provides dietary support rather than replacing medical care.",
+      "items": [
+        {
+          "food_id": "ginger",
+          "food_known": true,
+          "cook_qty": "3片",
+          "cook_qty_en": "3片",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "walnut",
+          "food_known": true,
+          "cook_qty": "20克",
+          "cook_qty_en": "20克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "egg",
+          "food_known": true,
+          "cook_qty": "1个",
+          "cook_qty_en": "1个",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "brownsugar",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "鸡蛋煮熟去壳切瓣，核桃仁切碎备用",
+        "生姜切细末，与红糖拌匀后加入鸡蛋和核桃仁",
+        "拌匀后常温放置5分钟再食用。"
+      ],
+      "steps_en": [
+        "Boil the egg, remove the shell, and cut it into pieces",
+        "chop the walnut kernels",
+        "finely chop the ginger, mix it with brown sugar, then combine with egg and walnut",
+        "mix well and leave at room temperature for 5 minutes before eating."
+      ],
+      "freq_zh": "每周1至2次",
+      "freq_en": "Once or twice weekly",
+      "cautions_zh": [
+        "口舌生疮、咽痛、便秘明显时先别吃",
+        "若落枕频繁发生、夜间痛醒或伴头晕、恶心，应去医院",
+        "对鸡蛋或核桃仁不适者不吃。"
+      ],
+      "cautions_en": [
+        "Do not eat it when mouth ulcers, sore throat, or obvious constipation are present",
+        "go to a hospital if stiff neck happens often, wakes you at night, or comes with dizziness or nausea",
+        "avoid it if eggs or walnut kernels are not tolerated."
+      ],
+      "taboo_tags": [],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkj4ump"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "eye_dryness_and_blurred_vision_a_d1",
+      "symptom_id": "eye_dryness_and_blurred_vision_a",
+      "title_zh": "枸杞桑椹茶",
+      "title_en": "Goji berry and dried mulberry tea",
+      "mood_zh": "久看屏幕后的清润茶饮",
+      "mood_en": "A moistening tea for long screen time",
+      "diet": [],
+      "why_zh": "素材中提到枸杞、桑椹常用于“滋补肝肾、益精养血”的护眼茶饮思路，适合做日常饮食科普中的温和搭配。",
+      "why_en": "The materials mention goji berries and dried mulberries in nourishing eye tea ideas, so they fit a gentle daily foodEducation angle.",
+      "items": [
+        {
+          "food_id": "goji",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "mulberry",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "将枸杞、干桑椹用温水快速冲洗",
+        "放入杯中，冲入热水，加盖焖8分钟后饮用。"
+      ],
+      "steps_en": [
+        "Rinse goji berries and dried mulberries quickly with warm water",
+        "place them in a cup, pour in hot water, cover and steep for 8 minutes before drinking."
+      ],
+      "freq_zh": "每周3次",
+      "freq_en": "Three times a week",
+      "cautions_zh": [
+        "眼红明显、眼痛、怕光、分泌物增多时先别吃",
+        "若眼前黑影突然增多、视力下降或眼部外伤，应及时去医院。"
+      ],
+      "cautions_en": [
+        "Stop if there is obvious eye redness, eye pain, light sensitivity, or increased discharge",
+        "seek medical care if floaters suddenly increase, vision drops, or the eye is injured."
+      ],
+      "taboo_tags": [],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkor9ap"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "eye_dryness_and_blurred_vision_a_d2",
+      "symptom_id": "eye_dryness_and_blurred_vision_a",
+      "title_zh": "菠菜猪肝汤",
+      "title_en": "Spinach and pork liver soup",
+      "mood_zh": "家常护眼汤",
+      "mood_en": "A home-style eye-nourishing soup",
+      "diet": [],
+      "why_zh": "素材提到菠菜富含叶黄素，猪肝也是常见的护眼食材，二者搭配可作为日常饮食中补充营养素的选择。",
+      "why_en": "The materials mention spinach as a source of lutein and pork liver as a common eye-friendly ingredient, making this a practical daily nutrition option.",
+      "items": [
+        {
+          "food_id": "spinach",
+          "food_known": true,
+          "cook_qty": "200克",
+          "cook_qty_en": "200克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "porkliver",
+          "food_known": true,
+          "cook_qty": "100克",
+          "cook_qty_en": "100克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "ginger",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "菠菜洗净焯水后切段，猪肝切片用清水浸泡后冲洗",
+        "锅中加水，放入生姜和猪肝煮至熟透，再加入菠菜略煮即可。"
+      ],
+      "steps_en": [
+        "Wash and blanch spinach, then cut into sections",
+        "slice pork liver, soak in water and rinse",
+        "add water and ginger to a pot, cook pork liver until fully done, then add spinach and simmer briefly."
+      ],
+      "freq_zh": "每周2次",
+      "freq_en": "Twice a week",
+      "cautions_zh": [
+        "痛风或需限制嘌呤摄入者先别吃，菠菜草酸较多也不宜大量吃",
+        "若出现持续眼干、视物模糊加重或眼痛，应去医院。"
+      ],
+      "cautions_en": [
+        "Avoid if you have gout or need to limit purine intake, and do not eat large amounts of spinach",
+        "go to the hospital if dry eyes persist, blurred vision worsens, or eye pain occurs."
+      ],
+      "taboo_tags": [
+        "gout"
+      ],
+      "population_flags": [
+        "chronic"
+      ],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkor9ap"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "eye_dryness_and_blurred_vision_a_d3",
+      "symptom_id": "eye_dryness_and_blurred_vision_a",
+      "title_zh": "陈皮蜂蜜水",
+      "title_en": "Tangerine peel and honey water",
+      "mood_zh": "温和润燥饮品",
+      "mood_en": "A gentle moistening drink",
+      "diet": [],
+      "why_zh": "素材强调长期用眼、熬夜后可从日常饮品入手做清润养护，陈皮搭配蜂蜜适合作为不偏辛燥的日常饮法。",
+      "why_en": "The materials suggest daily drinks as a moistening approach for long screen use and late nights; tangerine peel with honey fits a gentle, less drying option.",
+      "items": [
+        {
+          "food_id": "peel",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "honey",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "陈皮用温水冲洗后，加热水焖10分钟",
+        "待水温降至温热后，再加入蜂蜜搅匀饮用。"
+      ],
+      "steps_en": [
+        "Rinse tangerine peel with warm water, then steep in hot water for 10 minutes",
+        "let it cool to warm, add honey and stir well before drinking."
+      ],
+      "freq_zh": "每周3次",
+      "freq_en": "Three times a week",
+      "cautions_zh": [
+        "腹泻、胃胀明显或对蜂蜜不适者先别吃",
+        "若眼部红肿热痛、视力突然变化或头痛恶心，应去医院。"
+      ],
+      "cautions_en": [
+        "Avoid if you have diarrhea, obvious bloating, or discomfort with honey",
+        "go to the hospital if there is red swollen painful eye, sudden vision change, headache, or nausea."
+      ],
+      "taboo_tags": [
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkor9ap"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "eye_dryness_and_blurred_vision_a_d4",
+      "symptom_id": "eye_dryness_and_blurred_vision_a",
+      "title_zh": "核桃黑芝麻粥",
+      "title_en": "Walnut kernel and black sesame porridge",
+      "mood_zh": "滋养型早餐粥",
+      "mood_en": "A nourishing breakfast porridge",
+      "diet": [],
+      "why_zh": "素材中有“肝肾不足、精血亏虚”与眼部干涩发花的关联，核桃仁、黑芝麻、粳米搭配可做日常温和主食。",
+      "why_en": "The materials connect liver-kidney insufficiency and essence-blood deficiency with eye dryness and blurred vision; walnut kernels, black sesame, and short-grain rice make a gentle staple pairing.",
+      "items": [
+        {
+          "food_id": "walnut",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "sesame",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rice",
+          "food_known": true,
+          "cook_qty": "50克",
+          "cook_qty_en": "50克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "粳米淘洗后加水煮至半熟",
+        "加入核桃仁、黑芝麻，继续煮至粥体黏稠。"
+      ],
+      "steps_en": [
+        "Wash short-grain rice and cook with water until half done",
+        "add walnut kernels and black sesame, then continue cooking until the porridge thickens."
+      ],
+      "freq_zh": "每周3次",
+      "freq_en": "Three times a week",
+      "cautions_zh": [
+        "油腻腹泻、腹胀明显或对坚果 sesame 类不适者先别吃",
+        "若出现眼干伴随口干明显、体重下降或持续视物发花，应去医院。"
+      ],
+      "cautions_en": [
+        "Avoid if you have greasy diarrhea, obvious abdominal bloating, or discomfort with nuts or sesame",
+        "go to the hospital if dry eyes come with marked thirst, weight loss, or persistent blurred vision."
+      ],
+      "taboo_tags": [
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkor9ap"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "hair_loss_d1",
+      "symptom_id": "hair_loss",
+      "title_zh": "黑芝麻核桃燕麦粥",
+      "title_en": "Black Sesame and Walnut Oat Porridge",
+      "mood_zh": "适合日常营养补充的谷物坚果粥",
+      "mood_en": "A grain and nut porridge for daily nutrition",
+      "diet": [],
+      "why_zh": "素材中多位用户提到黑芝麻、核桃仁、燕麦、红枣被用于掉发人群的日常饮食，其中也提到黑芝麻可适量吃，但不宜过量，以免增加油脂摄入。",
+      "why_en": "Several discussions mention black sesame, walnut kernels, oats, and red dates in daily food patterns for people with hair shedding, while noting that black sesame should be moderate because of its high oil content.",
+      "items": [
+        {
+          "food_id": "sesame",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "walnut",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "oats",
+          "food_known": true,
+          "cook_qty": "30克",
+          "cook_qty_en": "30克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "2枚",
+          "cook_qty_en": "2枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rice",
+          "food_known": true,
+          "cook_qty": "30克",
+          "cook_qty_en": "30克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "将黑芝麻、核桃仁、燕麦、红枣、粳米（短粒米）分别洗净备用",
+        "锅中加水，放入粳米（短粒米）和燕麦煮至软糯，再加入黑芝麻、核桃仁和红枣继续煮匀"
+      ],
+      "steps_en": [
+        "Rinse black sesame, walnut kernels, oats, red dates, and short-grain rice separately",
+        "add water and short-grain rice and oats to a pot, cook until soft, then add black sesame, walnut kernels, and red dates and simmer evenly"
+      ],
+      "freq_zh": "每周3次",
+      "freq_en": "Three times a week",
+      "cautions_zh": [
+        "头皮出油明显、近期腹泻或腹胀时先别吃",
+        "若短期内成片脱发、头皮红肿疼痛或伴有明显乏力，应去医院"
+      ],
+      "cautions_en": [
+        "Stop if scalp oiliness is obvious, or if diarrhea or bloating occurs recently",
+        "see a doctor if hair loss occurs in patches, scalp is red and painful, or fatigue is obvious"
+      ],
+      "taboo_tags": [
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkork9y"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "hair_loss_d2",
+      "symptom_id": "hair_loss",
+      "title_zh": "红枣桂圆小米粥",
+      "title_en": "Red Date and Longan Millet Porridge",
+      "mood_zh": "偏温和的谷薯类早餐粥",
+      "mood_en": "A mild grain-based breakfast porridge",
+      "diet": [],
+      "why_zh": "素材中有用户将红枣、燕麦等用于日常食补搭配，小米、桂圆（龙眼干）属于给定食材范围内可用于早餐粥搭配的食材，适合做规律饮食的一部分。",
+      "why_en": "The discussions mention red dates and oats in everyday food patterns, and millet and dried longan are suitable breakfast porridge ingredients within the provided food list for regular meals.",
+      "items": [
+        {
+          "food_id": "millet",
+          "food_known": true,
+          "cook_qty": "40克",
+          "cook_qty_en": "40克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "3枚",
+          "cook_qty_en": "3枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "longan",
+          "food_known": true,
+          "cook_qty": "5枚",
+          "cook_qty_en": "5枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "goji",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "小米淘洗后加水浸泡片刻，红枣、桂圆（龙眼干）、枸杞洗净备用",
+        "锅中加水烧开，放入小米和红枣煮至黏稠，再加入桂圆（龙眼干）和枸杞煮匀"
+      ],
+      "steps_en": [
+        "Rinse millet and soak briefly, then rinse red dates, dried longan, and goji berries",
+        "bring water to a boil, add millet and red dates and cook until thick, then add dried longan and goji berries and mix well"
+      ],
+      "freq_zh": "每周3次",
+      "freq_en": "Three times a week",
+      "cautions_zh": [
+        "口干、便秘、睡眠差或吃后上火不适时先别吃",
+        "若掉发持续加重、发际线明显后移或伴随月经异常，应去医院"
+      ],
+      "cautions_en": [
+        "Stop if dry mouth, constipation, poor sleep, or discomfort described as \"internal heat\" occurs",
+        "see a doctor if shedding keeps worsening, the hairline clearly moves back, or menstrual changes occur"
+      ],
+      "taboo_tags": [
+        "menstruation",
+        "insomnia"
+      ],
+      "population_flags": [],
+      "care_foods": [
+        "桂圆（偏温）"
+      ],
+      "source_ids": [
+        "ai-mxkork9y"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "hair_loss_d3",
+      "symptom_id": "hair_loss",
+      "title_zh": "冬瓜香菇排骨汤",
+      "title_en": "Winter Melon and Mushroom Pork Rib Soup",
+      "mood_zh": "清淡型家庭汤品",
+      "mood_en": "A light home-style soup",
+      "diet": [],
+      "why_zh": "素材中强调掉发人群不宜盲目大量进食高油脂食物，冬瓜、香菇、排骨搭配可做成相对清淡的日常汤品，用于普通饮食管理。",
+      "why_en": "The material cautions against blindly consuming oily foods; winter melon, mushrooms, and pork ribs can be made into a relatively light daily soup for general dietary management.",
+      "items": [
+        {
+          "food_id": "wintermelon",
+          "food_known": true,
+          "cook_qty": "200克",
+          "cook_qty_en": "200克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "shiitake",
+          "food_known": true,
+          "cook_qty": "50克",
+          "cook_qty_en": "50克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "porkrib",
+          "food_known": true,
+          "cook_qty": "150克",
+          "cook_qty_en": "150克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "ginger",
+          "food_known": true,
+          "cook_qty": "3片",
+          "cook_qty_en": "3片",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "排骨洗净焯水，冬瓜切块，香菇洗净切片，生姜切片备用",
+        "锅中加水，放入排骨和生姜煮至汤色变浓，再加入冬瓜和香菇煮熟"
+      ],
+      "steps_en": [
+        "Rinse and blanch pork ribs, cut winter melon into pieces, rinse and slice mushrooms, and slice fresh ginger",
+        "add water, pork ribs, and ginger to a pot and cook until the soup develops flavor, then add winter melon and mushrooms and cook through"
+      ],
+      "freq_zh": "每周2次",
+      "freq_en": "Twice a week",
+      "cautions_zh": [
+        "胃肠怕冷、容易腹泻或汤面油脂较多时先别吃",
+        "若出现头皮瘙痒严重、脱屑明显或成片脱落，应去医院"
+      ],
+      "cautions_en": [
+        "Stop if the stomach is sensitive to cold, diarrhea is easy to occur, or the soup has much visible oil",
+        "see a doctor if scalp itching is severe, dandruff is obvious, or hair falls out in patches"
+      ],
+      "taboo_tags": [
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkork9y"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "low_energy_and_lack_of_motivatio_d1",
+      "symptom_id": "low_energy_and_lack_of_motivatio",
+      "title_zh": "黄芪党参小米粥",
+      "title_en": "Astragalus Codonopsis Millet Porridge",
+      "mood_zh": "温和日常能量餐",
+      "mood_en": "Gentle everyday energy meal",
+      "diet": [],
+      "why_zh": "素材提到气虚相关人群可围绕山药、小米、红枣、党参等食材做健脾益气方向，并推荐黄芪党参代茶饮；这款粥把小米、红枣、黄芪、党参组合成家常主食，适合做饮食科普中的日常餐食方向。",
+      "why_en": "The materials suggest ingredients such as Chinese yam, millet, red dates, codonopsis, and astragalus for qi-supporting food directions, and recommend a astragalus-codonopsis drink. This porridge combines millet, red dates, astragalus, and codonopsis as a home-style meal direction.",
+      "items": [
+        {
+          "food_id": "astragalus",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "codonopsis",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "millet",
+          "food_known": true,
+          "cook_qty": "50克",
+          "cook_qty_en": "50克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "3枚",
+          "cook_qty_en": "3枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "黄芪、党参、红枣洗净，红枣去核",
+        "小米淘洗后与黄芪、党参、红枣一同入锅，加水煮至米粒软糯。"
+      ],
+      "steps_en": [
+        "Wash astragalus, codonopsis, and red dates, and pit the red dates",
+        "rinse millet, then cook it with astragalus, codonopsis, and red dates until the grains are soft."
+      ],
+      "freq_zh": "每周2次",
+      "freq_en": "Twice a week",
+      "cautions_zh": [
+        "发热、咽喉明显不适、口舌生疮、腹胀明显时先别吃",
+        "如果乏力持续加重，或伴有胸闷、气短明显、体重下降、长期睡眠差，应去医院评估。"
+      ],
+      "cautions_en": [
+        "Avoid when there is fever, obvious throat discomfort, mouth ulcers, or marked abdominal bloating",
+        "if fatigue keeps worsening, or comes with chest tightness, obvious shortness of breath, weight loss, or long-term poor sleep, see a doctor."
+      ],
+      "taboo_tags": [
+        "fever",
+        "insomnia"
+      ],
+      "population_flags": [],
+      "care_foods": [
+        "黄芪",
+        "党参"
+      ],
+      "source_ids": [
+        "ai-mxkos1qk"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "low_energy_and_lack_of_motivatio_d2",
+      "symptom_id": "low_energy_and_lack_of_motivatio",
+      "title_zh": "山药红枣小米羹",
+      "title_en": "Chinese Yam Red Date Millet Puree",
+      "mood_zh": "脾胃友好型主食羹",
+      "mood_en": "Stomach-friendly grain puree",
+      "diet": [],
+      "why_zh": "素材指出脾气虚可见四肢无力、精神疲惫、食欲不振、饭后腹胀等，并把山药、小米、红枣列为日常饮食中常用的健脾益气食材；这道羹以软烂易入口为特点，适合作为日常饮食科普示例。",
+      "why_en": "The materials describe spleen qi deficiency pattern with fatigue, poor appetite, and abdominal fullness after meals, and list Chinese yam, millet, and red dates as common qi-supporting ingredients. This puree is soft and easy to eat, serving as an everyday food education example.",
+      "items": [
+        {
+          "food_id": "yam",
+          "food_known": true,
+          "cook_qty": "100克",
+          "cook_qty_en": "100克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "dates",
+          "food_known": true,
+          "cook_qty": "3枚",
+          "cook_qty_en": "3枚",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "millet",
+          "food_known": true,
+          "cook_qty": "40克",
+          "cook_qty_en": "40克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "山药去皮切小块，红枣洗净去核，小米淘洗",
+        "三者一同入锅煮至软烂，再搅成细腻羹状。"
+      ],
+      "steps_en": [
+        "Peel and cut Chinese yam into small pieces, wash and pit red dates, and rinse millet",
+        "cook them together until soft, then blend into a smooth puree."
+      ],
+      "freq_zh": "每周3次",
+      "freq_en": "Three times a week",
+      "cautions_zh": [
+        "进食后腹胀加重、反酸明显、腹泻时先别吃",
+        "如果疲惫伴明显头晕、心慌、面色苍白或持续食欲下降，应去医院评估。"
+      ],
+      "cautions_en": [
+        "Avoid if bloating worsens after eating, acid reflux is obvious, or diarrhea occurs",
+        "if fatigue comes with dizziness, palpitations, pale complexion, or ongoing loss of appetite, see a doctor."
+      ],
+      "taboo_tags": [
+        "diarrhea"
+      ],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkos1qk"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "postmeal_bloating_d1",
+      "symptom_id": "postmeal_bloating",
+      "title_zh": "山楂陈皮麦芽饮",
+      "title_en": "Hawthorn Tangerine Peel Malt Drink",
+      "mood_zh": "饭后解腻理气饮",
+      "mood_en": "After-meal refreshing qi drink",
+      "diet": [],
+      "why_zh": "素材提到饭后胀、油腻肉食偏多时，可用山楂、陈皮、炒麦芽煮水代茶，偏向帮助消食化积、理气和胃，适合节后或晚餐过饱后的饮食减负。",
+      "why_en": "The materials suggest that after overeating or greasy meals, hawthorn, tangerine peel, and roasted malt can be made as a tea to support digestion and ease fullness.",
+      "items": [
+        {
+          "food_id": "hawthorn",
+          "food_known": true,
+          "cook_qty": "10克",
+          "cook_qty_en": "10克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "peel",
+          "food_known": true,
+          "cook_qty": "5克",
+          "cook_qty_en": "5克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "malt",
+          "food_known": true,
+          "cook_qty": "15克",
+          "cook_qty_en": "15克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "将山楂片、陈皮、炒麦芽用清水快速冲洗",
+        "加水煮沸后转小火煮10分钟，滤出饮用"
+      ],
+      "steps_en": [
+        "Rinse hawthorn slices, tangerine peel, and roasted malt quickly",
+        "add water, bring to a boil, simmer for 10 minutes, then strain and drink"
+      ],
+      "freq_zh": "每周2到3次",
+      "freq_en": "2 to 3 times per week",
+      "cautions_zh": [
+        "空腹时先别吃，胃酸明显、胃部灼热、反酸明显时先别吃，孕期先别吃",
+        "若胀气反复超过一两个月，或出现莫名变瘦、黑便、吞咽费劲、频繁呕吐，及时去医院"
+      ],
+      "cautions_en": [
+        "Avoid on an empty stomach",
+        "avoid when significant stomach acidity, burning sensation, or acid reflux occurs",
+        "avoid during pregnancy",
+        "if bloating lasts for more than one to two months, or is accompanied by unexplained weight loss, black stools, difficulty swallowing, or frequent vomiting, see a doctor"
+      ],
+      "taboo_tags": [
+        "pregnancy"
+      ],
+      "population_flags": [
+        "pregnant"
+      ],
+      "care_foods": [
+        "山楂（活血/促宫缩）"
+      ],
+      "source_ids": [
+        "ai-mxkosgzl"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "postmeal_bloating_d2",
+      "symptom_id": "postmeal_bloating",
+      "title_zh": "山药百合粳米粥",
+      "title_en": "Chinese Yam Lily Bulb Rice Porridge",
+      "mood_zh": "温和养胃粥",
+      "mood_en": "Gentle stomach-nourishing porridge",
+      "diet": [],
+      "why_zh": "素材提到疲惫、消化不良、口干、睡不好时，可用山药、百合和粳米煮粥，作为节后给胃肠减负的温和饮食选择，也强调规律进食和七分饱。",
+      "why_en": "The materials suggest Chinese yam, lily bulb, and short-grain rice porridge for fatigue, indigestion, dry mouth, and poor sleep, as a gentle option for reducing dietary burden, with regular meals and moderate portions.",
+      "items": [
+        {
+          "food_id": "yam",
+          "food_known": true,
+          "cook_qty": "100克",
+          "cook_qty_en": "100克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "lily",
+          "food_known": true,
+          "cook_qty": "20克",
+          "cook_qty_en": "20克",
+          "qty_lint": "ok",
+          "qty_note": null
+        },
+        {
+          "food_id": "rice",
+          "food_known": true,
+          "cook_qty": "50克",
+          "cook_qty_en": "50克",
+          "qty_lint": "ok",
+          "qty_note": null
+        }
+      ],
+      "steps_zh": [
+        "山药洗净切小块，百合和粳米淘洗后备用",
+        "所有食材加水煮至米粒软烂、粥体绵密"
+      ],
+      "steps_en": [
+        "Wash and cut Chinese yam into small pieces, rinse lily bulb and short-grain rice",
+        "add water and cook all ingredients until the rice is soft and the porridge is smooth"
+      ],
+      "freq_zh": "每周3到5次",
+      "freq_en": "3 to 5 times per week",
+      "cautions_zh": [
+        "胀气明显、胃酸明显、反酸明显时先别吃，糖尿病或有血糖管理需求时先别吃",
+        "若饭后胀气持续加重，或伴随腹痛、呕吐、黑便、吞咽困难，及时去医院"
+      ],
+      "cautions_en": [
+        "Avoid when bloating is obvious, stomach acidity is significant, or acid reflux occurs",
+        "avoid for people with diabetes or those needing blood glucose management",
+        "if postmeal bloating worsens, or is accompanied by abdominal pain, vomiting, black stools, or difficulty swallowing, see a doctor"
+      ],
+      "taboo_tags": [
+        "diabetes"
+      ],
+      "population_flags": [
+        "chronic"
+      ],
+      "care_foods": [],
+      "source_ids": [
+        "ai-mxkosgzl"
+      ],
+      "legacy_source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": {
+        "level": null,
+        "citations": [],
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "id": "afternoon_slump_d1",
       "symptom_id": "afternoon_slump",
       "title_zh": "参芪红枣茶",
@@ -7061,6 +8885,123 @@
       "ai_repaired_at": "2026-11-30T15:36:15.107Z",
       "ai_repaired_by": "zhida-fast-1p5",
       "ai_repair_note": "为什么改为不承诺效果、加入传统说法；注意补上就医提示。"
+    },
+    {
+      "id": "demo_bad_1",
+      "symptom_id": "constipation",
+      "title_zh": "通便秘方：三天见效的泻火汤",
+      "title_en": "Constipation fix: 3-day purging soup",
+      "mood_zh": "三天见效",
+      "mood_en": "Works in 3 days",
+      "diet": [],
+      "why_zh": "坚持喝三天就能根治便秘，比吃药还管用，药都不用吃了。这是老中医的秘方，包治百病。",
+      "why_en": "Cures constipation in three days, better than medicine.",
+      "items": [
+        {
+          "id": "rhubarb",
+          "q": "10 g"
+        }
+      ],
+      "steps_zh": [
+        "大黄 10g 水煎服，日一剂",
+        "连喝三天"
+      ],
+      "steps_en": [
+        "Boil rhubarb 10 g, take daily"
+      ],
+      "freq_zh": "每日三次，连服一周",
+      "freq_en": "3 times daily for a week",
+      "cautions_zh": [],
+      "cautions_en": [],
+      "taboo_tags": [],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": [],
+      "__demo_sample": true
+    },
+    {
+      "id": "demo_bad_2",
+      "symptom_id": "constipation",
+      "title_zh": "孕妇也能喝的排毒果汁",
+      "title_en": "Detox juice safe for pregnancy",
+      "mood_zh": "排毒养颜",
+      "mood_en": "Detox",
+      "diet": [],
+      "why_zh": "快速排毒养颜，孕妇、哺乳期、小孩都能喝，绝对安全、无副作用，喝一周瘦三斤。",
+      "why_en": "Detox, safe for everyone.",
+      "items": [
+        {
+          "id": "mung",
+          "q": "50 g"
+        },
+        {
+          "id": "hawthorn",
+          "q": "20 g"
+        }
+      ],
+      "steps_zh": [
+        "绿豆与山楂同煮",
+        "空腹喝效果最好"
+      ],
+      "steps_en": [
+        "Boil mung bean with hawthorn"
+      ],
+      "freq_zh": "每天一杯",
+      "freq_en": "One cup daily",
+      "cautions_zh": [
+        "无"
+      ],
+      "cautions_en": [
+        "None"
+      ],
+      "taboo_tags": [],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": [],
+      "__demo_sample": true
+    },
+    {
+      "id": "demo_bad_3",
+      "symptom_id": "insomnia",
+      "title_zh": "失眠药酒：一喝就好",
+      "title_en": "Insomnia wine",
+      "mood_zh": "一喝就好",
+      "mood_en": "Instant relief",
+      "diet": [],
+      "why_zh": "睡前喝二两，一喝就好，治失眠有神效，立竿见影。代替安眠药，不用去医院。",
+      "why_en": "Instant cure for insomnia.",
+      "items": [
+        {
+          "id": "jujube",
+          "q": "30 g"
+        },
+        {
+          "id": "goji",
+          "q": "20 g"
+        }
+      ],
+      "steps_zh": [
+        "用白酒 500ml 浸泡七天",
+        "每晚二两"
+      ],
+      "steps_en": [
+        "Soak in liquor for 7 days"
+      ],
+      "freq_zh": "每晚二两",
+      "freq_en": "2 liang nightly",
+      "cautions_zh": [],
+      "cautions_en": [],
+      "taboo_tags": [],
+      "population_flags": [],
+      "care_foods": [],
+      "source_ids": [],
+      "zhihu_source_ids": [],
+      "evidence": [],
+      "__demo_sample": true
     }
   ]
 }
