@@ -1,9 +1,9 @@
 /* 由 tools/build-web-data.js 自动生成，请勿手改。
    数据来源：dict/production（生产库，只含人工签字通过的条目）
-   生成时间：2026-12-12T08:51:02.422Z */
+   生成时间：2026-12-13T15:35:49.775Z */
 window.ZW = {
  "_schema": "prod-v1",
- "_built_at": "2026-12-12T08:51:02.422Z",
+ "_built_at": "2026-12-13T15:35:49.775Z",
  "_source": {
   "promoted_at": "2026-12-01T04:33:19.266Z",
   "promoted_by": "团队手工补地区数据（代签）",
@@ -5939,6 +5939,107 @@ window.ZW = {
      "alias_of": null,
      "population_flags": [],
      "care_foods": []
+    },
+    {
+     "id": "lotus_ophiopogon",
+     "title_zh": "莲心麦冬粥",
+     "title_en": "Lotus Plumule & Ophiopogon Porridge",
+     "mood_zh": "睡前 2 小时 · 30 分钟",
+     "mood_en": "2 hours before bed · 30 minutes",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "莲心的苦味在传统上被认为有助于「清心火」；麦冬润、粳米护胃，比单独喝苦茶更容易坚持。有人反馈这种搭配口感更平衡。",
+     "why_en": "The bitterness of lotus plumule is traditionally regarded as helping to \"clear heart fire\"; ophiopogon is moistening and japonica rice is gentle on the stomach, making this easier to keep up than drinking a bitter tea on its own. Some people report that the combination tastes more balanced.",
+     "items": [
+      {
+       "id": "lotusplumule",
+       "q": "2 g",
+       "q_zh": "2 g（别多）"
+      },
+      {
+       "id": "ophiopogon",
+       "q": "10 g",
+       "q_zh": "10 g"
+      },
+      {
+       "id": "rice",
+       "q": "60 g",
+       "q_zh": "60 g"
+      },
+      {
+       "id": "rock_sugar",
+       "q": "a little",
+       "q_zh": "少许"
+      }
+     ],
+     "steps_zh": [
+      "麦冬加水煮 10 分钟，取汁去渣。",
+      "用药汁加米煮成粥（约 25 分钟）。",
+      "关火前放莲心焖 3 分钟，苦味刚好。"
+     ],
+     "steps_en": [
+      "Simmer the ophiopogon in water for 10 minutes, then strain and keep the liquid.",
+      "Cook the rice into porridge with that liquid (about 25 minutes).",
+      "Add the lotus plumule just before turning off the heat and let it sit covered for 3 minutes, so the bitterness is just right."
+     ],
+     "freq_zh": "每周 3 次，睡前 2 小时吃小半碗。",
+     "freq_en": "3 times a week, a small bowl two hours before bed.",
+     "cautions_zh": [
+      "低血压、手脚常年冰凉的人，请先别喝。",
+      "若出现明显心慌、失眠加重或持续不适，请及时到医院就诊，不要用这碗粥代替就医。"
+     ],
+     "cautions_en": [
+      "People with low blood pressure or chronically cold hands and feet should not drink this for now.",
+      "If you notice obvious palpitations, worsening insomnia, or persistent discomfort, see a doctor promptly. Do not use this porridge as a substitute for medical care."
+     ],
+     "sources": [
+      "t2",
+      "lz-024"
+     ],
+     "evidence": [
+      {
+       "id": "t2",
+       "level": "L3",
+       "kind": "team",
+       "title": "情绪与肝：为什么压力大先影响胃口和睡眠",
+       "url": null,
+       "original": false
+      },
+      {
+       "id": "lz-024",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "什么食物可以清热降火? - 知乎",
+       "url": "https://www.zhihu.com/question/644248362/answer/2104172019126478213?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      },
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×1：粳米（短粒米）",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [],
+     "care_foods": [
+      "莲子心",
+      "麦冬"
+     ]
     }
    ]
   },
@@ -6972,6 +7073,102 @@ window.ZW = {
      "alias_of": null,
      "population_flags": [],
      "care_foods": []
+    },
+    {
+     "id": "ophiopogon_dendrobium_tea",
+     "title_zh": "麦冬石斛茶",
+     "title_en": "Ophiopogon & Dendrobium Tea",
+     "mood_zh": "保温杯 · 焖 20 分钟",
+     "mood_en": "Thermos · 20 minutes",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "麦冬和石斛是传统上常用的「生津」搭配。有人反馈说话多、口干的人喝起来比较舒服，可作为日常饮品。",
+     "why_en": "Ophiopogon and dendrobium are a traditionally common pairing for a moistening effect. Some people report it feels comfortable for those who talk a lot or have a dry mouth, and it can be enjoyed as an everyday drink.",
+     "items": [
+      {
+       "id": "ophiopogon",
+       "q": "6 g",
+       "q_zh": "6 g"
+      },
+      {
+       "id": "dendrobium",
+       "q": "5 g",
+       "q_zh": "5 g"
+      },
+      {
+       "id": "honey",
+       "q": "to taste",
+       "q_zh": "适量"
+      }
+     ],
+     "steps_zh": [
+      "材料冲洗后放保温杯，沸水焖 20 分钟。",
+      "温后加蜂蜜，可续水两次。"
+     ],
+     "steps_en": [
+      "Rinse the ingredients, put them in a thermos, and steep in boiling water for 20 minutes.",
+      "Add honey once warm; the ingredients can be re-steeped twice."
+     ],
+     "freq_zh": "每周 3–4 天。",
+     "freq_en": "3–4 days a week.",
+     "cautions_zh": [
+      "脾胃虚寒、容易腹泻的人先别喝，或从少量试起。",
+      "孕期、哺乳期或正在服药的人，喝之前先咨询医生。",
+      "口干长期不缓解、明显消瘦、多饮多尿，或饮后出现腹痛腹泻等不适，应及时去医院就诊。"
+     ],
+     "cautions_en": [
+      "People with a cold, weak spleen-stomach or who easily get diarrhea should not drink it for now, or try a small amount first.",
+      "Those who are pregnant, breastfeeding or taking medication should consult a doctor before drinking.",
+      "If dry mouth persists, or there is marked weight loss, excessive thirst and urination, or abdominal pain and diarrhea after drinking, see a doctor promptly."
+     ],
+     "sources": [
+      "t1",
+      "lz-031",
+      "lz-032"
+     ],
+     "evidence": [
+      {
+       "id": "t1",
+       "level": "L3",
+       "kind": "team",
+       "title": "九种体质速查：症状与饮食方向",
+       "url": null,
+       "original": false
+      },
+      {
+       "id": "lz-031",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "阴虚应该吃什么 - 知乎",
+       "url": "https://zhuanlan.zhihu.com/p/2042516517921805584?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      },
+      {
+       "id": "lz-032",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "阴虚体质怎么能改善? - 知乎",
+       "url": "https://www.zhihu.com/question/486171409/answer/2240937885?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [],
+     "care_foods": [
+      "麦冬"
+     ]
     }
    ]
   },
@@ -7715,6 +7912,105 @@ window.ZW = {
       "chronic"
      ],
      "care_foods": []
+    },
+    {
+     "id": "salvia_hawthorn_tea",
+     "title_zh": "丹参山楂红枣茶",
+     "title_en": "Salvia, Hawthorn & Date Tea",
+     "mood_zh": "饭后一杯 · 泡就行",
+     "mood_en": "After meals · just steep",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "丹参、山楂在传统里都用于「活血化瘀」，配红枣调味。**重要：正在吃抗凝药（华法林、阿司匹林等）的人不要喝。**",
+     "why_en": "Salvia and hawthorn are both used to move blood and break stasis; dates make it palatable. **Important: do not drink this if you take anticoagulants (warfarin, aspirin and similar).**",
+     "items": [
+      {
+       "id": "salvia",
+       "q": "5 g",
+       "q_zh": "5 g"
+      },
+      {
+       "id": "hawthorn",
+       "q": "10 g",
+       "q_zh": "10 g（山楂片）"
+      },
+      {
+       "id": "dates",
+       "q": "3 pcs",
+       "q_zh": "3 颗"
+      }
+     ],
+     "steps_zh": [
+      "材料冲洗后放保温杯，沸水焖 15 分钟。",
+      "山楂偏酸，胃不好的人饭后喝、别空腹。"
+     ],
+     "steps_en": [
+      "Rinse into a thermos and steep in boiling water 15 min.",
+      "Hawthorn is acidic — drink after food, not on an empty stomach."
+     ],
+     "freq_zh": "每周 3 次，饭后。",
+     "freq_en": "3 times a week, after meals.",
+     "cautions_zh": [
+      "服用抗凝/抗血小板药物者禁用。",
+      "孕期、经量过多者不喝。",
+      "胃溃疡、反酸者慎用山楂。"
+     ],
+     "cautions_en": [
+      "Contraindicated with anticoagulant or antiplatelet medication.",
+      "Avoid in pregnancy or heavy periods.",
+      "Caution with ulcers or reflux (hawthorn is acidic)."
+     ],
+     "sources": [
+      "t1",
+      "lz-037"
+     ],
+     "evidence": [
+      {
+       "id": "t1",
+       "level": "L3",
+       "kind": "team",
+       "title": "九种体质速查：症状与饮食方向",
+       "url": null,
+       "original": false
+      },
+      {
+       "id": "lz-037",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "如何全面系统地内调外养,包括去湿气,肠胃保养,补血气,痘痘肌,脸黄长斑等等? - 知乎",
+       "url": "https://www.zhihu.com/question/30297556/answer/47514867?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      },
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×2：山楂片、红枣",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [
+      "pregnant",
+      "chronic"
+     ],
+     "care_foods": [
+      "丹参（活血）",
+      "山楂（活血/促宫缩）"
+     ]
     }
    ]
   },
@@ -8378,6 +8674,110 @@ window.ZW = {
       "chronic"
      ],
      "care_foods": []
+    },
+    {
+     "id": "millet_yam_porridge",
+     "title_zh": "小米山药粥",
+     "title_en": "Millet Yam Porridge",
+     "mood_zh": "最稳 · 早餐常备",
+     "mood_en": "Steady · breakfast staple",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "小米温和、山药黏润，这两样几乎和什么体质都不打架。胃口不好、吃不下硬东西的时候，它是最不容易出错的一碗。",
+     "why_en": "Millet is mild and yam is softly starchy — they clash with almost no constitution. When appetite is poor or solid food feels too much, this is the hardest bowl to get wrong.",
+     "items": [
+      {
+       "id": "millet",
+       "q": "50 g",
+       "q_zh": "50 克"
+      },
+      {
+       "id": "yam",
+       "q": "100 g",
+       "q_zh": "100 克"
+      },
+      {
+       "id": "dates",
+       "q": "2 pcs, pitted",
+       "q_zh": "2 颗（去核）"
+      }
+     ],
+     "steps_zh": [
+      "小米淘净，山药去皮切小块。",
+      "一起煮 25 分钟，中途搅一搅防溢。",
+      "温热吃，不加糖也行。"
+     ],
+     "steps_en": [
+      "Rinse the millet; peel and cube the yam.",
+      "Simmer together for 25 minutes, stirring to stop it boiling over.",
+      "Eat warm; sugar is unnecessary."
+     ],
+     "freq_zh": "当早餐，一周 3–5 次。",
+     "freq_en": "As breakfast, 3–5 times a week.",
+     "cautions_zh": [
+      "血糖控制的人要控制总量，粥煮太烂升糖更快。",
+      "持续消瘦、长期食欲差，请就医查因。"
+     ],
+     "cautions_en": [
+      "Watch portions if you monitor blood sugar — long-cooked porridge raises it faster.",
+      "See a doctor for ongoing weight loss or long-term poor appetite."
+     ],
+     "sources": [
+      "t1",
+      "lz-043",
+      "lz-044"
+     ],
+     "evidence": [
+      {
+       "id": "t1",
+       "level": "L3",
+       "kind": "team",
+       "title": "九种体质速查：症状与饮食方向",
+       "url": null,
+       "original": false
+      },
+      {
+       "id": "lz-043",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "日常生活中如何低成本养生,提升气血精神? - 知乎",
+       "url": "https://www.zhihu.com/question/1899482796336079594/answer/2078806707308868396?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      },
+      {
+       "id": "lz-044",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "节后别瞎节食!温和饮食调整,轻松甩掉肠胃+心血管负担 - 知乎",
+       "url": "https://zhuanlan.zhihu.com/p/2010449029264328106?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      },
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×3：小米、山药、红枣",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [
+      "chronic"
+     ],
+     "care_foods": []
     }
    ]
   },
@@ -8650,6 +9050,73 @@ window.ZW = {
      "audited": true,
      "alias_of": null,
      "population_flags": [],
+     "care_foods": []
+    },
+    {
+     "id": "constipation_d2",
+     "title_zh": "蜂蜜温水",
+     "title_en": "Warm Honey Water",
+     "mood_zh": "温和补充水分的日常饮品",
+     "mood_en": "A gentle daily drink for fluid intake",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "足量饮水有助于软化粪便，温蜂蜜水是较易坚持的补水方式，宜用温开水冲调。",
+     "why_en": "Adequate fluid intake helps soften stool, and warm honey water is an easy way to stay hydrated; use warm rather than boiling water.",
+     "items": [
+      {
+       "id": "honey",
+       "q": "1小勺",
+       "q_zh": "1小勺"
+      }
+     ],
+     "steps_zh": [
+      "取蜂蜜放入杯中",
+      "用温开水冲调搅匀后饮用"
+     ],
+     "steps_en": [
+      "Put honey into a cup",
+      "dissolve in warm water, stir and drink"
+     ],
+     "freq_zh": "每天1到2次",
+     "freq_en": "1 to 2 times per day",
+     "cautions_zh": [
+      "1岁以下婴儿禁止食用蜂蜜，血糖控制不佳者先别加蜂蜜",
+      "便秘伴剧烈腹痛、呕吐或停止排气排便时该去医院"
+     ],
+     "cautions_en": [
+      "Honey must not be given to infants under 1 year, and those with poorly controlled blood sugar should skip the honey",
+      "see a doctor if constipation comes with severe abdominal pain, vomiting, or absence of stool and gas"
+     ],
+     "sources": [
+      "ai-mx3e4ff7"
+     ],
+     "evidence": [
+      {
+       "id": "ai-mx3e4ff7",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "知乎检索素材（AI 抽取依据）",
+       "url": "https://zhuanlan.zhihu.com/p/2027944828760073754?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [
+      "child",
+      "chronic"
+     ],
      "care_foods": []
     }
    ]
@@ -9034,6 +9501,93 @@ window.ZW = {
      "care_foods": [
       "山楂（活血/促宫缩）"
      ]
+    },
+    {
+     "id": "poor_appetite_d2",
+     "title_zh": "山药排骨汤",
+     "title_en": "Yam and Pork Rib Soup",
+     "mood_zh": "清淡不油腻的家常汤",
+     "mood_en": "Light, non-greasy home-style soup",
+     "diet": [],
+     "diet_flags": {
+      "vegan": false,
+      "vegetarian": false,
+      "halal": false,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": true,
+      "has_pork": true,
+      "has_egg": false
+     },
+     "why_zh": "胃口差时喝汤宜清淡，肉汤过于油腻会加重饱胀感；山药配排骨、姜片和大枣炖煮，汤味清甜，适合作为正餐的一部分，先喝少量汤再少量进食。",
+     "why_en": "When appetite is poor, soups should be light; overly greasy meat broth adds to fullness. Yam simmered with pork ribs, ginger and red dates gives a mildly sweet broth that fits into a regular meal—start with a small amount of soup before eating.",
+     "items": [
+      {
+       "id": "porkrib",
+       "q": "500克",
+       "q_zh": "500克"
+      },
+      {
+       "id": "yam",
+       "q": "1根",
+       "q_zh": "1根"
+      },
+      {
+       "id": "dates",
+       "q": "2颗",
+       "q_zh": "2颗"
+      },
+      {
+       "id": "ginger",
+       "q": "3片",
+       "q_zh": "3片"
+      }
+     ],
+     "steps_zh": [
+      "排骨冷水下锅焯水，水开后撇去浮沫，煮4至5分钟捞出，用温水洗净",
+      "砂锅加水放姜片、红枣和排骨，大火烧开后转小火煲约1小时，再放入山药块继续煲约1小时，出锅前加盐调味。"
+     ],
+     "steps_en": [
+      "Blanch the ribs in cold water, skim the foam after boiling, cook 4–5 minutes, then rinse in warm water",
+      "put ginger, red dates and ribs in a clay pot, bring to a boil and simmer about 1 hour, add yam chunks and simmer about 1 hour more, then season with salt before serving."
+     ],
+     "freq_zh": "每周2至3次",
+     "freq_en": "2–3 times per week",
+     "cautions_zh": [
+      "汤面浮油较多时先撇去再喝，腹泻或消化不适期间先别吃",
+      "若进食后出现持续腹痛、发热或呕吐不止，应及时去医院。"
+     ],
+     "cautions_en": [
+      "Skim excess fat from the surface before drinking, and skip it during diarrhea or digestive discomfort",
+      "see a doctor if persistent abdominal pain, fever, or uncontrollable vomiting occurs after eating."
+     ],
+     "sources": [
+      "ai-mx3e5hl9"
+     ],
+     "evidence": [
+      {
+       "id": "ai-mx3e5hl9",
+       "level": "L4",
+       "kind": "zhihu",
+       "title": "知乎检索素材（AI 抽取依据）",
+       "url": "https://www.zhihu.com/question/2089266834885427915/answer/2095866758326498784?utm_medium=openapi_platform&utm_source=b38f6831b176",
+       "original": true
+      },
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×3：山药、红枣、生姜",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [],
+     "care_foods": []
     }
    ]
   },
@@ -9693,6 +10247,82 @@ window.ZW = {
       "chronic"
      ],
      "care_foods": []
+    },
+    {
+     "id": "afternoon_slump_d1",
+     "title_zh": "参芪红枣茶",
+     "title_en": "Pseudostellaria & Date Tea",
+     "mood_zh": "办公室 · 保温杯",
+     "mood_en": "Desk · thermos",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "太子参比人参温和，配黄芪、红枣，适合一到下午就断电的人当日常茶饮。",
+     "why_en": "Pseudostellaria is gentler than ginseng; with astragalus and dates it suits people who run out of steam every afternoon.",
+     "items": [
+      {
+       "id": "taizishen",
+       "q": "6 g",
+       "q_zh": "6 g"
+      },
+      {
+       "id": "astragalus",
+       "q": "6 g",
+       "q_zh": "6 g"
+      },
+      {
+       "id": "dates",
+       "q": "2 颗",
+       "q_zh": "2 颗"
+      }
+     ],
+     "steps_zh": [
+      "材料冲洗后放保温杯",
+      "加沸水焖 20 分钟"
+     ],
+     "steps_en": [
+      "Rinse into a thermos",
+      "Cover with boiling water and steep 20 min"
+     ],
+     "freq_zh": "每周 4–5 天，午饭后喝",
+     "freq_en": "4-5 days a week after lunch",
+     "cautions_zh": [
+      "感冒发热、喉咙痛时停",
+      "高血压、失眠者减量"
+     ],
+     "cautions_en": [
+      "Stop during fever or sore throat",
+      "reduce if hypertensive or insomniac"
+     ],
+     "sources": [],
+     "evidence": [
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×2：黄芪、红枣",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [
+      "chronic"
+     ],
+     "care_foods": [
+      "黄芪"
+     ]
     }
    ]
   },
@@ -9893,6 +10523,269 @@ window.ZW = {
       }
      ],
      "promoted_by": "团队手工补地区数据（代签）",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [],
+     "care_foods": []
+    }
+   ]
+  },
+  {
+   "id": "eye_dryness_and_blurred_vision_a",
+   "zh": "眼睛干涩、看屏幕久了发花",
+   "en": "Eye dryness and blurred vision after screen use",
+   "pattern_zh": "偏肝肾不足、偏用眼过度、偏肝火上炎",
+   "pattern_en": "More related to liver-kidney insufficiency, eye strain, or liver fire",
+   "read_zh": "素材把眼干、视物发花与久视屏幕、熬夜、肝肾精血不足、肝火上炎等饮食调养思路联系在一起。饮食科普可围绕“滋养肝肾、清润明目、减少辛燥刺激”的日常搭配来讲。",
+   "read_en": "The materials link eye dryness and blurred vision with prolonged screen use, staying up late, liver-kidney insufficiency, and liver fire. Food education can focus on daily pairing ideas that nourish the liver and kidneys, add moistening clarity for the eyes, and reduce pungent or drying choices.",
+   "keywords": [
+    "眼睛干涩、看屏幕久了发花",
+    "看屏幕久了发花",
+    "眼睛干涩",
+    "眼干",
+    "视物发花",
+    "eye dryness",
+    "screen-related blurred vision"
+   ],
+   "degraded": null,
+   "directions": [
+    {
+     "id": "eye_dryness_and_blurred_vision_a_d3",
+     "title_zh": "陈皮蜂蜜水",
+     "title_en": "Tangerine peel and honey water",
+     "mood_zh": "温和润燥饮品",
+     "mood_en": "A gentle moistening drink",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "素材强调长期用眼、熬夜后可从日常饮品入手做清润养护，陈皮搭配蜂蜜适合作为不偏辛燥的日常饮法。",
+     "why_en": "The materials suggest daily drinks as a moistening approach for long screen use and late nights; tangerine peel with honey fits a gentle, less drying option.",
+     "items": [
+      {
+       "id": "peel",
+       "q": "5克",
+       "q_zh": "5克"
+      },
+      {
+       "id": "honey",
+       "q": "10克",
+       "q_zh": "10克"
+      }
+     ],
+     "steps_zh": [
+      "陈皮用温水冲洗后，加热水焖10分钟",
+      "待水温降至温热后，再加入蜂蜜搅匀饮用。"
+     ],
+     "steps_en": [
+      "Rinse tangerine peel with warm water, then steep in hot water for 10 minutes",
+      "let it cool to warm, add honey and stir well before drinking."
+     ],
+     "freq_zh": "每周3次",
+     "freq_en": "Three times a week",
+     "cautions_zh": [
+      "腹泻、胃胀明显或对蜂蜜不适者先别吃",
+      "若眼部红肿热痛、视力突然变化或头痛恶心，应去医院。"
+     ],
+     "cautions_en": [
+      "Avoid if you have diarrhea, obvious bloating, or discomfort with honey",
+      "go to the hospital if there is red swollen painful eye, sudden vision change, headache, or nausea."
+     ],
+     "sources": [],
+     "evidence": [
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×1：陈皮",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [],
+     "care_foods": []
+    }
+   ]
+  },
+  {
+   "id": "sore_throat",
+   "zh": "喉咙痛",
+   "en": "Sore Throat",
+   "pattern_zh": "偏饮食调养参考，不构成诊断",
+   "pattern_en": "Dietary reference only, not a diagnosis",
+   "read_zh": "喉咙痛时饮食以温润、清淡、易吞咽为主，可参考雪梨、红糖、银耳、百合等常见食材做汤饮。饮食调整只是日常舒适度层面的辅助，症状明显或持续时应及时就医。",
+   "read_en": "When the throat is sore, warm, mild and easy-to-swallow foods are preferred, such as pear, brown sugar, white fungus and lily bulb in soups and drinks. Dietary adjustment is only a comfort-level support, and persistent or severe symptoms call for medical attention.",
+   "keywords": [
+    "喉咙痛",
+    "嗓子疼",
+    "咽干咽痛",
+    "sore throat"
+   ],
+   "degraded": null,
+   "directions": [
+    {
+     "id": "sore_throat_d1",
+     "title_zh": "冰糖雪梨红糖饮",
+     "title_en": "Rock Sugar Pear and Brown Sugar Drink",
+     "mood_zh": "温润清甜的日常饮",
+     "mood_en": "Warm, mildly sweet everyday drink",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "雪梨多汁，煮成温热甜饮口感柔润，加少量红糖调味，适合喉咙干痒时小口慢慢喝。",
+     "why_en": "Pear is juicy and simmered into a warm sweet drink with a soft mouthfeel; a little brown sugar adds flavor, making it suitable for slow sipping when the throat feels dry and scratchy.",
+     "items": [
+      {
+       "id": "pear",
+       "q": "1个",
+       "q_zh": "1个"
+      },
+      {
+       "id": "brownsugar",
+       "q": "适量",
+       "q_zh": "适量"
+      },
+      {
+       "id": "rock_sugar",
+       "q": "适量",
+       "q_zh": "适量"
+      }
+     ],
+     "steps_zh": [
+      "雪梨用盐搓洗后去核切块",
+      "放入锅中加清水，小火煮20-30分钟，起锅前放冰糖和红糖搅至融化，温热饮用"
+     ],
+     "steps_en": [
+      "Rub the pear with salt, core and cut into pieces",
+      "simmer in water over low heat for 20-30 minutes, add rock sugar and brown sugar at the end and stir until dissolved",
+      "drink warm."
+     ],
+     "freq_zh": "每日1次，连续不超过3-5天",
+     "freq_en": "Once daily for no more than 3-5 days",
+     "cautions_zh": [
+      "血糖偏高或需控糖者不宜饮用",
+      "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+     ],
+     "cautions_en": [
+      "Avoid if blood sugar is high or needs strict control",
+      "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+     ],
+     "sources": [],
+     "evidence": [
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×1：雪梨",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
+     "audited": true,
+     "alias_of": null,
+     "population_flags": [
+      "chronic"
+     ],
+     "care_foods": []
+    },
+    {
+     "id": "sore_throat_d2",
+     "title_zh": "银耳百合雪梨羹",
+     "title_en": "White Fungus, Lily Bulb and Pear Soup",
+     "mood_zh": "软糯易吞咽的温润甜羹",
+     "mood_en": "Soft, easy-to-swallow sweet soup",
+     "diet": [],
+     "diet_flags": {
+      "vegan": true,
+      "vegetarian": true,
+      "halal": true,
+      "beef": true,
+      "nut": true,
+      "shellfish": true,
+      "has_meat": false,
+      "has_pork": false,
+      "has_egg": false
+     },
+     "why_zh": "银耳炖至软糯、百合与雪梨清甜，整体质地顺滑，喉咙不适、吞咽干涩时比干硬食物更友好。",
+     "why_en": "White fungus stewed until soft, with lily bulb and pear, gives a smooth texture that is friendlier than dry or hard foods when swallowing feels rough.",
+     "items": [
+      {
+       "id": "fungus",
+       "q": "1朵",
+       "q_zh": "1朵"
+      },
+      {
+       "id": "lily",
+       "q": "20克",
+       "q_zh": "20克"
+      },
+      {
+       "id": "pear",
+       "q": "1个",
+       "q_zh": "1个"
+      },
+      {
+       "id": "goji",
+       "q": "10克",
+       "q_zh": "10克"
+      },
+      {
+       "id": "rock_sugar",
+       "q": "适量",
+       "q_zh": "适量"
+      }
+     ],
+     "steps_zh": [
+      "银耳提前泡发洗净撕小朵，小火炖约1小时至软糯",
+      "加入去皮切块的雪梨和百合再煮20分钟，最后放枸杞和冰糖煮3分钟即可"
+     ],
+     "steps_en": [
+      "Soak and clean the white fungus, tear into small pieces and simmer about 1 hour until soft",
+      "add peeled, cubed pear and lily bulb and cook 20 minutes more, then add goji berries and rock sugar and cook 3 minutes."
+     ],
+     "freq_zh": "每周2-3次",
+     "freq_en": "2-3 times per week",
+     "cautions_zh": [
+      "银耳需充分泡发并煮熟，不宜食用隔夜久置的银耳羹",
+      "喉咙痛伴高热、吞咽困难、呼吸困难或超过一周不缓解，应去医院"
+     ],
+     "cautions_en": [
+      "Soak white fungus thoroughly and cook it fully, and avoid eating white fungus soup kept overnight",
+      "see a doctor if sore throat comes with high fever, difficulty swallowing or breathing, or lasts over a week"
+     ],
+     "sources": [],
+     "evidence": [
+      {
+       "id": "l1-yaoshi",
+       "level": "L1",
+       "kind": "catalog",
+       "title": "药食同源目录 ×4：银耳、百合、雪梨、枸杞",
+       "url": null,
+       "original": false
+      }
+     ],
+     "promoted_by": "乐子",
      "audited": true,
      "alias_of": null,
      "population_flags": [],
@@ -10117,6 +11010,110 @@ window.ZW = {
      }
     ],
     "promoted_by": "团队手工补地区数据（代签）",
+    "audited": true,
+    "alias_of": null,
+    "population_flags": [
+     "chronic"
+    ],
+    "care_foods": []
+   },
+   {
+    "id": "millet_yam_porridge",
+    "title_zh": "小米山药粥",
+    "title_en": "Millet Yam Porridge",
+    "mood_zh": "最稳 · 早餐常备",
+    "mood_en": "Steady · breakfast staple",
+    "diet": [],
+    "diet_flags": {
+     "vegan": true,
+     "vegetarian": true,
+     "halal": true,
+     "beef": true,
+     "nut": true,
+     "shellfish": true,
+     "has_meat": false,
+     "has_pork": false,
+     "has_egg": false
+    },
+    "why_zh": "小米温和、山药黏润，这两样几乎和什么体质都不打架。胃口不好、吃不下硬东西的时候，它是最不容易出错的一碗。",
+    "why_en": "Millet is mild and yam is softly starchy — they clash with almost no constitution. When appetite is poor or solid food feels too much, this is the hardest bowl to get wrong.",
+    "items": [
+     {
+      "id": "millet",
+      "q": "50 g",
+      "q_zh": "50 克"
+     },
+     {
+      "id": "yam",
+      "q": "100 g",
+      "q_zh": "100 克"
+     },
+     {
+      "id": "dates",
+      "q": "2 pcs, pitted",
+      "q_zh": "2 颗（去核）"
+     }
+    ],
+    "steps_zh": [
+     "小米淘净，山药去皮切小块。",
+     "一起煮 25 分钟，中途搅一搅防溢。",
+     "温热吃，不加糖也行。"
+    ],
+    "steps_en": [
+     "Rinse the millet; peel and cube the yam.",
+     "Simmer together for 25 minutes, stirring to stop it boiling over.",
+     "Eat warm; sugar is unnecessary."
+    ],
+    "freq_zh": "当早餐，一周 3–5 次。",
+    "freq_en": "As breakfast, 3–5 times a week.",
+    "cautions_zh": [
+     "血糖控制的人要控制总量，粥煮太烂升糖更快。",
+     "持续消瘦、长期食欲差，请就医查因。"
+    ],
+    "cautions_en": [
+     "Watch portions if you monitor blood sugar — long-cooked porridge raises it faster.",
+     "See a doctor for ongoing weight loss or long-term poor appetite."
+    ],
+    "sources": [
+     "t1",
+     "lz-043",
+     "lz-044"
+    ],
+    "evidence": [
+     {
+      "id": "t1",
+      "level": "L3",
+      "kind": "team",
+      "title": "九种体质速查：症状与饮食方向",
+      "url": null,
+      "original": false
+     },
+     {
+      "id": "lz-043",
+      "level": "L4",
+      "kind": "zhihu",
+      "title": "日常生活中如何低成本养生,提升气血精神? - 知乎",
+      "url": "https://www.zhihu.com/question/1899482796336079594/answer/2078806707308868396?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "original": true
+     },
+     {
+      "id": "lz-044",
+      "level": "L4",
+      "kind": "zhihu",
+      "title": "节后别瞎节食!温和饮食调整,轻松甩掉肠胃+心血管负担 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2010449029264328106?utm_medium=openapi_platform&utm_source=b38f6831b176",
+      "original": true
+     },
+     {
+      "id": "l1-yaoshi",
+      "level": "L1",
+      "kind": "catalog",
+      "title": "药食同源目录 ×3：小米、山药、红枣",
+      "url": null,
+      "original": false
+     }
+    ],
+    "promoted_by": "乐子",
     "audited": true,
     "alias_of": null,
     "population_flags": [
