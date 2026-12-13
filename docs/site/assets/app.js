@@ -1236,10 +1236,21 @@
 
     /* 二维码 */
     try {
-      var qr = qrcode(0, "M");
+      var LIB = (typeof qrcode !== "undefined") ? qrcode : window.qrcode;
+      if (!LIB) throw new Error("qr lib missing");
+      var qr = LIB(0, "M");
       qr.addData(link);
       qr.make();
-      document.getElementById("zwQrBox").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+      var n = qr.getModuleCount(), cell = 5, pad = 2 * cell, size = n * cell + pad * 2;
+      var d = "";
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) d += "M" + (c * cell + pad) + " " + (r * cell + pad) + "h" + cell + "v" + cell + "h-" + cell + "z";
+        }
+      }
+      document.getElementById("zwQrBox").innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" width="132" height="132">' +
+        '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#1e1a15"/></svg>';
     } catch (e) { }
 
     /* 交互 */
@@ -2223,7 +2234,7 @@
   }
 
   /* 调试钩子：出问题时可以在控制台里手动调用，也能被自检页使用 */
-  window.__ZW_DEBUG__ = {
+  window.__ZW_DEBUG__ = { paint: paintCard, shareModal: openShareModal,
     showRank: function () { try { showRank(); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     openFromRank: function (id) { try { openFromRank(id); return "ok"; } catch (e) { return String(e && e.stack || e); } },
     conditions: function () { return D.conditions.map(function (c) { return c.id + ":" + c.zh + "(" + c.directions.length + ")"; }); },
