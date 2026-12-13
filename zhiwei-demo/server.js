@@ -563,6 +563,36 @@ async function apiAuditRun(payload) {
     fs.writeFileSync(path.join(outDir, "run-" + snapshot.run_at.replace(/[: ]/g, "-") + ".json"), JSON.stringify(snapshot, null, 2), "utf8");
   } catch (e) { }
 
+  /* __autoEnqueue：抽检完自动送进人工检查，保证现场能演示驳回 */
+  try {
+    let q;
+    try { q = JSON.parse(fs.readFileSync(D.queue, "utf8")); } catch (e) { q = { items: [] }; }
+    q.items = q.items || [];
+    const have = {};
+    q.items.forEach(function (x) { have[x.qid] = true; });
+    results.forEach(function (it) {
+      const qid = "ai-" + it.id;
+      if (have[qid]) return;
+      const ai = it.ai || {};
+      q.items.push({
+        qid: qid,
+        type: "check",
+        level: ai.verdict === "fail" ? "high" : (ai.verdict === "review" ? "mid" : "low"),
+        title: "AI 抽检：" + it.title,
+        detail: ai.summary || "AI 抽检命中，等待人工复检",
+        action_suggest: ai.verdict === "fail" ? "建议驳回" : "核对后放行",
+        status: "pending",
+        created_at: new Date().toISOString(),
+        plan: {
+          symptom: "", foods: [], why: "", whyFull: "",
+          cautions: [], steps: [], freq: "",
+          sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null
+        }
+      });
+    });
+    fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8");
+  } catch (e) { }
+
   return { ok: true, snapshot: snapshot };
 }
 
