@@ -556,6 +556,32 @@ async function apiAuditRun(payload) {
 
 function rec_why(it) { return (it && (it.whyFull || it.why)) || ""; }
 
+
+/* 撤销一次裁决：把它退回待审（点错了的补救），并留一条审计记录 */
+function apiReviewUndo(payload) {
+  const qid = String(payload.qid || "");
+  const by = String(payload.by || "").trim();
+  if (!qid) return { ok: false, error: "缺少 qid" };
+  if (!by) return { ok: false, error: "必须填写操作人姓名" };
+  let q;
+  try { q = JSON.parse(fs.readFileSync(D.queue, "utf8")); } catch (e) { return { ok: false, error: "读不到队列" }; }
+  const item = (q.items || []).filter(function (x) { return x.qid === qid; })[0];
+  if (!item) return { ok: false, error: "队列里没有这条" };
+  if (item.status === "pending") return { ok: false, error: "这条还没被裁决，不需要撤销" };
+  const prev = { status: item.status, by: item.decided_by, at: item.decided_at };
+  item.status = "pending";
+  delete item.decided_by;
+  delete item.decided_at;
+  fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8");
+  /* 审计：撤销也要留痕 */
+  try {
+    fs.appendFileSync(path.join(REPO, "data", "audit.jsonl"),
+      JSON.stringify({ job: "review", qid: qid, decision: "undo", prev: prev, by: by, at: new Date().toISOString() }) + "\n", "utf8");
+  } catch (e) { }
+  const pending = (q.items || []).filter(function (x) { return x.status === "pending"; }).length;
+  return { ok: true, pending: pending, restored: prev };
+}
+
 function apiAuditSample(payload) {
   const n = Math.max(1, Math.min(10, Number(payload.n || 5)));
   const seed = String(payload.seed || "");
@@ -1480,6 +1506,7 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 200, await apiAiExtract(payload));
         }
         if (urlPath === "/api/review/edit") return sendJson(res, 200, apiReviewEdit(payload));
+        if (urlPath === "/api/review/undo") return sendJson(res, 200, apiReviewUndo(payload));
         if (urlPath === "/api/like") return sendJson(res, 200, apiLike(payload));
         if (urlPath === "/api/comment") return sendJson(res, 200, apiComment(payload));
         if (urlPath === "/api/share") return sendJson(res, 200, apiShare(payload));

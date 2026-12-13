@@ -410,6 +410,13 @@
 
     
 
+  
+    <section class="panel">
+      <h2>最近裁决</h2>
+      <p class="p-sub">只读留痕。点错了可以「撤销」，它会退回待审；撤销同样记入审计日志。</p>
+      <div class="rv-audit" id="rvAudit"><span class="empty">加载中…</span></div>
+    </section>
+
   </div><!-- /paneReview -->
 
   <!-- ================= 抽检明细 ================= -->
@@ -1543,6 +1550,70 @@
 
 
 
+
+
+<script>
+(function () {
+  "use strict";
+  var TITLES = {};
+  function get(u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return null; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function verdict(v) { return ({ approve: "通过", reject: "驳回", undo: "撤销" })[v] || String(v || ""); }
+  function shortTime(t) {
+    var s = String(t || ""), m = s.match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m ? (m[2] + "-" + m[3] + " " + m[4] + ":" + m[5]) : s.slice(0, 16);
+  }
+  function title(id) { return TITLES[String(id).replace(/^[a-z]+-/, "")] || String(id).replace(/^[a-z]+-/, ""); }
+
+  function load() {
+    var box = document.getElementById("rvAudit");
+    if (!box) return;
+    Promise.all([get("/api/audit/detail"), get("/api/review/audit")]).then(function (arr) {
+      var d = arr[0], a = arr[1];
+      (d && d.items || []).forEach(function (x) { TITLES[x.id] = x.title; });
+      var items = (a && a.items) || [];
+      if (!items.length) { box.innerHTML = '<span class="empty">还没有裁决记录</span>'; return; }
+      box.innerHTML = items.slice(0, 30).map(function (x) {
+        var isUndo = x.decision === "undo";
+        return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dotted #eadfd0">' +
+          '<span style="flex:1;font-size:12.5px">' + esc(title(x.qid || "")) + "</span>" +
+          '<span style="font-size:12px;color:' + (isUndo ? "#8a7f70" : (x.decision === "approve" ? "#3d6b57" : "#96321f")) + '">' +
+          esc(verdict(x.decision)) + "</span>" +
+          '<span style="font-size:11.5px;color:#8a7f70">' + esc(x.by || "") + " · " + esc(shortTime(x.at)) + "</span>" +
+          (isUndo ? "" :
+            '<button type="button" data-undo="' + esc(x.qid || "") + '" style="font-size:11px;padding:2px 8px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:6px;cursor:pointer">撤销</button>') +
+          "</div>";
+      }).join("");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-undo]") : null;
+    if (!b) return;
+    e.preventDefault();
+    var qid = b.getAttribute("data-undo");
+    var by = prompt("撤销需要署名，请输入你的姓名：", "乐子");
+    if (!by) return;
+    b.disabled = true;
+    fetch("/api/review/undo", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ qid: qid, by: by })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) { alert((j && j.error) || "撤销失败"); b.disabled = false; return; }
+      load();
+      var badge = document.getElementById("pendingBadge");
+      if (badge && j.pending != null) badge.textContent = j.pending;
+    }).catch(function () { b.disabled = false; });
+  });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
+  else setTimeout(load, 800);
+  setTimeout(load, 1600);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 300);
+  });
+})();
+</script>
 
 </body>
 </html>
