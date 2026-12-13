@@ -1300,7 +1300,13 @@
             (state.lang === "zh" ? dir.cautions_zh : dir.cautions_en).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
           "</ul></div></div>" +
         "</div>" +
-        '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills + "</div>" +
+        '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills +
+         '<span class="lv-hint" title="' +
+         esc(state.lang === "zh"
+           ? "依据分级：\nL1 官方目录（药食同源目录、食物成分表）\nL2 公开文献或教材\nL3 团队整理的汇编资料\nL4 知乎原帖（点开可核对原文）"
+           : "Source levels:\nL1 official catalogues\nL2 public literature\nL3 our compiled docs\nL4 Zhihu posts (click to verify)") +
+         '">L1–L4 是什么？</span>' +
+         "</div>" +
         trustLine(dir) +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +

@@ -1014,3 +1014,10 @@ textarea#query:focus {
 }
 .trust-line .tl-sep { color: #a9c3b3; }
 @media (max-width: 560px) { .trust-line { font-size: 11px; padding: 4px 8px; } }
+
+/* ================= 依据分级提示 ================= */
+.lv-hint {
+  display: inline-block; margin-left: 8px; font-size: 11px; color: #8a7f70;
+  border-bottom: 1px dashed #cfc4b2; cursor: help; white-space: nowrap;
+}
+.lv-hint:hover { color: #b03e27; border-color: #b03e27; }
