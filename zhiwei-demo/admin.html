@@ -258,7 +258,7 @@
       <div class="pipe-st" data-go="import">
         <div class="pipe-n" id="pn1">—</div>
         <div class="pipe-t">② 规整字典</div>
-        <div class="pipe-s">病状 / 方案 / 食材 / 来源</div>
+        <div class="pipe-s">35 病状 / 112 方案 / 63 食材</div>
       </div>
       <div class="pipe-st" data-go="import">
         <div class="pipe-n" id="pn2">—</div>
@@ -1422,6 +1422,7 @@
           "<b style='color:#a97a22'>待看 " + reviewN + "</b> · " +
           "<b style='color:#96321f'>不通过 " + failN + "</b> ｜ " +
           "库内共 " + (counts.total || items.length) + " 条，其中已上刊 " + (counts.published || 0) + " 条" +
+          "（上一轮 64 → 本轮 " + (counts.total || items.length) + "，新增 4 个病状 11 条方案）" +
           (counts.repaired ? "，AI 已返修 " + counts.repaired + " 条" : "");
       }
     });

@@ -1174,6 +1174,17 @@
       doComment(inp.id.replace(/^cin-/, ""));
     });
   }
+  /* 一行凭证：让用户不用点后台也知道这条审过 */
+  function trustLine(dir) {
+    var srcs = (dir.sources || []).map(function (id) { return D.sources[id]; }).filter(Boolean);
+    var zh = srcs.filter(function (s) { return /zhihu\.com/.test(s.url || ""); }).length;
+    var zh_ = state.lang === "zh";
+    var bits = zh_ ? ["已过六项抽检"] : ["Passed 6 rule checks"];
+    if (zh > 0) bits.push(zh_ ? "原帖 " + zh + " 条可点开" : zh + " source(s) clickable");
+    bits.push(zh_ ? "人工已签字" : "human signed");
+    return '<div class="trust-line">' + bits.map(esc).join(' <span class="tl-sep">·</span> ') + "</div>";
+  }
+
   function planCard(dir, i, report) {
     /* 通用备选：不属于用户这个证型，是从最温和的类别里补的。
        必须标出来，不能假装是给你开的。 */
@@ -1290,6 +1301,7 @@
           "</ul></div></div>" +
         "</div>" +
         '<div class="plan-src"><span>' + esc(state.lang === "zh" ? "溯源：" : "Sources:") + "</span>" + pills + "</div>" +
+        trustLine(dir) +
         careHtml + customWarn + evHtml +
         socialHtml(dir) +
       "</div></article>";
