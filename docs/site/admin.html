@@ -1504,19 +1504,40 @@
     if (lc) {
       var pid = lc.getAttribute("data-live-check");
       var slot = document.getElementById("live-" + pid);
-      if (slot) slot.textContent = "核验中…";
+      if (slot) { slot.style.display="block"; slot.style.margin="8px 0 4px"; slot.style.color="#8a7f70"; slot.style.fontSize="12px"; slot.textContent = "正在去知乎核验…（约 3–8 秒）"; }
+      lc.textContent = "核验中…";
       lc.disabled = true;
       fetch("/api/audit/live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: pid }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (slot) {
-            if (!j || !j.ok) { slot.textContent = "核验失败"; return; }
-            var okN = j.alive + (j.sources || []).filter(function (x) { return x.state === "reachable"; }).length;
-            slot.innerHTML = "可核验 " + okN + " / 失效 " + j.dead + "（" + j.checkedAt + "）";
-            slot.style.color = j.dead ? "#96321f" : "#3d6b57";
+            if (!j || !j.ok) { slot.textContent = "核验失败"; lc.disabled = false; return; }
+            var MAP = { ok: "原帖还在", dead: "原帖已删", reachable: "页面可打开", unverified: "无法核验",
+              "no-url": "无链接（团队资料）", external: "外部链接", "no-secret": "缺密钥", blocked: "拒绝访问", error: "失败" };
+            var srcs = j.sources || [];
+            var okN = srcs.filter(function (x) { return x.state === "ok" || x.state === "reachable"; }).length;
+            var deadN = srcs.filter(function (x) { return x.state === "dead"; }).length;
+            var bad = deadN > 0;
+            slot.innerHTML =
+              '<div style="font-weight:600;color:' + (bad ? "#96321f" : "#3d6b57") + '">' +
+                (bad ? "⚠ 有 " + deadN + " 条来源已失效" : "✓ 核验通过：来源都还在") +
+                '<span style="font-weight:400;color:#8a7f70;margin-left:8px">' + (j.checkedAt || "") + " 刚核过</span></div>" +
+              srcs.map(function (x) {
+                var txt = MAP[x.state] || x.state;
+                var color = (x.state === "ok" || x.state === "reachable") ? "#3d6b57" : (x.state === "dead" ? "#96321f" : "#8a7f70");
+                return '<div style="margin-top:3px;color:' + color + ';font-size:11.5px">· ' + txt +
+                  '　<span style="color:#6f6558">' + String(x.title || "").slice(0, 26) + "</span>" +
+                  (x.note ? '　<span style="color:#a99d8b">' + String(x.note).slice(0, 34) + "</span>" : "") + "</div>";
+              }).join("");
+            slot.style.display = "block";
+            slot.style.margin = "8px 0 4px";
+            slot.style.padding = "8px 10px";
+            slot.style.background = bad ? "#fdf1ee" : "#f3f8f4";
+            slot.style.borderRadius = "8px";
+            slot.style.fontSize = "12px";
           }
           lc.disabled = false;
-          lc.textContent = "重新核验";
+          lc.textContent = "再核一次";
         }).catch(function () { if (slot) slot.textContent = "核验失败"; lc.disabled = false; });
       return;
     }
