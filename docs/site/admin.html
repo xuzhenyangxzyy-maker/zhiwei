@@ -280,7 +280,7 @@
       <div class="pipe-st" data-go="import">
         <div class="pipe-n" id="pn2">—</div>
         <div class="pipe-t">③ AI 抽检</div>
-        <div class="pipe-s">六类问题 + 自动修正</div>
+        <div class="pipe-s">已抽检 / 库内总数</div>
       </div>
       <div class="pipe-st" data-go="review">
         <div class="pipe-n" id="pn3">—</div>
@@ -1429,7 +1429,8 @@
         var a = it.ai && it.ai.verdict;
         if (a === "pass") okN++; else if (a === "fail") failN++; else reviewN++;
       });
-      set(2, okN + "/" + items.length);
+      var sampled = (queue && (queue.items || []).filter(function (x) { return String(x.qid || "").indexOf("ai-") === 0; }).length) || 0;
+      set(2, sampled + " / " + items.length);
       set(3, pending);
       set(4, counts.published || "—");
 
