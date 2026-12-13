@@ -837,6 +837,12 @@ function apiAuditDetail() {
     };
   });
 
+  /* 已上刊数一律以生产库文件为准，避免和前台/接口对不上 */
+  let _prodCount = null;
+  try {
+    const _p = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "production", "plans.json"), "utf8"));
+    _prodCount = (_p.items || []).filter((x) => !x.alias_of).length;
+  } catch (e) { }
   const counts = {
     total: items.length,
     published: (_prodCount != null ? _prodCount : items.filter((x) => x.published).length),
@@ -846,12 +852,6 @@ function apiAuditDetail() {
     sources: { total: (srcIdx && srcIdx.total) || 0, citable: citable.size, blocked: notCitable.size }
   };
 
-  /* 已上刊数一律以生产库文件为准，避免和前台/接口对不上 */
-  let _prodCount = null;
-  try {
-    const _p = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "production", "plans.json"), "utf8"));
-    _prodCount = (_p.items || []).filter((x) => !x.alias_of).length;
-  } catch (e) { }
   const _idxFile = path.join(REPO, "data", "audit", "index.json");
   let _checkedAt = "";
   try { _checkedAt = new Date(fs.statSync(_idxFile).mtimeMs).toISOString().slice(0, 16).replace("T", " "); } catch (e) { }
