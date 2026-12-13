@@ -224,7 +224,7 @@
   .pipe-s{font-size:11px;color:var(--muted,#8a7f70);line-height:1.5;margin-top:2px}
   @media(max-width:900px){#pipeBar{grid-template-columns:repeat(2,1fr)!important}}
 </style>
-<style>.audit-fold{margin:10px 0}.audit-fold>summary{cursor:pointer;font-size:13px;color:#8a7f70;padding:8px 0}.audit-fold>summary:hover{color:#b03e27}</style></head>
+<style>.audit-fold{margin:10px 0}.audit-fold>summary{cursor:pointer;font-size:13px;color:#8a7f70;padding:8px 0}.audit-fold>summary:hover{color:#b03e27}</style><style>.eng-clip [data-eng-row]:nth-child(n+11){display:none !important}</style></head>
 <body>
 <div class="zw-topbar">
   <div class="zw-tb-left"><span class="zw-tb-seal">味</span><span class="zw-tb-title">知味 · 内容后台</span></div>
@@ -1657,23 +1657,20 @@
 })();
 </script>
 
-<!-- 互动回流：默认只显示前 10 条 -->
+
+<!-- 互动回流：默认只显示前 10 条（用 CSS 类裁剪，不和搜索冲突） -->
 <script>
 (function () {
   var LIMIT = 10;
-  function rows() { return Array.prototype.slice.call(document.querySelectorAll('[data-eng-row]')); }
   function apply() {
-    var all = rows();
-    if (!all.length) return;
+    var list = document.getElementById("engList");
+    if (!list) return;
+    var all = list.querySelectorAll("[data-eng-row]");
     var expanded = !!window.__ENG_ALL__;
-    all.forEach(function (r, i) {
-      if (r.style.display === "none" && window.__ENG_Q__) return;   /* 搜索已隐藏的不动 */
-      r.style.display = (!expanded && i >= LIMIT) ? "none" : "";
-    });
+    if (expanded) list.classList.remove("eng-clip");
+    else list.classList.add("eng-clip");
     var bar = document.getElementById("engMore");
     if (!bar) {
-      var list = document.getElementById("engList");
-      if (!list || !list.parentNode) return;
       bar = document.createElement("div");
       bar.id = "engMore";
       bar.style.cssText = "margin:8px 0 2px";
