@@ -441,6 +441,17 @@ async function apiAuditLive(payload) {
       let r;
       if (/zhihu\.com/.test(url)) {
         r = await lc.apiCheck(url, { secret: secret });
+        /* 专栏/文章/话题页无法用官方接口核验 → 退回 HTTP 探测，至少能看出还在不在 */
+        if (r && (r.state === "unverified" || r.state === "missing")) {
+          try {
+            const pr = await lc.probe(url);
+            if (pr && pr.status >= 200 && pr.status < 300) {
+              r = { state: "reachable", note: "页面可打开（专栏/文章，官方接口不覆盖）" };
+            } else if (pr && (pr.status === 404 || pr.status === 410)) {
+              r = { state: "dead", note: "页面已删除（HTTP " + pr.status + "）" };
+            }
+          } catch (e) { }
+        }
       } else {
         const pr = await lc.probe(url);
         r = { state: pr && pr.ok ? "ok" : (pr && pr.status === 404 ? "dead" : "unverified"),
