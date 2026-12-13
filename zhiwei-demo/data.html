@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知味的数据库长什么样 · ZhiWei</title>
+<style>
+:root{--paper:#f6f1e6;--card:#fffdf8;--ink:#1e1a15;--ink2:#4a4238;--muted:#8a7f70;--line:#e6dcc9;--verm:#b03e27;--jade:#3d6b57;--gold:#a97a22;--bad:#96321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+background-image:repeating-linear-gradient(to bottom,#f6f1e6 0 5px,#f7f3e9 5px 10px)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 70px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.seal{width:34px;height:34px;border-radius:7px;background:var(--verm);color:#fbf8f1;font-family:"Songti SC",serif;font-size:21px;line-height:34px;text-align:center}
+.brand{font-family:"Songti SC",serif;font-size:20px;color:var(--verm)}
+h1{font-family:"Songti SC",serif;font-size:27px;font-weight:500;margin:6px 0 8px}
+.lede{color:var(--ink2);font-size:13.5px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 22px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.b b{display:block;font-family:"Songti SC",serif;font-size:27px;color:var(--verm);line-height:1.15}
+.b span{font-size:11.5px;color:var(--muted)}
+h2{font-family:"Songti SC",serif;font-size:18px;font-weight:500;margin:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.row{display:flex;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.row .lb{flex:0 0 120px;color:#6f6558}
+.bar{flex:1;height:10px;border-radius:99px;background:#efe7d8;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.row .n{flex:0 0 80px;text-align:right;color:var(--muted);font-size:12px}
+ul{margin:6px 0 0;padding-left:18px;color:var(--ink2);font-size:13px}
+li{margin:4px 0}
+.foot{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px}
+</style></head>
+<body><div class="wrap">
+<div class="top"><div class="seal">味</div><span class="brand">知味 ZhiWei</span></div>
+<h1>我们的数据库长什么样</h1>
+<p class="lede">不摆形容词，只摆数字。每一项都能在内容后台上点到明细。</p>
+
+<div class="grid" id="g"></div>
+
+<h2>四道闸门：进来的和出去的</h2>
+<div class="card">
+  <div id="rule"></div>
+  <div id="ai" style="margin-top:12px"></div>
+</div>
+
+<h2>三条硬规则</h2>
+<div class="card"><ul>
+  <li>没有来源的不上刊；来源失效的降级为「待补」，不删方案。</li>
+  <li>AI 判通过也要人签字；<b>不署名不能裁决</b>，服务端直接拦。</li>
+  <li>只做饮食做法，不看病、不开方、不涉医疗。</li>
+</ul></div>
+
+<p class="foot">知味 ZhiWei · 五味队 · 知乎黑客松 S3　｜　<a href="./index.html">回到产品</a></p>
+</div>
+<script>
+var S={"totalPlans":112,"published":66,"dirs":29,"foods":52,"srcs":53,"ruleC":{"review":36,"pass":69,"fail":7},"aiC":{"pass":22,"review":41,"fail":26}};
+document.getElementById("g").innerHTML = [
+  [S.totalPlans,"字典内方案"],[S.published,"已上刊"],[S.dirs,"病状方向"],[S.foods,"食材"],[S.srcs,"可引用来源"]
+].map(function(x){return '<div class="b"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join("");
+function bar(el,parts){
+  var t=parts.reduce(function(a,b){return a+b.v},0)||1;
+  document.getElementById(el).innerHTML = parts.map(function(p){
+    return '<div class="row"><span class="lb">'+p.label+'</span><span class="bar"><i style="width:'+(p.v/t*100).toFixed(1)+'%;background:'+p.c+'"></i></span><span class="n">'+p.v+'</span></div>';
+  }).join("");
+}
+bar("rule",[
+ {label:"规则抽检 · 通过",v:S.ruleC.pass||0,c:"#3d6b57"},
+ {label:"待人工看",v:S.ruleC.review||0,c:"#a97a22"},
+ {label:"不通过",v:S.ruleC.fail||0,c:"#96321f"}
+]);
+bar("ai",[
+ {label:"AI 复核 · 通过",v:S.aiC.pass||0,c:"#3d6b57"},
+ {label:"待看",v:S.aiC.review||0,c:"#a97a22"},
+ {label:"不通过",v:S.aiC.fail||0,c:"#96321f"}
+]);
+</script>
+</body></html>
