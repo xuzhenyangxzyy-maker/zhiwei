@@ -1315,7 +1315,8 @@ function serveStatic(res, urlPath, url) {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404 " + urlPath); return; }
     const headers = {
       "Content-Type": MIME[path.extname(filePath).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-cache"
+      /* HTML 一律不缓存（改了代码刷新就生效）；静态资源允许协商缓存 */
+      "Cache-Control": /\.html$/i.test(filePath) ? "no-store" : "no-cache"
     };
     /* 页面请求里带了 k → 记进 cookie，资源请求就不用逐个带 k 了 */
     if (DEMO_PASS && url && url.searchParams.get("k") === DEMO_PASS) {
