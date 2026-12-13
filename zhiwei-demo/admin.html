@@ -1191,8 +1191,7 @@
       var aiBadge = x.ai ? '<span class="vb ' + esc(x.ai.verdict) + '">AI ' + esc(x.ai.verdict) + " " + x.ai.score + "分</span>" : '<span class="vb">AI 无</span>';
       var pubBadge = x.published ? '<span class="vb pub">已发布</span>' : '<span class="vb">未发布</span>';
       var repBadge = x.repair ? '<span class="vb warn">已返修</span>' : "";
-      var recheckBtn = '<button type="button" class="vb" data-live-check="' + esc(x.id) + '" style="cursor:pointer;border:1px solid #d8cbb6;background:#fffdf8">重跑抽检</button>' +
-        '<span class="au-live" id="live-' + esc(x.id) + '" style="margin-left:8px;font-size:11.5px;color:#8a7f70"></span>';
+
 
       var checks = x.rule ? x.rule.checks.map(function (c) {
         var why = (c.why || []).join("；");
@@ -1226,7 +1225,7 @@
         '<div class="au-h" data-au="' + i + '">' +
           '<span class="t">' + esc(x.title) + "</span>" +
           '<span class="sym">' + esc(x.symptom) + "</span>" +
-          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge + recheckBtn + "</span>" +
+          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge + "</span>" +
         "</div>" +
         '<div class="au-b" id="au-b-' + i + '" hidden>' +
           '<div class="au-sec"><h4>规则六项（脚本判）</h4><div class="au-checks">' + checks + "</div></div>" +
@@ -1500,42 +1499,7 @@
   setInterval(function () { if (!document.hidden) load(); }, 3000);
   setTimeout(load, 700);
   document.addEventListener("click", function (e) {
-    var lc = e.target.closest ? e.target.closest("[data-live-check]") : null;
-    if (lc) {
-      var pid = lc.getAttribute("data-live-check");
-      var slot = document.getElementById("live-" + pid);
-      if (slot) { slot.style.display="block"; slot.style.margin="8px 0 4px"; slot.style.color="#8a7f70"; slot.style.fontSize="12px"; slot.textContent = "正在重跑规则与 AI 复核…（约 20–40 秒）"; }
-      lc.textContent = "核验中…";
-      lc.disabled = true;
-      fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids: [pid], n: 1 }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (slot) {
-            if (!j || !j.ok) { slot.textContent = "核验失败"; lc.disabled = false; return; }
-            var sn = (j.snapshot && j.snapshot.items && j.snapshot.items[0]) || null;
-            var rv = sn && sn.rule ? sn.rule.verdict : "unknown";
-            var av = sn && sn.ai ? sn.ai.verdict : "unknown";
-            var cmap = { pass: "通过", review: "待看", fail: "不通过", unknown: "未知" };
-            var bad = (rv === "fail" || av === "fail");
-            slot.innerHTML =
-              '<div style="font-weight:600;color:' + (bad ? "#96321f" : "#3d6b57") + '">刚刚重跑了规则与 AI 复核</div>' +
-              '<div style="margin-top:4px;font-size:12px">规则：<b>' + (cmap[rv] || rv) + '</b>' +
-              (sn && sn.rule && (sn.rule.fails || []).length ? '　<span style="color:#8a4a2f">' + String((sn.rule.fails || [])[0]).slice(0, 60) + "</span>" : "") + "</div>" +
-              '<div style="margin-top:2px;font-size:12px">AI：<b>' + (cmap[av] || av) + '</b>' +
-              (sn && sn.ai && sn.ai.summary ? '　<span style="color:#6f6558">' + String(sn.ai.summary).slice(0, 60) + "</span>" : "") + "</div>" +
-              (sn && sn.ai && (sn.ai.forbidden || []).length ? '<div style="margin-top:2px;font-size:12px;color:#96321f">⛔ 禁用人群：' + sn.ai.forbidden.join("、") + "</div>" : "");
-            slot.style.display = "block";
-            slot.style.margin = "8px 0 4px";
-            slot.style.padding = "8px 10px";
-            slot.style.background = bad ? "#fdf1ee" : "#f3f8f4";
-            slot.style.borderRadius = "8px";
-          }
-          lc.disabled = false;
-          lc.textContent = "重跑抽检";
-        }).catch(function () { if (slot) slot.textContent = "核验失败"; lc.disabled = false; });
-      return;
-    }
-    if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 100);
+        if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 100);
   });
 })();
 </script>
