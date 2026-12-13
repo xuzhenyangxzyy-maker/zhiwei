@@ -1197,6 +1197,46 @@
   }
 
 
+
+  /* ── 跨源对照：知乎之外，现代研究（PubMed）和英文世界（维基）怎么说 ── */
+  function crossSourceBlock(dir) {
+    var CROSS = window.ZW_CROSS || {};
+    var rows = [];
+    (dir.items || []).forEach(function (it) {
+      var c = CROSS[it.id];
+      if (!c) return;
+      rows.push(c);
+    });
+    if (!rows.length) return "";
+    var zh_ = state.lang === "zh";
+
+    var body = rows.slice(0, 4).map(function (c) {
+      var pm = (c.pubmed || [])[0];
+      var w = c.wiki;
+      var out = '<div class="xs-row"><div class="xs-ing">' + esc(c.zh) + "</div>";
+      out += '<div class="xs-list">';
+      if (pm) {
+        out += '<div class="xs-item"><span class="xs-tag pm">PubMed</span>' +
+          '<a href="' + esc(pm.url) + '" target="_blank" rel="noopener">' + esc(pm.title.slice(0, 78)) + "</a>" +
+          '<span class="xs-year">' + esc(pm.year) + "</span></div>";
+      }
+      if (w) {
+        out += '<div class="xs-item"><span class="xs-tag wk">Wikipedia</span>' +
+          '<a href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(w.extract.slice(0, 96)) + "…</a></div>";
+      }
+      out += "</div></div>";
+      return out;
+    }).join("");
+
+    return '<details class="xs-block"><summary>' +
+      (zh_ ? "别的来源怎么说（现代研究与英文世界）" : "What other sources say") +
+      '</summary><div class="xs-wrap">' + body +
+      '<p class="xs-note">' +
+      (zh_ ? "PubMed 为主题相关公开摘要，仅作科普对照，不构成疗效声明；维基为英文世界对该食材的通行说明。"
+           : "PubMed entries are public abstracts for context only, not efficacy claims.") +
+      "</p></div></details>";
+  }
+
   /* ── 地区替代对照：同一道方子，在不同国家分别买什么 ── */
   function regionBlock(dir) {
     var REG = [["na", "北美"], ["eu", "欧洲"], ["apac", "亚太"], ["jp", "日本"], ["me", "中东"]];
@@ -1474,6 +1514,7 @@
         socialHtml(dir) +
          '<div class="card-export"><button type="button" class="card-btn" data-card="' + esc(dir.id) + '">保存方子卡（图片）</button></div>' +
          regionBlock(dir) +
+         crossSourceBlock(dir) +
       "</div></article>";
   }
 
