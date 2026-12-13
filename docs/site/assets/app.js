@@ -1286,12 +1286,37 @@
   }
 
   /* 弹窗里的文字卡（不依赖 canvas） */
+
+  /* 把二维码画进方子卡（存图时一起带上） */
+  function fillCardQr(link) {
+    var box = document.getElementById("zwCardQr");
+    if (!box) return;
+    var LIB = (typeof qrcode !== "undefined") ? qrcode : window.qrcode;
+    if (!LIB) { box.innerHTML = '<div style="font-size:10px;color:#8a7f70">扫码查看</div>'; return; }
+    var qr = LIB(0, "M");
+    qr.addData(link);
+    qr.make();
+    var n2 = qr.getModuleCount(), cell = 4, pad = 8, size = n2 * cell + pad * 2, d = "";
+    for (var r = 0; r < n2; r++) {
+      for (var c = 0; c < n2; c++) {
+        if (qr.isDark(r, c)) d += "M" + (c * cell + pad) + " " + (r * cell + pad) + "h" + cell + "v" + cell + "h-" + cell + "z";
+      }
+    }
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" width="84" height="84">' +
+      '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#1e1a15"/></svg>' +
+      '<div class="zw-card-qr-t">扫码看这道方子</div>';
+  }
+
   function renderTextCard(dir) {
     var box = document.getElementById("zwCardText");
     if (!box) return;
     var zh_ = state.lang === "zh";
     var cond = (state.report && state.report.cond) ? state.report.cond.zh : "";
-    var items = (dir.items || []).map(function (it) { return it.zh + " " + (it.q || ""); }).join(" · ");
+    var items = (dir.items || []).map(function (it) {
+      var ing = (D.ingredients || {})[it.id] || {};
+      var nm = zh_ ? (ing.zh || it.zh || it.id || "") : (ing.en || it.zh || it.id || "");
+      return nm + (it.q ? " " + it.q : "");
+    }).join(" · ");
     var steps = (dir.steps_zh || []).map(function (s, i) { return '<li>' + esc(s) + "</li>"; }).join("");
     var care = (dir.cautions_zh || []).slice(0, 2).map(function (s) { return '<li>' + esc(s) + "</li>"; }).join("");
     box.innerHTML =
@@ -1302,8 +1327,12 @@
       '<div class="zw-card-sec"><b>' + (zh_ ? "食材" : "Ingredients") + "</b><p>" + esc(items) + "</p></div>" +
       '<div class="zw-card-sec"><b>' + (zh_ ? "做法" : "Method") + "</b><ol>" + steps + "</ol></div>" +
       (care ? '<div class="zw-card-sec warn"><b>' + (zh_ ? "什么时候先别吃" : "Avoid if") + "</b><ul>" + care + "</ul></div>" : "") +
-      '<div class="zw-card-foot">' + (zh_ ? "已过六项抽检 · 原帖可查 · 人工已签字" : "6 rule checks · sources verifiable · human signed") +
-      "<br>" + esc(dir.freq_zh || "") + "　|　知味 ZhiWei</div>";
+      '<div class="zw-card-bottom"><div class="zw-card-foot">' +
+        (zh_ ? "已过六项抽检 · 原帖可查 · 人工已签字" : "6 rule checks · sources verifiable · human signed") +
+        "<br>" + esc(dir.freq_zh || "") + "　|　知味 ZhiWei" +
+      "</div>" +
+      '<div class="zw-card-qr" id="zwCardQr"></div>' +
+      "</div>";
   }
 
   function closeShare() {
