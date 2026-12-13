@@ -1229,10 +1229,23 @@
     document.body.appendChild(mask);
 
     /* 画卡片 */
+    var cv = document.getElementById("zwShareCv");
     try {
-      var cv = document.getElementById("zwShareCv");
       drawCardTo(cv, dir);
-    } catch (e) { }
+    } catch (e) {
+      /* 出图失败也要能用：显示原因 + 文本版卡片 */
+      var box = cv.parentNode;
+      cv.style.display = "none";
+      var fb = document.createElement("div");
+      fb.className = "zw-fallback";
+      fb.innerHTML = '<div class="zw-fb-err">出图失败：' + esc(String(e && e.message || e)) + "</div>" +
+        "<h4>" + esc(dir.title_zh) + "</h4>" +
+        "<p>" + (dir.items || []).map(function (it) { return esc(it.zh + " " + (it.q || "")); }).join(" · ") + "</p>" +
+        (dir.steps_zh || []).map(function (s2, i2) { return "<p>" + (i2 + 1) + ". " + esc(s2) + "</p>"; }).join("") +
+        '<p class="zw-fb-note">' + esc((dir.freq_zh || "") + " · 已过六项抽检 · 人工已签字") + "</p>";
+      if (box) box.appendChild(fb);
+      console.error("paintCard failed:", e);
+    }
 
     /* 二维码 */
     try {
