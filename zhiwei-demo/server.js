@@ -529,6 +529,32 @@ function apiAuditSample(payload) {
 
 
 /* 实测某条方案的所有来源是否还活着 */
+/* 专栏文章核验：知乎反爬导致直接抓页面 403，改用官方搜索按标题反查。
+   能搜回同一篇 → 说明它还在；搜不到 → 标记待人工确认。 */
+async function verifyColumnBySearch(url, title, secret, fallbackQuery) {
+  const m = String(url).match(/\/p\/(\d+)/);
+  if (!m || !secret) return null;
+  const pid = m[1];
+  const queries = [];
+  const t = String(title || "").replace(/\s*-\s*知乎\s*$/, "").trim();
+  if (t && t.length >= 6 && !/检索素材|AI 抽取依据/.test(t)) queries.push(t);
+  if (fallbackQuery) queries.push(fallbackQuery);
+  for (const q of queries) {
+    try {
+      const u = "https://developer.zhihu.com/api/v1/content/zhihu_search?Query=" +
+        encodeURIComponent(q) + "&Count=10";
+      const res = await fetch(u, { signal: AbortSignal.timeout(20000),
+        headers: { Authorization: "Bearer " + secret, "X-Request-Timestamp": String(Math.floor(Date.now() / 1000)) } });
+      const body = await res.json().catch(() => null);
+      if (!body || (body.Code !== undefined && body.Code !== 0)) continue;
+      const items = ((body.Data || {}).Items || []);
+      const hit = items.some((x) => String(x.Url || x.URL || "").indexOf("/p/" + pid) >= 0);
+      if (hit) return { state: "ok", note: "官方搜索仍能搜到这篇（文章还在）" };
+    } catch (e) { }
+  }
+  return { state: "unverified", note: "搜索结果里没找到这篇（可能已删或被降权，建议人工点开确认）" };
+}
+
 async function apiAuditLive(payload) {
   const id = String(payload.id || "");
   let detail;
@@ -549,14 +575,15 @@ async function apiAuditLive(payload) {
       let r;
       if (/zhihu\.com/.test(url)) {
         r = await lc.apiCheck(url, { secret: secret });
-        /* 专栏/文章/话题页无法用官方接口核验 → 退回 HTTP 探测，至少能看出还在不在 */
+        /* 专栏文章：知乎反爬（直接抓页面 403），改用官方搜索按标题反查同一篇 */
         if (r && (r.state === "unverified" || r.state === "missing")) {
           try {
-            const pr = await lc.probe(url);
-            if (pr && pr.status >= 200 && pr.status < 300) {
-              r = { state: "reachable", note: "页面可打开（专栏/文章，官方接口不覆盖）" };
-            } else if (pr && (pr.status === 404 || pr.status === 410)) {
-              r = { state: "dead", note: "页面已删除（HTTP " + pr.status + "）" };
+            const vr = await verifyColumnBySearch(url, src.title, secret, item.title);
+            if (vr) r = vr;
+            else {
+              const pr = await lc.probe(url);
+              r = { state: pr && pr.ok ? "reachable" : "unverified",
+                    note: "页面请求 HTTP " + (pr ? pr.status : "?") };
             }
           } catch (e) { }
         }
