@@ -1187,6 +1187,7 @@ function apiReviewQueue() {
     counts: {
       total: items.length,
       pending: pending.length,
+      decided: items.filter((x) => x.status && x.status !== "pending").length,
       by_type: pending.reduce((a, x) => { a[TYPE_NAME[x.type] || x.type] = (a[TYPE_NAME[x.type] || x.type] || 0) + 1; return a; }, {})
     },
     production: manifest ? { plans: manifest.counts.plans, promoted_by: manifest.promoted_by, promoted_at: manifest.promoted_at } : null,

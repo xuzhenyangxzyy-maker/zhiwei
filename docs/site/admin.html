@@ -285,7 +285,7 @@
       <div class="pipe-st" data-go="review">
         <div class="pipe-n" id="pn3">—</div>
         <div class="pipe-t">④ 人工审查</div>
-        <div class="pipe-s">署名通过 / 驳回</div>
+        <div class="pipe-s">已签字裁决的条数</div>
       </div>
       <div class="pipe-st" data-go="audit">
         <div class="pipe-n" id="pn4">—</div>
@@ -1446,6 +1446,7 @@
       var pending = (queue && queue.counts && queue.counts.pending != null)
         ? queue.counts.pending
         : ((queue && queue.items) ? queue.items.length : 0);
+      var decided = (queue && queue.counts && queue.counts.decided != null) ? queue.counts.decided : 0;
 
       set(0, (window.__ZW_IMPORTS__ != null ? window.__ZW_IMPORTS__ : ((queue && (queue.items || []).length) || "—")));
       set(1, counts.total || items.length || "—");
@@ -1456,7 +1457,7 @@
       });
       var sampled = (queue && (queue.items || []).filter(function (x) { return String(x.qid || "").indexOf("ai-") === 0; }).length) || 0;
       set(2, sampled + " / " + items.length);
-      set(3, pending);
+      set(3, decided + (pending ? " 已审（另有 " + pending + " 待审）" : " 已审"));
       set(4, counts.published || "—");
 
       var note = document.getElementById("pipeNote");
