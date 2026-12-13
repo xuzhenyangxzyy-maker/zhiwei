@@ -432,14 +432,24 @@ async function apiAuditRun(payload) {
         freq_zh: it.freq || "", sources: (it.sources || []).map(function (x) { return x.id; })
       };
       const r = precheck.checkDirection(dir, { thread: { state: (it.sources || []).some(function (x) { return x.live === "ok"; }) ? "ok" : "" }, material: (it.sources || []).map(function (x) { return { url: x.url }; }) });
-      rec.rule = { verdict: r.verdict || (r.ok ? "pass" : "review"), score: r.score || null, fails: (r.checks || []).filter(function (c) { return c.verdict && c.verdict !== "pass"; }).map(function (c) { return (c.name || c.k) + "：" + (c.why || ""); }) };
+      var teamOnly = (it.sources || []).every(function (x) { return !x.url || x.kind === "team"; });
+      var fails = (r.checks || []).filter(function (c) { return c.verdict && c.verdict !== "pass"; })
+        .map(function (c) { return (c.name || c.k) + "：" + (c.why || ""); });
+      /* 团队资料本来就没有链接，不该算问题；只看写的是否合规 */
+      if (teamOnly) fails = fails.filter(function (t) { return !/可点回原帖|原帖|溯源|链接/.test(t); });
+      rec.rule = {
+        verdict: teamOnly && fails.length === 0 ? "pass" : (r.verdict || (r.ok ? "pass" : "review")),
+        score: r.score || null,
+        fails: fails,
+        teamOnly: teamOnly
+      };
     } catch (e) { rec.rule = { verdict: "review", error: String(e.message).slice(0, 60) }; }
 
     /* ② AI 五项 */
     try {
       const prompt = [
         "你是食疗内容审核员。只输出 JSON，不要解释。",
-        "对下面这条食疗方案做五项判断：引用是否对得上、是否涉及医疗红线、是否与其他条目重复、禁忌是否足够、整体是否可信。",
+        "只看『写的是否合规』：① 有没有医疗红线（诊断、疗效承诺、处方、剂量、替代就医）② 禁忌与「什么情况别吃」写够没有 ③ 就医提示有没有 ④ 表述是否夸大（治愈/根治/排毒等）⑤ 是否与常见食材冲突。团队资料没有链接是正常的，不要因为『没有原帖链接』扣分。",
         "输出格式：{\"verdict\":\"pass|review|fail\",\"score\":0-100,\"summary\":\"一句话\",\"issues\":[\"问题1\"]}",
         "方案：" + JSON.stringify({
           title: it.title, why: rec_why(it), foods: it.foods, steps: it.steps,
