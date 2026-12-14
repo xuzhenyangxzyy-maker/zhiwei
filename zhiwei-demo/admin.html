@@ -769,7 +769,13 @@
               (q ? '<div style="margin-top:3px;color:#8a4a2f;font-size:11.5px">原文触发点：「' + esc(q) + '」</div>' : "") +
               (isObj && it.fix ? '<div class="fx" style="margin-top:2px">→ 建议：' + esc(it.fix) + "</div>" : "") + "</li>";
           }).join("");
-          blocks.push('<div class="blk"><h5>② AI 抽查发现的问题</h5>' +
+          /* AI 没提问题时，用规则抽检的"需注意项"顶上，别让人不知道为啥被送来 */
+          if (!iss && p.rule && (p.rule.checks || []).length) {
+            iss = p.rule.checks.filter(function (c) { return c.verdict && c.verdict !== "pass"; }).map(function (c) {
+              return '<li style="margin:6px 0"><b>规则</b>：' + esc(c.name || c.key || "") + "　" + esc(String((c.why || []).join ? (c.why || []).join("；") : (c.why || ""))) + "</li>";
+            }).join("");
+          }
+          blocks.push('<div class="blk"><h5>② 抽检发现的问题</h5>' +
             '<div class="kv"><b>总体</b><span>AI 给 ' + (p.ai.score || 0) + " 分" +
             (p.rule ? "，规则抽检 " + p.rule.score + "/14（" + (p.rule.verdict === "pass" ? "全过" : (p.rule.verdict === "review" ? "有需注意项" : "不通过")) + "）" : "") +
             "</span></div>" +
