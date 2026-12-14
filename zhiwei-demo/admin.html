@@ -317,8 +317,8 @@
       <label style="display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)">
         抽几条
         <select id="smN" style="padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:#fff">
+          <option value="2" selected>2 条</option>
           <option value="3">3 条</option>
-          <option value="5" selected>5 条</option>
           <option value="8">8 条</option>
         </select>
       </label>
@@ -1392,7 +1392,7 @@
     if (hint) hint.textContent = "";
     var seed = "s" + Date.now();
 
-    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed }) })
+    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed, fast: true }) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) { say((res && res.error) || "抽检失败", "bad"); btn.disabled = false; return; }
