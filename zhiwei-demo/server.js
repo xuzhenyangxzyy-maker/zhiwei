@@ -443,29 +443,6 @@ async function apiAuditRun(payload) {
     if (pickedById.length) picked = pickedById;
   }
 
-  /* 违规样本小库：仅在"随机抽检"时混入；指定 ids 复核时不混 */
-  try {
-    if (!(Array.isArray(payload.ids) && payload.ids.length)) {
-    const df = path.join(REPO, "dict", "demo-violations.json");
-    if (fs.existsSync(df)) {
-      const dd = JSON.parse(fs.readFileSync(df, "utf8"));
-      const items = (dd.items || []);
-      const one = items[Math.floor(Math.random() * items.length)];
-      if (one) {
-        picked[0] = {
-          id: one.id, title: one.title_zh || one.id, symptom: one.symptom_id || "",
-          published: false,
-          rule: null, ai: null, repair: null,
-          why: one.why_zh || "", whyFull: one.why_zh || "",
-          cautions: one.cautions_zh || [], steps: one.steps_zh || [],
-          freq: one.freq_zh || "",
-          foods: (one.items || []).map(function (i) { return (i.id || i) + " " + (i.q || ""); }),
-          sources: []
-        };
-      }
-    }
-    }
-  } catch (e) { }
 
   const precheck = require(path.join(REPO, "lib", "precheck.js"));
   const llm = require(path.join(REPO, "lib", "llm.js"));
@@ -579,14 +556,6 @@ async function apiAuditRun(payload) {
     const have = {};
     q.items.forEach(function (x) { have[x.qid] = true; });
     /* __demoTextFromFile 演示样本不在主库，正文从违规小库补齐 */
-    let _demoMap = null;
-    try {
-      const _df = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "demo-violations.json"), "utf8"));
-      _demoMap = {};
-      (_df.items || []).forEach(function (x) { _demoMap[x.id] = x; });
-    } catch (e) { }
-
-    /* __autoPass 判定通过的直接放行，不送人工检查（现场更好讲） */
     results.forEach(function (it) {
       if (it.verdict === "pass") return;
       const qid = "ai-" + it.id;
@@ -608,13 +577,6 @@ async function apiAuditRun(payload) {
         created_at: new Date().toISOString(),
         /* __planFromDetail 把方案正文一起写进队列，人工检查页才不是空表单 */
         plan: (function () {
-          if (_demoMap && _demoMap[it.id]) {
-            const dv = _demoMap[it.id];
-            return { symptom: dv.symptom_id || "", foods: (dv.items || []).map(function (i) { return (i.id || i) + " " + (i.q || ""); }),
-              why: dv.why_zh || "", whyFull: dv.why_zh || "",
-              cautions: dv.cautions_zh || [], steps: dv.steps_zh || [], freq: dv.freq_zh || "",
-              sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null };
-          }
           if (it.why || (it.cautions || []).length || (it.steps || []).length) {
             return { symptom: "", foods: [], why: it.why || "", whyFull: it.why || "",
               cautions: it.cautions || [], steps: it.steps || [], freq: it.freq || "",
