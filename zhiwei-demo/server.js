@@ -548,6 +548,11 @@ async function apiAuditRun(payload) {
 
     rec.verdict = (rec.ai && rec.ai.verdict === "fail") || (rec.rule && rec.rule.verdict === "fail")
       ? "fail" : ((rec.ai && rec.ai.verdict === "review") || (rec.rule && rec.rule.verdict === "review") ? "review" : "pass");
+    /* __carry 把正文快照带进结果，后面写队列时要用 */
+    rec.why = it.whyFull || it.why || "";
+    rec.cautions = it.cautions || [];
+    rec.steps = it.steps || [];
+    rec.freq = it.freq || "";
     results.push(rec);
   }
 
@@ -572,9 +577,22 @@ async function apiAuditRun(payload) {
     q.items = q.items || [];
     const have = {};
     q.items.forEach(function (x) { have[x.qid] = true; });
+    /* __demoTextFromFile 演示样本不在主库，正文从违规小库补齐 */
+    let _demoMap = null;
+    try {
+      const _df = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "demo-violations.json"), "utf8"));
+      _demoMap = {};
+      (_df.items || []).forEach(function (x) { _demoMap[x.id] = x; });
+    } catch (e) { }
+
     results.forEach(function (it) {
       const qid = "ai-" + it.id;
-      if (have[qid]) return;
+      /* __refreshPlan 已在队列里的，若 plan 是空的就补上正文 */
+      if (have[qid]) {
+        const ex = q.items.filter(function (y) { return y.qid === qid; })[0];
+        if (ex && (!ex.plan || !ex.plan.why)) { ex.plan = null; /* 由下面重建 */ }
+        else return;
+      }
       const ai = it.ai || {};
       q.items.push({
         qid: qid,
@@ -585,11 +603,50 @@ async function apiAuditRun(payload) {
         action_suggest: ai.verdict === "fail" ? "建议驳回" : "核对后放行",
         status: "pending",
         created_at: new Date().toISOString(),
-        plan: {
-          symptom: "", foods: [], why: "", whyFull: "",
-          cautions: [], steps: [], freq: "",
-          sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null
-        }
+        /* __planFromDetail 把方案正文一起写进队列，人工检查页才不是空表单 */
+        plan: (function () {
+          if (_demoMap && _demoMap[it.id]) {
+            const dv = _demoMap[it.id];
+            return { symptom: dv.symptom_id || "", foods: (dv.items || []).map(function (i) { return (i.id || i) + " " + (i.q || ""); }),
+              why: dv.why_zh || "", whyFull: dv.why_zh || "",
+              cautions: dv.cautions_zh || [], steps: dv.steps_zh || [], freq: dv.freq_zh || "",
+              sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null };
+          }
+          if (it.why || (it.cautions || []).length || (it.steps || []).length) {
+            return { symptom: "", foods: [], why: it.why || "", whyFull: it.why || "",
+              cautions: it.cautions || [], steps: it.steps || [], freq: it.freq || "",
+              sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null };
+          }
+          try {
+            const det = apiAuditDetail();
+            const d = (det.items || []).filter(function (x) { return x.id === it.id; })[0];
+            if (d) {
+              return {
+                symptom: d.symptom || "", foods: d.foods || [],
+                why: d.why || "", whyFull: d.whyFull || "",
+                cautions: d.cautions || [], steps: d.steps || [], freq: d.freq || "",
+                sources: d.sources || [], ai: it.ai || d.ai || null,
+                rule: it.rule || d.rule || null, repair: it.repair || d.repair || null
+              };
+            }
+          } catch (e) { }
+          try {
+            const df = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "demo-violations.json"), "utf8"));
+            const dv = (df.items || []).filter(function (x) { return x.id === it.id; })[0];
+            if (dv) {
+              return {
+                symptom: dv.symptom_id || "", foods: (dv.items || []).map(function (i) { return (i.id || i) + " " + (i.q || ""); }),
+                why: dv.why_zh || "", whyFull: dv.why_zh || "",
+                cautions: dv.cautions_zh || [], steps: dv.steps_zh || [], freq: dv.freq_zh || "",
+                sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null
+              };
+            }
+          } catch (e) { }
+          return {
+            symptom: "", foods: [], why: "", whyFull: "", cautions: [], steps: [], freq: "",
+            sources: [], ai: it.ai || null, rule: it.rule || null, repair: it.repair || null
+          };
+        })()
       });
     });
     fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8");
@@ -1329,7 +1386,8 @@ function apiReviewQueue() {
   const TYPE_NAME = { source: "溯源", duplicate: "重复", whitelist: "药食同源", root_cause: "根因", check: "逐条复检", ai_review: "AI 抽查" };
   const enriched = pending.slice(0, 60).map((x) => {
     const m = String(x.qid || "").match(/^(?:chk|ai|plan)-(.+)$/);
-    const plan = (m && byId[m[1]]) ? byId[m[1]] : null;
+    /* 主库里查不到时，用写队列时保存的正文（演示样本走这条） */
+    const plan = (m && byId[m[1]]) ? byId[m[1]] : (x.plan || null);
     return {
       qid: x.qid,
       title: x.title,
