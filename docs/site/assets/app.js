@@ -1570,14 +1570,25 @@
       .then(function (cv2) {
         cv2.toBlob(function (blob) {
           if (!blob) { saveCardPng(dir); return; }
+          /* __WECHAT_GUARD__ 微信内置浏览器不支持系统分享，直接走下载 + 提示长按保存 */
           var name = "知味-" + (dir.title_zh || dir.id) + ".png";
+          var ua = String(navigator.userAgent || "");
+          var inWeChat = /MicroMessenger/i.test(ua);
+          if (inWeChat) {
+            downloadBlob(blob, name);
+            toast(state.lang === "zh" ? "已保存图片：微信里请长按图片 → 保存/发送" : "Image saved. In WeChat, long-press to send.");
+            return;
+          }
           var file = (typeof File !== "undefined") ? new File([blob], name, { type: "image/png" }) : null;
           if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
             navigator.share({
               files: [file],
               title: dir.title_zh || "知味",
               text: (state.lang === "zh" ? "这道方子来自知味： " : "Recipe from ZhiWei: ") + link
-            }).catch(function () { downloadBlob(blob, name); });
+            }).catch(function (err) {
+              downloadBlob(blob, name);
+              toast(state.lang === "zh" ? "系统分享不可用，已改为保存图片" : "Share unavailable, image saved instead");
+            });
           } else {
             downloadBlob(blob, name);
           }
