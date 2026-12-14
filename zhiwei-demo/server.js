@@ -648,6 +648,58 @@ function apiReviewUndo(payload) {
   return { ok: true, pending: pending, restored: prev };
 }
 
+
+/* 手动录入一条候选：写进 dict/plans.json（候选层），再由抽检/人工审查决定去留 */
+function apiManualPlan(payload) {
+  const p = payload || {};
+  const topic = String(p.topic || "").trim();
+  const why = String(p.why || "").trim();
+  const by = String(p.by || "").trim();
+  if (!topic) return { ok: false, error: "请填主题（例如：便秘）" };
+  if (!why) return { ok: false, error: "请填「为什么吃」" };
+  if (!by) return { ok: false, error: "请填录入人姓名（要能追到人）" };
+
+  const items = String(p.foods || "").split(/[\n;；]/).map(function (x) { return x.trim(); }).filter(Boolean)
+    .map(function (x) {
+      const m = x.match(/^(.+?)\s+([\d.]+\s*\S*)$/);
+      return m ? { id: m[1].trim(), q: m[2].trim() } : { id: x, q: "" };
+    });
+  const steps = String(p.steps || "").split(/[\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  const cautions = String(p.cautions || "").split(/[\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+
+  const id = "manual_" + Date.now().toString(36);
+  const plan = {
+    id: id,
+    symptom_id: String(p.symptom_id || "fallback"),
+    title_zh: String(p.title || topic).trim(),
+    title_en: String(p.title_en || p.title || topic).trim(),
+    mood_zh: String(p.mood || "").trim(),
+    mood_en: String(p.mood || "").trim(),
+    diet: [],
+    why_zh: why, why_en: why,
+    items: items,
+    steps_zh: steps, steps_en: steps,
+    freq_zh: String(p.freq || "").trim(), freq_en: String(p.freq || "").trim(),
+    cautions_zh: cautions, cautions_en: cautions,
+    taboo_tags: [], population_flags: [], care_foods: [],
+    source_ids: [], zhihu_source_ids: [], evidence: [],
+    manual_by: by,
+    manual_at: new Date().toISOString()
+  };
+
+  try {
+    const f = path.join(REPO, "dict", "plans.json");
+    const doc = JSON.parse(fs.readFileSync(f, "utf8"));
+    doc.items = doc.items || [];
+    doc.items.push(plan);
+    fs.writeFileSync(f, JSON.stringify(doc, null, 2), "utf8");
+    try { fs.appendFileSync(path.join(REPO, "data", "audit.jsonl"), JSON.stringify({ job: "manual", id: id, by: by, at: plan.manual_at }) + "\n", "utf8"); } catch (e) { }
+    return { ok: true, id: id, title: plan.title_zh, by: by };
+  } catch (e) {
+    return { ok: false, error: "写入失败：" + String(e.message).slice(0, 60) };
+  }
+}
+
 function apiAuditSample(payload) {
   const n = Math.max(1, Math.min(10, Number(payload.n || 5)));
   const seed = String(payload.seed || "");
