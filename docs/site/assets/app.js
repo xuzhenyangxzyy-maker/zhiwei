@@ -1274,7 +1274,7 @@
       }
       var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
       if (!act) return;
-      if (act === "save") { saveCanvas(cv, dir); }
+      if (act === "save") { saveCardPng(dir); }
       if (act === "copy") { copyText(link); }
       if (act === "native") {
         if (navigator.share) {
@@ -1558,6 +1558,18 @@
     return cv;
   }
 
+
+
+  /* 保存方子卡：用 html2canvas 截取弹窗里那张卡（含二维码），失败再退回 canvas */
+  function saveCardPng(dir) {
+    var node = document.getElementById("zwCardText");
+    var cv = document.getElementById("zwShareCv");
+    if (!node || typeof html2canvas === "undefined") { saveCanvas(cv, dir); return; }
+    toast(state.lang === "zh" ? "正在生成图片…" : "Rendering…");
+    html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false })
+      .then(function (c2) { saveCanvas(c2, dir); })
+      .catch(function () { saveCanvas(cv, dir); });
+  }
 
   /* 把 canvas 存成 PNG 并下载 */
   function saveCanvas(cv, dir) {
