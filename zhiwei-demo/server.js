@@ -586,7 +586,9 @@ async function apiAuditRun(payload) {
       (_df.items || []).forEach(function (x) { _demoMap[x.id] = x; });
     } catch (e) { }
 
+    /* __autoPass 判定通过的直接放行，不送人工检查（现场更好讲） */
     results.forEach(function (it) {
+      if (it.verdict === "pass") return;
       const qid = "ai-" + it.id;
       /* __refreshPlan 已在队列里的，若 plan 是空的就补上正文 */
       if (have[qid]) {

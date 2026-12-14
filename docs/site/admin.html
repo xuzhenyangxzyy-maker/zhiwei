@@ -1460,7 +1460,7 @@
         if (!why.length && it.ai && it.ai.summary) why = [it.ai.summary];
       }
       var color = bad ? "#96321f" : (pass ? "#3d6b57" : "#a97a22");
-      var head = pass ? "✓ 通过" : (bad ? "✗ 有问题 · 已送至人工检查" : "⚠ 需人工看一下 · 已送至人工检查");
+      var head = pass ? "✓ 通过 · 已直接放行" : (bad ? "✗ 有问题 · 已送至人工检查" : "⚠ 需人工看一下 · 已送至人工检查");
       return '<div class="rv-item" id="sm-' + esc(it.id) + '" style="cursor:default;padding:10px 0;border-bottom:1px dotted #eadfd0">' +
         '<div style="font-size:13.5px;font-weight:600">' + (i + 1) + ". " + esc(it.title) + "</div>" +
         '<div style="margin-top:4px;font-size:12.5px;color:' + color + ';font-weight:600">' + head + "</div>" +
