@@ -1214,12 +1214,10 @@
           '<div class="zw-share-left"><div class="zw-card" id="zwCardText"></div><canvas id="zwShareCv" style="display:none"></canvas></div>' +
           '<div class="zw-share-right">' +
             '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
+            '<button type="button" class="zw-act primary" data-act="shareimg">' + (zh_ ? "分享方子图片" : "Share card") + "</button>" +
             '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
             '<button type="button" class="zw-act" data-act="copy">' + (zh_ ? "复制链接" : "Copy link") + "</button>" +
-            '<div class="zw-qr"><div id="zwQrBox"></div>' +
-              '<div class="zw-qr-t">' + (zh_ ? "扫描打开这道方子" : "Scan to open this recipe") + "</div>" +
-              '<div class="zw-qr-u">' + link.replace(/^https?:\/\//, "") + "</div></div>" +
-          "</div>" +
+            
         "</div>" +
       "</div>";
     document.body.appendChild(mask);
@@ -1261,7 +1259,8 @@
           if (qr.isDark(r, c)) d += "M" + (c * cell + pad) + " " + (r * cell + pad) + "h" + cell + "v" + cell + "h-" + cell + "z";
         }
       }
-      document.getElementById("zwQrBox").innerHTML =
+      var _qb = document.getElementById("zwQrBox");
+      if (_qb) _qb.innerHTML =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" width="132" height="132">' +
         '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#1e1a15"/></svg>';
     } catch (e) { }
@@ -1274,6 +1273,7 @@
       }
       var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
       if (!act) return;
+      if (act === "shareimg") { shareCardImage(dir, link); }
       if (act === "save") { saveCardPng(dir); }
       if (act === "copy") { copyText(link); }
       if (act === "native") {
@@ -1559,6 +1559,41 @@
   }
 
 
+
+
+  /* 分享方子图片：优先调系统分享（可直接发 WhatsApp/IG），不支持就退化成下载 */
+  function shareCardImage(dir, link) {
+    var node = document.getElementById("zwCardText");
+    if (!node || typeof html2canvas === "undefined") { toast("当前浏览器不支持，已改为下载"); saveCardPng(dir); return; }
+    toast(state.lang === "zh" ? "正在生成图片…" : "Rendering…");
+    html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false })
+      .then(function (cv2) {
+        cv2.toBlob(function (blob) {
+          if (!blob) { saveCardPng(dir); return; }
+          var name = "知味-" + (dir.title_zh || dir.id) + ".png";
+          var file = (typeof File !== "undefined") ? new File([blob], name, { type: "image/png" }) : null;
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({
+              files: [file],
+              title: dir.title_zh || "知味",
+              text: (state.lang === "zh" ? "这道方子来自知味： " : "Recipe from ZhiWei: ") + link
+            }).catch(function () { downloadBlob(blob, name); });
+          } else {
+            downloadBlob(blob, name);
+          }
+        }, "image/png");
+      })
+      .catch(function () { saveCardPng(dir); });
+  }
+
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var el = document.createElement("a");
+    el.href = url; el.download = name;
+    document.body.appendChild(el); el.click();
+    setTimeout(function () { URL.revokeObjectURL(url); if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+    toast(state.lang === "zh" ? "图片已保存" : "Image saved");
+  }
 
   /* 保存方子卡：用 html2canvas 截取弹窗里那张卡（含二维码），失败再退回 canvas */
   function saveCardPng(dir) {
