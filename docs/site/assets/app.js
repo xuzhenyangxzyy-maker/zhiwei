@@ -1307,6 +1307,23 @@
       '<div class="zw-card-qr-t">扫码看这道方子</div>';
   }
 
+
+  /* 卡内单位中文化：half a bird → 半只，pcs → 颗，slices → 片 */
+  function zhUnit(q) {
+    if (!q) return "";
+    return String(q)
+      .replace(/half a bird/i, "半只")
+      .replace(/half a chicken/i, "半只")
+      .replace(/\bwhole\b/i, "整只")
+      .replace(/\bpcs\b/gi, "个")
+      .replace(/\bpieces?\b/gi, "片")
+      .replace(/\bslices?\b/gi, "片")
+      .replace(/to taste/gi, "适量")
+      .replace(/a pinch/gi, "少许")
+      .replace(/a handful/gi, "一把")
+      .trim();
+  }
+
   function renderTextCard(dir) {
     var box = document.getElementById("zwCardText");
     if (!box) return;
@@ -1315,7 +1332,8 @@
     var items = (dir.items || []).map(function (it) {
       var ing = (D.ingredients || {})[it.id] || {};
       var nm = zh_ ? (ing.zh || it.zh || it.id || "") : (ing.en || it.zh || it.id || "");
-      return nm + (it.q ? " " + it.q : "");
+      var q2 = zh_ ? zhUnit(it.q) : (it.q || "");
+      return nm + (q2 ? " " + q2 : "");
     }).join(" · ");
     var steps = (dir.steps_zh || []).map(function (s, i) { return '<li>' + esc(s) + "</li>"; }).join("");
     var care = (dir.cautions_zh || []).slice(0, 2).map(function (s) { return '<li>' + esc(s) + "</li>"; }).join("");
