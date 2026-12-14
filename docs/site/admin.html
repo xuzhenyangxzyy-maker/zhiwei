@@ -1451,14 +1451,18 @@
     if (!card) return;
     var badge = card.querySelector('[data-live="' + live.id + '"]');
     if (badge) {
-      var okN = live.alive + (live.sources || []).filter(function (x) { return x.state === "reachable"; }).length;
+      var _srcs = (live.sources || []).filter(function (x) { return x.state !== "no-url" && x.state !== "missing"; });
+            var okN = _srcs.filter(function (x) { return x.state === "ok" || x.state === "reachable"; }).length;
       badge.textContent = "可核验 " + okN + " / 失效 " + live.dead;
       badge.className = "rv-badge " + (live.dead > 0 ? "fail" : (live.alive > 0 ? "pass" : "warn"));
     }
     var det = card.querySelector(".live-detail");
     if (det) {
       det.style.display = "block";
-      det.innerHTML = (live.sources || []).map(function (s) {
+      det.innerHTML = (live.sources || []).filter(function (s) {
+        /* __skipNoLink 团队资料本来就没链接，不显示也不计入 */
+        return s.state !== "no-url" && s.state !== "missing" && !/无链接/.test(String(s.note || ""));
+      }).map(function (s) {
         return '<div style="margin:2px 0">' +
           '<b>' + esc(STATE_CN[s.state] || s.state) + "</b> · " + esc(String(s.title).slice(0, 28)) +
           (s.note ? ' <span style="color:#8a7f70">' + esc(String(s.note || "").slice(0, 40)) + "</span>" : "") +
