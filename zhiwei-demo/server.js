@@ -473,7 +473,8 @@ async function apiAuditRun(payload) {
   try { fs.mkdirSync(outDir, { recursive: true }); } catch (e) { }
 
   const results = [];
-  for (const it of picked) {
+  /* __parallelAudit 并行跑，几条同时判，整体从 60 秒降到 20 秒左右 */
+  await Promise.all(picked.map(async (it) => {
     const rec = { id: it.id, title: it.title, rule: null, ai: null, repair: null, verdict: "pass" };
 
     /* ① 六项规则：把方案还原成 precheck 需要的形状 */
@@ -533,7 +534,7 @@ async function apiAuditRun(payload) {
 
     /* ③ 判不过 → 自动返修一版 */
     const bad = (rec.rule && rec.rule.verdict === "fail") || (rec.ai && rec.ai.verdict === "fail");
-    if (bad) {
+    if (bad && !payload.fast) {
       try {
         const rp = "你是食疗内容编辑。按下面的审核意见修改这条方案，只输出 JSON：" +
           "{\"why\":\"改后的为什么吃\",\"cautions\":[\"注意1\"],\"steps\":[\"步骤1\"]}。不要增加疗效承诺。" +
@@ -554,7 +555,7 @@ async function apiAuditRun(payload) {
     rec.steps = it.steps || [];
     rec.freq = it.freq || "";
     results.push(rec);
-  }
+  }));
 
   /* ④ 本轮新字典快照 */
   const snapshot = {

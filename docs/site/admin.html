@@ -1392,7 +1392,7 @@
     if (hint) hint.textContent = "";
     var seed = "s" + Date.now();
 
-    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed }) })
+    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed, fast: true }) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) { say((res && res.error) || "抽检失败", "bad"); btn.disabled = false; return; }
