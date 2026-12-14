@@ -741,7 +741,9 @@
           blocks.push('<div class="blk"><h5>① 这一条现在是什么</h5>' +
             '<div class="kv"><b>证型</b><span>' + esc(p.symptom) + "</span></div>" +
             '<div class="kv"><b>食材</b><span>' + esc((p.foods || []).join("；") || "—") + "</span></div>" +
-            (p.why ? '<div class="kv"><b>为什么吃</b><span>' + esc(p.why) + "</span></div>" : "") +
+            (p.why ? '<div class="kv" id="__rvOriginal"><b>原文 · 为什么吃</b><span>' + esc(p.why) + "</span></div>" : "") +
+            ((p.steps || []).length ? '<div class="kv"><b>原文 · 做法</b><span>' + esc((p.steps || []).map(function (s, i) { return (i + 1) + ". " + s; }).join("  ")) + "</span></div>" : "") +
+            (p.freq ? '<div class="kv"><b>原文 · 频次</b><span>' + esc(p.freq) + "</span></div>" : "") +
             (p.cautions.length ? '<div class="kv"><b>注意</b><span>' + esc(p.cautions.join("；")) + "</span></div>" : '<div class="kv warn"><b>注意</b><span>没写注意事项</span></div>') +
             "</div>");
         } else {
@@ -750,10 +752,22 @@
 
         /* ② AI 抽查发现的问题 + 建议 */
         if (p && p.ai) {
+          /* 给每条问题配一句"原文里是哪句话触发的" */
+          var srcText = [p.why || "", (p.cautions || []).join(" "), (p.steps || []).join(" "), p.freq || ""].join(" ");
+          function quoteFor(text) {
+            var keys = ["根治","治愈","疗效","治疗","秘方","包治","无副作用","绝对","排毒","见效","停药","代替","不用去","神效","立竿见影","婴儿","孕妇","白酒"];
+            for (var i = 0; i < keys.length; i++) { if (String(text).indexOf(keys[i]) >= 0) return keys[i]; }
+            var m = String(srcText).match(/[^。；;]{0,18}/);
+            return m ? m[0] : "";
+          }
           var iss = (p.ai.issues || []).map(function (it) {
-            var label = { compliance: "可能越界", duplicate: "和别的条目重复", safety: "禁忌写得不全", credibility: "内容太空泛", cite: "来源对不上" }[it.type] || it.type;
-            return '<li><b>' + esc(label) + "</b>：" + esc(it.detail || "") +
-              (it.fix ? '<span class="fx"> → 建议：' + esc(it.fix) + "</span>" : "") + "</li>";
+            var isObj = it && typeof it === "object";
+            var text = isObj ? String(it.detail || it.text || "") : String(it || "");
+            var label = isObj ? ({ compliance: "可能越界", duplicate: "重复", safety: "禁忌不全", credibility: "太空泛", cite: "来源对不上" }[it.type] || it.type || "问题") : "问题";
+            var q = quoteFor(text);
+            return '<li style="margin:6px 0"><b>' + esc(label) + "</b>：" + esc(text) +
+              (q ? '<div style="margin-top:3px;color:#8a4a2f;font-size:11.5px">原文触发点：「' + esc(q) + '」</div>' : "") +
+              (isObj && it.fix ? '<div class="fx" style="margin-top:2px">→ 建议：' + esc(it.fix) + "</div>" : "") + "</li>";
           }).join("");
           blocks.push('<div class="blk"><h5>② AI 抽查发现的问题</h5>' +
             '<div class="kv"><b>总体</b><span>AI 给 ' + (p.ai.score || 0) + " 分" +
