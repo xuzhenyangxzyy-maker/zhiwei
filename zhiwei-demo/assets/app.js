@@ -1566,8 +1566,9 @@
     var node = document.getElementById("zwCardText");
     if (!node || typeof html2canvas === "undefined") { toast("当前浏览器不支持，已改为下载"); saveCardPng(dir); return; }
     toast(state.lang === "zh" ? "正在生成图片…" : "Rendering…");
-    html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false })
-      .then(function (cv2) {
+    withQrVisible(node, function () {
+      return html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false });
+    }).then(function (cv2) {
         cv2.toBlob(function (blob) {
           if (!blob) { saveCardPng(dir); return; }
           /* __WECHAT_GUARD__ 微信内置浏览器不支持系统分享，直接走下载 + 提示长按保存 */
@@ -1607,13 +1608,24 @@
   }
 
   /* 保存方子卡：用 html2canvas 截取弹窗里那张卡（含二维码），失败再退回 canvas */
+  /* __qrShowForCapture__ 生成图片前把二维码露出来，截完再藏回 */
+  function withQrVisible(node, fn) {
+    var qr = document.getElementById("zwCardQr");
+    if (qr) qr.style.display = "block";
+    return Promise.resolve()
+      .then(fn)
+      .then(function (r) { if (qr) qr.style.display = ""; return r; })
+      .catch(function (e) { if (qr) qr.style.display = ""; throw e; });
+  }
+
   function saveCardPng(dir) {
     var node = document.getElementById("zwCardText");
     var cv = document.getElementById("zwShareCv");
     if (!node || typeof html2canvas === "undefined") { saveCanvas(cv, dir); return; }
     toast(state.lang === "zh" ? "正在生成图片…" : "Rendering…");
-    html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false })
-      .then(function (c2) { saveCanvas(c2, dir); })
+    withQrVisible(node, function () {
+      return html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false });
+    }).then(function (c2) { saveCanvas(c2, dir); })
       .catch(function () { saveCanvas(cv, dir); });
   }
 

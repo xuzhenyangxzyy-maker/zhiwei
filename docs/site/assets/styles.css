@@ -1130,3 +1130,6 @@ textarea#query:focus {
   border: 1px solid #e6dcc9; border-radius: 9px; background: #fffdf8; }
 .zw-link-box button { flex: 0 0 auto; padding: 9px 14px; font-size: 12px; border: 1px solid #d8cbb6;
   background: #fffdf8; border-radius: 9px; cursor: pointer; }
+
+/* 预览时隐藏二维码，只在生成的海报图里出现 */
+.zw-card-qr { display: none; }

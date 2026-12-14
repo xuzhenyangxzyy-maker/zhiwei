@@ -1005,3 +1005,131 @@ textarea#query:focus {
 }
 
 
+
+/* ================= 一行凭证 ================= */
+.trust-line {
+  margin: 8px 0 2px; font-size: 11.5px; color: #2f5445;
+  background: #f3f8f4; border-left: 3px solid #3d6b57; border-radius: 0 6px 6px 0;
+  padding: 5px 10px; line-height: 1.5;
+}
+.trust-line .tl-sep { color: #a9c3b3; }
+@media (max-width: 560px) { .trust-line { font-size: 11px; padding: 4px 8px; } }
+
+/* ================= 依据分级提示 ================= */
+.lv-hint {
+  display: inline-block; margin-left: 8px; font-size: 11px; color: #8a7f70;
+  border-bottom: 1px dashed #cfc4b2; cursor: help; white-space: nowrap;
+}
+.lv-hint:hover { color: #b03e27; border-color: #b03e27; }
+
+/* ================= 方子卡导出按钮 ================= */
+.card-export { margin: 10px 0 2px; }
+.card-btn {
+  font: inherit; font-size: 12.5px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid #d9c9b5; background: #fdfaf3; color: #6b5a45; border-radius: 8px;
+}
+.card-btn:hover { border-color: #b03e27; color: #b03e27; }
+
+/* ================= 地区替代对照 ================= */
+.rg-block { margin: 10px 0 2px; border: 1px solid #e6dcc9; border-radius: 9px; background: #fbf8f1; }
+.rg-block > summary { cursor: pointer; padding: 8px 12px; font-size: 12.5px; color: #4a4238; }
+.rg-block > summary:hover { color: #b03e27; }
+.rg-wrap { overflow-x: auto; padding: 0 12px 10px; }
+.rg-table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+.rg-table th, .rg-table td { border-bottom: 1px solid #eee4d2; padding: 6px 8px; text-align: left; vertical-align: top; }
+.rg-table th { color: #8a7f70; font-weight: 600; white-space: nowrap; }
+.rg-table td { color: #4a4238; }
+.rg-table td:first-child { font-weight: 600; white-space: nowrap; }
+.rg-none { color: #c9bda9; }
+.rg-note { font-size: 11px; color: #8a7f70; margin: 4px 12px 10px; }
+
+/* ================= 跨源对照 ================= */
+.xs-block { margin: 8px 0 2px; border: 1px solid #e0d6e6; border-radius: 9px; background: #faf7fb; }
+.xs-block > summary { cursor: pointer; padding: 8px 12px; font-size: 12.5px; color: #4a4238; }
+.xs-block > summary:hover { color: #7a4f9a; }
+.xs-wrap { padding: 0 12px 10px; }
+.xs-row { display: flex; gap: 10px; padding: 7px 0; border-top: 1px dashed #e8dff0; }
+.xs-ing { flex: 0 0 62px; font-size: 12.5px; font-weight: 600; color: #4a4238; }
+.xs-list { flex: 1; }
+.xs-item { font-size: 11.5px; line-height: 1.7; color: #4a4238; }
+.xs-item a { color: #5b4a6b; text-decoration: none; border-bottom: 1px dotted #cbb8dd; }
+.xs-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; color: #fff; }
+.xs-tag.pm { background: #4a6a8a; }
+.xs-tag.wk { background: #6b6b6b; }
+.xs-year { color: #a99d8b; margin-left: 6px; font-size: 10.5px; }
+.xs-note { font-size: 10.5px; color: #8a7f70; margin: 6px 0 0; line-height: 1.6; }
+
+/* ================= 分享弹窗 ================= */
+.zw-share { position: fixed; inset: 0; background: rgba(30,26,21,.55); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; z-index: 999; opacity: 0; transition: opacity .18s; }
+.zw-share.on { opacity: 1; }
+.zw-share-box { width: min(880px, 94vw); max-height: 92vh; overflow: auto; background: var(--paper-2, #fbf8f1);
+  border-radius: 16px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.5); transform: translateY(10px) scale(.98); transition: transform .2s; }
+.zw-share.on .zw-share-box { transform: none; }
+.zw-share-hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line-2, #e6dcc9); }
+.zw-share-hd b { font-family: "Songti SC", serif; font-size: 16px; color: var(--ink, #1e1a15); }
+.zw-x { border: 0; background: transparent; font-size: 22px; line-height: 1; color: #8a7f70; cursor: pointer; padding: 0 4px; }
+.zw-share-bd { display: grid; grid-template-columns: 1fr 300px; gap: 18px; padding: 18px; }
+.zw-share-left { display: flex; justify-content: center; align-items: flex-start; }
+.zw-share-left canvas { width: 100%; max-width: 340px; height: auto; border-radius: 10px; box-shadow: 0 12px 30px -18px rgba(60,40,20,.5); }
+.zw-act { display: block; width: 100%; margin-bottom: 8px; padding: 10px 12px; font: inherit; font-size: 13.5px;
+  border: 1px solid var(--line-2, #e6dcc9); background: #fffdf8; color: #4a4238; border-radius: 9px; cursor: pointer; text-align: center; }
+.zw-act.primary { background: var(--vermilion, #b03e27); border-color: var(--vermilion, #b03e27); color: #fff; font-weight: 600; }
+.zw-apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.zw-apps a { flex: 1 1 auto; text-align: center; font-size: 12px; padding: 7px 8px; border-radius: 7px;
+  border: 1px solid var(--line-2, #e6dcc9); color: #6b5a45; text-decoration: none; background: #fffdf8; }
+.zw-apps a:hover { border-color: #b03e27; color: #b03e27; }
+.zw-qr { text-align: center; padding-top: 8px; border-top: 1px dashed var(--line-2, #e6dcc9); }
+.zw-qr svg { width: 132px; height: 132px; }
+.zw-qr-t { font-size: 12px; color: #4a4238; margin-top: 6px; }
+.zw-qr-u { font-size: 10.5px; color: #a99d8b; margin-top: 2px; word-break: break-all; }
+@media (max-width: 760px) {
+  .zw-share-bd { grid-template-columns: 1fr; }
+  .zw-share-left canvas { max-width: 260px; }
+}
+
+/* 出图失败时的文本兜底 */
+.zw-fallback { background:#fffdf8; border:1px solid #e6dcc9; border-radius:10px; padding:14px 16px; font-size:12.5px; color:#4a4238; width:100%; }
+.zw-fallback h4 { margin:6px 0 8px; font-family:"Songti SC",serif; font-size:17px; color:#1e1a15; }
+.zw-fallback p { margin:4px 0; line-height:1.6; }
+.zw-fb-err { color:#96321f; font-size:11.5px; margin-bottom:8px; }
+.zw-fb-note { color:#2f5445; margin-top:10px; font-size:11.5px; }
+
+/* 弹窗文字卡 */
+.zw-card { width:100%; background:#fffdf8; border:1px solid #e6dcc9; border-radius:12px; padding:18px 20px 14px;
+  box-shadow:0 14px 34px -24px rgba(60,40,20,.5); position:relative; }
+.zw-card-seal { position:absolute; right:16px; top:16px; width:30px; height:30px; background:#b03e27; color:#fbf8f1;
+  border-radius:6px; text-align:center; line-height:30px; font-family:"Songti SC",serif; font-size:18px; }
+.zw-card-cond { font-size:11.5px; color:#8f2f1d; margin-bottom:4px; padding-right:42px; }
+.zw-card-title { font-family:"Songti SC",serif; font-size:21px; font-weight:600; margin:2px 0 6px; color:#1e1a15; line-height:1.35; padding-right:42px; }
+.zw-card-mood { font-size:12px; color:#7a6e60; margin-bottom:10px; }
+.zw-card-sec { margin:10px 0; }
+.zw-card-sec b { display:block; font-size:11.5px; color:#3d6b57; margin-bottom:3px; letter-spacing:.02em; }
+.zw-card-sec p, .zw-card-sec li { font-size:12.5px; color:#2a251f; line-height:1.65; margin:0; }
+.zw-card-sec ol, .zw-card-sec ul { margin:0; padding-left:17px; }
+.zw-card-sec.warn b { color:#96321f; }
+.zw-card-sec.warn li { color:#5a4a3d; }
+.zw-card-foot { border-top:1px dashed #e6dcc9; margin-top:12px; padding-top:9px; font-size:11px; color:#2f5445; line-height:1.7; }
+
+/* 方子卡下半部：文字 + 二维码并排 */
+.zw-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  border-top: 1px dashed #e6dcc9; margin-top: 12px; padding-top: 9px; }
+.zw-card-bottom .zw-card-foot { border: 0; margin: 0; padding: 0; flex: 1; }
+.zw-card-qr { flex: 0 0 auto; text-align: center; }
+.zw-card-qr svg { display: block; }
+.zw-card-qr-t { font-size: 9.5px; color: #8a7f70; margin-top: 3px; white-space: nowrap; }
+
+/* 人群提示 */
+.crowd-line { margin: 8px 0 2px; font-size: 11.5px; color: #8a4a2f; background: #fdf3ec;
+  border-left: 3px solid #b5673f; border-radius: 0 6px 6px 0; padding: 6px 10px; line-height: 1.55; }
+@media (max-width: 560px) { .crowd-line { font-size: 11px; padding: 5px 8px; } }
+
+/* 分享页：链接框 */
+.zw-link-box { display: flex; gap: 6px; margin: 4px 0 10px; }
+.zw-link-box input { flex: 1; min-width: 0; padding: 9px 11px; font-size: 11.5px; color: #6f6558;
+  border: 1px solid #e6dcc9; border-radius: 9px; background: #fffdf8; }
+.zw-link-box button { flex: 0 0 auto; padding: 9px 14px; font-size: 12px; border: 1px solid #d8cbb6;
+  background: #fffdf8; border-radius: 9px; cursor: pointer; }
+
+/* 预览时隐藏二维码，只在生成的海报图里出现 */
+.zw-card-qr { display: none; }
