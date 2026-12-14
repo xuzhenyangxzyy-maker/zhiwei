@@ -333,17 +333,23 @@
 
   <!-- ============ AI 抽取（主路径） ============ -->
   <section class="panel">
-    <h2>新增内容（怎么把新主题加进库）</h2>
-    <p class="p-sub" style="line-height:1.9">流程固定四步，不需要人工写稿：</p>
-    <div style="font-size:13px;line-height:2;color:#4a4238">
-      ① 输入主题（例如「便秘」）→ 系统去知乎检索相关讨论<br>
-      ② 模型抽成结构化候选：证型 / 食材克数 / 做法 / 频次 / 禁忌<br>
-      ③ <b>格式校验</b>：字段不全、结构不对的直接挡在门外，不入库<br>
-      ④ 通过校验的进候选区，再走「AI 抽检 → 人工签字」才能上刊
+    <h2>新增内容（去知乎找新的）</h2>
+    <p class="p-sub">填一个主题 → 系统去知乎检索素材 → 抽成结构化候选 → <b>自动修正一遍</b> → 存进候选区。
+      抽出来的内容<b>不会直接上线</b>：要过六项抽检并签字，才进生产库。</p>
+    <div class="row" style="align-items:flex-end;gap:10px;flex-wrap:wrap">
+      <label style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#8a7f70">主题（必填）
+        <input id="aiTopic" placeholder="例如：便秘 / 咳嗽有痰 / 胃口差" style="padding:8px 10px;border:1px solid #e6dcc9;border-radius:8px;background:#fffdf8">
+      </label>
+      <label style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#8a7f70">检索词（可空，默认「主题 + 食疗」）
+        <input id="aiQuery" placeholder="例如：便秘 食疗" style="padding:8px 10px;border:1px solid #e6dcc9;border-radius:8px;background:#fffdf8">
+      </label>
     </div>
-    <p class="p-sub" style="margin-top:12px;color:#8a7f70">
-      决赛演示环境关闭了实时抽取按钮（会消耗知乎额度）；流程与代码在 <code>lib/extract.js</code> 与 <code>tools/pipeline.js</code>。
-    </p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" id="btnAi" type="button">开始抽取（约 20 秒）</button>
+      <span class="hint">消耗：1 次搜索 + 1–2 次直答（额度 5000 / 100 每天）</span>
+    </div>
+    <div id="aiMsg" class="msg" style="margin-top:8px"></div>
+    <div id="aiResult"></div>
   </section>
 
   <!-- ============ 手动录入（例外情况） ============ -->
@@ -1663,6 +1669,50 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   setTimeout(bind, 600);
   setTimeout(bind, 1500);
+})();
+</script>
+
+
+<script>
+(function () {
+  function bind() {
+    var btn = document.getElementById("btnAi");
+    if (!btn || btn.__b) return;
+    btn.__b = true;
+    var msg = document.getElementById("aiMsg");
+    var out = document.getElementById("aiResult");
+    btn.addEventListener("click", function () {
+      var topic = (document.getElementById("aiTopic") || {}).value || "";
+      var query = (document.getElementById("aiQuery") || {}).value || "";
+      if (!topic.trim()) { msg.textContent = "请先填主题"; return; }
+      btn.disabled = true;
+      msg.textContent = "正在去知乎检索并抽取…（约 20 秒）";
+      out.innerHTML = "";
+      fetch("/api/ai-extract", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: topic.trim(), query: query.trim() })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        btn.disabled = false;
+        if (!j || !j.ok) {
+          msg.innerHTML = '<span style="color:#96321f">抽取未通过：' + String((j && j.error) || "未知原因") +
+            '</span><br><span style="color:#8a7f70;font-size:12px">内容必须符合我们的结构化格式才会入库，不合格的会被挡在门外。</span>';
+          return;
+        }
+        msg.textContent = "已抽取：" + (j.conditions || []).length + " 个证型，素材 " + (j.material || 0) + " 条";
+        out.innerHTML = (j.conditions || []).map(function (c) {
+          return '<div style="margin:8px 0;font-size:13px"><b>' + String(c.zh || "") + '</b>' +
+            ((c.directions || []).length ? '<div style="color:#6f6558;font-size:12px">' +
+              (c.directions || []).map(function (d) { return "· " + String(d.title || ""); }).join("<br>") + "</div>" : "") + "</div>";
+        }).join("");
+      }).catch(function () {
+        btn.disabled = false;
+        msg.innerHTML = '<span style="color:#96321f">请求失败：网络或额度问题</span>';
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  setTimeout(bind, 700);
+  setTimeout(bind, 1600);
 })();
 </script>
 
