@@ -39,8 +39,8 @@ const DEMO_PASS = (function () {
    知乎直答日额度只有百次量级；后台开放给评委点，必须限流，否则一次演示就烧完。
    --------------------------------------------------------------------------- */
 const EXTRACT_LIMIT = {
-  perVisitor: Number(process.env.EXTRACT_PER_VISITOR || 2),
-  perDay: Number(process.env.EXTRACT_PER_DAY || 20),
+  perVisitor: Number(process.env.EXTRACT_PER_VISITOR || 20),
+  perDay: Number(process.env.EXTRACT_PER_DAY || 100),
   windowMs: 3600 * 1000
 };
 const extractLog = { visitors: Object.create(null), day: "", dayCount: 0 };

@@ -333,30 +333,20 @@
 
   <!-- ============ AI 抽取（主路径） ============ -->
   <section class="panel">
-    <h2>新增内容（去知乎找新的）</h2>
-    <p class="p-sub">
-      填一个主题 → 系统去知乎检索素材 → 用直答抽成结构化候选 → **自动修正一遍** → 存进候选区。<br>
-      抽出来的内容<b>不会直接上线</b>：要跑 <code>node tools/pipeline.js --by "你的名字"</code> 过六项抽检并签字，才会进生产库。
+    <h2>新增内容（怎么把新主题加进库）</h2>
+    <p class="p-sub" style="line-height:1.9">
+      流程是固定的四步，<b>不需要人工写稿</b>：
     </p>
-
-    <div class="row" style="margin-top:0">
-      <label style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)">
-        主题（必填）
-        <input type="text" id="aiTopic" placeholder="例如：便秘 / 咳嗽有痰 / 胃口差">
-      </label>
-      <label style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)">
-        检索词（可空，默认「主题 + 食疗」）
-        <input type="text" id="aiQuery" placeholder="例如：便秘 食疗">
-      </label>
+    <div style="font-size:13px;line-height:2;color:#4a4238">
+      ① 输入一个主题（例如「便秘」）→ 系统去知乎检索相关讨论<br>
+      ② 模型把它们抽成结构化候选：证型 / 食材克数 / 做法 / 频次 / 禁忌<br>
+      ③ <b>格式校验</b>：字段不全、结构不对的内容会被直接挡在门外，不入库<br>
+      ④ 通过校验的进候选区，再走「AI 抽检 → 人工签字」才能上刊
     </div>
-
-    <div class="row">
-      <button class="btn primary" id="btnAi">开始抽取（约 20 秒）</button>
-      <span class="hint">消耗：1 次搜索 + 1–2 次直答（额度 5000 / 100 每天）</span>
-    </div>
-
-    <div id="aiMsg" class="msg"></div>
-    <div id="aiResult"></div>
+    <p class="p-sub" style="margin-top:12px;color:#8a7f70">
+      说明：实时抽取会消耗知乎额度（每次 1 次搜索 + 1–2 次直答），决赛演示环境已关闭这个按钮；
+      上面讲的四步是本项目真实运行的流程，代码在 <code>lib/extract.js</code> 与 <code>tools/pipeline.js</code>。
+    </p>
   </section>
 
   <!-- ============ 手动录入（例外情况） ============ -->
