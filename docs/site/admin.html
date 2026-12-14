@@ -1467,149 +1467,26 @@
     if (badge) {
       var _srcs = (live.sources || []).filter(function (x) { return x.state !== "no-url" && x.state !== "missing"; });
             var okN = _srcs.filter(function (x) { return x.state === "ok" || x.state === "reachable"; }).length;
-      badge.textContent = "可核验 " + okN + " / 失效 " + live.dead;
+      badge.textContent = live.dead > 0 ? ("有 " + live.dead + " 条来源失效") : (_srcs.length ? ("来源没问题（" + okN + " 条还在）") : "没有外部来源");
       badge.className = "rv-badge " + (live.dead > 0 ? "fail" : (live.alive > 0 ? "pass" : "warn"));
     }
     var det = card.querySelector(".live-detail");
     if (det) {
       det.style.display = "block";
-      det.innerHTML = (live.sources || []).filter(function (s) {
-        /* __skipNoLink 团队资料本来就没链接，不显示也不计入 */
-        return s.state !== "no-url" && s.state !== "missing" && !/无链接/.test(String(s.note || ""));
-      }).map(function (s) {
-        return '<div style="margin:2px 0">' +
-          '<b>' + esc(STATE_CN[s.state] || s.state) + "</b> · " + esc(String(s.title).slice(0, 28)) +
-          (s.note ? ' <span style="color:#8a7f70">' + esc(String(s.note || "").slice(0, 40)) + "</span>" : "") +
-          "</div>";
-      }).join("") || "<div>没有来源</div>";
+      det.innerHTML = (function () {
+        var srcs = (live.sources || []).filter(function (s) {
+          return s.state !== "no-url" && s.state !== "missing" && !/无链接/.test(String(s.note || ""));
+        });
+        var ok = srcs.filter(function (s) { return s.state === "ok" || s.state === "reachable"; }).length;
+        var dead = srcs.filter(function (s) { return s.state === "dead"; }).length;
+        var unk = srcs.length - ok - dead;
+        if (!srcs.length) return "";
+        var bad = dead > 0;
+        return '<div style="color:' + (bad ? "#96321f" : "#3d6b57") + ';font-weight:600">' +
+          (bad ? ("⚠ " + dead + " 条来源已失效") : ("✓ 来源没问题，都还能打开")) + "</div>" +
+          (unk ? '<div style="color:#8a7f70;margin-top:2px">另有 ' + unk + " 条无法用接口核验（专栏/团队资料）</div>" : "");
+      })();
     }
-  }
-})();
-</script>
-
-
-<script>
-(function () {
-  "use strict";
-  var done = false;
-  function $(s) { return document.querySelector(s); }
-  function set(i, v) { var n = document.getElementById("pn" + i); if (n) n.textContent = v; }
-
-  function load() {
-    /* 可重复调用：每次进来都重新取一遍数字，避免显示过期 */
-    var d = fetch("/api/audit/detail").then(function (r) { return r.json(); }).catch(function () { return null; });
-    var q = fetch("/api/review/queue").then(function (r) { return r.json(); }).catch(function () { return null; });
-    Promise.all([d, q]).then(function (arr) {
-      var detail = arr[0], queue = arr[1];
-      var counts = (detail && detail.counts) || {};
-      var items = (detail && detail.items) || [];
-      var pending = (queue && queue.counts && queue.counts.pending != null)
-        ? queue.counts.pending
-        : ((queue && queue.items) ? queue.items.length : 0);
-      var decided = (queue && queue.counts && queue.counts.decided != null) ? queue.counts.decided : 0;
-
-      set(0, (window.__ZW_IMPORTS__ != null ? window.__ZW_IMPORTS__ : ((queue && (queue.items || []).length) || "—")));
-      set(1, counts.total || items.length || "—");
-      var okN = 0, reviewN = 0, failN = 0;
-      items.forEach(function (it) {
-        var a = it.ai && it.ai.verdict;
-        if (a === "pass") okN++; else if (a === "fail") failN++; else reviewN++;
-      });
-      var sampled = (queue && (queue.items || []).filter(function (x) { return String(x.qid || "").indexOf("ai-") === 0; }).length) || 0;
-      set(2, sampled + " / " + items.length);
-      set(3, decided + (pending ? " 已审（另有 " + pending + " 待审）" : " 已审"));
-      set(4, counts.published || "—");
-
-      var note = document.getElementById("pipeNote");
-      if (note) {
-        note.innerHTML =
-          "AI 判定：<b style='color:#3d6b57'>通过 " + okN + "</b> · " +
-          "<b style='color:#a97a22'>待看 " + reviewN + "</b> · " +
-          "<b style='color:#96321f'>不通过 " + failN + "</b>（合计 " + items.length + "）" +
-          " ｜ 字典 <b>" + (counts.total || items.length) + "</b> 条，已上刊 <b>" + (counts.published || 0) + "</b> 条" +
-          "，还有 <b>" + Math.max(0, (counts.total || 0) - (counts.published || 0)) + "</b> 条待上刊" +
-          (counts.repaired ? "，本轮累计返修 " + counts.repaired + " 条" : "") + "。";
-      }
-    });
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll(".pipe-st"), function (el) {
-    el.addEventListener("click", function () {
-      var tab = el.getAttribute("data-go");
-      var btn = document.querySelector('.tab[data-tab="' + tab + '"]');
-      if (btn) btn.click();
-    });
-  });
-  window.zwRefreshPipeline = load;
-  /* 每 3 秒自动刷新一次数字：抽检/送审/通过后不用手动刷新页面 */
-  setInterval(function () { if (!document.hidden) load(); }, 3000);
-  setTimeout(load, 700);
-  document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".tab")) setTimeout(load, 100);
-  });
-})();
-</script>
-
-<p style="max-width:1080px;margin:18px auto 40px;padding:0 20px;font-size:12px;color:#8a7f70">对外数据页：<a href="./data.html" style="color:#b03e27">知味的数据库长什么样 →</a></p>
-
-<!-- 上次抽检结果（现场不用等模型） -->
-<script>
-(function () {
-  function boot() {
-    fetch("/api/audit/detail").then(function (r) { return r.json(); }).then(function (d) {
-      var lr = d && d.last_run;
-      if (!lr) return;
-      var box = document.createElement("div");
-      box.style.cssText = "max-width:1080px;margin:12px auto 0;padding:9px 14px;border-radius:9px;background:#f3f8f4;color:#2f5445;font-size:12.5px";
-      box.innerHTML = "上次抽检 <b>" + lr.run_at + "</b> · 抽 " + lr.count + " 条 → 通过 " + lr.pass +
-        " / 待改 " + lr.review + " / 应删 " + lr.fail + "，自动返修 " + lr.repaired + " 条" +
-        '<span style="color:#8a7f70">（现场可直接用这个结果讲，不必等模型）</span>';
-      var main = document.querySelector("main") || document.body;
-      main.insertBefore(box, main.firstChild);
-    }).catch(function () { });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else setTimeout(boot, 600);
-})();
-</script>
-
-
-
-
-
-<script>
-(function () {
-  "use strict";
-  var TITLES = {};
-  function get(u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return null; }); }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function verdict(v) { return ({ approve: "通过", reject: "驳回", undo: "撤销" })[v] || String(v || ""); }
-  function shortTime(t) {
-    var s = String(t || ""), m = s.match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-    return m ? (m[2] + "-" + m[3] + " " + m[4] + ":" + m[5]) : s.slice(0, 16);
-  }
-  function title(id) { return TITLES[String(id).replace(/^[a-z]+-/, "")] || String(id).replace(/^[a-z]+-/, ""); }
-
-  function load() {
-    var box = document.getElementById("rvAudit");
-    if (!box) return;
-    Promise.all([get("/api/audit/detail"), get("/api/review/audit")]).then(function (arr) {
-      var d = arr[0], a = arr[1];
-      (d && d.items || []).forEach(function (x) { TITLES[x.id] = x.title; });
-      var items = (a && a.items) || [];
-      if (!items.length) { box.innerHTML = '<span class="empty">还没有裁决记录</span>'; return; }
-      box.innerHTML = items.slice(0, 30).map(function (x) {
-        var isUndo = x.decision === "undo";
-        return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dotted #eadfd0">' +
-          '<span style="flex:1;font-size:12.5px">' + esc(title(x.qid || "")) + "</span>" +
-          '<span style="font-size:12px;color:' + (isUndo ? "#8a7f70" : (x.decision === "approve" ? "#3d6b57" : "#96321f")) + '">' +
-          esc(verdict(x.decision)) + "</span>" +
-          '<span style="font-size:11.5px;color:#8a7f70">' + esc(x.by || "") + " · " + esc(shortTime(x.at)) + "</span>" +
-          (isUndo ? "" :
-            '<button type="button" data-undo="' + esc(x.qid || "") + '" style="font-size:11px;padding:2px 8px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:6px;cursor:pointer">撤销</button>') +
-          "</div>";
-      }).join("");
-    });
   }
 
   document.addEventListener("click", function (e) {
