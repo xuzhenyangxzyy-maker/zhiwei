@@ -1227,6 +1227,7 @@
     /* 画卡片 */
     /* 文字卡：不依赖 canvas，一定显示 */
     try { renderTextCard(dir); } catch (e) { }
+    try { fillCardQr(link); } catch (e) { }
 
     var cv = document.getElementById("zwShareCv");
     try {
