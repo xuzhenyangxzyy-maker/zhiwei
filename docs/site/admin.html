@@ -1593,5 +1593,33 @@
 })();
 </script>
 
+
+<!-- 数据流水线：数字刷新（自包含，不依赖其他脚本） -->
+<script>
+(function () {
+  function set(i, v) { var n = document.getElementById("pn" + i); if (n) n.textContent = v; }
+  function load() {
+    fetch("/api/audit/detail").then(function (r) { return r.json(); }).then(function (d) {
+      var c = (d && d.counts) || {};
+      var items = (d && d.items) || [];
+      if (c.total) set(1, c.total);
+      set(2, items.filter(function (x) { return x.published; }).length + " / " + (c.total || items.length));
+      if (c.published) set(4, c.published);
+      fetch("/api/review/queue").then(function (r) { return r.json(); }).then(function (q) {
+        var cc = (q && q.counts) || {};
+        set(3, (cc.decided != null ? cc.decided : 0) + (cc.pending ? " 已审（另有 " + cc.pending + " 待审）" : " 已审"));
+      }).catch(function () { });
+      fetch("/api/imports").then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.items) set(0, j.items.length);
+      }).catch(function () { });
+    }).catch(function () { });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
+  setTimeout(load, 700);
+  setTimeout(load, 1800);
+  setInterval(function () { if (!document.hidden) load(); }, 4000);
+})();
+</script>
+
 </body>
 </html>
