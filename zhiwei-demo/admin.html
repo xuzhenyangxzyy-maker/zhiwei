@@ -1392,7 +1392,7 @@
     if (hint) hint.textContent = "";
     var seed = "s" + Date.now();
 
-    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed, fast: true }) })
+    fetch("/api/audit/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: n, seed: seed }) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) { say((res && res.error) || "抽检失败", "bad"); btn.disabled = false; return; }
@@ -1440,21 +1440,26 @@
   });
 
   function render(items) {
-    out.innerHTML = '<div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0">' +
-      '<span class="pill">规则抽检</span><span class="pill">AI 复核</span><span class="pill">来源实测</span>' +
-      "</div>" + items.map(function (it, i) {
-      var r = it.rule && it.rule.verdict, a = it.ai && it.ai.verdict;
-      var rc = r === "pass" ? "pass" : (r === "fail" ? "fail" : "warn");
-      var ac = a === "pass" ? "pass" : (a === "fail" ? "fail" : "warn");
-      return '<div class="rv-item" id="sm-' + esc(it.id) + '" style="cursor:default">' +
-        '<div class="t">' + (i + 1) + ". " + esc(it.title) + "</div>" +
-        '<div class="m">' +
-        '<span class="rv-badge ' + rc + '">规则 ' + esc(VERDICT_CN[r] || r || "—") + "</span>" +
-        '<span class="rv-badge ' + ac + '">AI ' + esc(VERDICT_CN[a] || a || "—") + "</span>" +
-        '<span class="rv-badge" data-live="' + esc(it.id) + '">来源核验中…</span>' +
-        (it.ai && it.ai.summary ? '<span class="rv-badge">' + esc(String(it.ai.summary).slice(0, 26)) + "…</span>" : "") +
-        "</div>" +
-        '<div class="live-detail" style="display:none;margin-top:8px;font-size:12px;color:#6f6558"></div>' +
+    out.innerHTML = items.map(function (it, i) {
+      var r = (it.rule && it.rule.verdict) || "review";
+      var a = (it.ai && it.ai.verdict) || "review";
+      var bad = (r === "fail" || a === "fail");
+      var warn = (r === "review" || a === "review");
+      var pass = !bad && !warn;
+      var why = [];
+      if (r === "fail" || a === "fail") {
+        why = (it.rule && it.rule.fails || []).concat(it.ai && it.ai.issues || []).slice(0, 2);
+      } else if (warn) {
+        why = (it.rule && it.rule.fails || []).slice(0, 1);
+        if (!why.length && it.ai && it.ai.summary) why = [it.ai.summary];
+      }
+      var color = bad ? "#96321f" : (pass ? "#3d6b57" : "#a97a22");
+      var head = pass ? "✓ 通过" : (bad ? "✗ 有问题 · 已送至人工检查" : "⚠ 需人工看一下 · 已送至人工检查");
+      return '<div class="rv-item" id="sm-' + esc(it.id) + '" style="cursor:default;padding:10px 0;border-bottom:1px dotted #eadfd0">' +
+        '<div style="font-size:13.5px;font-weight:600">' + (i + 1) + ". " + esc(it.title) + "</div>" +
+        '<div style="margin-top:4px;font-size:12.5px;color:' + color + ';font-weight:600">' + head + "</div>" +
+        (why.length ? '<div style="margin-top:3px;font-size:12px;color:#6f6558">' +
+          why.map(function (t) { return "· " + esc(String(t).slice(0, 60)); }).join("<br>") + "</div>" : "") +
         "</div>";
     }).join("");
   }
