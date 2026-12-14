@@ -1213,10 +1213,9 @@
         '<div class="zw-share-bd">' +
           '<div class="zw-share-left"><div class="zw-card" id="zwCardText"></div><canvas id="zwShareCv" style="display:none"></canvas></div>' +
           '<div class="zw-share-right">' +
-            '<button type="button" class="zw-act primary" data-act="native">' + (zh_ ? "分享到…" : "Share…") + "</button>" +
-            '<button type="button" class="zw-act primary" data-act="shareimg">' + (zh_ ? "分享方子图片" : "Share card") + "</button>" +
-            '<button type="button" class="zw-act" data-act="save">' + (zh_ ? "保存图片" : "Save image") + "</button>" +
-            '<button type="button" class="zw-act" data-act="copy">' + (zh_ ? "复制链接" : "Copy link") + "</button>" +
+            '<div class="zw-link-box"><input id="zwLink" type="text" readonly value="' + esc(link) + '"><button type="button" data-act="copy">复制</button></div>' +
+            '<button type="button" class="zw-act primary" data-act="copy">' + (zh_ ? "复制链接，发给朋友" : "Copy link") + "</button>" +
+            '<button type="button" class="zw-act" data-act="poster">' + (zh_ ? "生成专属方子海报" : "Make poster") + "</button>" +
             
         "</div>" +
       "</div>";
@@ -1274,6 +1273,7 @@
       var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
       if (!act) return;
       if (act === "shareimg") { shareCardImage(dir, link); }
+      if (act === "poster") { saveCardPng(dir); }
       if (act === "save") { saveCardPng(dir); }
       if (act === "copy") { copyText(link); }
       if (act === "native") {

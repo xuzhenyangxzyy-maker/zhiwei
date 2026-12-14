@@ -1118,3 +1118,15 @@ textarea#query:focus {
 .zw-card-qr { flex: 0 0 auto; text-align: center; }
 .zw-card-qr svg { display: block; }
 .zw-card-qr-t { font-size: 9.5px; color: #8a7f70; margin-top: 3px; white-space: nowrap; }
+
+/* 人群提示 */
+.crowd-line { margin: 8px 0 2px; font-size: 11.5px; color: #8a4a2f; background: #fdf3ec;
+  border-left: 3px solid #b5673f; border-radius: 0 6px 6px 0; padding: 6px 10px; line-height: 1.55; }
+@media (max-width: 560px) { .crowd-line { font-size: 11px; padding: 5px 8px; } }
+
+/* 分享页：链接框 */
+.zw-link-box { display: flex; gap: 6px; margin: 4px 0 10px; }
+.zw-link-box input { flex: 1; min-width: 0; padding: 9px 11px; font-size: 11.5px; color: #6f6558;
+  border: 1px solid #e6dcc9; border-radius: 9px; background: #fffdf8; }
+.zw-link-box button { flex: 0 0 auto; padding: 9px 14px; font-size: 12px; border: 1px solid #d8cbb6;
+  background: #fffdf8; border-radius: 9px; cursor: pointer; }
