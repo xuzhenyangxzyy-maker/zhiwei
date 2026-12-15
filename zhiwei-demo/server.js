@@ -525,7 +525,7 @@ async function apiAuditRun(payload) {
 
     /* ③ 判不过 → 自动返修一版 */
     const bad = (rec.rule && rec.rule.verdict === "fail") || (rec.ai && rec.ai.verdict === "fail");
-    if (bad && !payload.fast) {
+    if (bad) {   /* 抽检就顺手让 AI 改一版（不再跳过） */
       try {
         const rp = "你是食疗内容编辑。按下面的审核意见修改这条方案，只输出 JSON：" +
           "{\"why\":\"改后的为什么吃\",\"cautions\":[\"注意1\"],\"steps\":[\"步骤1\"]}。不要增加疗效承诺。" +
