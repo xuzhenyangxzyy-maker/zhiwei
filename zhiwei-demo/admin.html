@@ -224,7 +224,14 @@
   .pipe-s{font-size:11px;color:var(--muted,#8a7f70);line-height:1.5;margin-top:2px}
   @media(max-width:900px){#pipeBar{grid-template-columns:repeat(2,1fr)!important}}
 </style>
-<style>.audit-fold{margin:10px 0}.audit-fold>summary{cursor:pointer;font-size:13px;color:#8a7f70;padding:8px 0}.audit-fold>summary:hover{color:#b03e27}</style><style>.eng-clip [data-eng-row]:nth-child(n+11){display:none !important}</style></head>
+<style>.audit-fold{margin:10px 0}.audit-fold>summary{cursor:pointer;font-size:13px;color:#8a7f70;padding:8px 0}.audit-fold>summary:hover{color:#b03e27}</style><style>.eng-clip [data-eng-row]:nth-child(n+11){display:none !important}</style><style>
+  /* 筛选按钮：选中时变成朱红底白字，一眼看出点的是哪个 */
+  .chip { padding:6px 14px; border:1px solid #e6dcc9; background:#fffdf8; border-radius:8px;
+          cursor:pointer; font-size:12.5px; color:#6f6558; font-family:inherit; transition:all .15s; }
+  .chip:hover { border-color:#d3bfa9; color:#96321f; }
+  .chip.on { background:#96321f; border-color:#96321f; color:#fff; font-weight:600; }
+</style>
+</head>
 <body>
 <div class="zw-topbar">
   <div class="zw-tb-left"><span class="zw-tb-seal">味</span><span class="zw-tb-title">知味 · 内容后台</span></div>
