@@ -1460,6 +1460,10 @@ function apiReviewQueue() {
       else if ((x.plan.repair && x.plan.repair.before) || (!plan.repair && x.plan.repair)) {
         plan = Object.assign({}, plan, x.plan);
       }
+      /* 抽检时 AI 给出的问题清单优先，避免「改一版」前后问题数跳变 */
+      else if (x.plan.ai && (x.plan.ai.issues || []).length && (!plan.ai || !(plan.ai.issues || []).length)) {
+        plan = Object.assign({}, plan, { ai: x.plan.ai });
+      }
     }
     if (!plan) plan = x.plan || null;
     return {
