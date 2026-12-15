@@ -1668,10 +1668,16 @@
   function withQrVisible(node, fn) {
     var qr = document.getElementById("zwCardQr");
     if (qr) qr.style.display = "block";
+    /* 截图时固定卡片宽度 340px：手机上弹窗是被压缩的窄栏，不固定会导出成细长条 */
+    var oldW = node.style.width, oldMax = node.style.maxWidth, oldMin = node.style.minWidth;
+    node.style.width = "340px";
+    node.style.maxWidth = "340px";
+    node.style.minWidth = "340px";
+    function restore() { node.style.width = oldW; node.style.maxWidth = oldMax; node.style.minWidth = oldMin; }
     return Promise.resolve()
       .then(fn)
-      .then(function (r) { if (qr) qr.style.display = ""; return r; })
-      .catch(function (e) { if (qr) qr.style.display = ""; throw e; });
+      .then(function (r) { if (qr) qr.style.display = ""; restore(); return r; })
+      .catch(function (e) { if (qr) qr.style.display = ""; restore(); throw e; });
   }
 
   function saveCardPng(dir) {
