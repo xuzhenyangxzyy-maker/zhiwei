@@ -974,7 +974,8 @@ function apiSocialStats() {
       rule: p && p.rule ? p.rule.verdict : null,
       ai: p && p.ai ? p.ai.verdict : null,
       repaired: p ? !!p.repair : false,
-      needReview: !p ? false : (!p.published ||
+      /* 只有已上刊的才可能被用户看到/互动；该复核 = 有人用 且 AI或规则判了不通过 */
+      needReview: !p ? false : (
         (p.ai && p.ai.verdict === "fail") ||
         (p.rule && p.rule.verdict === "fail"))
     });

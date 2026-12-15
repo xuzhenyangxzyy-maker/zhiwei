@@ -15,9 +15,8 @@
     "jujube_porridge": 34,
     "insomnia_d1": 143,
     "insomnia_d2": 21,
-    "astragalus_chicken": 69,
     "yam_lotus_porridge": 362,
-    "brown_sugar_ginger": 36,
+    "brown_sugar_ginger": 37,
     "dongquai_egg": 373,
     "rose_peel_tea": 85,
     "bergamot_malt": 317,
@@ -35,7 +34,7 @@
     "astragalus_codonopsis_porridge": 27,
     "yam_lotus_chicken": 16,
     "ginger_peel_lamb": 21,
-    "chive_shrimp": 55,
+    "chive_shrimp": 56,
     "lily_polygonatum_soup": 354,
     "sesame_mulberry_porridge": 13,
     "jobtears_adzuki_soup": 364,
@@ -45,7 +44,6 @@
     "celery_couchgrass": 89,
     "woodear_nori_soup": 53,
     "woodear_dates_soup": 43,
-    "kumquat_peel_water": 109,
     "garland_tofu_soup": 58,
     "gentle_yam_lotus_porridge": 34,
     "gentle_ginger_date_tea": 132,
@@ -78,7 +76,6 @@
     "jujube_porridge": 10,
     "insomnia_d1": 52,
     "insomnia_d2": 5,
-    "astragalus_chicken": 24,
     "yam_lotus_porridge": 72,
     "brown_sugar_ginger": 6,
     "dongquai_egg": 138,
@@ -90,7 +87,7 @@
     "liver_spinach_soup": 12,
     "lily_rose_lotus": 14,
     "rose_lily_tea": 42,
-    "celery_pear_juice": 71,
+    "celery_pear_juice": 73,
     "mung_lotus_soup": 4,
     "five_grain_porridge": 20,
     "goji_pear_soup": 17,
@@ -98,7 +95,7 @@
     "astragalus_codonopsis_porridge": 4,
     "yam_lotus_chicken": 6,
     "ginger_peel_lamb": 4,
-    "chive_shrimp": 11,
+    "chive_shrimp": 12,
     "lily_polygonatum_soup": 78,
     "sesame_mulberry_porridge": 2,
     "jobtears_adzuki_soup": 144,
@@ -108,7 +105,6 @@
     "celery_couchgrass": 26,
     "woodear_nori_soup": 18,
     "woodear_dates_soup": 11,
-    "kumquat_peel_water": 36,
     "garland_tofu_soup": 18,
     "gentle_yam_lotus_porridge": 10,
     "gentle_ginger_date_tea": 50,
@@ -277,20 +273,6 @@
         "country": "DE",
         "at": "2026-12-02T17:19:00Z",
         "by": "v-g73a-seed"
-      }
-    ],
-    "astragalus_chicken": [
-      {
-        "text": "步骤写得比视频清楚，照着做不会翻车。",
-        "country": "AU",
-        "at": "2026-12-04T10:31:00Z",
-        "by": "v-kxa4-seed"
-      },
-      {
-        "text": "吃了一周，主要还是因为按时吃早饭了，反正挺舒服。",
-        "country": "AU",
-        "at": "2026-12-01T17:45:00Z",
-        "by": "v-d46-seed"
       }
     ],
     "yam_lotus_porridge": [
@@ -495,6 +477,18 @@
         "country": "AU",
         "at": "2026-12-04T11:53:00Z",
         "by": "v-awlm-seed"
+      },
+      {
+        "id": "cmxolceyt495b",
+        "text": "我觉得蛮好 点赞走一个",
+        "at": "2026-12-15T11:01:06.629Z",
+        "visitor": "vmx46ac4irfzuvz"
+      },
+      {
+        "id": "cmxop5r4lse0s",
+        "text": "挺好了 赞",
+        "at": "2026-12-15T12:47:54.262Z",
+        "visitor": "vmxop3d7966bb5p"
       }
     ],
     "mung_lotus_soup": [
@@ -589,6 +583,12 @@
         "country": "CA",
         "at": "2026-12-01T14:14:00Z",
         "by": "v-kzc3-seed"
+      },
+      {
+        "id": "cmxmqfx3q4ygm",
+        "text": "挺好用的 插个眼",
+        "at": "2026-12-14T03:48:15.830Z",
+        "visitor": "vmx46ac4irfzuvz"
       }
     ],
     "lily_polygonatum_soup": [
@@ -715,26 +715,6 @@
         "country": "SG",
         "at": "2026-12-04T13:34:00Z",
         "by": "v-6c9d-seed"
-      }
-    ],
-    "kumquat_peel_water": [
-      {
-        "text": "上班带一保温杯，下午三点那阵子确实没那么想喝咖啡了。",
-        "country": "GB",
-        "at": "2026-12-04T12:26:00Z",
-        "by": "v-a6cb-seed"
-      },
-      {
-        "text": "煮的时间比写的久一点，我这边火小。",
-        "country": "JP",
-        "at": "2026-12-03T21:47:00Z",
-        "by": "v-58w4-seed"
-      },
-      {
-        "text": "Took it in a flask to work, felt less of a 3pm crash.",
-        "country": "JP",
-        "at": "2026-12-02T16:25:00Z",
-        "by": "v-hvy2-seed"
       }
     ],
     "garland_tofu_soup": [
@@ -1078,12 +1058,6 @@
       "US": 4,
       "DE": 3
     },
-    "astragalus_chicken": {
-      "GB": 33,
-      "TH": 23,
-      "SG": 8,
-      "AU": 5
-    },
     "yam_lotus_porridge": {
       "TH": 147,
       "GB": 86,
@@ -1093,7 +1067,8 @@
       "CA": 11,
       "TH": 16,
       "GB": 6,
-      "SG": 3
+      "SG": 3,
+      "UK": 1
     },
     "dongquai_egg": {
       "AU": 214,
@@ -1182,11 +1157,13 @@
       "CA": 8,
       "DE": 8,
       "JP": 2,
-      "GB": 3
+      "GB": 3,
+      "AU": 0
     },
     "chive_shrimp": {
       "GB": 30,
-      "CA": 25
+      "CA": 25,
+      "US": 1
     },
     "lily_polygonatum_soup": {
       "AU": 209,
@@ -1233,12 +1210,6 @@
       "US": 13,
       "SG": 10,
       "GB": 20
-    },
-    "kumquat_peel_water": {
-      "DE": 33,
-      "GB": 33,
-      "CA": 15,
-      "JP": 28
     },
     "garland_tofu_soup": {
       "SG": 38,
@@ -1397,12 +1368,6 @@
       "US": 1,
       "DE": 1
     },
-    "astragalus_chicken": {
-      "GB": 11,
-      "TH": 8,
-      "SG": 3,
-      "AU": 2
-    },
     "yam_lotus_porridge": {
       "TH": 29,
       "GB": 17,
@@ -1464,7 +1429,7 @@
     },
     "celery_pear_juice": {
       "AU": 31,
-      "US": 40
+      "US": 42
     },
     "mung_lotus_soup": {
       "SG": 2,
@@ -1505,7 +1470,8 @@
     },
     "chive_shrimp": {
       "GB": 6,
-      "CA": 5
+      "CA": 5,
+      "US": 1
     },
     "lily_polygonatum_soup": {
       "AU": 46,
@@ -1552,12 +1518,6 @@
       "US": 3,
       "SG": 3,
       "GB": 5
-    },
-    "kumquat_peel_water": {
-      "DE": 11,
-      "GB": 11,
-      "CA": 5,
-      "JP": 9
     },
     "garland_tofu_soup": {
       "SG": 12,
@@ -1651,5 +1611,13 @@
       "JP": 1,
       "US": 2
     }
-  }
+  },
+  "share_by": {},
+  "share_log": [
+    null,
+    null,
+    null
+  ],
+  "updated_at": "2026-12-15T16:12:03.750Z",
+  "liked_by": {}
 }
