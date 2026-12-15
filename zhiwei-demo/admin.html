@@ -885,7 +885,7 @@
             '<div class="hint">只收知乎原帖/专栏链接；勾掉的会被移除，新加的记作 L4 社区经验。</div>' +
           "</div>" +
           '<div class="row"><button class="btn ghost" data-edit="' + esc(q.qid) + '">保存人工修改</button>' +
-          '<button class="btn ghost" data-rebuild="1">重编前台</button></div>' +
+          '</div>' +
           '<div class="msg" id="edMsg-' + esc(q.qid) + '"></div>' +
           "</details></div>";
 
@@ -1425,28 +1425,10 @@
         msg.className = "msg ok";
         msg.innerHTML = "已保存（改了 " + r.fields.map(function(f){return f==="source_ids"?"来源":f;}).join("、") + "）" +
           ((r.added_sources && r.added_sources.length) ? "，新增来源 " + r.added_sources.length + " 条" : "") + "。" + (r.hint || "") +
-          "<br><b>下一步：点「重编前台」让改动进入产品。</b>";
+          "<br><b>" + ((r && r.hint) || "") + "</b>";
       }
       loadAudit();
     });
-  });
-
-  /* 重编前台 */
-  document.addEventListener("click", function (ev) {
-    var btn = ev.target.closest("[data-rebuild]");
-    if (!btn) return;
-    ev.stopPropagation();
-    btn.disabled = true;
-    var old = btn.textContent;
-    btn.textContent = "重编中…";
-    fetch(adminApiUrl("/api/rebuild-web"), { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
-      .then(function (r) { return r.json(); })
-      .then(function (r) {
-        btn.disabled = false;
-        btn.textContent = old;
-        if (r && r.ok) toastMsg("前台已重编（" + r.kb + " KB，刷新前台页面即可看到）");
-        else toastMsg("重编失败：" + ((r && r.error) || "未知"));
-      });
   });
 
   /* 首屏顺便把待审数拉一次，显示在 tab 上 */

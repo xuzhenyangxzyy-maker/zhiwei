@@ -1187,14 +1187,20 @@ function apiReviewEdit(payload) {
 
   appendAudit({ job: "human-edit", plan: planId, by, note: note || "人工修改", fields: Object.keys(patch), applied });
 
+  /* 人工修改保存后自动重编前台（不再需要手动点「重编前台」） */
+  let built = null;
+  if (applied.indexOf("production") !== -1) {
+    try { built = apiRebuildWeb(); } catch (e) { }
+  }
   return {
     ok: true,
     applied,
     fields: Object.keys(patch),
     added_sources: addedSources.map((x) => ({ id: x.id, title: x.title_zh, url: x.url })),
+    rebuilt: built ? !!built.ok : false,
     hint: applied.indexOf("production") !== -1
-      ? "已写入生产库；点「重编前台」后产品里立刻生效"
-      : "已写入候选区；这条还没发布，跑 pipeline 时生效"
+      ? (built && built.ok ? "已写入生产库并重编前台，产品里已生效" : "已写入生产库；重编前台失败，请稍后重试")
+      : "已写入候选区；这条还没发布，通过后才会生效"
   };
 }
 
