@@ -782,9 +782,11 @@ async function apiAiFix(payload) {
       }
     }
   } catch (e) { }
-  const before = {
-    why: p.why || p.whyFull || "", cautions: p.cautions || [], steps: p.steps || [], freq: p.freq || ""
-  };
+  /* 原文固定为最初的版本：已经改过的话沿用上次存下的 before */
+  const _pb = (p.repair && p.repair.before) ? p.repair.before : null;
+  const before = _pb ? {
+    why: _pb.why || "", cautions: _pb.cautions || [], steps: _pb.steps || [], freq: _pb.freq || ""
+  } : { why: p.why || p.whyFull || "", cautions: p.cautions || [], steps: p.steps || [], freq: p.freq || "" };
   if (!before.why && !before.steps.length) return { ok: false, error: "这条没有可改的正文" };
 
   const llm = require(path.join(REPO, "lib", "llm.js"));
