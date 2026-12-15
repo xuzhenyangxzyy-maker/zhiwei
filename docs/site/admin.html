@@ -758,10 +758,11 @@
           function quoteFor(text) {
             var keys = ["根治","治愈","疗效","治疗","秘方","包治","无副作用","绝对","排毒","见效","停药","代替","不用去","神效","立竿见影","婴儿","孕妇","白酒"];
             for (var i = 0; i < keys.length; i++) { if (String(text).indexOf(keys[i]) >= 0) return keys[i]; }
-            var m = String(srcText).match(/[^。；;]{0,18}/);
-            return m ? m[0] : "";
+            return "";
           }
-          var iss = (p.ai.issues || []).map(function (it) {
+          var _issAll = (p.ai.issues || []);
+          var _issMore = Math.max(0, _issAll.length - 4);
+          var iss = _issAll.slice(0, 4).map(function (it) {
             var isObj = it && typeof it === "object";
             var text = isObj ? String(it.detail || it.text || "") : String(it || "");
             var label = isObj ? ({ compliance: "可能越界", duplicate: "重复", safety: "禁忌不全", credibility: "太空泛", cite: "来源对不上" }[it.type] || it.type || "问题") : "问题";
@@ -774,7 +775,7 @@
               (q ? '<div style="margin-top:3px;color:#8a4a2f;font-size:11.5px">原文触发点：「' + esc(q) + '」</div>' : "") +
               (srcTxt ? '<div style="margin-top:3px;color:#8a4a2f;font-size:11.5px">' + esc(srcTxt) + "</div>" : "") +
               (isObj && it.fix ? '<div class="fx" style="margin-top:2px">→ 建议：' + esc(it.fix) + "</div>" : "") + "</li>";
-          }).join("");
+          }).join("") + (_issMore ? '<li style="color:#8a7f70;margin:6px 0">… 还有 ' + _issMore + ' 条问题（已存档，未全部展开）</li>' : "");
           /* AI 没提问题时，用规则抽检的"需注意项"顶上，别让人不知道为啥被送来 */
           if (!iss && p.ai && p.ai.summary) {
             iss = '<li style="margin:8px 0"><b>AI 判断</b>：' + esc(p.ai.summary) +
