@@ -712,7 +712,9 @@
 
       var shownInline = {};   /* 同一个 qid 只允许展开一次（防数据里 qid 重复时两条一起展开） */
       $("#rvList").innerHTML = RV.items.map(function (q) {
-        var on = RV.sel === q.qid && !shownInline[q.qid];
+        var _pending = "";
+        try { _pending = sessionStorage.getItem("zwOpenQ") || ""; } catch (e) { }
+        var on = (RV.sel === q.qid || _pending === q.qid) && !shownInline[q.qid];
         if (on) shownInline[q.qid] = true;
         var head = '<div class="rv-item' + (on ? " on" : "") + '" data-qid="' + esc(q.qid) + '">' +
           '<div class="t">' + esc(q.title) + "</div>" +
@@ -1767,5 +1769,26 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   setTimeout(bind, 800);
 })();
-</script></body>
+</script>
+<!-- 从「让 AI 改一版」回来时，自动切到人工检查并展开那一条 -->
+<script>
+(function () {
+  function go() {
+    var q = "";
+    try { q = sessionStorage.getItem("zwOpenQ") || ""; } catch (e) { }
+    if (!q) return;
+    var tb = document.querySelector('.tab[data-tab="review"]');
+    if (tb && !tb.classList.contains("on")) tb.click();
+    setTimeout(function () {
+      var el = document.querySelector('.rv-item[data-qid="' + q + '"]');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" });
+    }, 800);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  setTimeout(go, 600);
+  setTimeout(go, 1600);
+})();
+</script>
+
+</body>
 </html>
