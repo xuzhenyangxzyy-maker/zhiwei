@@ -822,8 +822,8 @@
           blocks.push(html + box + "</div>");
         })();
 
-        /* ④ 人工修改：不同意 AI 的改法就自己改 */
-        blocks.push('<div class="blk"><h5>④ 不同意 AI 的改法？自己改</h5>' +
+        /* ④ 人工修改：接在 ③ 同一张卡片里（不再单独开一块） */
+        blocks[blocks.length - 1] += '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #eadfd0"><h5 style="margin:0 0 6px">自己改（不同意 AI 的改法？）</h5>' +
           '<details><summary>展开编辑（保存后同步到生产库）</summary>' +
           '<div class="edit-grid">' +
             '<label>为什么吃<textarea id="edWhy-' + esc(q.qid) + '" rows="3">' + esc((p && p.whyFull) || "") + "</textarea></label>" +
@@ -853,7 +853,7 @@
           '<div class="row"><button class="btn ghost" data-edit="' + esc(q.qid) + '">保存人工修改</button>' +
           '<button class="btn ghost" data-rebuild="1">重编前台</button></div>' +
           '<div class="msg" id="edMsg-' + esc(q.qid) + '"></div>' +
-          "</details></div>");
+          "</details></div>";
 
         /* ⑤ 依据链接：点开自己判断 */
         var srcs = (p && p.sources || []).map(function (s) {
