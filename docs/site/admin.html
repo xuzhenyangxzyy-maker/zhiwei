@@ -820,7 +820,8 @@
           if (rp && rp.before) {
             var rows = [["为什么吃", (rp.before.why || ""), (rp.after && rp.after.why) || rp.why || ""],
                         ["注意", (rp.before.cautions || []).join("；"), ((rp.after && rp.after.cautions) || rp.cautions || []).join("；")],
-                        ["做法", (rp.before.steps || []).join("；"), ((rp.after && rp.after.steps) || rp.steps || []).join("；")]];
+                        ["做法", (rp.before.steps || []).join("；"), ((rp.after && rp.after.steps) || rp.steps || []).join("；")],
+                        ["频次", (rp.before.freq || ""), ((rp.after && rp.after.freq) || "")]];
             html += '<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:4px">' +
               '<tr style="color:#8a7f70"><th style="text-align:left;width:74px;padding:4px 6px;border-bottom:1px solid #eadfd0">字段</th>' +
               '<th style="text-align:left;padding:4px 6px;border-bottom:1px solid #eadfd0">原文</th>' +

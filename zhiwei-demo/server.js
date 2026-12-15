@@ -536,6 +536,7 @@ async function apiAuditRun(payload) {
         if (/禁忌|注意|慎|人群|孕妇|婴儿|儿童|糖尿|过敏|就医/.test(_iss)) _tgt.push("cautions");
         if (/夸大|疗效|根治|治愈|承诺|暗示|标题|表述|太空泛/.test(_iss)) _tgt.push("why");
         if (/步骤|做法|烹饪|顺序/.test(_iss)) _tgt.push("steps");
+        if (/频次|频率|每日|每周|空腹|饮用时间/.test(_iss)) _tgt.push("freq");
         if (!_tgt.length) _tgt.push("why");
         const _tgtCn = _tgt.map(function (t) { return ({ why: "why（为什么吃）", cautions: "cautions（注意事项数组）", steps: "steps（做法步骤数组）" })[t]; }).join("、");
 
@@ -548,11 +549,11 @@ async function apiAuditRun(payload) {
         for (let _try = 1; _try <= 2; _try++) {
           const rp = [
             "你是食疗内容编辑。按下面的审核意见修改这条方案，只输出 JSON，不要解释。",
-            "输出格式：{\"why\":\"改后的为什么吃\",\"cautions\":[\"注意1\"],\"steps\":[\"步骤1\"]}",
-            "【必须修改的字段】" + _tgtCn + "。这些字段改完后必须和原文不同，否则算没完成。",
+            "输出格式：{\"why\":\"改后的为什么吃\",\"cautions\":[\"注意1\"],\"steps\":[\"步骤1\"],\"freq\":\"改后的频次\"}",
+            "【必须修改的字段】" + _tgtCn + "。这些字段改完后必须和原文不同；只改上面列出的字段，其他字段保持原样不动。",
             "要求：不写疗效承诺、不写诊断、不夸大；保留原做法顺序；注意里要写清「什么情况别吃」和「什么时候该就医」。",
             _try === 2 ? "上一次没有改动要求的字段，请针对问题重写这些字段。" : "",
-            "原文：" + JSON.stringify({ title: it.title, why: _before.why, cautions: _before.cautions, steps: _before.steps }),
+            "原文：" + JSON.stringify({ title: it.title, why: _before.why, cautions: _before.cautions, steps: _before.steps, freq: it.freq || "" }),
             "审核意见：" + JSON.stringify([].concat(rec.rule && rec.rule.fails || [], rec.ai && rec.ai.issues || []))
           ].join("\n");
           let raw2;
@@ -564,7 +565,8 @@ async function apiAuditRun(payload) {
           const _changed =
             (_tgt.indexOf("why") >= 0 && String(jj.why || "") !== _before.why) ||
             (_tgt.indexOf("cautions") >= 0 && JSON.stringify(jj.cautions || []) !== JSON.stringify(_before.cautions)) ||
-            (_tgt.indexOf("steps") >= 0 && JSON.stringify(jj.steps || []) !== JSON.stringify(_before.steps));
+            (_tgt.indexOf("steps") >= 0 && JSON.stringify(jj.steps || []) !== JSON.stringify(_before.steps)) ||
+            (_tgt.indexOf("freq") >= 0 && String(jj.freq || "") !== String(it.freq || ""));
           if (_changed) { j2 = jj; break; }
           j2 = jj;
           console.log("[repair] 第" + _try + "次未改动目标字段(" + _tgtCn + "): " + it.title);
@@ -573,7 +575,7 @@ async function apiAuditRun(payload) {
           rec.repair = { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [],
             /* 改前快照，供人工检查页做「原文 ↔ 改后」对照 */
             before: { why: _before.why, cautions: _before.cautions, steps: _before.steps, freq: it.freq || "" },
-            after: { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [], freq: it.freq || "" },
+            after: { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [], freq: j2.freq || (it.freq || "") },
             target: _tgt };
           try { fs.writeFileSync(path.join(REPO, "data", "repairs", it.id + ".json"), JSON.stringify(rec, null, 2), "utf8"); } catch (e) { }
         }
