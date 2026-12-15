@@ -1644,8 +1644,15 @@
         var url = URL.createObjectURL(blob);
         var bd = mask.querySelector(".zw-share-bd");
         var left = mask.querySelector(".zw-share-left");
-        if (left) left.classList.add("on");
-        if (bd) bd.classList.add("left-on");
+        /* 只显示海报一张图：单列布局、宽度撑满卡片（避免被 300px 侧栏挤成竖排文字） */
+        if (left) left.classList.remove("on");
+        if (bd) {
+          bd.classList.remove("left-on");
+          bd.style.gridTemplateColumns = "1fr";
+          bd.style.maxWidth = "440px";
+          bd.style.margin = "0 auto";
+          bd.style.width = "100%";
+        }
         if (bd) {
           bd.innerHTML = '<div style="text-align:center;padding:6px 0 2px">' +
             '<img alt="" style="max-width:100%;max-height:62vh;border-radius:10px;box-shadow:0 12px 30px -18px rgba(60,40,20,.5)" src="' + url + '">' +
