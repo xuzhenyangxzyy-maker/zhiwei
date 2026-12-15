@@ -768,6 +768,20 @@ async function apiAiFix(payload) {
   const item = (q.items || []).filter(function (x) { return x.qid === qid; })[0];
   if (!item) return { ok: false, error: "队列里没有这条" };
   const p = item.plan || {};
+  /* 改版不要动显示的问题清单：若队列里没有，就从当前详情取一份存下来 */
+  try {
+    if (!(p.ai && (p.ai.issues || []).length)) {
+      const det = apiAuditDetail();
+      const d = (det.items || []).filter(function (x) { return x.id === (item.id || ""); })[0];
+      if (d) {
+        item.plan = item.plan || {};
+        if (d.ai) item.plan.ai = d.ai;
+        if (d.rule) item.plan.rule = d.rule;
+        if (d.symptom && !item.plan.symptom) item.plan.symptom = d.symptom;
+        if ((d.foods || []).length && !(item.plan.foods || []).length) item.plan.foods = d.foods;
+      }
+    }
+  } catch (e) { }
   const before = {
     why: p.why || p.whyFull || "", cautions: p.cautions || [], steps: p.steps || [], freq: p.freq || ""
   };
