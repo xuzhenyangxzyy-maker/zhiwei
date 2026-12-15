@@ -2622,7 +2622,20 @@
 
     $("#ask-form").addEventListener("submit", function (e) { e.preventDefault(); submit(); });
     $("#btn-back").addEventListener("click", goHome);
-    $("#btn-print").addEventListener("click", function () { window.print(); });
+    $("#btn-print").addEventListener("click", function () {
+      var ua = String(navigator.userAgent || "");
+      /* 微信/QQ 等内嵌浏览器不支持打印，给提示而不是没反应 */
+      var inApp = /MicroMessenger|QQ\/|Weibo|DingTalk|AlipayClient/i.test(ua);
+      if (inApp) {
+        toast(state.lang === "zh"
+          ? "当前是微信/App 内浏览器，不支持打印。点右上角「···」→ 在浏览器打开后可打印，或用「分享 / 保存这张卡」存图"
+          : "In-app browsers cannot print. Open in a browser, or use Share / Save card.");
+        return;
+      }
+      try { window.print(); } catch (e) {
+        toast(state.lang === "zh" ? "这个设备不支持打印" : "Printing is not supported here");
+      }
+    });
     var rankBtn = document.getElementById("btn-rank");
     if (rankBtn) rankBtn.addEventListener("click", showRank);
     var rankBack = document.getElementById("btn-rank-back");
