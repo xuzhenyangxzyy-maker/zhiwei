@@ -1637,7 +1637,19 @@ function apiReviewDecide(payload) {
 function apiReviewAudit() {
   try {
     const lines = fs.readFileSync(D.audit, "utf8").trim().split(/\r?\n/).filter(Boolean).slice(-20).reverse();
-    return { ok: true, items: lines.map((l) => { try { return JSON.parse(l); } catch (e) { return { raw: l }; } }) };
+    /* 标注哪些真的还能撤销：队列里这条当前是已裁决状态才算 */
+    let qm = {};
+    try {
+      const q = JSON.parse(fs.readFileSync(D.queue, "utf8"));
+      (q.items || []).forEach(function (x) { qm[x.qid] = x.status; });
+    } catch (e) { }
+    return { ok: true, items: lines.map((l) => {
+      try {
+        const j = JSON.parse(l);
+        if (j.job === "review") j.undoable = (j.decision !== "undo") && qm[j.qid] && qm[j.qid] !== "pending";
+        return j;
+      } catch (e) { return { raw: l }; }
+    }) };
   } catch (e) {
     return { ok: true, items: [] };
   }

@@ -1010,7 +1010,7 @@
           return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0">' +
             '<span><b>' + esc(_t) + "</b> · " + esc(_dec) + " · " + esc(a.by || "?") +
             (a.note ? "（" + esc(a.note) + "）" : "") + " · " + esc(_tm) + "</span>" +
-            (a.decision !== "undo" ? '<button type="button" data-undo="' + esc(a.qid) + '" style="flex:0 0 auto;font-size:11.5px;padding:3px 10px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:7px;cursor:pointer">撤销</button>' : "") +
+            (a.undoable ? '<button type="button" data-undo="' + esc(a.qid) + '" style="flex:0 0 auto;font-size:11.5px;padding:3px 10px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:7px;cursor:pointer">撤销</button>' : "") +
             "</div>";
         }
         if (a.job === "promote") {
