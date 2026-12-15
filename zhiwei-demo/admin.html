@@ -1356,7 +1356,8 @@
         '<div class="au-h" data-au="' + i + '">' +
           '<span class="t">' + esc(x.title) + "</span>" +
           '<span class="sym">' + esc(x.symptom) + "</span>" +
-          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge + "</span>" +
+          '<span class="sp">' + pubBadge + ruleBadge + aiBadge + repBadge +
+            '<button type="button" class="btn ghost" data-au-send="' + esc(x.id) + '" style="font-size:11.5px;padding:3px 10px;margin-left:6px">送进人工检查</button>' + "</span>" +
         "</div>" +
         '<div class="au-b" id="au-b-' + i + '" hidden>' +
           '<div class="au-sec"><h4>规则六项（脚本判）</h4><div class="au-checks">' + checks + "</div></div>" +
@@ -1870,6 +1871,35 @@
         if (j && j.ok && j.added) { b.textContent = "已排进人工队列 ✓"; }
         else { b.textContent = "已在队列中"; }
       }).catch(function () { b.disabled = false; b.textContent = txt; });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  setTimeout(bind, 700);
+})();
+</script><script>
+(function () {
+  /* 逐条明细：每条的「送进人工检查」 */
+  var bound = false;
+  function bind() {
+    if (bound) return;
+    bound = true;
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-au-send]") : null;
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (b.disabled) return;
+      b.disabled = true;
+      var old = b.textContent;
+      b.textContent = "送审中…";
+      fetch("/api/audit/enqueue", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: [b.getAttribute("data-au-send")] })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok && j.added) { b.textContent = "已送人工检查 ✓"; }
+        else if (j && j.ok && !j.added) { b.textContent = "已在人工检查里"; b.disabled = false; }
+        else { b.disabled = false; b.textContent = old; }
+      }).catch(function () { b.disabled = false; b.textContent = old; });
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
