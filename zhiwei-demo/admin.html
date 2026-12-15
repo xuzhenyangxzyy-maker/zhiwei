@@ -761,8 +761,19 @@
             return "";
           }
           var _issAll = (p.ai.issues || []);
-          var _issMore = Math.max(0, _issAll.length - 4);
-          var iss = _issAll.slice(0, 4).map(function (it) {
+          /* 按严重程度排序，只展示前 2 条 */
+          function _sev(it) {
+            var t = (it && typeof it === "object") ? String(it.type || "") : "";
+            var s = String((it && typeof it === "object") ? (it.detail || it.text || "") : it || "");
+            if (/医疗红线|红线|疗效|根治|治愈|停药|替代治疗/.test(t + s)) return 0;
+            if (/孕妇|婴儿|儿童|哺乳|人群|禁忌/.test(t + s)) return 1;
+            if (/食品安全|污染|变质|中毒/.test(t + s)) return 2;
+            if (/夸大|暗示|承诺/.test(t + s)) return 3;
+            return 4;
+          }
+          _issAll.sort(function (a, b) { return _sev(a) - _sev(b); });
+          var _issMore = Math.max(0, _issAll.length - 2);
+          var iss = _issAll.slice(0, 2).map(function (it) {
             var isObj = it && typeof it === "object";
             var text = isObj ? String(it.detail || it.text || "") : String(it || "");
             var label = isObj ? ({ compliance: "可能越界", duplicate: "重复", safety: "禁忌不全", credibility: "太空泛", cite: "来源对不上" }[it.type] || it.type || "问题") : "问题";
