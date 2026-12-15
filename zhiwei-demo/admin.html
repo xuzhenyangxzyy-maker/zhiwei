@@ -992,9 +992,14 @@
       if (!items.length) { $("#rvAudit").innerHTML = '<span class="empty">还没有裁决记录</span>'; return; }
       $("#rvAudit").innerHTML = items.map(function (a) {
         if (a.job === "review") {
-          return "<div><b>" + esc(a.qid) + "</b> → " + esc(a.decision || "") +
-            " · " + esc(a.by || "?") + (a.note ? "（" + esc(a.note) + "）" : "") +
-            " · " + esc(String(a.at || "").slice(5, 16).replace("T", " ")) + "</div>";
+          var _dec = ({ approved: "通过", rejected: "驳回", undo: "已撤销" })[a.decision] || a.decision || "";
+          var _t = a.title || a.qid || "";
+          var _tm = String(a.at || "").slice(5, 16).replace("T", " ");
+          return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0">' +
+            '<span><b>' + esc(_t) + "</b> · " + esc(_dec) + " · " + esc(a.by || "?") +
+            (a.note ? "（" + esc(a.note) + "）" : "") + " · " + esc(_tm) + "</span>" +
+            (a.decision !== "undo" ? '<button type="button" data-undo="' + esc(a.qid) + '" style="flex:0 0 auto;font-size:11.5px;padding:3px 10px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:7px;cursor:pointer">撤销</button>' : "") +
+            "</div>";
         }
         if (a.job === "promote") {
           return "<div>发布 " + esc(a.plans || "") + " 个方案 · " + esc(a.by || "?") + "</div>";
@@ -1572,6 +1577,7 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok) { alert((j && j.error) || "撤销失败"); b.disabled = false; return; }
       load();
+      try { loadAudit(); } catch (e) { }   /* 撤销后刷新留痕列表 */
       var badge = document.getElementById("pendingBadge");
       if (badge && j.pending != null) badge.textContent = j.pending;
     }).catch(function () { b.disabled = false; });
