@@ -1883,6 +1883,7 @@
         "</div>" +
         "</article>";
     });
+    if (!_srcDone) out += '<p class="sb-sub" style="color:#8a7f70">' + esc(t("src_none")) + "</p>";
     out += "</section>";
 
     /* 跨文化适配 */
