@@ -696,6 +696,15 @@ function apiReviewUndo(payload) {
   item.status = "pending";
   delete item.decided_by;
   delete item.decided_at;
+  /* 如果之前是「驳回并下刊」，撤销就把这条重新上刊（回到原状态） */
+  if (item.unpublished) {
+    try {
+      const _m = String(qid).match(/^(?:ai|chk|plan)-(.+)$/);
+      if (_m) promoteOne(_m[1], by + "（撤销）");
+      delete item.unpublished;
+      appendAudit({ job: "unpublish", plan: _m ? _m[1] : qid, by: by, note: "撤销驳回：重新上刊" });
+    } catch (e) { }
+  }
   fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8");
   /* 审计：撤销也要留痕 */
   try {
@@ -706,6 +715,28 @@ function apiReviewUndo(payload) {
   return { ok: true, pending: pending, restored: prev };
 }
 
+
+
+/* 生产库 id 集合 / 下刊（驳回已上刊的条目时用） */
+function _prodIdSet() {
+  try {
+    const p = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "production", "plans.json"), "utf8"));
+    return new Set((p.items || []).map(function (x) { return x.id; }));
+  } catch (e) { return new Set(); }
+}
+function unpublishOne(planId) {
+  try {
+    const f = path.join(REPO, "dict", "production", "plans.json");
+    const doc = JSON.parse(fs.readFileSync(f, "utf8"));
+    const before = (doc.items || []).length;
+    doc.items = (doc.items || []).filter(function (x) { return x.id !== planId; });
+    if (doc.items.length === before) return { ok: false, error: "生产库里没有这条" };
+    fs.writeFileSync(f, JSON.stringify(doc, null, 2), "utf8");
+    let built = null;
+    try { built = apiRebuildWeb(); } catch (e) { }
+    return { ok: true, rebuilt: !!(built && built.ok) };
+  } catch (e) { return { ok: false, error: String(e && e.message) }; }
+}
 
 /* 手动录入一条候选：写进 dict/plans.json（候选层），再由抽检/人工审查决定去留 */
 function apiManualPlan(payload) {
@@ -1561,8 +1592,12 @@ function apiReviewQueue() {
       if ((!plan.sources || !plan.sources.length) && basePlan.sources && basePlan.sources.length) plan.sources = basePlan.sources;
     }
     if (!plan) plan = x.plan || null;
+    /* 这条是否已经在生产库（前台能看到） */
+    var _pid = String(x.qid || "").replace(/^(?:chk|ai|plan)-/, "");
+    var published = false;
+    try { published = _prodIdSet().has(_pid); } catch (e) { }
     return {
-      qid: x.qid,
+      qid: x.qid, published: published,
       title: x.title,
       level: x.level,
       type: x.type,
@@ -1624,11 +1659,24 @@ function apiReviewDecide(payload) {
 
   const pending = (q.items || []).filter((x) => x.status === "pending").length;
 
-  /* 通过 → 立刻回流大库（qid 形如 ai-<方案id>） */
+  /* 通过 → 立刻回流大库；驳回 → 若已上刊则下刊（前台立刻不可见） */
   let promo = null;
-  const m = String(qid).match(/^ai-(.+)$/);
+  const m = String(qid).match(/^(?:ai|chk|plan)-(.+)$/);
   if (decision === "approve" && m) {
     try { promo = promoteOne(m[1], by); } catch (e) { promo = { ok: false, error: String(e && e.message) }; }
+  }
+  if (decision === "reject" && m) {
+    try {
+      if (_prodIdSet().has(m[1])) {
+        promo = unpublishOne(m[1]);
+        promo.offline = true;
+        item.unpublished = true;
+        writeJsonSafe(D.queue, q);
+        appendAudit({ job: "unpublish", plan: m[1], by: by, note: "驳回并下刊" });
+      } else {
+        promo = { ok: true, offline: false };
+      }
+    } catch (e) { promo = { ok: false, error: String(e && e.message) }; }
   }
 
   return { ok: true, pending, promo: promo, item: { qid: item.qid, status: item.status, by, at: item.decided_at } };

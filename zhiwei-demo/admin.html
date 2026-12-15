@@ -729,6 +729,7 @@
           '<div class="m">' +
           '<span class="rv-badge ' + esc(q.level || "") + '">' + ({ high: "高风险", mid: "中风险", low: "低风险" }[q.level] || "—") + "</span>" +
           '<span class="rv-badge">' + (TYPE[q.type] || q.type) + "</span>" +
+          (q.published ? '<span class="rv-badge pass">已上刊</span>' : '<span class="rv-badge">未上刊</span>') +
           ((q.refs || []).length ? '<span class="rv-badge">涉及 ' + q.refs.length + " 项</span>" : "") +
           (on ? '<span class="rv-badge">▲ 展开中</span>' : '<span class="rv-badge">点击展开</span>') +
           "</div>";
