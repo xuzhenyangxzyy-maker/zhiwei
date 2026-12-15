@@ -519,7 +519,10 @@ async function apiAuditRun(payload) {
           "\n审核意见：" + JSON.stringify([].concat(rec.rule && rec.rule.fails || [], rec.ai && rec.ai.issues || []));
         const raw2 = await llm.chat([{ role: "user", content: rp }], { timeoutMs: 90000 });
         const j2 = llm.parseJson(String(raw2).replace(/```json|```/g, ""));
-        rec.repair = { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [] };
+        rec.repair = { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [],
+          /* 改前快照，供人工检查页做「原文 ↔ 改后」对照 */
+          before: { why: it.whyFull || it.why || "", cautions: it.cautions || [], steps: it.steps || [], freq: it.freq || "" },
+          after: { why: j2.why || "", cautions: j2.cautions || [], steps: j2.steps || [], freq: it.freq || "" } };
         try { fs.writeFileSync(path.join(REPO, "data", "repairs", it.id + ".json"), JSON.stringify(rec, null, 2), "utf8"); } catch (e) { }
       } catch (e) { rec.repair = { error: String(e.message).slice(0, 60) }; }
     }
@@ -698,6 +701,52 @@ function apiManualPlan(payload) {
   } catch (e) {
     return { ok: false, error: "写入失败：" + String(e.message).slice(0, 60) };
   }
+}
+
+
+/* 对某条方子跑一次 AI 返修，返回「改前 / 改后」对照，并存回队列 */
+async function apiAiFix(payload) {
+  const qid = String(payload.qid || "");
+  if (!qid) return { ok: false, error: "缺少 qid" };
+  let q;
+  try { q = JSON.parse(fs.readFileSync(D.queue, "utf8")); } catch (e) { return { ok: false, error: "读不到队列" }; }
+  const item = (q.items || []).filter(function (x) { return x.qid === qid; })[0];
+  if (!item) return { ok: false, error: "队列里没有这条" };
+  const p = item.plan || {};
+  const before = {
+    why: p.why || p.whyFull || "", cautions: p.cautions || [], steps: p.steps || [], freq: p.freq || ""
+  };
+  if (!before.why && !before.steps.length) return { ok: false, error: "这条没有可改的正文" };
+
+  const llm = require(path.join(REPO, "lib", "llm.js"));
+  const issues = []
+    .concat((p.ai && p.ai.issues) || [])
+    .concat((p.rule && p.rule.checks || []).filter(function (c) { return c.verdict && c.verdict !== "pass"; }).map(function (c) { return (c.name || "") + "：" + (c.why || ""); }));
+  const prompt = [
+    "你是食疗内容编辑。按下面的审核意见修改这条方案，只输出 JSON，不要解释。",
+    "输出格式：{\"why\":\"改后的为什么吃\",\"cautions\":[\"注意1\"],\"steps\":[\"步骤1\"]}",
+    "要求：不写疗效承诺，不写诊断，不禁忌夸大；保留原有做法顺序。",
+    "原文：" + JSON.stringify({ title: p.title || item.title, why: before.why, cautions: before.cautions, steps: before.steps }),
+    "审核意见：" + JSON.stringify(issues).slice(0, 1200)
+  ].join("\n");
+
+  let raw;
+  try { raw = await llm.chat([{ role: "user", content: prompt }], { timeoutMs: 90000 }); }
+  catch (e) { return { ok: false, error: "模型调用失败：" + String(e.message).slice(0, 60) }; }
+  const j = llm.parseJson(String(raw).replace(/\`\`\`json|\`\`\`/g, ""));
+  if (!j) return { ok: false, error: "模型返回格式不对" };
+
+  const after = { why: j.why || before.why, cautions: j.cautions || before.cautions, steps: j.steps || before.steps, freq: before.freq };
+  item.plan = item.plan || {};
+  item.plan.repair = { why: after.why, cautions: after.cautions, steps: after.steps, before: before, after: after, note: "人工点「让 AI 改一版」生成" };
+  item.plan.why = after.why;
+  item.plan.cautions = after.cautions;
+  item.plan.steps = after.steps;
+  try { fs.writeFileSync(D.queue, JSON.stringify(q, null, 2), "utf8"); } catch (e) { }
+  try {
+    fs.writeFileSync(path.join(REPO, "data", "repairs", item.id || "tmp.json"), JSON.stringify({ qid: qid, before: before, after: after }, null, 2), "utf8");
+  } catch (e) { }
+  return { ok: true, before: before, after: after };
 }
 
 function apiAuditSample(payload) {
@@ -1404,7 +1453,15 @@ function apiReviewQueue() {
   const enriched = pending.slice(0, 60).map((x) => {
     const m = String(x.qid || "").match(/^(?:chk|ai|plan)-(.+)$/);
     /* 主库里查不到时，用写队列时保存的正文（演示样本走这条） */
-    const plan = (m && byId[m[1]]) ? byId[m[1]] : (x.plan || null);
+    /* 队列里存过「让 AI 改一版」的结果时，优先保留（否则会被主库数据覆盖掉） */
+    var plan = (m && byId[m[1]]) ? byId[m[1]] : null;
+    if (x.plan) {
+      if (!plan) { plan = x.plan; }
+      else if ((x.plan.repair && x.plan.repair.before) || (!plan.repair && x.plan.repair)) {
+        plan = Object.assign({}, plan, x.plan);
+      }
+    }
+    if (!plan) plan = x.plan || null;
     return {
       qid: x.qid,
       title: x.title,
@@ -1626,6 +1683,7 @@ const server = http.createServer(async (req, res) => {
         }
         if (urlPath === "/api/review/edit") return sendJson(res, 200, apiReviewEdit(payload));
         if (urlPath === "/api/review/undo") return sendJson(res, 200, apiReviewUndo(payload));
+        if (urlPath === "/api/review/aifix") return sendJson(res, 200, await apiAiFix(payload));
         if (urlPath === "/api/like") return sendJson(res, 200, apiLike(payload));
         if (urlPath === "/api/comment") return sendJson(res, 200, apiComment(payload));
         if (urlPath === "/api/share") return sendJson(res, 200, apiShare(payload));
