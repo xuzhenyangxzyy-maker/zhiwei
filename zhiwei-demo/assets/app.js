@@ -1273,8 +1273,16 @@
       var act = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : null;
       if (!act) return;
       if (act === "shareimg") { shareCardImage(dir, link); }
-      if (act === "poster") { saveCardPng(dir); }
-      if (act === "save") { saveCardPng(dir); }
+      /* __showCardForPoster 先让方子卡显示出来，再生成海报 */
+      function _showCard(cb) {
+        var left = document.querySelector(".zw-share-left");
+        var bd = document.querySelector(".zw-share-bd");
+        if (left) left.classList.add("on");
+        if (bd) bd.classList.add("left-on");
+        setTimeout(cb, 120);
+      }
+      if (act === "poster") { _showCard(function () { saveCardPng(dir); }); }
+      if (act === "save") { _showCard(function () { saveCardPng(dir); }); }
       if (act === "copy") { copyText(link); }
       if (act === "native") {
         if (navigator.share) {
