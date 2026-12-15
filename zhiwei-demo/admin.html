@@ -714,8 +714,7 @@
       $("#rvList").innerHTML = RV.items.map(function (q) {
         var _pending = "";
         try { _pending = sessionStorage.getItem("zwOpenQ") || ""; } catch (e) { }
-        RV.opens = RV.opens || {};
-        var on = (RV.opens[q.qid] || _pending === q.qid) && !shownInline[q.qid];
+        var on = (RV.sel === q.qid || _pending === q.qid) && !shownInline[q.qid];
         if (on) shownInline[q.qid] = true;
         var head = '<div class="rv-item' + (on ? " on" : "") + '" data-qid="' + esc(q.qid) + '">' +
           '<div class="t">' + esc(q.title) + "</div>" +
@@ -923,8 +922,7 @@
       var el = ev.target.closest(".rv-item");
       if (!el) return;
       var id = el.getAttribute("data-qid");
-      RV.opens = RV.opens || {};
-  if (RV.opens[id]) delete RV.opens[id]; else RV.opens[id] = 1;   /* 多条可同时展开 */
+      RV.sel = (RV.sel === id) ? null : id;             /* 单选：同一时间只展开一条 */
       RV.focusPending = !!RV.sel;
       loadQueue();
     });
