@@ -789,8 +789,14 @@
 
         /* ③ AI 已经改了什么 */
         if (p && p.repair) {
+          /* 返修说明里若引用了原文里不存在的字句，说明这条说明过期了（原文后来改过） */
+          var _body = [p.why || "", (p.cautions || []).join(" "), (p.steps || []).join(" "), p.freq || ""].join(" ");
+          var _note = String(p.repair.note || "已改文本");
+          var _quotes = _note.match(/「[^」]{2,20}」/g) || [];
+          var _stale = _quotes.some(function (q) { return _body.indexOf(q.replace(/[「」]/g, "")) < 0; });
+          if (_stale) _note = "AI 已按审核意见改过这一条（旧记录，原文后来有变动，下面的改后内容为准）";
           blocks.push('<div class="blk"><h5>③ AI 已经改了什么</h5>' +
-            '<div class="kv"><b>改动说明</b><span>' + esc(p.repair.note || "已改文本") + "</span></div>" +
+            '<div class="kv"><b>改动说明</b><span>' + esc(_note) + "</span></div>" +
             ((p.repair.cautions || []).length ? '<div class="kv"><b>改后注意</b><span>' + esc(p.repair.cautions.join("；")) + "</span></div>" : "") +
             "</div>");
         } else {
