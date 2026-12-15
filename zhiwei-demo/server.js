@@ -499,7 +499,7 @@ async function apiAuditRun(payload) {
           sources: (it.sources || []).map(function (x) { return { title: x.title, live: x.live }; })
         })
       ];
-      const raw = await llm.chat([{ role: "user", content: prompt.join("\n") }], { timeoutMs: 90000 });
+      const raw = await llm.chat([{ role: "user", content: prompt.join("\n") }], { timeoutMs: 90000, failFast: true });
       const _clean = String(raw).replace(/```json|```/g, "");
       let j;
       try { j = llm.parseJson(_clean); } catch (e) { rec.ai = { verdict: "review", error: "解析失败", raw: _clean.slice(0, 400) }; j = null; }
@@ -557,7 +557,7 @@ async function apiAuditRun(payload) {
             "审核意见：" + JSON.stringify([].concat(rec.rule && rec.rule.fails || [], rec.ai && rec.ai.issues || []))
           ].join("\n");
           let raw2;
-          try { raw2 = await llm.chat([{ role: "user", content: rp }], { timeoutMs: 90000 }); }
+          try { raw2 = await llm.chat([{ role: "user", content: rp }], { timeoutMs: 90000, failFast: true }); }
           catch (e) { continue; }
           const jj = llm.parseJson(String(raw2).replace(/```json|```/g, ""));
           if (!jj) continue;
@@ -801,16 +801,10 @@ async function apiAiFix(payload) {
     "审核意见：" + JSON.stringify(issues).slice(0, 1200)
   ].join("\n");
 
-  /* __retry429 遇到限流等一会儿再试一次 */
+  /* 没额度就立刻报，不干等 */
   let raw = null;
-  for (let _a = 1; _a <= 2; _a++) {
-    try { raw = await llm.chat([{ role: "user", content: prompt }], { timeoutMs: 90000 }); break; }
-    catch (e) {
-      const _m = String(e && e.message || "");
-      if (_a === 1 && /429|限流|rate/i.test(_m)) { await new Promise(function (r) { setTimeout(r, 2500); }); continue; }
-      return { ok: false, error: "模型调用失败：" + _m.slice(0, 60) };
-    }
-  }
+  try { raw = await llm.chat([{ role: "user", content: prompt }], { timeoutMs: 90000, failFast: true }); }
+  catch (e) { return { ok: false, error: "模型调用失败：" + String(e && e.message || "").slice(0, 60) }; }
   const j = llm.parseJson(String(raw).replace(/\`\`\`json|\`\`\`/g, ""));
   if (!j) return { ok: false, error: "模型返回格式不对" };
 
