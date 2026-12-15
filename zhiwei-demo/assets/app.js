@@ -1283,7 +1283,7 @@
         if (bd) bd.classList.add("left-on");
         setTimeout(cb, 120);
       }
-      if (act === "poster") { _showCard(function () { saveCardPng(dir); }); }
+      if (act === "poster") { _showCard(function () { showPosterImage(dir, link); }); }
       if (act === "save") { _showCard(function () { saveCardPng(dir); }); }
       if (act === "copy") { copyText(link); }
       if (act === "native") {
@@ -1331,7 +1331,18 @@
       .replace(/\bslices?\b/gi, "片")
       .replace(/to taste/gi, "适量")
       .replace(/a pinch/gi, "少许")
-      .replace(/a handful/gi, "一把")
+            .replace(/a handful/gi, "一把")
+      .replace(/\bstalks?\b/gi, "根")
+      .replace(/\bpears?\b/gi, "个")
+      .replace(/\bleaves off\b/gi, "去叶").replace(/off leaves/gi, "去叶")
+      .replace(/\bcloves?\b/gi, "瓣")
+      .replace(/\btbsp\b/gi, "汤匙")
+      .replace(/\btsp\b/gi, "茶匙")
+      .replace(/\bcups?\b/gi, "杯")
+      .replace(/\bg\b/gi, "克")
+      .replace(/\bml\b/gi, "毫升")
+      .replace(/\boptional\b/gi, "可选")
+      .replace(/, leaves off/gi, "（去叶）")
       .trim();
   }
 
@@ -1615,6 +1626,36 @@
     document.body.appendChild(el); el.click();
     setTimeout(function () { URL.revokeObjectURL(url); if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
     toast(state.lang === "zh" ? "图片已保存" : "Image saved");
+  }
+
+
+  /* 生成海报图片并放进弹窗：手机上长按图片即可保存/发送 */
+  function showPosterImage(dir, link) {
+    var node = document.getElementById("zwCardText");
+    var mask = document.getElementById("zwShare");
+    if (!node || typeof html2canvas === "undefined") { saveCardPng(dir); return; }
+    var btn = mask && mask.querySelector('[data-act="poster"]');
+    if (btn) { btn.disabled = true; btn.textContent = "正在生成…"; }
+    withQrVisible(node, function () {
+      return html2canvas(node, { backgroundColor: "#fffdf8", scale: 2, useCORS: true, logging: false });
+    }).then(function (cv2) {
+      cv2.toBlob(function (blob) {
+        if (!blob) { saveCardPng(dir); return; }
+        var url = URL.createObjectURL(blob);
+        var bd = mask.querySelector(".zw-share-bd");
+        var left = mask.querySelector(".zw-share-left");
+        if (left) left.classList.add("on");
+        if (bd) bd.classList.add("left-on");
+        if (bd) {
+          bd.innerHTML = '<div style="text-align:center;padding:6px 0 2px">' +
+            '<img alt="" style="max-width:100%;max-height:62vh;border-radius:10px;box-shadow:0 12px 30px -18px rgba(60,40,20,.5)" src="' + url + '">' +
+            '<div style="margin-top:10px;font-size:12.5px;color:#8a4a2f">长按图片 → 保存到相册 / 直接发送</div>' +
+            '<div style="margin-top:6px;font-size:11.5px;color:#8a7f70">电脑上可右键图片另存为；或 <a href="' + url + '" download="' + esc("知味-" + (dir.title_zh || dir.id) + ".png") + '" style="color:#96321f">点我下载</a></div>' +
+            '</div>';
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "重新生成"; }
+      }, "image/png");
+    }).catch(function () { if (btn) { btn.disabled = false; btn.textContent = "生成专属方子海报"; } saveCardPng(dir); });
   }
 
   /* 保存方子卡：用 html2canvas 截取弹窗里那张卡（含二维码），失败再退回 canvas */
