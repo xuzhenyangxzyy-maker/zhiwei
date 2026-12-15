@@ -1193,8 +1193,10 @@
     var dir = findDir(id);
     if (!dir) return;
     var zh_ = state.lang === "zh";
-    /* 二维码必须指向公网地址：本地演示时手机扫 localhost 打不开 */
-    var PUBLIC_BASE = "https://xuzhenyangxzyy-maker.github.io/zhiwei/site/index.html";
+    /* 二维码/分享链接的地址：
+       · 如果页面在公网（隧道/Render/Pages）打开 → 用当前地址，永远是对的
+       · 如果在本机 localhost 打开 → 用 window.__ZW_PUBLIC_BASE__（在 index.html 里改一行即可） */
+    var PUBLIC_BASE = (window.__ZW_PUBLIC_BASE__ || "https://explaining-parental-owners-strongly.trycloudflare.com/index.html");
     var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname || "");
     var base = isLocal ? PUBLIC_BASE : (location.origin + location.pathname);
     var link = base + "?p=" + encodeURIComponent(dir.id);
