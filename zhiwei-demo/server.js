@@ -492,7 +492,7 @@ async function apiAuditRun(payload) {
         "人群代码只能用：pregnant(孕期) postpartum(哺乳) child(儿童) elderly(老人) diabetes(糖尿病) hypertension(高血压) kidney(肾病) gout(痛风) thyroid(甲状腺) anticoagulant(抗凝药) menstruation(经期) fever(发烧) diarrhea(腹泻) surgery(术后) allergy(过敏)",
         "下面是外部证据（维基百科 / PubMed 摘要，仅作事实核对，不得据此承诺疗效）：" +
         JSON.stringify(crossEvidenceFor(it.foods)),
-        "若方案的说法与外部证据冲突（例如食材性质、适用人群），必须写进 issues。",
+        "若方案的说法与外部证据冲突（例如食材性质、适用人群），必须写进 issues。issues 最多只写 2 条，按严重程度排（医疗红线 > 人群禁忌 > 食品安全 > 夸大表述 > 其他）。",
         "方案：" + JSON.stringify({
           title: it.title, why: rec_why(it), foods: it.foods, steps: it.steps,
           cautions: it.cautions, freq: it.freq,
@@ -505,7 +505,21 @@ async function apiAuditRun(payload) {
       try { j = llm.parseJson(_clean); } catch (e) { rec.ai = { verdict: "review", error: "解析失败", raw: _clean.slice(0, 400) }; j = null; }
       if (j) {
       rec.ai = { verdict: j.verdict || "review", score: j.score || null, summary: j.summary || "",
-        issues: j.issues || [], forbidden: j.forbidden || [], caution: j.caution || [],
+        /* 抽检只保留最严重的 2 条，避免一屏都是问题 */
+        issues: (function (arr) {
+          arr = Array.isArray(arr) ? arr.slice() : [];
+          function sev(it) {
+            var t = String(it && typeof it === "object" ? (it.type || "") + (it.detail || it.text || "") : it || "");
+            if (/医疗红线|红线|疗效|根治|治愈|停药|替代治疗/.test(t)) return 0;
+            if (/孕妇|婴儿|儿童|哺乳|人群|禁忌/.test(t)) return 1;
+            if (/食品安全|污染|变质|中毒/.test(t)) return 2;
+            if (/夸大|暗示|承诺/.test(t)) return 3;
+            return 4;
+          }
+          arr.sort(function (a, b) { return sev(a) - sev(b); });
+          return arr.slice(0, 2);
+        })(j.issues || []),
+        forbidden: j.forbidden || [], caution: j.caution || [],
         foodSafety: j.food_safety || [] }; }
     } catch (e) { rec.ai = rec.ai && rec.ai.raw ? rec.ai : { verdict: "review", error: String(e.message).slice(0, 80) }; }
 
