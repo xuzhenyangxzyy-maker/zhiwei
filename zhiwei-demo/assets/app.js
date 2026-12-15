@@ -80,6 +80,7 @@
       store: "在 {s} 买",
       src_head: "知识来源",
       src_sub: "点开可回到知乎原帖，每条结论都可溯源",
+      src_none: "暂无来源",
       view_post: "查看原帖 ↗",
       src_foot_demo: "示例语料",
       adapt_head: "跨文化适配",
@@ -159,6 +160,7 @@
       store: "at {s}",
       src_head: "Knowledge source",
       src_sub: "Tap through to the original Zhihu thread — every claim is traceable",
+      src_none: "No sources yet",
       view_post: "View thread ↗",
       src_foot_demo: "Sample entry",
       adapt_head: "Cross-cultural adaptation",
@@ -1861,10 +1863,12 @@
 
     /* 知识来源 */
     out += '<section class="side-block"><h2>' + esc(t("src_head")) + '</h2><p class="sb-sub">' + esc(t("src_sub")) + "</p>";
+    var _srcDone = 0;
     report.sources.forEach(function (sid) {
       var s = D.sources[sid];
       if (!s) return;
       var isTeam = s.kind === "team";
+      _srcDone++;
       out += '<article class="src-card">' +
         '<div class="src-top"><span class="src-logo' + (isTeam ? " team" : "") + '">' + (isTeam ? "医" : "知") +
         '</span><span class="src-meta">' + esc(L(s, "meta")) + "</span></div>" +
