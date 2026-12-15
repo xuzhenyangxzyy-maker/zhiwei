@@ -731,12 +731,12 @@
 
         /* ① 这一条现在是什么 */
         if (p) {
-          blocks.push('<div class="blk"><h5>① 这一条现在是什么</h5>' +
+          blocks.push('<div class="blk"><h5>① 这一条现在是什么' + (p.repair ? "（下面已是 AI 改后的版本）" : "") + '</h5>' +
             '<div class="kv"><b>证型</b><span>' + esc(p.symptom) + "</span></div>" +
             '<div class="kv"><b>食材</b><span>' + esc((p.foods || []).join("；") || "—") + "</span></div>" +
-            (p.why ? '<div class="kv" id="__rvOriginal"><b>原文 · 为什么吃</b><span>' + esc(p.why) + "</span></div>" : "") +
-            ((p.steps || []).length ? '<div class="kv"><b>原文 · 做法</b><span>' + esc((p.steps || []).map(function (s, i) { return (i + 1) + ". " + s; }).join("  ")) + "</span></div>" : "") +
-            (p.freq ? '<div class="kv"><b>原文 · 频次</b><span>' + esc(p.freq) + "</span></div>" : "") +
+            (p.why ? '<div class="kv" id="__rvOriginal"><b>' + (p.repair ? "改后" : "原文") + ' · 为什么吃</b><span>' + esc(p.why) + "</span></div>" : "") +
+            ((p.steps || []).length ? '<div class="kv"><b>' + (p.repair ? "改后" : "原文") + ' · 做法</b><span>' + esc((p.steps || []).map(function (s, i) { return (i + 1) + ". " + s; }).join("  ")) + "</span></div>" : "") +
+            (p.freq ? '<div class="kv"><b>' + (p.repair ? "改后" : "原文") + ' · 频次</b><span>' + esc(p.freq) + "</span></div>" : "") +
             (p.cautions.length ? '<div class="kv"><b>注意</b><span>' + esc(p.cautions.join("；")) + "</span></div>" : '<div class="kv warn"><b>注意</b><span>没写注意事项</span></div>') +
             "</div>");
         } else {
