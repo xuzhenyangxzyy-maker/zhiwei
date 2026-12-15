@@ -524,7 +524,8 @@ async function apiAuditRun(payload) {
     } catch (e) { rec.ai = rec.ai && rec.ai.raw ? rec.ai : { verdict: "review", error: String(e.message).slice(0, 80) }; }
 
     /* ③ 判不过 → 自动返修一版 */
-    const bad = (rec.rule && rec.rule.verdict === "fail") || (rec.ai && rec.ai.verdict === "fail");
+    /* 判不过 = 不是通过（fail 或 review 都要改，因为两者都会送人工检查） */
+    const bad = !(rec.rule && rec.rule.verdict === "pass" && rec.ai && rec.ai.verdict === "pass");
     if (bad) {   /* 抽检就顺手让 AI 改一版（不再跳过） */
       try {
         const rp = "你是食疗内容编辑。按下面的审核意见修改这条方案，只输出 JSON：" +
