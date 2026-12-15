@@ -758,8 +758,9 @@
           blocks.push('<div class="blk"><h5>① 这一条现在是什么</h5><div class="kv"><span>' + esc(q.detail || "—") + "</span></div></div>");
         }
 
-        /* ② AI 抽查发现的问题 + 建议 */
-        if (p && p.ai) {
+        /* ② 抽检发现的问题 + 建议（没有 AI 结果时也要显示，用规则的问题顶上） */
+        if (p) {
+          if (!p.ai) p.ai = { issues: [] };
           /* 给每条问题配一句"原文里是哪句话触发的" */
           var srcText = [p.why || "", (p.cautions || []).join(" "), (p.steps || []).join(" "), p.freq || ""].join(" ");
           function quoteFor(text) {
@@ -817,7 +818,7 @@
             }).join("");
           }
           blocks.push('<div class="blk"><h5>② 抽检发现的问题</h5>' +
-            '<div class="kv"><b>总体</b><span>AI 给 ' + (p.ai.score || 0) + " 分" +
+            '<div class="kv"><b>总体</b><span>' + (p.ai.score != null ? "AI 给 " + p.ai.score + " 分" : "AI 未判") +
             (p.rule ? "，规则抽检 " + (p.rule.score != null ? p.rule.score : "—") + "/14（" + (p.rule.verdict === "pass" ? "全过" : (p.rule.verdict === "review" ? "有需注意项" : "不通过")) + "）" : "") +
             "</span></div>" +
             (iss ? '<ul class="iss">' + iss + "</ul>" : '<div class="kv"><span>AI 没提具体问题</span></div>') +
