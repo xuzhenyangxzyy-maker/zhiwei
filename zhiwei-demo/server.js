@@ -801,9 +801,16 @@ async function apiAiFix(payload) {
     "审核意见：" + JSON.stringify(issues).slice(0, 1200)
   ].join("\n");
 
-  let raw;
-  try { raw = await llm.chat([{ role: "user", content: prompt }], { timeoutMs: 90000 }); }
-  catch (e) { return { ok: false, error: "模型调用失败：" + String(e.message).slice(0, 60) }; }
+  /* __retry429 遇到限流等一会儿再试一次 */
+  let raw = null;
+  for (let _a = 1; _a <= 2; _a++) {
+    try { raw = await llm.chat([{ role: "user", content: prompt }], { timeoutMs: 90000 }); break; }
+    catch (e) {
+      const _m = String(e && e.message || "");
+      if (_a === 1 && /429|限流|rate/i.test(_m)) { await new Promise(function (r) { setTimeout(r, 2500); }); continue; }
+      return { ok: false, error: "模型调用失败：" + _m.slice(0, 60) };
+    }
+  }
   const j = llm.parseJson(String(raw).replace(/\`\`\`json|\`\`\`/g, ""));
   if (!j) return { ok: false, error: "模型返回格式不对" };
 

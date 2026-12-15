@@ -1804,7 +1804,7 @@
       e.preventDefault();
       var msg = b.parentNode ? b.parentNode.querySelector(".aifix-msg") : null;
       b.disabled = true;
-      if (msg) msg.textContent = "AI 正在改…（约 20 秒）";
+      if (msg) msg.textContent = "AI 正在改…（约 30 秒，遇限流会自动重试一次）";
       fetch("/api/review/aifix", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qid: b.getAttribute("data-aifix") }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
