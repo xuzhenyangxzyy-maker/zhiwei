@@ -1759,7 +1759,8 @@
           b.disabled = false;
           if (!j || !j.ok) { if (msg) msg.textContent = (j && j.error) || "失败"; return; }
           if (msg) msg.textContent = "已生成改后版本，正在刷新…";
-          setTimeout(function () { if (typeof loadQueue === "function") loadQueue(); else location.reload(); }, 600);
+          try { sessionStorage.setItem("zwOpenQ", b.getAttribute("data-aifix")); } catch (e) { }
+          setTimeout(function () { location.reload(); }, 500);
         }).catch(function () { b.disabled = false; if (msg) msg.textContent = "请求失败"; });
     });
   }
