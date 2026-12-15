@@ -792,21 +792,35 @@
             "</div>");
         }
 
-        /* ③ AI 已经改了什么 */
-        if (p && p.repair) {
-          /* 返修说明里若引用了原文里不存在的字句，说明这条说明过期了（原文后来改过） */
-          var _body = [p.why || "", (p.cautions || []).join(" "), (p.steps || []).join(" "), p.freq || ""].join(" ");
-          var _note = String(p.repair.note || "已改文本");
-          var _quotes = _note.match(/「[^」]{2,20}」/g) || [];
-          var _stale = _quotes.some(function (q) { return _body.indexOf(q.replace(/[「」]/g, "")) < 0; });
-          if (_stale) _note = "AI 已按审核意见改过这一条（旧记录，原文后来有变动，下面的改后内容为准）";
-          blocks.push('<div class="blk"><h5>③ AI 已经改了什么</h5>' +
-            '<div class="kv"><b>改动说明</b><span>' + esc(_note) + "</span></div>" +
-            ((p.repair.cautions || []).length ? '<div class="kv"><b>改后注意</b><span>' + esc(p.repair.cautions.join("；")) + "</span></div>" : "") +
-            "</div>");
-        } else {
-          blocks.push('<div class="blk"><h5>③ AI 已经改了什么</h5><div class="kv"><span>这条没有返修记录（AI 没改过它）</span></div></div>');
-        }
+        /* ③ AI 已经改了什么（带原文↔改后对照） */
+        (function () {
+          var rp = p && p.repair;
+          var html = '<div class="blk"><h5>③ AI 已经改了什么</h5>';
+          var box = '<div class="kv"><b>操作</b><span><button type="button" data-aifix="' + esc(q.qid) + '" style="font-size:12px;padding:4px 12px;border:1px solid #d8cbb6;background:#fffdf8;border-radius:7px;cursor:pointer">让 AI 改一版</button> <span class="aifix-msg" style="font-size:11.5px;color:#8a7f70"></span></span></div>';
+          if (rp && rp.before) {
+            var rows = [["为什么吃", (rp.before.why || ""), (rp.after && rp.after.why) || rp.why || ""],
+                        ["注意", (rp.before.cautions || []).join("；"), ((rp.after && rp.after.cautions) || rp.cautions || []).join("；")],
+                        ["做法", (rp.before.steps || []).join("；"), ((rp.after && rp.after.steps) || rp.steps || []).join("；")]];
+            html += '<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:4px">' +
+              '<tr style="color:#8a7f70"><th style="text-align:left;width:74px;padding:4px 6px;border-bottom:1px solid #eadfd0">字段</th>' +
+              '<th style="text-align:left;padding:4px 6px;border-bottom:1px solid #eadfd0">原文</th>' +
+              '<th style="text-align:left;padding:4px 6px;border-bottom:1px solid #eadfd0">改后</th></tr>' +
+              rows.map(function (r) {
+                var same = r[1] === r[2];
+                return '<tr><td style="padding:6px;vertical-align:top;color:#6f6558;border-bottom:1px dotted #eadfd0">' + esc(r[0]) + "</td>" +
+                  '<td style="padding:6px;vertical-align:top;border-bottom:1px dotted #eadfd0;color:' + (same ? "#8a7f70" : "#96321f") + '">' + esc(r[1] || "—") + "</td>" +
+                  '<td style="padding:6px;vertical-align:top;border-bottom:1px dotted #eadfd0;color:' + (same ? "#8a7f70" : "#3d6b57") + '">' + esc(r[2] || "—") + "</td></tr>";
+              }).join("") + "</table>" +
+              '<div class="kv" style="margin-top:4px"><span style="color:#8a7f70;font-size:11.5px">' + esc(rp.note || "") + "</span></div>";
+          } else if (rp) {
+            html += '<div class="kv"><b>改动说明</b><span>' + esc(rp.note || "AI 已改过") + "</span></div>" +
+              '<div class="kv" style="color:#8a7f70;font-size:11.5px"><span>这条的改前快照没有保存，所以只能看到改后内容。</span></div>';
+          } else {
+            html += '<div class="kv"><span>这条还没有被 AI 改过。点下面的按钮可以生成一版并做对照。</span></div>';
+          }
+          
+          blocks.push(html + box + "</div>");
+        })();
 
         /* ④ 人工修改：不同意 AI 的改法就自己改 */
         blocks.push('<div class="blk"><h5>④ 不同意 AI 的改法？自己改</h5>' +
@@ -1727,5 +1741,30 @@
 })();
 </script>
 
-</body>
+<script>
+(function () {
+  function bind() {
+    if (window.__aifixBound) return;
+    window.__aifixBound = true;
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-aifix]") : null;
+      if (!b) return;
+      e.preventDefault();
+      var msg = b.parentNode ? b.parentNode.querySelector(".aifix-msg") : null;
+      b.disabled = true;
+      if (msg) msg.textContent = "AI 正在改…（约 20 秒）";
+      fetch("/api/review/aifix", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qid: b.getAttribute("data-aifix") }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { if (msg) msg.textContent = (j && j.error) || "失败"; return; }
+          if (msg) msg.textContent = "已生成改后版本，正在刷新…";
+          setTimeout(function () { if (typeof loadQueue === "function") loadQueue(); else location.reload(); }, 600);
+        }).catch(function () { b.disabled = false; if (msg) msg.textContent = "请求失败"; });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  setTimeout(bind, 800);
+})();
+</script></body>
 </html>
