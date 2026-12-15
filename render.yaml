@@ -14,11 +14,15 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
-      # 演示口令：后台入口需要带 ?k=口令（自己改成你的）
-      - key: DEMO_PASS
-        value: wuweiteam
       # 知乎凭证：在 Render 控制台里填真实值，不要写进仓库
       - key: ZHIHU_ACCESS_SECRET
+        sync: false
+      # 可选：配了就改用其它模型做「AI 判定/改写」，不占知乎直答额度
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
         sync: false
       - key: ZHIDA_MODEL
         value: zhida-fast-1p5
