@@ -757,9 +757,14 @@
             var isObj = it && typeof it === "object";
             var text = isObj ? String(it.detail || it.text || "") : String(it || "");
             var label = isObj ? ({ compliance: "可能越界", duplicate: "重复", safety: "禁忌不全", credibility: "太空泛", cite: "来源对不上" }[it.type] || it.type || "问题") : "问题";
-            var q = quoteFor(text);
+            var isSrc = /来源|引用|支撑|依据/.test(text);
+            var q = isSrc ? "" : quoteFor(text);
+            var srcTxt = isSrc && (p.sources || []).length
+              ? "当前依据：\u300c" + (p.sources || []).map(function (s) { return String(s.title || "").slice(0, 22); }).join("；").slice(0, 40) + "\u300d（依据太泛，需要补一条能直接支撑的）"
+              : "";
             return '<li style="margin:6px 0"><b>' + esc(label) + "</b>：" + esc(text) +
               (q ? '<div style="margin-top:3px;color:#8a4a2f;font-size:11.5px">原文触发点：「' + esc(q) + '」</div>' : "") +
+              (srcTxt ? '<div style="margin-top:3px;color:#8a4a2f;font-size:11.5px">' + esc(srcTxt) + "</div>" : "") +
               (isObj && it.fix ? '<div class="fx" style="margin-top:2px">→ 建议：' + esc(it.fix) + "</div>" : "") + "</li>";
           }).join("");
           /* AI 没提问题时，用规则抽检的"需注意项"顶上，别让人不知道为啥被送来 */
