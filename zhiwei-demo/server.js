@@ -1523,16 +1523,17 @@ function apiReviewQueue() {
     const m = String(x.qid || "").match(/^(?:chk|ai|plan)-(.+)$/);
     /* 主库里查不到时，用写队列时保存的正文（演示样本走这条） */
     /* 队列里存过「让 AI 改一版」的结果时，优先保留（否则会被主库数据覆盖掉） */
-    var plan = (m && byId[m[1]]) ? byId[m[1]] : null;
-    if (x.plan) {
-      if (!plan) { plan = x.plan; }
-      else if ((x.plan.repair && x.plan.repair.before) || (!plan.repair && x.plan.repair)) {
-        plan = Object.assign({}, plan, x.plan);
-      }
-      /* 抽检时 AI 给出的问题清单优先，避免「改一版」前后问题数跳变 */
-      else if (x.plan.ai && (x.plan.ai.issues || []).length && (!plan.ai || !(plan.ai.issues || []).length)) {
-        plan = Object.assign({}, plan, { ai: x.plan.ai });
-      }
+    /* 详情里的 plan 留着做兜底：合并返修记录时不要把 AI 判定一起丢掉 */
+    var basePlan = (m && byId[m[1]]) ? byId[m[1]] : null;
+    var plan = basePlan;
+    if (x.plan && (!plan || (x.plan.repair && x.plan.repair.before) || (!plan.repair && x.plan.repair))) {
+      plan = Object.assign({}, plan || {}, x.plan);
+    }
+    if (basePlan) {
+      if ((!plan.ai || !(plan.ai.issues || []).length) && basePlan.ai) plan.ai = basePlan.ai;
+      if (!plan.rule && basePlan.rule) plan.rule = basePlan.rule;
+      if (!plan.symptom && basePlan.symptom) plan.symptom = basePlan.symptom;
+      if ((!plan.foods || !plan.foods.length) && basePlan.foods) plan.foods = basePlan.foods;
     }
     if (!plan) plan = x.plan || null;
     return {
