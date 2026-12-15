@@ -1187,8 +1187,8 @@
       $("#engList").innerHTML = items.map(function (x) {
         var heat = '<span class="vb ' + (x.heat >= 8 ? "fail" : (x.heat >= 3 ? "warn" : "")) + '">热度 ' + x.heat + "</span>";
         var pub = x.published ? '<span class="vb pub">已上刊</span>' : '<span class="vb">未上刊</span>';
-        var ai = x.ai ? '<span class="vb ' + esc(x.ai) + '">AI ' + esc(x.ai) + "</span>" : '<span class="vb">AI 未判</span>';
-        var rule = x.rule ? '<span class="vb ' + esc(x.rule) + '">规则 ' + esc(x.rule) + "</span>" : "";
+        var ai = x.ai ? '<span class="vb ' + esc(x.ai) + '">AI ' + ({ pass: "通过", review: "需注意", fail: "不通过" }[x.ai] || x.ai) + "</span>" : '<span class="vb">AI 未判</span>';
+        var rule = x.rule ? '<span class="vb ' + esc(x.rule) + '">规则 ' + ({ pass: "通过", review: "需注意", fail: "不通过" }[x.rule] || x.rule) + "</span>" : "";
         var need = x.needReview ? '<span class="vb fail">该复核</span>' : "";
         return '<div class="eng-row" data-eng-row="1">' +
           '<div class="eng-t"><a href="./index.html?p=' + encodeURIComponent(x.planId || x.id) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed #d8cbb6">' + esc(x.title) + ' 查看 ↗</a><span class="eng-sym">' + esc(x.symptom) + "</span></div>" +
@@ -1295,8 +1295,8 @@
     if (!list.length) { $("#auList").innerHTML = '<div class="empty">没有符合条件的条目</div>'; return; }
 
     $("#auList").innerHTML = list.map(function (x, i) {
-      var ruleBadge = x.rule ? '<span class="vb ' + esc(x.rule.verdict) + '">规则 ' + esc(x.rule.verdict) + " " + x.rule.score + "/14</span>" : '<span class="vb">规则 无</span>';
-      var aiBadge = x.ai ? '<span class="vb ' + esc(x.ai.verdict) + '">AI ' + esc(x.ai.verdict) + " " + x.ai.score + "分</span>" : '<span class="vb">AI 无</span>';
+      var ruleBadge = x.rule ? '<span class="vb ' + esc(x.rule.verdict) + '">规则 ' + ({ pass: "通过", review: "需注意", fail: "不通过" }[x.rule.verdict] || x.rule.verdict) + " " + x.rule.score + "/14</span>" : '<span class="vb">规则 无</span>';
+      var aiBadge = x.ai ? '<span class="vb ' + esc(x.ai.verdict) + '">AI ' + ({ pass: "通过", review: "需注意", fail: "不通过" }[x.ai.verdict] || x.ai.verdict) + " " + x.ai.score + "分</span>" : '<span class="vb">AI 无</span>';
       var pubBadge = x.published ? '<span class="vb pub">已发布</span>' : '<span class="vb">未发布</span>';
       var repBadge = x.repair ? '<span class="vb warn">已返修</span>' : "";
 
