@@ -1820,5 +1820,28 @@
 })();
 </script>
 
+
+<!-- 抽检明细里的两个折叠面板互斥：打开一个，另一个自动收起 -->
+<script>
+(function () {
+  function bind() {
+    var folds = document.querySelectorAll("details.audit-fold");
+    if (!folds.length) return;
+    Array.prototype.forEach.call(folds, function (d) {
+      if (d.__excl) return;
+      d.__excl = true;
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        Array.prototype.forEach.call(folds, function (o) { if (o !== d && o.open) o.open = false; });
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  setTimeout(bind, 600);
+  setTimeout(bind, 1500);
+  document.addEventListener("click", function () { setTimeout(bind, 400); });
+})();
+</script>
+
 </body>
 </html>
