@@ -1306,6 +1306,20 @@ function apiAuditDetail() {
     rule: items.reduce((a, x) => { if (x.rule) a[x.rule.verdict] = (a[x.rule.verdict] || 0) + 1; return a; }, {}),
     ai: items.reduce((a, x) => { if (x.ai) a[x.ai.verdict] = (a[x.ai.verdict] || 0) + 1; return a; }, {}),
     repaired: items.filter((x) => x.repair).length,
+    /* 已抽检：抽检运行记录里出现过的条数（清掉 audit-run 即从 0 开始） */
+    audited: (function () {
+      try {
+        const dir = path.join(REPO, "data", "audit-run");
+        const ids = new Set();
+        fs.readdirSync(dir).filter(function (f) { return /\.json$/.test(f); }).forEach(function (f) {
+          try {
+            const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+            (j.items || []).forEach(function (x) { if (x && x.id) ids.add(x.id); });
+          } catch (e) { }
+        });
+        return ids.size;
+      } catch (e) { return 0; }
+    })(),
     sources: { total: (srcIdx && srcIdx.total) || 0, citable: citable.size, blocked: notCitable.size }
   };
 

@@ -1667,7 +1667,7 @@
       var c = (d && d.counts) || {};
       var items = (d && d.items) || [];
       if (c.total) set(1, c.total);
-      set(2, items.filter(function (x) { return x.published; }).length + " / " + (c.total || items.length));
+      set(2, (c.audited != null ? c.audited : 0) + " / " + (c.total || items.length));
       if (c.published) set(4, c.published);
       fetch("/api/review/queue").then(function (r) { return r.json(); }).then(function (q) {
         var cc = (q && q.counts) || {};
