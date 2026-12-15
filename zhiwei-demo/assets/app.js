@@ -958,10 +958,6 @@
       '<button class="soc-btn" data-cmt="' + esc(id) + '">' +
         '<span class="soc-ico">💬</span><span class="soc-n">' + c + "</span>" +
         '<span class="soc-lb">' + esc(zh ? "有人试过吗" : "comments") + "</span></button>" +
-      '<button class="soc-btn" data-share="' + esc(id) + '" title="' + esc(zh ? "分享动作数，不代表对方一定发出去了" : "share actions") + '">' +
-        '<span class="soc-ico">↗</span>' +
-        '<span class="soc-n">' + shareCount(id) + "</span>" +
-        '<span class="soc-lb">' + esc(zh ? "分享" : "share") + "</span></button>" +
       '<div class="cmt-panel" id="cmt-' + esc(id) + '" hidden>' +
         '<div class="cmt-list">' + commentHtml(id) + "</div>" +
         '<div class="cmt-form">' +
