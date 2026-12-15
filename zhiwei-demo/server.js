@@ -700,7 +700,7 @@ function apiReviewUndo(payload) {
   /* 审计：撤销也要留痕 */
   try {
     fs.appendFileSync(path.join(REPO, "data", "audit.jsonl"),
-      JSON.stringify({ job: "review", qid: qid, decision: "undo", prev: prev, by: by, at: new Date().toISOString() }) + "\n", "utf8");
+      JSON.stringify({ job: "review", qid: qid, title: item.title || "", decision: "undo", prev: prev, by: by, at: new Date().toISOString() }) + "\n", "utf8");
   } catch (e) { }
   const pending = (q.items || []).filter(function (x) { return x.status === "pending"; }).length;
   return { ok: true, pending: pending, restored: prev };
@@ -1632,15 +1632,32 @@ function apiReviewAudit() {
   try {
     const lines = fs.readFileSync(D.audit, "utf8").trim().split(/\r?\n/).filter(Boolean).slice(-20).reverse();
     /* 标注哪些真的还能撤销：队列里这条当前是已裁决状态才算 */
-    let qm = {};
+    let qm = {}, qt = {};
     try {
       const q = JSON.parse(fs.readFileSync(D.queue, "utf8"));
-      (q.items || []).forEach(function (x) { qm[x.qid] = x.status; });
+      (q.items || []).forEach(function (x) { qm[x.qid] = x.status; if (x.title) qt[x.qid] = x.title; });
     } catch (e) { }
     return { ok: true, items: lines.map((l) => {
       try {
         const j = JSON.parse(l);
-        if (j.job === "review") j.undoable = (j.decision !== "undo") && qm[j.qid] && qm[j.qid] !== "pending";
+        if (j.job === "review") {
+          j.undoable = (j.decision !== "undo") && qm[j.qid] && qm[j.qid] !== "pending";
+          /* __titleBackfill 日志没有标题时，用字典里的菜名补 */
+          if (!j.title && qt[j.qid]) j.title = qt[j.qid];
+          if (!j.title) {
+            try {
+              if (!apiReviewAudit._tmap) {
+                const _pl = JSON.parse(fs.readFileSync(path.join(REPO, "dict", "plans.json"), "utf8"));
+                const _m = {};
+                (_pl.items || []).forEach(function (p) { _m[p.id] = p.title_zh || p.id; });
+                apiReviewAudit._tmap = _m;
+              }
+              const _id = String(j.qid || "").replace(/^ai-/, "");
+              if (apiReviewAudit._tmap[_id]) j.title = apiReviewAudit._tmap[_id];
+            } catch (e) { }
+          }
+          if (!j.title) j.title = j.qid || "";
+        }
         return j;
       } catch (e) { return { raw: l }; }
     }) };
