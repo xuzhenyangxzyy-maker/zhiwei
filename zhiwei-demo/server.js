@@ -1550,6 +1550,8 @@ function apiReviewQueue() {
       if (!plan.rule && basePlan.rule) plan.rule = basePlan.rule;
       if (!plan.symptom && basePlan.symptom) plan.symptom = basePlan.symptom;
       if ((!plan.foods || !plan.foods.length) && basePlan.foods) plan.foods = basePlan.foods;
+      /* 来源链接也补回：队列里存的是空数组，字典里其实有 source_ids/zhihu_source_ids */
+      if ((!plan.sources || !plan.sources.length) && basePlan.sources && basePlan.sources.length) plan.sources = basePlan.sources;
     }
     if (!plan) plan = x.plan || null;
     return {
