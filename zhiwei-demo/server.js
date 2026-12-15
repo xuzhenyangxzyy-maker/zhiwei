@@ -991,7 +991,8 @@ function apiSocialStats() {
   };
 }
 
-function apiSocialToQueue() {
+function apiSocialToQueue(payload) {
+  const onlyId = payload && payload.planId ? String(payload.planId) : "";
   const stats = apiSocialStats();
   const queueFile = path.join(REPO, "data", "review-queue.json");
   const q = readJsonSafe(queueFile, { generated_at: new Date().toISOString(), counts: {}, items: [] });
@@ -1002,6 +1003,7 @@ function apiSocialToQueue() {
   const added = [];
   stats.items.forEach((x) => {
     if (x.heat < 3 || !x.needReview) return;
+    if (onlyId && String(x.planId || x.id) !== onlyId) return;
     const qid = "engage-" + x.planId;
     if (have[qid]) return;
     q.items.push({
@@ -1864,7 +1866,7 @@ const server = http.createServer(async (req, res) => {
         if (urlPath === "/api/comment") return sendJson(res, 200, apiComment(payload));
         if (urlPath === "/api/share") return sendJson(res, 200, apiShare(payload));
         if (urlPath === "/api/client-log") return sendJson(res, 200, apiClientLog(payload));
-        if (urlPath === "/api/social/to-queue") return sendJson(res, 200, apiSocialToQueue());
+        if (urlPath === "/api/social/to-queue") return sendJson(res, 200, apiSocialToQueue(payload));
         if (urlPath === "/api/rebuild-web") return sendJson(res, 200, apiRebuildWeb());
       }
       return sendJson(res, 404, { ok: false, errors: ["没有这个接口"] });

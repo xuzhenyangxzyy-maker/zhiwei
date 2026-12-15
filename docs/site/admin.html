@@ -1169,7 +1169,7 @@
         '<span class="pill">其中该复核 <b>' + (r.need_queue || 0) + "</b></span>";
 
       $("#engActions").innerHTML = r.need_queue
-        ? '<button class="btn primary" id="engPush">把这 ' + r.need_queue + " 条排进人工队列</button>"
+        ? '<span class="hint">下面标了「该复核」的条目，点它右边的「排进人工队列」</span>'
         : '<span class="hint">目前没有「有人用过但没复核」的条目。</span>';
       var btn = $("#engPush");
       if (btn) {
@@ -1202,7 +1202,8 @@
         return '<div class="eng-row" data-eng-row="1">' +
           '<div class="eng-t"><a href="./index.html?p=' + encodeURIComponent(x.planId || x.id) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed #d8cbb6">' + esc(x.title) + ' 查看 ↗</a><span class="eng-sym">' + esc(x.symptom) + "</span></div>" +
           '<div class="eng-n">♡ ' + x.likes + "　↗ " + x.shares + "　💬 " + x.comments + "</div>" +
-          '<div class="eng-b">' + heat + pub + ai + rule + need + "</div>" +
+          '<div class="eng-b">' + heat + pub + ai + rule + need +
+            (x.needReview ? '<button type="button" class="btn ghost" data-eng-queue="' + esc(x.planId || x.id) + '" style="font-size:11.5px;padding:3px 10px;margin-left:6px">排进人工队列</button>' : "") + "</div>" +
           "</div>";
       }).join("");
     });
@@ -1847,5 +1848,32 @@
 })();
 </script>
 
-</body>
+<script>
+(function () {
+  /* __engQueueClick 单条排进人工队列 */
+  var bound = false;
+  function bind() {
+    if (bound) return;
+    bound = true;
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-eng-queue]") : null;
+      if (!b) return;
+      e.preventDefault();
+      if (b.disabled) return;
+      b.disabled = true;
+      var txt = b.textContent;
+      b.textContent = "排队中…";
+      fetch("/api/social/to-queue", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planId: b.getAttribute("data-eng-queue") })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok && j.added) { b.textContent = "已排进人工队列 ✓"; }
+        else { b.textContent = "已在队列中"; }
+      }).catch(function () { b.disabled = false; b.textContent = txt; });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  setTimeout(bind, 700);
+})();
+</script></body>
 </html>
