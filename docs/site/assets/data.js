@@ -336,8 +336,8 @@ window.ZW = {
       en: "Cold hands and feet",
       pattern_zh: "偏阳虚、寒象",
       pattern_en: "Leaning cold / yang-deficient pattern",
-      read_zh: "你描述的是「总是暖不起来」：手脚冰凉、比别人多穿一件还冷。传统食养里，这类状态通常从「温阳、少生冷」入手——把温热性的食材放进日常的一日三餐，而不是靠某一种神奇食物。",
-      read_en: "What we hear is “I can never get warm”: cold hands and feet, always one layer behind everyone else. Traditional food therapy approaches this by warming the diet and cutting raw-cold food — adding warming ingredients to ordinary meals rather than relying on one magic food.",
+      read_zh: "这个状态常被形容成「总是暖不起来」：手脚冰凉、比别人多穿一件还冷。传统食养里，这类状态通常从「温阳、少生冷」入手——把温热性的食材放进日常的一日三餐，而不是靠某一种神奇食物。",
+      read_en: "This is often described as “I can never get warm”: cold hands and feet, always one layer behind everyone else. Traditional food therapy approaches this by warming the diet and cutting raw-cold food — adding warming ingredients to ordinary meals rather than relying on one magic food.",
       keywords: ["手脚冰凉", "手脚冰冷", "怕冷", "畏寒", "手脚冷", "总是冷", "冬天冷", "cold hands", "cold feet", "always cold", "chilly", "freezing", "can't get warm", "cant get warm", "cold all the time"],
       directions: [
         {
@@ -413,7 +413,7 @@ window.ZW = {
       pattern_zh: "偏脾胃虚寒",
       pattern_en: "Leaning cold-deficiency of the digestive system",
       read_zh: "你提到的是「胃里没火力」：喝冰饮、吃生冷就胀、隐隐不舒服。这类状态在食养上不追求「补」，而是先把主食换成温热、好消化的，再慢慢加料。",
-      read_en: "What we hear is “my digestion has no fire”: iced drinks or raw-cold food bring bloating and a dull ache. Food therapy here isn't about “tonics” — first switch to warm, easy-to-digest staples, then build up.",
+      read_en: "This is often described as “my digestion has no fire”: iced drinks or raw-cold food bring bloating and a dull ache. Food therapy here isn't about “tonics” — first switch to warm, easy-to-digest staples, then build up.",
       keywords: ["胃寒", "胃胀", "胃不舒服", "吃凉的", "喝冰", "拉肚子", "消化不好", "反酸", "肚子凉", "stomach", "bloated", "bloating", "indigestion", "cold drink", "loose stool", "stomach ache", "stomachache", "gut"],
       directions: [
         {
@@ -488,8 +488,8 @@ window.ZW = {
       en: "Late nights, dry mouth, “heaty”",
       pattern_zh: "偏阴虚内热",
       pattern_en: "Leaning dry-heat pattern",
-      read_zh: "你描述的是「里面在烧」：熬夜后口干、口苦、长痘、嗓子发干。食养的方向不是吃药，而是用润、凉的食材把火烧小一点，同时把熬夜这件事本身减下来。",
-      read_en: "What we hear is “something is burning inside”: after late nights, a dry mouth, bitter taste, breakouts, a scratchy throat. The food-therapy direction is moistening and cooling foods — plus cutting the late nights themselves.",
+      read_zh: "这个状态常被形容成「里面在烧」：熬夜后口干、口苦、长痘、嗓子发干。食养的方向不是吃药，而是用润、凉的食材把火烧小一点，同时把熬夜这件事本身减下来。",
+      read_en: "This is often described as “something is burning inside”: after late nights, a dry mouth, bitter taste, breakouts, a scratchy throat. The food-therapy direction is moistening and cooling foods — plus cutting the late nights themselves.",
       keywords: ["上火", "口干", "口苦", "熬夜", "长痘", "冒痘", "痘", "嗓子干", "口腔溃疡", "便秘", "爆痘", "heaty", "sore throat", "dry mouth", "acne", "pimple", "late night", "ulcer", "constipation", "thirsty", "breakout"],
       directions: [
         {
@@ -563,8 +563,8 @@ window.ZW = {
       en: "Heavy, puffy, “damp” feeling",
       pattern_zh: "偏湿困脾",
       pattern_en: "Leaning dampness pattern",
-      read_zh: "你描述的是「身上像背了沙袋」：早上起不来、舌苔厚、腿脚发胀。食养思路是两件事——少糖少油少冰，加上利水的食材（赤小豆、薏米、冬瓜）。",
-      read_en: "What we hear is “I'm carrying sandbags”: hard to get up, a coated tongue, puffy legs. The food-therapy logic is two things — less sugar, oil and ice; plus watery-draining ingredients (adzuki, Job's tears, winter melon).",
+      read_zh: "这个状态常被形容成「身上像背了沙袋」：早上起不来、舌苔厚、腿脚发胀。食养思路是两件事——少糖少油少冰，加上利水的食材（赤小豆、薏米、冬瓜）。",
+      read_en: "This is often described as “I'm carrying sandbags”: hard to get up, a coated tongue, puffy legs. The food-therapy logic is two things — less sugar, oil and ice; plus watery-draining ingredients (adzuki, Job's tears, winter melon).",
       keywords: ["湿气", "舌苔", "水肿", "身体沉", "困乏", "大便黏", "虚胖", "水湿", "damp", "water retention", "puffy", "heavy", "sluggish", "swelling", "bloated", "lethargic", "coated tongue"],
       directions: [
         {
@@ -638,8 +638,8 @@ window.ZW = {
       en: "Can't sleep, restless nights",
       pattern_zh: "偏心神不宁",
       pattern_en: "Leaning restless-shen pattern",
-      read_zh: "你描述的是「躺下脑子停不下来」：入睡难、多梦、凌晨三四点醒。食养能做的很有限——它更像一个睡前仪式，真正起作用的往往是规律的作息。",
-      read_en: "What we hear is “my brain won't switch off”: hard to fall asleep, lots of dreaming, waking at 3 or 4 am. Food therapy can only do so much here — it works more as a bedtime ritual, and regular sleep hours do the heavy lifting.",
+      read_zh: "这个状态常被形容成「躺下脑子停不下来」：入睡难、多梦、凌晨三四点醒。食养能做的很有限——它更像一个睡前仪式，真正起作用的往往是规律的作息。",
+      read_en: "This is often described as “my brain won't switch off”: hard to fall asleep, lots of dreaming, waking at 3 or 4 am. Food therapy can only do so much here — it works more as a bedtime ritual, and regular sleep hours do the heavy lifting.",
       keywords: ["失眠", "睡不着", "多梦", "易醒", "睡眠差", "半夜醒", "入睡难", "insomnia", "can't sleep", "cant sleep", "sleepless", "wake up at night", "restless", "bad sleep", "trouble sleeping"],
       directions: [
         {
@@ -713,8 +713,8 @@ window.ZW = {
       en: "Constant tiredness, low energy",
       pattern_zh: "偏气虚",
       pattern_en: "Leaning qi-deficiency pattern",
-      read_zh: "你描述的是「电量一直不满」：睡够了还是累、爬两层楼就喘、说话声音小。食养方向是把蛋白质和主食吃够——很多「气虚」的第一原因是吃得不够。",
-      read_en: "What we hear is “my battery never fills”: tired even after sleeping, winded after two flights of stairs, a quiet voice. The direction is simply eating enough protein and carbs — the first cause of “qi deficiency” is often undereating.",
+      read_zh: "这个状态常被形容成「电量一直不满」：睡够了还是累、爬两层楼就喘、说话声音小。食养方向是把蛋白质和主食吃够——很多「气虚」的第一原因是吃得不够。",
+      read_en: "This is often described as “my battery never fills”: tired even after sleeping, winded after two flights of stairs, a quiet voice. The direction is simply eating enough protein and carbs — the first cause of “qi deficiency” is often undereating.",
       keywords: ["乏力", "没力气", "力气", "很累", "太累", "好累", "累", "疲劳", "气短", "易累", "出虚汗", "容易累", "没精神", "没劲", "喘", "疲惫", "tired", "fatigue", "no energy", "exhausted", "weak", "breathless", "burnout", "drained", "always tired"],
       directions: [
         {
@@ -789,8 +789,8 @@ window.ZW = {
       en: "Period cramps, cold lower belly",
       pattern_zh: "偏寒凝胞宫",
       pattern_en: "Leaning cold in the lower body",
-      read_zh: "你描述的是「小腹像揣了块冰」：经期前后发凉、隐痛、喜欢热敷。食养上就是一件事——把「温热」做到位，冰饮和生冷先停一停。",
-      read_en: "What we hear is “an ice pack in my lower belly”: cold and a dull ache around your period, and you reach for a hot water bottle. Food therapy here is one thing — get warm, and pause iced food and drinks.",
+      read_zh: "这个状态常被形容成「小腹像揣了块冰」：经期前后发凉、隐痛、喜欢热敷。食养上就是一件事——把「温热」做到位，冰饮和生冷先停一停。",
+      read_en: "This is often described as “an ice pack in my lower belly”: cold and a dull ache around your period, and you reach for a hot water bottle. Food therapy here is one thing — get warm, and pause iced food and drinks.",
       keywords: ["痛经", "月经", "经期", "姨妈", "小腹凉", "宫寒", "例假", "cramps", "period", "menstrual", "pms", "period pain", "lower belly cold"],
       directions: [
         {

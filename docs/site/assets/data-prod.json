@@ -2574,8 +2574,8 @@
       "en": "Cold hands and feet",
       "pattern_zh": "偏阳虚、寒象",
       "pattern_en": "Runs cold, especially hands, feet and lower belly",
-      "read_zh": "你描述的是「总是暖不起来」：手脚冰凉、比别人多穿一件还冷。传统食养里，这类状态通常从「温阳、少生冷」入手——把温热性的食材放进日常的一日三餐，而不是靠某一种神奇食物。",
-      "read_en": "What we hear is “I can never get warm”: cold hands and feet, always one layer behind everyone else. Traditional food therapy approaches this by warming the diet and cutting raw-cold food — adding warming ingredients to ordinary meals rather than relying on one magic food.",
+      "read_zh": "这个状态常被形容成「总是暖不起来」：手脚冰凉、比别人多穿一件还冷。传统食养里，这类状态通常从「温阳、少生冷」入手——把温热性的食材放进日常的一日三餐，而不是靠某一种神奇食物。",
+      "read_en": "This is often described as “I can never get warm”: cold hands and feet, always one layer behind everyone else. Traditional food therapy approaches this by warming the diet and cutting raw-cold food — adding warming ingredients to ordinary meals rather than relying on one magic food.",
       "keywords": [
         "手脚冰凉",
         "手脚冰冷",
@@ -2946,7 +2946,7 @@
       "pattern_zh": "偏脾胃虚寒",
       "pattern_en": "Stomach feels cold and swells up after cold food",
       "read_zh": "你提到的是「胃里没火力」：喝冰饮、吃生冷就胀、隐隐不舒服。这类状态在食养上不追求「补」，而是先把主食换成温热、好消化的，再慢慢加料。",
-      "read_en": "What we hear is “my digestion has no fire”: iced drinks or raw-cold food bring bloating and a dull ache. Food therapy here isn't about “tonics” — first switch to warm, easy-to-digest staples, then build up.",
+      "read_en": "This is often described as “my digestion has no fire”: iced drinks or raw-cold food bring bloating and a dull ache. Food therapy here isn't about “tonics” — first switch to warm, easy-to-digest staples, then build up.",
       "keywords": [
         "胃寒",
         "胃胀",
@@ -3208,8 +3208,8 @@
       "en": "Late nights: dry mouth, breakouts, bitter taste",
       "pattern_zh": "偏阴虚内热",
       "pattern_en": "Heat builds up after late nights and rich food",
-      "read_zh": "你描述的是「里面在烧」：熬夜后口干、口苦、长痘、嗓子发干。食养的方向不是吃药，而是用润、凉的食材把火烧小一点，同时把熬夜这件事本身减下来。",
-      "read_en": "What we hear is “something is burning inside”: after late nights, a dry mouth, bitter taste, breakouts, a scratchy throat. The food-therapy direction is moistening and cooling foods — plus cutting the late nights themselves.",
+      "read_zh": "这个状态常被形容成「里面在烧」：熬夜后口干、口苦、长痘、嗓子发干。食养的方向不是吃药，而是用润、凉的食材把火烧小一点，同时把熬夜这件事本身减下来。",
+      "read_en": "This is often described as “something is burning inside”: after late nights, a dry mouth, bitter taste, breakouts, a scratchy throat. The food-therapy direction is moistening and cooling foods — plus cutting the late nights themselves.",
       "keywords": [
         "上火",
         "口干",
@@ -3440,8 +3440,8 @@
       "en": "Heavy and puffy: water retention",
       "pattern_zh": "偏湿困脾",
       "pattern_en": "Fluids sit still: puffiness, heaviness, sluggishness",
-      "read_zh": "你描述的是「身上像背了沙袋」：早上起不来、舌苔厚、腿脚发胀。食养思路是两件事——少糖少油少冰，加上利水的食材（赤小豆、薏米、冬瓜）。",
-      "read_en": "What we hear is “I'm carrying sandbags”: hard to get up, a coated tongue, puffy legs. The food-therapy logic is two things — less sugar, oil and ice; plus watery-draining ingredients (adzuki, Job's tears, winter melon).",
+      "read_zh": "这个状态常被形容成「身上像背了沙袋」：早上起不来、舌苔厚、腿脚发胀。食养思路是两件事——少糖少油少冰，加上利水的食材（赤小豆、薏米、冬瓜）。",
+      "read_en": "This is often described as “I'm carrying sandbags”: hard to get up, a coated tongue, puffy legs. The food-therapy logic is two things — less sugar, oil and ice; plus watery-draining ingredients (adzuki, Job's tears, winter melon).",
       "keywords": [
         "湿气",
         "舌苔",
@@ -3698,8 +3698,8 @@
       "en": "Hard to sleep, wake up often",
       "pattern_zh": "偏心神不宁",
       "pattern_en": "Sleep is light or broken; mind will not switch off",
-      "read_zh": "你描述的是「躺下脑子停不下来」：入睡难、多梦、凌晨三四点醒。食养能做的很有限——它更像一个睡前仪式，真正起作用的往往是规律的作息。",
-      "read_en": "What we hear is “my brain won't switch off”: hard to fall asleep, lots of dreaming, waking at 3 or 4 am. Food therapy can only do so much here — it works more as a bedtime ritual, and regular sleep hours do the heavy lifting.",
+      "read_zh": "这个状态常被形容成「躺下脑子停不下来」：入睡难、多梦、凌晨三四点醒。食养能做的很有限——它更像一个睡前仪式，真正起作用的往往是规律的作息。",
+      "read_en": "This is often described as “my brain won't switch off”: hard to fall asleep, lots of dreaming, waking at 3 or 4 am. Food therapy can only do so much here — it works more as a bedtime ritual, and regular sleep hours do the heavy lifting.",
       "keywords": [
         "失眠",
         "睡不着",
@@ -4053,7 +4053,7 @@
       "en": "Constant tiredness, weak voice",
       "pattern_zh": "偏气虚",
       "pattern_en": "Low stamina: tired all day, quiet voice, little strength",
-      "read_zh": "你描述的是「电量一直不满」：睡够了还是累、爬两层楼就喘、说话声音小。食养方向是把蛋白质和主食吃够——很多「气虚」的第一原因是吃得不够。",
+      "read_zh": "这个状态常被形容成「电量一直不满」：睡够了还是累、爬两层楼就喘、说话声音小。食养方向是把蛋白质和主食吃够——很多「气虚」的第一原因是吃得不够。",
       "read_en": "What we hear is: my battery never fills. Tired even after sleeping, winded after two flights of stairs, a quiet voice. The lever is not a tonic — it is enough protein, enough slow carbs, and sleep at a regular hour.",
       "keywords": [
         "乏力",
@@ -4323,8 +4323,8 @@
       "en": "Period cramps with a cold lower belly",
       "pattern_zh": "偏寒凝胞宫",
       "pattern_en": "Cramping relieved by warmth; lower belly feels cold",
-      "read_zh": "你描述的是「小腹像揣了块冰」：经期前后发凉、隐痛、喜欢热敷。食养上就是一件事——把「温热」做到位，冰饮和生冷先停一停。",
-      "read_en": "What we hear is “an ice pack in my lower belly”: cold and a dull ache around your period, and you reach for a hot water bottle. Food therapy here is one thing — get warm, and pause iced food and drinks.",
+      "read_zh": "这个状态常被形容成「小腹像揣了块冰」：经期前后发凉、隐痛、喜欢热敷。食养上就是一件事——把「温热」做到位，冰饮和生冷先停一停。",
+      "read_en": "This is often described as “an ice pack in my lower belly”: cold and a dull ache around your period, and you reach for a hot water bottle. Food therapy here is one thing — get warm, and pause iced food and drinks.",
       "keywords": [
         "痛经",
         "月经",
