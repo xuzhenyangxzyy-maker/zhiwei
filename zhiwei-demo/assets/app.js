@@ -275,7 +275,7 @@
       };
     }
     for (var i = 0; i < D.countries.length; i++) if (D.countries[i].code === code) return D.countries[i];
-    return D.countries[D.countries.length - 1];
+    return (D.countries && D.countries.length ? D.countries[D.countries.length - 1] : { code: "US", zh: "其他", en: "Other", flag: "🌍", region: "generic" });
   }
 
   /* 其他国家的快捷清单（不在主列表里、但有实际饮食场景的） */
@@ -817,7 +817,7 @@
       html += '<div class="ing-local"><span class="badge ok">' + esc(t("badge_ok")) + "</span>" +
         "<span>" + (note ? esc(note) : esc(state.lang === "zh" ? "当地主流超市即可买到。" : "Stocked in ordinary supermarkets.")) + "</span></div>";
     } else {
-      var region = report.country.region;
+      var region = (report.country || countryByCode(state.country) || { region: "generic" }).region;
       var loc = locOf(ing, region);
       if (loc) {
         html += '<div class="ing-local"><span class="badge sub">' + esc(t("badge_sub")) + "</span>" +
@@ -1898,7 +1898,7 @@
       dir.items.forEach(function (it) {
         var ing = D.ingredients[it.id];
         if (!ing || ing.universal) return;
-        var loc = locOf(ing, report.country.region);
+        var loc = locOf(ing, (report.country || countryByCode(state.country) || { region: "generic" }).region);
         if (!loc) return;
         if (subs.some(function (x) { return x.id === it.id; })) return;
         subs.push({ id: it.id, name: ing[state.lang] || ing.zh, loc: loc });
@@ -2255,7 +2255,9 @@
     var cond = r.cond;
 
     $("#qe-text").textContent = "“" + r.query + "”";
-    var regionName = t("region_" + r.country.region);
+    /* __regionGuard 国家对象缺失时兜底，避免整页崩掉 */
+    var _ctry = r.country || countryByCode(state.country) || { flag: "🌍", zh: "其他", en: "Other", region: "generic" };
+    var regionName = t("region_" + _ctry.region);
     $("#qe-where").textContent = fmt(t("foot_where"), {
       flag: r.country.flag,
       country: state.lang === "zh" ? r.country.zh : r.country.en,
