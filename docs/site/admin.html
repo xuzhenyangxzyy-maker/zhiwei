@@ -1301,16 +1301,26 @@
       var repBadge = x.repair ? '<span class="vb warn">已返修</span>' : "";
 
 
-      var checks = x.rule ? x.rule.checks.map(function (c) {
-        var why = (c.why || []).join("；");
-        return '<div class="au-check"><span class="k">' + esc(c.name) + '</span>' +
-          '<span class="vb ' + esc(c.verdict) + '">' + esc(c.verdict) + "</span>" +
-          (why ? '<span class="w">' + esc(why) + "</span>" : "") + "</div>";
-      }).join("") : '<div class="au-meta">无规则抽检记录</div>';
+      var _vc = { pass: "通过", review: "需注意", fail: "不通过" };
+      var _checksArr = (x.rule && x.rule.checks) || [];
+      var checks = _checksArr.length
+        ? _checksArr.map(function (c) {
+            var why = (c.why || []).join("；");
+            return '<div class="au-check"><span class="k">' + esc(c.name || c.key || "") + '</span>' +
+              '<span class="vb ' + esc(c.verdict) + '">' + esc(_vc[c.verdict] || c.verdict) + "</span>" +
+              (why ? '<span class="w">' + esc(why) + "</span>" : "") + "</div>";
+          }).join("")
+        : ((x.rule && (x.rule.fails || []).length)
+            ? (x.rule.fails || []).map(function (t) { return '<div class="au-check"><span class="w">' + esc(String(t)) + "</span></div>"; }).join("")
+            : '<div class="au-meta">无规则抽检记录</div>');
 
+      var _typeCn = { cite: "来源对不上", compliance: "可能越界", safety: "禁忌不全", food_safety: "食品安全", credibility: "太空泛", duplicate: "重复", source: "来源" };
       var issues = x.ai && (x.ai.issues || []).length ? x.ai.issues.map(function (it) {
-        return '<div class="au-issue">[' + esc(it.type) + "] " + esc(it.detail) +
-          (it.fix ? ' <span class="fx">→ ' + esc(it.fix) + "</span>" : "") + "</div>";
+        var isObj = it && typeof it === "object";
+        var ty = isObj ? (_typeCn[it.type] || it.type || "问题") : "问题";
+        var tx = isObj ? (it.detail || it.text || "") : String(it || "");
+        return '<div class="au-issue"><b>' + esc(ty) + "：</b>" + esc(tx) +
+          (isObj && it.fix ? ' <span class="fx">→ ' + esc(it.fix) + "</span>" : "") + "</div>";
       }).join("") : (x.ai ? '<div class="au-meta">AI 未提问题</div>' : "");
 
       var repairBlk = x.repair ? '<div class="au-sec"><h4>AI 返修</h4>' +
@@ -1318,7 +1328,10 @@
         ((x.repair.cautions || []).length ? '<div class="au-meta">改后注意：' + esc(x.repair.cautions.join(" / ")) + "</div>" : "") +
         "</div>" : "";
 
-      var srcs = (x.sources || []).map(function (s) {
+      var srcs = (x.sources || []).filter(function (s) {
+        /* 团队资料本来就没有链接，不显示，也不算问题 */
+        return s.state !== "no-url" && s.state !== "missing" && !/无链接/.test(String(s.note || ""));
+      }).map(function (s) {
         var citeBadge = s.citable === "yes" ? '<span class="vb pass">可引用</span>'
           : (s.citable === "no" ? '<span class="vb fail">不可引用</span>' : '<span class="vb">未审</span>');
         return '<div class="s">' +
